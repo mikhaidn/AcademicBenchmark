@@ -1,0 +1,21 @@
+group: algebra
+name: Algebra
+subject: math
+grade_band: hs
+order: 2
+skills:
+  - id: alg.linear-equations
+    name: Linear equations
+    prereqs: [pre.expressions, pre.fractions]
+    standards: [CCSS.MATH.CONTENT.HSA.REI.B.3]
+  - id: alg.quadratics
+    name: Quadratics
+    prereqs: [alg.linear-equations]
+    standards: [CCSS.MATH.CONTENT.HSA.REI.B.4]
+  - id: alg.exponents-logs
+    name: Exponents & logs
+    prereqs: [alg.linear-equations]
+  - id: alg.functions
+    name: Functions
+    prereqs: [alg.linear-equations]
+    standards: [CCSS.MATH.CONTENT.HSF.IF.A.1]

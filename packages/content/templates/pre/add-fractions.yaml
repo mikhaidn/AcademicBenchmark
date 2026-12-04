@@ -1,0 +1,21 @@
+id: pre.add-fractions
+version: 1
+skills: [pre.fractions]
+rating: 1150
+instruction: Add and simplify
+params:
+  a: { int: [1, 9] }
+  b: { int: [2, 9] }
+  c: { int: [1, 9] }
+  d: { int: [2, 9] }
+derived:
+  num: a*d + c*b
+  den: b*d
+  g: gcd(num, den)
+constraints: ["a < b", "c < d", "b != d", "gcd(a, b) == 1", "gcd(c, d) == 1", "den / g != 1"]
+prompt: "\\frac{{{a}}}{{{b}}} + \\frac{{{c}}}{{{d}}}"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{den / g}}}"
+hints:
+  - "Use the common denominator {den}."

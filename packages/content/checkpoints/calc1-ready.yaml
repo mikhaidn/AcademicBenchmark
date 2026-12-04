@@ -1,0 +1,5 @@
+id: calc1-ready
+name: Ready for Calculus 1?
+description: Hold the bar in each topic and you know you're ready to move on.
+threshold: 1500
+skills: [alg.functions, alg.exponents-logs, alg.quadratics, trig.unit-circle, trig.identities]

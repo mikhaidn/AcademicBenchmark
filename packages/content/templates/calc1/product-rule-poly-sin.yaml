@@ -1,0 +1,15 @@
+id: calc1.product-rule-poly-sin
+version: 1
+skills:
+  - calc1.product-rule
+  - { id: calc1.trig-derivatives, weight: 0.5 }
+rating: 1420
+instruction: Find the derivative
+params:
+  n: { int: [2, 6] }
+prompt: "y = x^{{{n}}} \\sin x"
+answer:
+  kind: expression
+  latex: "{n}x^{{{n-1}}}\\sin x + x^{{{n}}}\\cos x"
+hints:
+  - "(fg)' = f'g + fg'"

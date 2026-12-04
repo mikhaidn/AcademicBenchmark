@@ -1,0 +1,18 @@
+id: calc1.chain-rule-sin-poly
+version: 1
+skills:
+  - calc1.chain-rule
+  - { id: calc1.trig-derivatives, weight: 0.5 }
+rating: 1530
+instruction: Find the derivative
+params:
+  a: { int: [2, 9] }
+  n: { int: [2, 3] }
+  b: { int: [1, 9] }
+prompt: "y = \\sin({a}x^{{{n}}} + {b})"
+answer:
+  kind: expression
+  latex: "{a*n}x^{{{n-1}}}\\cos({a}x^{{{n}}} + {b})"
+hints:
+  - Outer derivative times inner derivative.
+  - "The inner function is {a}x^{{{n}}} + {b}."

@@ -1,0 +1,17 @@
+id: alg.log-of-power
+version: 1
+skills: [alg.exponents-logs]
+rating: 1300
+instruction: Evaluate
+params:
+  b: { choice: [2, 3, 5, 10] }
+  k: { int: [2, 5] }
+derived:
+  v: b ^ k
+constraints: ["v <= 100000"]
+prompt: "\\log_{{{b}}} {v}"
+answer:
+  kind: number
+  latex: "{k}"
+hints:
+  - "{b} to what power is {v}?"

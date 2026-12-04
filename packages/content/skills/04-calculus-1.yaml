@@ -1,0 +1,33 @@
+group: calculus-1
+name: Calculus 1
+subject: math
+grade_band: hs
+order: 4
+skills:
+  - id: calc1.limits
+    name: Limits
+    prereqs: [alg.functions]
+  - id: calc1.limits-at-infinity
+    name: Limits at infinity
+    prereqs: [calc1.limits]
+  - id: calc1.power-rule
+    name: Power rule
+    prereqs: [calc1.limits, alg.exponents-logs]
+  - id: calc1.product-rule
+    name: Product rule
+    prereqs: [calc1.power-rule]
+  - id: calc1.trig-derivatives
+    name: Trig derivatives
+    prereqs: [calc1.power-rule, trig.unit-circle]
+  - id: calc1.chain-rule
+    name: Chain rule
+    prereqs: [calc1.power-rule]
+  - id: calc1.implicit-differentiation
+    name: Implicit differentiation
+    prereqs: [calc1.chain-rule]
+  - id: calc1.related-rates
+    name: Related rates
+    prereqs: [calc1.implicit-differentiation]
+  - id: calc1.optimization
+    name: Optimization
+    prereqs: [calc1.product-rule, calc1.chain-rule]
