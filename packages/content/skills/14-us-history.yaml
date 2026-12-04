@@ -1,0 +1,23 @@
+group: us-history
+name: US history
+subject: social
+grade_band: hs
+order: 14
+skills:
+  - id: ush.colonial-revolution
+    name: Colonies & Revolution
+  - id: ush.constitution
+    name: Constitution & government
+    prereqs: [ush.colonial-revolution]
+  - id: ush.expansion-civil-war
+    name: Expansion & Civil War
+    prereqs: [ush.constitution]
+  - id: ush.industrial-progressive
+    name: Industrial & Progressive eras
+    prereqs: [ush.expansion-civil-war]
+  - id: ush.world-wars
+    name: World wars & Depression
+    prereqs: [ush.industrial-progressive]
+  - id: ush.cold-war-civil-rights
+    name: Cold War & civil rights
+    prereqs: [ush.world-wars]

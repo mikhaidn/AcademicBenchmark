@@ -1,0 +1,17 @@
+id: phys.newtons-laws-concepts
+version: 1
+skills: [phys.forces]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "A hockey puck slides across frictionless ice at constant velocity. The net force on it is:", right: "Zero", w1: "In the direction of motion", w2: "Opposite the motion", w3: "Equal to its weight" }
+  - { q: "When you push on a wall, the wall pushes back on you with a force that is:", right: "Equal in size and opposite in direction", w1: "Smaller than your push", w2: "Larger than your push", w3: "Zero, because the wall does not move" }
+  - { q: "Passengers lurch forward when a bus brakes suddenly. This is best explained by:", right: "Inertia (Newton's first law)", w1: "Gravity", w2: "Newton's third law", w3: "Friction pushing them forward" }
+  - { q: "If the net force on an object doubles while its mass stays the same, its acceleration:", right: "Doubles", w1: "Halves", w2: "Stays the same", w3: "Quadruples" }
+  - { q: "The SI unit of force, the newton, equals:", right: "kg·m/s²", w1: "kg·m/s", w2: "kg·m²/s²", w3: "m/s²" }
+  - { q: "An astronaut's mass on the Moon compared with on Earth is:", right: "The same", w1: "About one-sixth", w2: "About six times larger", w3: "Zero" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

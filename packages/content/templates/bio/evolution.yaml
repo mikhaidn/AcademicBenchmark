@@ -1,0 +1,18 @@
+id: bio.evolution-concepts
+version: 1
+skills: [bio.evolution]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "In evolutionary biology, an organism's 'fitness' means its:", right: "Ability to survive and leave offspring", w1: "Physical strength", w2: "Size compared with rivals", w3: "Speed of growth" }
+  - { q: "Bacteria exposed to an antibiotic become resistant over many generations mainly because:", right: "Resistant bacteria survive and reproduce more", w1: "Each bacterium learns to resist the drug", w2: "The antibiotic causes the exact mutation needed", w3: "Bacteria share a single genome" }
+  - { q: "A human arm, a bat wing and a whale flipper have the same bone pattern. These are:", right: "Homologous structures", w1: "Analogous structures", w2: "Vestigial structures", w3: "Acquired traits" }
+  - { q: "Random changes in allele frequency, strongest in small populations, are called:", right: "Genetic drift", w1: "Natural selection", w2: "Gene flow", w3: "Artificial selection" }
+  - { q: "A population split by a new mountain range evolves into two species. This is an example of:", right: "Geographic (allopatric) speciation", w1: "Convergent evolution", w2: "Genetic engineering", w3: "Coevolution" }
+  - { q: "Which is the original source of all new genetic variation?", right: "Mutation", w1: "Natural selection", w2: "Genetic drift", w3: "Competition" }
+  - { q: "Bird wings and insect wings do the same job but evolved separately. They are:", right: "Analogous structures", w1: "Homologous structures", w2: "Vestigial structures", w3: "Identical genes" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

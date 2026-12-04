@@ -1,0 +1,19 @@
+id: ush.industrial-progressive
+version: 1
+skills: [ush.industrial-progressive]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Completed in 1869, what linked the eastern U.S. rail network to the Pacific coast?", right: "The first transcontinental railroad", w1: "The Erie Canal", w2: "The National Road", w3: "The Panama Canal" }
+  - { q: "Which industrialist's Standard Oil Company dominated U.S. oil refining?", right: "John D. Rockefeller", w1: "Andrew Carnegie", w2: "Cornelius Vanderbilt", w3: "Henry Ford" }
+  - { q: "Which 1890 federal law was the first to target monopolies?", right: "The Sherman Antitrust Act", w1: "The Clayton Act", w2: "The Pure Food and Drug Act", w3: "The Interstate Commerce Act" }
+  - { q: "Opened in 1892 in New York Harbor, what was the busiest U.S. immigration station?", right: "Ellis Island", w1: "Angel Island", w2: "Liberty Island", w3: "Governors Island" }
+  - { q: "Upton Sinclair's 1906 novel exposing the meatpacking industry was called:", right: "The Jungle", w1: "How the Other Half Lives", w2: "The Octopus", w3: "The Gilded Age" }
+  - { q: "Which president was known for 'trust-busting' and the Square Deal?", right: "Theodore Roosevelt", w1: "William McKinley", w2: "Woodrow Wilson", w3: "Franklin D. Roosevelt" }
+  - { q: "Which 1920 amendment guaranteed women the right to vote?", right: "The Nineteenth Amendment", w1: "The Fifteenth Amendment", w2: "The Eighteenth Amendment", w3: "The Twenty-First Amendment" }
+  - { q: "Who popularized the moving assembly line to mass-produce the Model T?", right: "Henry Ford", w1: "Thomas Edison", w2: "Andrew Carnegie", w3: "J. P. Morgan" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

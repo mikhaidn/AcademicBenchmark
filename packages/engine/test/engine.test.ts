@@ -106,6 +106,12 @@ describe("selectNext", () => {
     const skill = pack.groups.flatMap((g) => g.skills).find((s) => s.id === primary)!;
     expect(skill.prereqs).toEqual([]);
   });
+  it("cross-subject prereqs don't lock a subject", () => {
+    const seen = new Set<string>();
+    for (let i = 0; i < 200; i++) seen.add(selectNext({ ...base, subject: "science", mode: "adaptive", random: Math.random })!.id.split(".")[0]!);
+    expect([...seen].sort()).toEqual(["bio", "chem", "phys"]);
+  });
+
   it("focus mode only serves the focused skill", () => {
     for (let i = 0; i < 10; i++) {
       const t = selectNext({ ...base, subject: "math", mode: "focus", focusSkill: "quant.percents", random: Math.random })!;

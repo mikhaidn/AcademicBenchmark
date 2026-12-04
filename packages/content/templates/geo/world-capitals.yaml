@@ -1,0 +1,23 @@
+id: geo.world-capitals
+version: 1
+skills: [geo.world-capitals]
+rating: 1350
+format: text
+instruction: Choose the capital city
+prompt: "[[country]]"
+variants:
+  - { country: "Australia", right: "Canberra", w1: "Sydney", w2: "Melbourne", w3: "Perth" }
+  - { country: "Canada", right: "Ottawa", w1: "Toronto", w2: "Montreal", w3: "Vancouver" }
+  - { country: "Brazil", right: "Brasília", w1: "Rio de Janeiro", w2: "São Paulo", w3: "Salvador" }
+  - { country: "Turkey", right: "Ankara", w1: "Istanbul", w2: "Izmir", w3: "Antalya" }
+  - { country: "Nigeria", right: "Abuja", w1: "Lagos", w2: "Kano", w3: "Ibadan" }
+  - { country: "Switzerland", right: "Bern", w1: "Zurich", w2: "Geneva", w3: "Basel" }
+  - { country: "New Zealand", right: "Wellington", w1: "Auckland", w2: "Christchurch", w3: "Queenstown" }
+  - { country: "Morocco", right: "Rabat", w1: "Casablanca", w2: "Marrakesh", w3: "Fez" }
+  - { country: "Vietnam", right: "Hanoi", w1: "Ho Chi Minh City", w2: "Da Nang", w3: "Hue" }
+  - { country: "India", right: "New Delhi", w1: "Mumbai", w2: "Kolkata", w3: "Bengaluru" }
+  - { country: "Egypt", right: "Cairo", w1: "Alexandria", w2: "Giza", w3: "Luxor" }
+  - { country: "Kenya", right: "Nairobi", w1: "Mombasa", w2: "Kisumu", w3: "Nakuru" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

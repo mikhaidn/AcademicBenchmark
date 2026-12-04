@@ -1,0 +1,19 @@
+id: ush.expansion-civil-war
+version: 1
+skills: [ush.expansion-civil-war]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Which 1803 purchase from France roughly doubled the size of the United States?", right: "The Louisiana Purchase", w1: "The Gadsden Purchase", w2: "The Alaska Purchase", w3: "The Mexican Cession" }
+  - { q: "Which 1820 agreement admitted Missouri as a slave state and Maine as a free state?", right: "The Missouri Compromise", w1: "The Compromise of 1850", w2: "The Kansas-Nebraska Act", w3: "The Great Compromise" }
+  - { q: "What name is given to the forced removal of the Cherokee from the Southeast in 1838–1839?", right: "The Trail of Tears", w1: "The Oregon Trail", w2: "The Long Walk", w3: "Bleeding Kansas" }
+  - { q: "Which 1857 Supreme Court decision held that enslaved African Americans were not citizens?", right: "Dred Scott v. Sandford", w1: "Plessy v. Ferguson", w2: "Marbury v. Madison", w3: "Gibbons v. Ogden" }
+  - { q: "In what year did the Civil War begin?", right: "1861", w1: "1850", w2: "1865", w3: "1877" }
+  - { q: "Which July 1863 battle in Pennsylvania is often called the turning point of the Civil War?", right: "Gettysburg", w1: "Antietam", w2: "Bull Run", w3: "Fort Sumter" }
+  - { q: "Which 1863 order declared enslaved people in Confederate-held territory free?", right: "The Emancipation Proclamation", w1: "The Thirteenth Amendment", w2: "The Homestead Act", w3: "The Gettysburg Address" }
+  - { q: "Which amendment abolished slavery throughout the United States?", right: "The Thirteenth Amendment", w1: "The Fourteenth Amendment", w2: "The Fifteenth Amendment", w3: "The Nineteenth Amendment" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

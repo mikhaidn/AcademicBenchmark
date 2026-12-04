@@ -1,0 +1,19 @@
+id: geo.physical-features
+version: 1
+skills: [geo.physical]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Which is the highest mountain above sea level?", right: "Mount Everest", w1: "K2", w2: "Denali", w3: "Kilimanjaro" }
+  - { q: "Which mountain range runs along the western edge of South America?", right: "The Andes", w1: "The Rockies", w2: "The Alps", w3: "The Appalachians" }
+  - { q: "Which mountain range is often used as the boundary between Europe and Asia?", right: "The Ural Mountains", w1: "The Himalayas", w2: "The Pyrenees", w3: "The Carpathians" }
+  - { q: "Which river forms much of the border between the United States and Mexico?", right: "The Rio Grande", w1: "The Colorado River", w2: "The Mississippi River", w3: "The Columbia River" }
+  - { q: "What is the deepest known point in Earth's oceans?", right: "The Mariana Trench", w1: "The Puerto Rico Trench", w2: "The Great Rift Valley", w3: "The Dead Sea" }
+  - { q: "Which is the largest island that is not a continent?", right: "Greenland", w1: "Madagascar", w2: "Borneo", w3: "Iceland" }
+  - { q: "Which river flows north through Egypt into the Mediterranean Sea?", right: "The Nile", w1: "The Congo", w2: "The Niger", w3: "The Tigris" }
+  - { q: "Which is the largest freshwater lake in the world by surface area?", right: "Lake Superior", w1: "Lake Victoria", w2: "Lake Baikal", w3: "Lake Michigan" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

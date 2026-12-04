@@ -1,0 +1,19 @@
+id: geo.continents-oceans
+version: 1
+skills: [geo.continents-oceans]
+rating: 1050
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Which is the largest ocean?", right: "Pacific", w1: "Atlantic", w2: "Indian", w3: "Arctic" }
+  - { q: "Which is the largest continent by area?", right: "Asia", w1: "Africa", w2: "North America", w3: "Europe" }
+  - { q: "Which is the smallest continent?", right: "Australia", w1: "Europe", w2: "Antarctica", w3: "South America" }
+  - { q: "On which continent is the Sahara Desert?", right: "Africa", w1: "Asia", w2: "Australia", w3: "South America" }
+  - { q: "Which ocean lies between Africa and Australia?", right: "Indian", w1: "Pacific", w2: "Atlantic", w3: "Southern" }
+  - { q: "Which ocean surrounds the North Pole?", right: "Arctic", w1: "Southern", w2: "Atlantic", w3: "Pacific" }
+  - { q: "Which continent has the most countries?", right: "Africa", w1: "Asia", w2: "Europe", w3: "South America" }
+  - { q: "Which ocean separates the Americas from Europe and Africa?", right: "Atlantic", w1: "Pacific", w2: "Indian", w3: "Arctic" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

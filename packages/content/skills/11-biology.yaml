@@ -1,0 +1,23 @@
+group: biology
+name: Biology
+subject: science
+grade_band: hs
+order: 11
+skills:
+  - id: bio.cells
+    name: Cells & organelles
+  - id: bio.energy-in-cells
+    name: Photosynthesis & respiration
+    prereqs: [bio.cells]
+  - id: bio.genetics
+    name: Genetics & heredity
+    prereqs: [bio.cells, pre.fractions]
+  - id: bio.evolution
+    name: Evolution
+    prereqs: [bio.genetics]
+  - id: bio.ecology
+    name: Ecology
+    prereqs: [bio.energy-in-cells]
+  - id: bio.human-body
+    name: Human body systems
+    prereqs: [bio.cells]

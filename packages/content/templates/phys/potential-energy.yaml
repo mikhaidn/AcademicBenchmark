@@ -1,0 +1,16 @@
+id: phys.potential-energy
+version: 1
+skills: [phys.energy]
+rating: 1300
+format: text
+instruction: "Calculate the gravitational potential energy in joules (use g = 9.8 m/s²)"
+params:
+  m: { int: [1, 50] }
+  h: { int: [2, 40] }
+prompt: "A {m} kg crate is lifted {h} m above the floor. How much potential energy does it gain?"
+answer:
+  kind: number
+  latex: "{m * 9.8 * h}"
+  tolerance: 0.01
+hints:
+  - "PE = mgh"

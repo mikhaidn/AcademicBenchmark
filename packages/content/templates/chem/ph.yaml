@@ -1,0 +1,13 @@
+id: chem.ph-from-concentration
+version: 1
+skills: [chem.acids-bases, { id: alg.exponents-logs, weight: 0.3 }]
+rating: 1400
+instruction: Find the pH
+params:
+  n: { int: [1, 13] }
+prompt: "[\\text{{H}}^{{+}}] = 1 \\times 10^{{-{n}}}\\ \\text{{M}}"
+answer:
+  kind: number
+  latex: "{n}"
+hints:
+  - "pH = −log[H⁺]."

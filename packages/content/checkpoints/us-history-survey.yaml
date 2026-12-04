@@ -1,0 +1,5 @@
+id: us-history-survey
+name: US history survey complete?
+description: Hold the bar in every era, from the colonies to the civil rights movement.
+threshold: 1400
+skills: [ush.colonial-revolution, ush.constitution, ush.expansion-civil-war, ush.industrial-progressive, ush.world-wars, ush.cold-war-civil-rights]

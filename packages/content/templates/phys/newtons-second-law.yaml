@@ -1,0 +1,17 @@
+id: phys.newtons-second-law
+version: 1
+skills: [phys.forces]
+rating: 1200
+format: text
+instruction: Calculate the acceleration in m/s²
+params:
+  m: { int: [2, 25] }
+  a: { int: [1, 12] }
+derived:
+  f: m * a
+prompt: "A net force of {f} N acts on a {m} kg box. What is its acceleration?"
+answer:
+  kind: number
+  latex: "{a}"
+hints:
+  - "F = ma, so a = F / m."

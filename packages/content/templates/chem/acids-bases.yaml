@@ -1,0 +1,17 @@
+id: chem.acids-bases-concepts
+version: 1
+skills: [chem.acids-bases]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "In the Brønsted-Lowry definition, an acid is a substance that:", right: "Donates a proton (H⁺)", w1: "Accepts a proton (H⁺)", w2: "Donates an electron pair", w3: "Releases OH⁻ only in solids" }
+  - { q: "A solution with pH 3 compared with one at pH 5 has an H⁺ concentration that is:", right: "100 times higher", w1: "2 times higher", w2: "100 times lower", w3: "The same" }
+  - { q: "At 25 °C, a neutral solution has a pH of:", right: "7", w1: "0", w2: "1", w3: "14" }
+  - { q: "Mixing an acid and a base to form water and a salt is called:", right: "Neutralization", w1: "Combustion", w2: "Oxidation", w3: "Sublimation" }
+  - { q: "A strong acid, such as HCl, is one that:", right: "Ionizes completely in water", w1: "Is highly concentrated", w2: "Does not dissolve in water", w3: "Has a pH above 7" }
+  - { q: "At 25 °C, if a solution's pOH is 4, its pH is:", right: "10", w1: "4", w2: "7", w3: "18" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

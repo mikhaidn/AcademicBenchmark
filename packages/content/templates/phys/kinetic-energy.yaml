@@ -1,0 +1,16 @@
+id: phys.kinetic-energy
+version: 1
+skills: [phys.energy]
+rating: 1300
+format: text
+instruction: Calculate the kinetic energy in joules
+params:
+  m: { int: [1, 20] }
+  v: { int: [1, 15] }
+constraints: ["(m * v * v) % 2 == 0"]
+prompt: "A {m} kg ball moves at {v} m/s. What is its kinetic energy?"
+answer:
+  kind: number
+  latex: "{m * v * v / 2}"
+hints:
+  - "KE = ½mv²"

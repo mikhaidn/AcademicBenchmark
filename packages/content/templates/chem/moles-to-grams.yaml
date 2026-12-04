@@ -1,0 +1,21 @@
+id: chem.moles-to-grams
+version: 1
+skills: [chem.moles]
+rating: 1400
+format: text
+instruction: Calculate the mass in grams
+params:
+  n: { choice: [0.5, 1.5, 2, 2.5, 3, 4, 5] }
+prompt: "How many grams are in {n} mol of [[name]] (molar mass [[mm]] g/mol)?"
+variants:
+  - { name: "water", mm: "18.02" }
+  - { name: "carbon dioxide", mm: "44.01" }
+  - { name: "sodium chloride", mm: "58.44" }
+  - { name: "methane", mm: "16.04" }
+  - { name: "oxygen gas", mm: "32.00" }
+answer:
+  kind: number
+  latex: "{n} \\cdot [[mm]]"
+  tolerance: 0.005
+hints:
+  - "mass = moles × molar mass"

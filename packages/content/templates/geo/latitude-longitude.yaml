@@ -1,0 +1,17 @@
+id: geo.latitude-longitude
+version: 1
+skills: [geo.map-skills]
+rating: 1250
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Lines of latitude measure distance north or south of the:", right: "Equator", w1: "Prime Meridian", w2: "International Date Line", w3: "Tropic of Cancer" }
+  - { q: "The line of 0° longitude is called the:", right: "Prime Meridian", w1: "Equator", w2: "Tropic of Capricorn", w3: "Arctic Circle" }
+  - { q: "The Tropic of Cancer lies at about:", right: "23.5° N", w1: "0°", w2: "23.5° S", w3: "66.5° N" }
+  - { q: "A point at 40° N, 75° W is in which hemispheres?", right: "Northern and Western", w1: "Northern and Eastern", w2: "Southern and Western", w3: "Southern and Eastern" }
+  - { q: "Which line runs roughly along 180° longitude?", right: "The International Date Line", w1: "The Prime Meridian", w2: "The Equator", w3: "The Antarctic Circle" }
+  - { q: "On most maps, a compass rose shows:", right: "Directions", w1: "Elevation", w2: "Population", w3: "Distance" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

@@ -1,0 +1,15 @@
+id: phys.weight
+version: 1
+skills: [phys.forces]
+rating: 1250
+format: text
+instruction: "Calculate the weight in newtons (use g = 9.8 m/s²)"
+params:
+  m: { int: [2, 120] }
+prompt: "What is the weight of a {m} kg object on Earth?"
+answer:
+  kind: number
+  latex: "{m * 9.8}"
+  tolerance: 0.01
+hints:
+  - "W = mg"
