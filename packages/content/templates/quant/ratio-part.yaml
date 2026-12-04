@@ -1,0 +1,19 @@
+id: quant.ratio-part
+version: 1
+skills: [quant.ratios-rates]
+rating: 1250
+format: text
+instruction: Calculate
+params:
+  a: { int: [1, 7] }
+  b: { int: [1, 7] }
+  k: { int: [2, 9] }
+derived:
+  total: k * (a + b)
+constraints: ["a != b", "gcd(a, b) == 1"]
+prompt: "In a club the ratio of seniors to juniors is {a} : {b}. The club has {total} members. How many are juniors?"
+answer:
+  kind: number
+  latex: "{k * b}"
+hints:
+  - "Split {total} into {a + b} equal parts."

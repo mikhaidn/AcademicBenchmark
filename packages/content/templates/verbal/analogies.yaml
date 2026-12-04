@@ -1,0 +1,22 @@
+id: verbal.analogies
+version: 1
+skills: [verbal.analogies, { id: vocab.synonyms, weight: 0.3 }]
+rating: 1500
+format: text
+instruction: Choose the pair that has the same relationship
+prompt: "[[pair]]"
+variants:
+  - { pair: "BIRD : NEST", right: "bee : hive", w1: "dog : bone", w2: "fish : fin", w3: "cow : milk" }
+  - { pair: "AUTHOR : NOVEL", right: "composer : symphony", w1: "reader : book", w2: "teacher : student", w3: "pen : paper" }
+  - { pair: "THERMOMETER : TEMPERATURE", right: "scale : weight", w1: "oven : heat", w2: "clock : alarm", w3: "ruler : straight" }
+  - { pair: "DROUGHT : RAIN", right: "famine : food", w1: "flood : water", w2: "storm : wind", w3: "desert : sand" }
+  - { pair: "PETAL : FLOWER", right: "page : book", w1: "root : soil", w2: "seed : fruit", w3: "leaf : green" }
+  - { pair: "WHISPER : SHOUT", right: "drizzle : downpour", w1: "talk : speak", w2: "sing : song", w3: "loud : noise" }
+  - { pair: "CHISEL : SCULPTOR", right: "scalpel : surgeon", w1: "brush : paint", w2: "hammer : nail", w3: "stone : statue" }
+  - { pair: "GERMINATE : SEED", right: "hatch : egg", w1: "plant : garden", w2: "water : flower", w3: "grow : tall" }
+  - { pair: "COWARDLY : BRAVERY", right: "ignorant : knowledge", w1: "kind : generosity", w2: "tired : sleep", w3: "strong : muscle" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - Make a sentence that links the first pair, then test each option with it.

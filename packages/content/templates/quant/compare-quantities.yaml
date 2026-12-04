@@ -1,0 +1,21 @@
+id: quant.compare-quantities
+version: 1
+skills: [quant.compare-quantities]
+rating: 1500
+format: text
+instruction: Compare Quantity A and Quantity B
+prompt: "[[given]] Quantity A: [[a]]. Quantity B: [[b]]."
+variants:
+  - { given: "x > 0.", a: "(x + 1)²", b: "x² + 1", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined" }
+  - { given: "x is a real number.", a: "x²", b: "x", right: "It cannot be determined", w1: "A is greater", w2: "B is greater", w3: "They are equal" }
+  - { given: "", a: "30% of 80", b: "80% of 30", right: "They are equal", w1: "A is greater", w2: "B is greater", w3: "It cannot be determined" }
+  - { given: "0 < x < 1.", a: "x³", b: "x²", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined" }
+  - { given: "", a: "5/8", b: "0.6", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined" }
+  - { given: "n is a negative integer.", a: "n²", b: "2n", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined" }
+  - { given: "A store cuts a price by 25%, then by another 20%.", a: "The total discount", b: "45%", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined" }
+  - { given: "a and b are positive and a > b.", a: "a/b", b: "b/a", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - Try a few values, including edge cases like negatives, fractions and zero.

@@ -4,13 +4,15 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts"
   },
   "scripts": {
     "typecheck": "tsc -p .",
     "test": "vitest run",
     "validate": "tsx src/cli.ts validate",
-    "lock": "tsx src/cli.ts lock"
+    "lock": "tsx src/cli.ts lock",
+    "bundle": "tsx src/cli.ts bundle"
   },
   "dependencies": {
     "yaml": "^2.9.1",

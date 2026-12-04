@@ -1,0 +1,18 @@
+group: vocabulary
+name: Vocabulary & usage
+subject: verbal
+grade_band: "6-8"
+order: 7
+skills:
+  - id: vocab.synonyms
+    name: Synonyms
+    standards: [CCSS.ELA-LITERACY.L.7.5.B]
+  - id: vocab.antonyms
+    name: Antonyms
+    standards: [CCSS.ELA-LITERACY.L.7.5.B]
+  - id: vocab.context-clues
+    name: Words in context
+    standards: [CCSS.ELA-LITERACY.L.7.4.A]
+  - id: vocab.grammar-usage
+    name: Grammar & usage
+    standards: [CCSS.ELA-LITERACY.L.7.1]

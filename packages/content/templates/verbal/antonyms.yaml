@@ -1,0 +1,21 @@
+id: verbal.antonyms
+version: 1
+skills: [vocab.antonyms]
+rating: 1300
+format: text
+instruction: Choose the word most nearly opposite in meaning
+prompt: "[[word]]"
+variants:
+  - { word: "generous", right: "stingy", w1: "kind", w2: "wealthy", w3: "patient" }
+  - { word: "expand", right: "shrink", w1: "grow", w2: "explain", w3: "repeat" }
+  - { word: "ancient", right: "modern", w1: "old", w2: "famous", w3: "broken" }
+  - { word: "victory", right: "defeat", w1: "battle", w2: "prize", w3: "celebration" }
+  - { word: "scarce", right: "plentiful", w1: "rare", w2: "frightened", w3: "expensive" }
+  - { word: "humble", right: "arrogant", w1: "modest", w2: "poor", w3: "quiet" }
+  - { word: "transparent", right: "opaque", w1: "clear", w2: "shiny", w3: "fragile" }
+  - { word: "praise", right: "criticize", w1: "admire", w2: "ignore", w3: "reward" }
+  - { word: "voluntary", right: "required", w1: "free", w2: "chosen", w3: "helpful" }
+  - { word: "tranquil", right: "turbulent", w1: "calm", w2: "gentle", w3: "distant" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

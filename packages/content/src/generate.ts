@@ -22,9 +22,18 @@ export interface Instance {
   templateVersion: number;
   seed: number;
   values: Scope;
+  /** The word-bank row used, if the template has variants. */
+  variant?: Record<string, string>;
+  format: "latex" | "text";
+  kind: Template["answer"]["kind"];
   instruction: string;
+  passage?: string;
   promptLatex: string;
+  /** Canonical answer. For `choice`, the correct choice's text. */
   answerLatex: string;
+  /** Shuffled choices, for `choice` answers. */
+  choices?: string[];
+  correctIndex?: number;
   hints: string[];
 }
 
@@ -66,17 +75,64 @@ export function fill(text: string, scope: Scope): string {
   });
 }
 
+/** Replace `[[field]]` with the chosen word-bank row's values. */
+export function fillVariant(text: string, row: Record<string, string> | undefined): string {
+  return text.replace(/\[\[([a-z][a-z0-9_]*)\]\]/gi, (_, name: string) => {
+    const v = row?.[name];
+    if (v === undefined) throw new Error(`Unknown variant field '${name}'`);
+    return v;
+  });
+}
+
+/**
+ * Variant choice and option shuffling use their own stream, derived from the
+ * seed, so they never disturb param sampling: adding them changed no existing puzzle.
+ */
+const sideStream = (seed: number) => rng((seed ^ 0x9e3779b9) >>> 0);
+
 export function generate(t: Template, seed: number): Instance {
   const values = sampleValues(t, seed);
+  const side = sideStream(seed);
+  const variant = t.variants ? t.variants[Math.floor(side() * t.variants.length)] : undefined;
+  const format = t.format ?? "latex";
+  const render = (text: string) => {
+    const filled = fill(fillVariant(text, variant), values);
+    return format === "latex" ? tidy(filled) : filled.trim();
+  };
+
+  let choices: string[] | undefined;
+  let correctIndex: number | undefined;
+  let answerLatex: string;
+  if (t.answer.kind === "choice") {
+    const rendered = t.answer.choices!.map(render);
+    if (new Set(rendered).size !== rendered.length)
+      throw new Error(`duplicate choices for seed ${seed}: ${rendered.join(" | ")}`);
+    const order = rendered.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(side() * (i + 1));
+      [order[i], order[j]] = [order[j]!, order[i]!];
+    }
+    choices = order.map((i) => rendered[i]!);
+    correctIndex = order.indexOf(0);
+    answerLatex = rendered[0]!;
+  } else {
+    answerLatex = render(t.answer.latex!);
+  }
+
   return {
     templateId: t.id,
     templateVersion: t.version,
     seed,
     values,
-    instruction: t.instruction,
-    promptLatex: tidy(fill(t.prompt, values)),
-    answerLatex: tidy(fill(t.answer.latex, values)),
-    hints: t.hints.map((h) => tidy(fill(h, values))),
+    ...(variant ? { variant } : {}),
+    format,
+    kind: t.answer.kind,
+    instruction: render(t.instruction),
+    ...(t.passage ? { passage: fillVariant(t.passage, variant).trim() } : {}),
+    promptLatex: render(t.prompt),
+    answerLatex,
+    ...(choices ? { choices, correctIndex } : {}),
+    hints: t.hints.map(render),
   };
 }
 

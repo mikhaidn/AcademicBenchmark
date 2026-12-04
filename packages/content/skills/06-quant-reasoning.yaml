@@ -1,0 +1,24 @@
+group: quant-reasoning
+name: Quantitative reasoning
+subject: math
+grade_band: "6-8"
+order: 6
+skills:
+  - id: quant.percents
+    name: Percents
+    prereqs: [pre.fractions]
+    standards: [CCSS.MATH.CONTENT.6.RP.A.3.C, CCSS.MATH.CONTENT.7.RP.A.3]
+  - id: quant.ratios-rates
+    name: Ratios & rates
+    prereqs: [pre.fractions]
+    standards: [CCSS.MATH.CONTENT.6.RP.A.3]
+  - id: quant.averages
+    name: Averages
+    prereqs: [pre.integer-ops]
+    standards: [CCSS.MATH.CONTENT.6.SP.B.5.C]
+  - id: quant.compare-quantities
+    name: Comparing quantities
+    prereqs: [pre.expressions, pre.fractions]
+  - id: quant.word-problems
+    name: Multi-step word problems
+    prereqs: [quant.ratios-rates, alg.linear-equations]

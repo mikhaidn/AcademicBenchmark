@@ -1,0 +1,109 @@
+import { generate, loadContent } from "@academic-benchmark/content";
+import { describe, expect, it } from "vitest";
+import { checkAnswer, expected, overall, rate, selectNext, START_RATING, templatesOf } from "../src/index.ts";
+
+const pack = loadContent();
+const templates = templatesOf(pack);
+const byId = (id: string) => templates.find((t) => t.id === id)!;
+
+describe("checkAnswer", () => {
+  const chain = { ...generate(byId("calc1.chain-rule-sin-poly"), 1), answerLatex: "6x\\cos(3x^{2} + 1)" };
+  it.each([
+    ["6x cos(3x^2+1)", true],
+    ["cos(3x^2+1)*6x", true],
+    ["dy/dx = 6x\\cos(3x^2+1)", true],
+    ["6x cos(3x^2)", false],
+    ["x cos(3x^2+1)", false],
+  ])("expression %s → %s", (input, ok) => expect(checkAnswer(chain, input).correct).toBe(ok));
+
+  it("flags unreadable input instead of marking it wrong", () => {
+    expect(checkAnswer(chain, "((").unreadable).toBe(true);
+  });
+
+  it("accepts equivalent numbers and sets in any order", () => {
+    const frac = { ...generate(byId("pre.add-fractions"), 1), answerLatex: "\\frac{3}{2}" };
+    for (const r of ["3/2", "1.5", "\\frac{3}{2}"]) expect(checkAnswer(frac, r).correct).toBe(true);
+    expect(checkAnswer(frac, "1.4").correct).toBe(false);
+    const quad = { ...generate(byId("alg.factor-monic-quadratic"), 1), answerLatex: "-9, -1" };
+    expect(checkAnswer(quad, "-1, -9").correct).toBe(true);
+    expect(checkAnswer(quad, "x=-9, x=-1").correct).toBe(true);
+    expect(checkAnswer(quad, "-9").correct).toBe(false);
+  });
+
+  it("grades choices by index", () => {
+    const i = generate(byId("verbal.synonyms-core"), 3);
+    expect(checkAnswer(i, i.correctIndex!).correct).toBe(true);
+    expect(checkAnswer(i, (i.correctIndex! + 1) % 4).correct).toBe(false);
+  });
+
+  it("every generated answer checks as correct against itself", () => {
+    for (const t of templates)
+      for (let seed = 1; seed <= 10; seed++) {
+        const i = generate(t, seed);
+        const r = i.kind === "choice" ? i.correctIndex! : i.answerLatex;
+        expect(checkAnswer(i, r).correct, `${t.id} seed ${seed}: ${i.answerLatex}`).toBe(true);
+      }
+  });
+
+  it("puts the correct choice in every position across seeds", () => {
+    const seen = new Set<number>();
+    for (let seed = 1; seed <= 60; seed++) seen.add(generate(byId("verbal.analogies"), seed).correctIndex!);
+    expect(seen.size).toBe(4);
+  });
+});
+
+describe("rate", () => {
+  const t = byId("calc1.chain-rule-sin-poly");
+  it("moves student up and puzzle down on a solve, scaled by weight", () => {
+    const u = rate(t, 1500, {}, { correct: true, hintsUsed: 0 });
+    const main = u.skills["calc1.chain-rule"]!;
+    const side = u.skills["calc1.trig-derivatives"]!;
+    expect(main.before).toBe(START_RATING);
+    expect(main.after).toBeGreaterThan(main.before);
+    expect(side.after - side.before).toBeCloseTo((main.after - main.before) / 2);
+    expect(u.puzzleAfter).toBeLessThan(1500);
+  });
+  it("hints shrink the gain and misses lose rating", () => {
+    const clean = rate(t, 1500, {}, { correct: true, hintsUsed: 0 }).skills["calc1.chain-rule"]!.after;
+    const hinted = rate(t, 1500, {}, { correct: true, hintsUsed: 1 }).skills["calc1.chain-rule"]!.after;
+    const miss = rate(t, 1500, {}, { correct: false, hintsUsed: 0 }).skills["calc1.chain-rule"]!.after;
+    expect(hinted).toBeLessThan(clean);
+    expect(miss).toBeLessThan(START_RATING);
+  });
+  it("expected score is symmetric", () => expect(expected(1500, 1500)).toBe(0.5));
+  it("overall ignores unstarted skills", () => {
+    expect(overall({ a: { rating: 1600, attempted: 4, solved: 3 }, b: { rating: 900, attempted: 0, solved: 0 } })).toBe(1600);
+  });
+});
+
+describe("selectNext", () => {
+  const base = { templates, groups: pack.groups, skills: {}, puzzleRatings: {}, recent: [], random: () => 0.5 };
+  it("stays within the subject and starts at unlocked skills", () => {
+    const verbal = selectNext({ ...base, subject: "verbal", mode: "adaptive" })!;
+    expect(verbal.id.startsWith("verbal.")).toBe(true);
+    const math = selectNext({ ...base, subject: "math", mode: "adaptive" })!;
+    expect(math.skills.length).toBeGreaterThan(0);
+    // with nothing started, only skills without prereqs are open
+    const primary = typeof math.skills[0] === "string" ? math.skills[0] : math.skills[0]!.id;
+    const skill = pack.groups.flatMap((g) => g.skills).find((s) => s.id === primary)!;
+    expect(skill.prereqs).toEqual([]);
+  });
+  it("focus mode only serves the focused skill", () => {
+    for (let i = 0; i < 10; i++) {
+      const t = selectNext({ ...base, subject: "math", mode: "focus", focusSkill: "quant.percents", random: Math.random })!;
+      expect(JSON.stringify(t.skills)).toContain("quant.percents");
+    }
+  });
+  it("weakest mode targets the lowest started skill", () => {
+    const skills = {
+      "vocab.synonyms": { rating: 1500, attempted: 5, solved: 4 },
+      "vocab.antonyms": { rating: 1100, attempted: 5, solved: 1 },
+    };
+    const t = selectNext({ ...base, subject: "verbal", mode: "weakest", skills })!;
+    expect(t.id).toBe("verbal.antonyms");
+  });
+  it("avoids immediate repeats", () => {
+    const t = selectNext({ ...base, subject: "verbal", mode: "focus", focusSkill: "vocab.synonyms", recent: ["verbal.synonyms-core"] })!;
+    expect(t.id).not.toBe("verbal.synonyms-core");
+  });
+});

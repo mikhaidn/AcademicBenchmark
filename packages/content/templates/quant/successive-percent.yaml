@@ -1,0 +1,18 @@
+id: quant.successive-percent
+version: 1
+skills: [quant.percents, { id: quant.compare-quantities, weight: 0.5 }]
+rating: 1550
+format: text
+instruction: Choose the best answer
+params:
+  r: { choice: [10, 20, 30, 40, 50] }
+prompt: "A price rises {r}%, then the new price falls {r}%. Compared with the original price, the final price is:"
+answer:
+  kind: choice
+  choices:
+    - "{r * r / 100}% lower"
+    - "the same"
+    - "{r * r / 100}% higher"
+    - "{r}% lower"
+hints:
+  - "Try it with an original price of $100."

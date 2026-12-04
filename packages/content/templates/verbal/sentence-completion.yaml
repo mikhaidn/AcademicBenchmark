@@ -1,0 +1,21 @@
+id: verbal.sentence-completion
+version: 1
+skills: [verbal.sentence-completion, { id: vocab.context-clues, weight: 0.5 }]
+rating: 1550
+format: text
+instruction: Choose the word that best completes the sentence
+prompt: "[[sentence]]"
+variants:
+  - { sentence: "Although the critics praised the film, audiences were ___, and theaters were half empty.", right: "indifferent", w1: "enthusiastic", w2: "numerous", w3: "grateful" }
+  - { sentence: "The professor's explanation was so ___ that even students new to the subject understood it.", right: "lucid", w1: "convoluted", w2: "lengthy", w3: "obscure" }
+  - { sentence: "Because the evidence was ___, the jury could not reach a confident verdict.", right: "inconclusive", w1: "overwhelming", w2: "decisive", w3: "admissible" }
+  - { sentence: "She was usually ___, but the injustice moved her to speak out loudly.", right: "reticent", w1: "outspoken", w2: "furious", w3: "talkative" }
+  - { sentence: "Far from being ___, the new policy was adopted only after years of debate.", right: "hasty", w1: "careful", w2: "popular", w3: "controversial" }
+  - { sentence: "The hikers had to ___ their water, since the next spring was two days away.", right: "ration", w1: "squander", w2: "purify", w3: "spill" }
+  - { sentence: "His ___ manner put nervous patients at ease the moment he entered the room.", right: "reassuring", w1: "abrupt", w2: "indifferent", w3: "intimidating" }
+  - { sentence: "Once thought ___, the species was rediscovered living in a remote forest.", right: "extinct", w1: "abundant", w2: "dangerous", w3: "domesticated" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - Find the signal word (although, because, far from) and decide whether the blank agrees or contrasts.

@@ -1,0 +1,44 @@
+id: verbal.reading-inference
+version: 1
+skills: [verbal.reading-inference]
+rating: 1500
+format: text
+instruction: Read the passage, then answer the question
+passage: "[[passage]]"
+prompt: "[[question]]"
+variants:
+  - passage: "Rosa checked the sky again, then pulled the tomato plants' cover tighter. She had already moved the potted herbs onto the porch, and the thermometer by the door read just above freezing."
+    question: "What is Rosa most likely expecting?"
+    right: "A frost overnight"
+    w1: "A heat wave"
+    w2: "Visitors for dinner"
+    w3: "A drought"
+  - passage: "The museum's newest exhibit drew long lines on opening day. By the end of the month, however, the guards spent most afternoons chatting with one another in the empty hall."
+    question: "What can be inferred about the exhibit?"
+    right: "Interest in it faded after the opening"
+    w1: "It was closed after one week"
+    w2: "The guards disliked it"
+    w3: "It was free to visit"
+  - passage: "Before the storm, the village fishermen hauled their boats far up the beach and tied them to the old pines. Shops along the harbor nailed boards over their windows."
+    question: "What does the passage suggest about the storm?"
+    right: "People expected strong winds and high water"
+    w1: "It had already passed"
+    w2: "It was expected to be mild"
+    w3: "Fishing was better before storms"
+  - passage: "Dev read the recipe twice, set out every ingredient in a neat row, and preheated the oven a full twenty minutes early. He glanced at the clock every few minutes until his guests arrived."
+    question: "Which word best describes Dev in this passage?"
+    right: "Anxious to get things right"
+    w1: "Careless"
+    w2: "Bored"
+    w3: "Angry at his guests"
+  - passage: "When the town replaced its streetlights with dimmer, downward-facing lamps, residents complained at first. A year later, the local astronomy club reported record attendance at its stargazing nights."
+    question: "What is the most likely reason attendance rose?"
+    right: "Less light pollution made stars easier to see"
+    w1: "The club lowered its fees"
+    w2: "Residents wanted to protest the lamps"
+    w3: "The new lamps attracted visitors"
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - Pick the answer the passage supports, even if it does not state it directly.

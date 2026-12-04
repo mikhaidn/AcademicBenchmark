@@ -1,0 +1,19 @@
+id: verbal.logical-reasoning
+version: 1
+skills: [verbal.logical-reasoning, { id: verbal.reading-inference, weight: 0.4 }]
+rating: 1650
+format: text
+instruction: Choose the conclusion that must be true
+prompt: "[[premises]]"
+variants:
+  - { premises: "All members of the robotics club take physics. Lena is in the robotics club.", right: "Lena takes physics.", w1: "Everyone who takes physics is in the robotics club.", w2: "Lena does not take chemistry.", w3: "Most physics students are in clubs." }
+  - { premises: "No reptiles have fur. Some pets are reptiles.", right: "Some pets do not have fur.", w1: "No pets have fur.", w2: "All pets are reptiles.", w3: "Some reptiles are not pets." }
+  - { premises: "If it rains, the game is canceled. The game was not canceled.", right: "It did not rain.", w1: "It rained.", w2: "The game was played indoors.", w3: "It will rain tomorrow." }
+  - { premises: "Every student who passed the test studied. Omar did not study.", right: "Omar did not pass the test.", w1: "Omar passed the test.", w2: "Every student who studied passed.", w3: "Omar was absent." }
+  - { premises: "Kai is taller than Mina. Mina is taller than Jo.", right: "Kai is taller than Jo.", w1: "Jo is taller than Kai.", w2: "Mina is the tallest.", w3: "Kai and Jo are the same height." }
+  - { premises: "Some athletes are musicians. All musicians practice daily.", right: "Some athletes practice daily.", w1: "All athletes practice daily.", w2: "All athletes are musicians.", w3: "No athletes practice daily." }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - Accept only what the statements guarantee, not what is merely likely.

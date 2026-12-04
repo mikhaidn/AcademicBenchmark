@@ -9,7 +9,9 @@
     "content:validate": "pnpm --filter @academic-benchmark/content validate",
     "content:lock": "pnpm --filter @academic-benchmark/content lock",
     "db:migrate": "pnpm --filter @academic-benchmark/db migrate",
-    "db:seed": "pnpm --filter @academic-benchmark/db seed"
+    "db:seed": "pnpm --filter @academic-benchmark/db seed",
+    "dev": "pnpm --filter @academic-benchmark/web dev",
+    "build": "pnpm --filter @academic-benchmark/web build"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

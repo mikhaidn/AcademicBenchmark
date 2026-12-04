@@ -9,13 +9,16 @@ soft readiness check.
 | Path | What |
 | --- | --- |
 | `packages/content` | The question bank as code: skill tree, checkpoints, puzzle templates (YAML), schema validation, seeded generator, version lockfile. |
-| `packages/db` | Postgres schema (plain SQL migrations), migrate and seed scripts. |
+| `packages/engine` | Answer checking (numbers, sets, symbolic expressions via Compute Engine, multiple choice), per-skill Elo ratings, next-puzzle selection. Runs in browser and server. |
+| `apps/web` | Static practice app (Puzzles + Skills screens), deployed to GitHub Pages. Progress is stored in the browser. |
+| `packages/db` | Postgres schema (plain SQL migrations), migrate and seed scripts, for when accounts arrive. |
 | `docs/architecture.md` | The decisions that matter, and why. |
 
 ## Getting started
 
 ```sh
 pnpm install
+pnpm dev                       # web app at http://localhost:5173
 pnpm content:validate          # schema, DAG, references, generation, lockfile
 pnpm test                      # DB tests run when TEST_DATABASE_URL is set (it gets wiped)
 
@@ -49,6 +52,25 @@ answer:
   `gcd`, `abs`, `min`, `max`, ...). `{{` and `}}` are literal LaTeX braces.
 - `derived` computes values from params; `constraints` must all hold, or the
   sampler retries.
+- `answer.kind` is `number`, `set` (comma-separated, any order), `expression`
+  (checked for symbolic equivalence) or `choice` (first choice is correct; order
+  is shuffled per seed).
+- `variants` is a word bank for non-numeric items: the seed picks a row and
+  `[[field]]` is replaced with its value. See `templates/verbal/`.
+- `format: text` renders prose instead of LaTeX.
 - **Versions are immutable.** After `pnpm content:lock`, a `template@version`
   is pinned to its content hash in `content.lock.json`. To change a template,
   bump `version` and lock again. CI fails if a locked version changes.
+
+## Subjects
+
+- **Math & quant**: pre-algebra through Calculus 2, plus quantitative reasoning
+  (percents, ratios and rates, averages, comparing quantities, word problems).
+- **Verbal**: vocabulary and usage (synonyms, antonyms, words in context,
+  grammar) and verbal reasoning (analogies, sentence completion, reading
+  inference, logical reasoning).
+
+## Deploy
+
+Pushing to `main` builds `apps/web` and deploys it with GitHub Pages
+(Settings → Pages → Source: **GitHub Actions**).
