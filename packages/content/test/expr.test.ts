@@ -18,6 +18,9 @@ describe("evaluate", () => {
     expect(() => evaluate("eval(1)", {})).toThrow(/Unknown function/);
     expect(() => evaluate("process.exit", {})).toThrow();
     expect(() => evaluate("1 +", {})).toThrow();
+    // inherited Object properties are not names or functions
+    expect(() => evaluate("constructor(1)", {})).toThrow(/Unknown function/);
+    expect(() => evaluate("toString + 1", {})).toThrow(/Unknown name/);
   });
   it("lists names but not functions", () => {
     expect(namesIn("gcd(a, b) + c")).toEqual(["a", "b", "c"]);

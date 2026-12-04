@@ -113,3 +113,9 @@ fieldset:disabled .choice { cursor: default; }
 .cp-action { min-width: 80px; }
 .footer { padding-top: 8px; }
 .prompt .katex-display > .katex { text-align: left; }
+.chip.provisional { background: #fff4e0; color: #7a4a00; }
+.data-panel h2 { font-size: 20px; }
+.note { padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+.note.ok { background: #eaf5ee; border: 1px solid #bfdfcb; color: var(--ok-dark); }
+.note.bad { background: #fbeceb; border: 1px solid #efc6c2; color: #8c1d17; }
+.note ul { margin: 8px 0 0; padding-left: 18px; }

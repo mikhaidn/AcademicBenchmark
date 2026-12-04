@@ -67,7 +67,7 @@ export function App() {
             setProgress={setProgress}
           />
         ) : (
-          <Skills subject={subject} progress={progress} onPractise={practise} onReset={reset} />
+          <Skills subject={subject} progress={progress} setProgress={setProgress} onPractise={practise} onReset={reset} />
         )}
       </main>
     </div>

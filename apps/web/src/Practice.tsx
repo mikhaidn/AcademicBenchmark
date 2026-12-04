@@ -1,7 +1,7 @@
-import { generate, templateSkills, type Instance, type Template } from "@academic-benchmark/content/browser";
-import { checkAnswer, previewInput, rate, selectNext, START_RATING, type Mode } from "@academic-benchmark/engine";
-import { useMemo, useState, type Dispatch, type SetStateAction } from "react";
-import { content, groupsFor, skillById, templateById, type Subject } from "./content.ts";
+import { generate, hashOf, templateSkills, type Instance, type Template } from "@academic-benchmark/content/browser";
+import { checkAnswer, previewInput, puzzleConfidence, rate, selectNext, START_RATING, type Mode } from "@academic-benchmark/engine";
+import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { calibrationOf, content, groupsFor, importedFrom, skillById, templateById, type Subject } from "./content.ts";
 import { fmt, type AttemptRecord, type Progress } from "./store.ts";
 import { Tex } from "./Tex.tsx";
 
@@ -35,7 +35,8 @@ function pick(subject: Subject, mode: Mode, focusSkill: string | undefined, prog
     recent: progress.attempts.slice(-5).reverse().map((a) => a.templateId),
   });
   if (!template) return undefined;
-  return { template, instance: generate(template, newSeed()), puzzleRating: progress.puzzleRatings[template.id] ?? template.rating };
+  const start = progress.puzzleRatings[template.id] ?? calibrationOf.get(template.id)?.rating ?? template.rating;
+  return { template, instance: generate(template, newSeed()), puzzleRating: start };
 }
 
 export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, progress, setProgress }: Props) {
@@ -45,6 +46,8 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
   const [picked, setPicked] = useState<number[]>([]);
   const [hintsShown, setHintsShown] = useState(0);
   const [result, setResult] = useState<AttemptRecord>();
+  const answerRef = useRef<HTMLInputElement>(null);
+  const submitRef = useRef<() => void>(() => {});
   const [unreadable, setUnreadable] = useState(false);
 
   const subjectSkills = useMemo(() => groupsFor(subject).flatMap((g) => g.skills), [subject]);
@@ -62,7 +65,12 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
   const finish = (correct: boolean, skipped: boolean) => {
     if (!current) return;
     const { template, instance, puzzleRating } = current;
-    const update = rate(template, puzzleRating, progress.skills, { correct, hintsUsed: hintsShown, skipped });
+    const confidence = puzzleConfidence({
+      provisional: importedFrom.has(template.id),
+      attempts: progress.puzzleAttempts?.[template.id] ?? 0,
+      calibratedAttempts: calibrationOf.get(template.id)?.attempts,
+    });
+    const update = rate(template, puzzleRating, progress.skills, { correct, hintsUsed: hintsShown, skipped }, confidence);
     const record: AttemptRecord = {
       templateId: template.id,
       templateVersion: template.version,
@@ -71,6 +79,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
       skipped,
       hintsUsed: hintsShown,
       at: Date.now(),
+      templateHash: hashOf(template),
       deltas: update.skills,
     };
     setProgress((p) => {
@@ -83,6 +92,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
         ...p,
         skills,
         puzzleRatings: { ...p.puzzleRatings, [template.id]: update.puzzleAfter },
+        puzzleAttempts: { ...p.puzzleAttempts, [template.id]: (p.puzzleAttempts?.[template.id] ?? 0) + 1 },
         attempts: [...p.attempts, record].slice(-2000),
       };
     });
@@ -107,6 +117,37 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
     if (f) setFocusSkill(f);
     if (!result) next(m, f ?? focusSkill);
   };
+
+  submitRef.current = submit;
+
+  // Keyboard: typing anywhere goes to the answer box; on choice items,
+  // A–F or 1–6 pick an option and Enter checks it.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || result || !current) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName))) return;
+      const kind = current.instance.kind;
+      if (kind === "choice" || kind === "multi") {
+        const n = current.instance.choices!.length;
+        const k = e.key.toLowerCase();
+        const idx = /^[a-f]$/.test(k) ? k.charCodeAt(0) - 97 : /^[1-6]$/.test(k) ? Number(k) - 1 : -1;
+        if (idx >= 0 && idx < n) {
+          e.preventDefault();
+          if (kind === "choice") setChoice(idx);
+          else setPicked((p) => (p.includes(idx) ? p.filter((x) => x !== idx) : [...p, idx]));
+          setUnreadable(false);
+        } else if (e.key === "Enter" && el?.tagName !== "BUTTON") {
+          e.preventDefault();
+          submitRef.current();
+        }
+        return;
+      }
+      if (e.key.length === 1 && answerRef.current) answerRef.current.focus(); // the keystroke lands in the box
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [current, result]);
 
   if (!current)
     return (
@@ -136,6 +177,11 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
                 {skillById.get(t.id)?.name}
               </span>
             ))}
+            {importedFrom.has(template.id) && (
+              <span className="chip provisional" title={`From the "${importedFrom.get(template.id)}" pack. Its rating is still settling, so it moves your rating less.`}>
+                Imported · provisional
+              </span>
+            )}
             <span className="grow" />
             <span className="muted small">
               Puzzle rating <strong className="ink">{fmt(puzzleRating)}</strong>
@@ -202,6 +248,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
                 </label>
                 <input
                   id="answer"
+                  ref={answerRef}
                   className="text-input"
                   autoComplete="off"
                   spellCheck={false}

@@ -1,7 +1,36 @@
-import type { ContentBundle, Skill, SkillGroup } from "@academic-benchmark/content/browser";
+import type { Calibration, ContentBundle, Pack, Skill, SkillGroup } from "@academic-benchmark/content/browser";
 import raw from "./generated/content.json";
 
-export const content = raw as unknown as ContentBundle;
+/** The bank shipped with the site, validated in CI. */
+export const builtin = raw as unknown as ContentBundle;
+
+const PACKS_KEY = "academic-benchmark:packs";
+
+/** Question packs imported in this browser (already validated at import). */
+export function loadPacks(): Pack[] {
+  try {
+    const p = JSON.parse(localStorage.getItem(PACKS_KEY) ?? "[]");
+    return Array.isArray(p) ? p : [];
+  } catch {
+    return [];
+  }
+}
+export const savePacks = (packs: Pack[]) => localStorage.setItem(PACKS_KEY, JSON.stringify(packs));
+
+export const packs = loadPacks();
+
+/** Built-in bank plus imported packs. Changing packs reloads the page. */
+export const content: ContentBundle = {
+  groups: [...builtin.groups, ...packs.flatMap((p) => p.groups)],
+  checkpoints: builtin.checkpoints,
+  templates: [...builtin.templates, ...packs.flatMap((p) => p.templates.map((e) => e.template))],
+};
+
+/** Imported templates start with provisional ratings; see puzzleConfidence. */
+export const importedFrom = new Map<string, string>(packs.flatMap((p) => p.templates.map((e) => [e.template.id, p.name] as const)));
+export const calibrationOf = new Map<string, Calibration>(
+  packs.flatMap((p) => p.templates.filter((e) => e.calibration).map((e) => [e.template.id, e.calibration!] as const)),
+);
 
 const SUBJECT_NAMES: Record<string, string> = {
   math: "Math & quant",
