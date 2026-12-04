@@ -1,0 +1,22 @@
+id: chem.molar-mass
+version: 1
+skills: [chem.moles]
+rating: 1350
+format: text
+instruction: "Molar mass in g/mol, to 2 decimal places (H 1.008, C 12.01, N 14.01, O 16.00, Na 22.99, S 32.07, Cl 35.45, Ca 40.08)"
+prompt: "What is the molar mass of [[name]] ([[formula]])?"
+variants:
+  - { name: "water", formula: "H₂O", mm: "18.02" }
+  - { name: "carbon dioxide", formula: "CO₂", mm: "44.01" }
+  - { name: "sodium chloride", formula: "NaCl", mm: "58.44" }
+  - { name: "glucose", formula: "C₆H₁₂O₆", mm: "180.16" }
+  - { name: "ammonia", formula: "NH₃", mm: "17.03" }
+  - { name: "methane", formula: "CH₄", mm: "16.04" }
+  - { name: "sulfuric acid", formula: "H₂SO₄", mm: "98.09" }
+  - { name: "calcium carbonate", formula: "CaCO₃", mm: "100.09" }
+answer:
+  kind: number
+  latex: "[[mm]]"
+  tolerance: 0.002
+hints:
+  - Multiply each atomic mass by how many of that atom are in the formula, then add.

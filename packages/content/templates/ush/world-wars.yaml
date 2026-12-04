@@ -1,0 +1,19 @@
+id: ush.world-wars-depression
+version: 1
+skills: [ush.world-wars]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "The sinking of which British passenger liner in 1915 turned many Americans against Germany?", right: "The Lusitania", w1: "The Titanic", w2: "The Maine", w3: "The Arizona" }
+  - { q: "Which 1917 German message proposing an alliance with Mexico pushed the U.S. toward entering World War I?", right: "The Zimmermann Telegram", w1: "The Fourteen Points", w2: "The Balfour Declaration", w3: "The Atlantic Charter" }
+  - { q: "What was President Wilson's plan for peace after World War I called?", right: "The Fourteen Points", w1: "The New Deal", w2: "The Marshall Plan", w3: "The Truman Doctrine" }
+  - { q: "Which stock market crash is usually seen as the start of the Great Depression?", right: "The crash of October 1929", w1: "The Panic of 1893", w2: "The crash of 1907", w3: "The crash of 1937" }
+  - { q: "What were Franklin D. Roosevelt's programs to fight the Great Depression called?", right: "The New Deal", w1: "The Square Deal", w2: "The Great Society", w3: "The Fair Deal" }
+  - { q: "Which event on December 7, 1941 brought the United States into World War II?", right: "The attack on Pearl Harbor", w1: "The invasion of Poland", w2: "The Battle of Midway", w3: "The fall of France" }
+  - { q: "What was the secret U.S. program that developed the atomic bomb?", right: "The Manhattan Project", w1: "Operation Overlord", w2: "The Apollo Program", w3: "Lend-Lease" }
+  - { q: "Executive Order 9066 (1942) led to:", right: "The internment of Japanese Americans", w1: "The draft of all men over 18", w2: "Rationing of gasoline", w3: "The creation of the United Nations" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

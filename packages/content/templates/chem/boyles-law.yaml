@@ -1,0 +1,20 @@
+id: chem.boyles-law
+version: 1
+skills: [chem.gas-laws]
+rating: 1450
+format: text
+instruction: Calculate the new volume in liters
+params:
+  a: { int: [5, 30] }
+  b: { int: [5, 30] }
+  v1: { int: [2, 20] }
+derived:
+  p1: 10 * a
+  p2: 10 * b
+constraints: ["a != b", "(a * v1) % b == 0"]
+prompt: "A gas occupies {v1} L at {p1} kPa. At constant temperature, the pressure changes to {p2} kPa. What is the new volume?"
+answer:
+  kind: number
+  latex: "{p1 * v1 / p2}"
+hints:
+  - "Boyle's law: P₁V₁ = P₂V₂."

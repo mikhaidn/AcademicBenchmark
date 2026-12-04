@@ -1,0 +1,17 @@
+id: phys.series-parallel
+version: 1
+skills: [phys.electricity]
+rating: 1450
+format: text
+instruction: Calculate the equivalent resistance in ohms
+params:
+  r1: { choice: [2, 3, 4, 6, 8, 10, 12, 20] }
+  r2: { choice: [2, 3, 4, 6, 8, 10, 12, 20] }
+  r3: { int: [1, 20] }
+constraints: ["(r1 * r2) % (r1 + r2) == 0"]
+prompt: "Resistors of {r1} Ω and {r2} Ω are connected in parallel, and that pair is in series with a {r3} Ω resistor. What is the total resistance?"
+answer:
+  kind: number
+  latex: "{r1 * r2 / (r1 + r2) + r3}"
+hints:
+  - "Parallel: R = R₁R₂ / (R₁ + R₂). Series: add."

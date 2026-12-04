@@ -1,0 +1,15 @@
+id: phys.wave-speed
+version: 1
+skills: [phys.waves]
+rating: 1250
+format: text
+instruction: Calculate
+params:
+  f: { int: [2, 50] }
+  l: { choice: [0.5, 1, 1.5, 2, 3, 4, 5] }
+prompt: "A wave has a frequency of {f} Hz and a wavelength of {l} m. What is its speed in m/s?"
+answer:
+  kind: number
+  latex: "{f * l}"
+hints:
+  - "v = fλ"

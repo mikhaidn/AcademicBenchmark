@@ -17,12 +17,17 @@ export interface SelectInput {
   random?: () => number;
 }
 
-/** Skills whose prereqs have all been started, plus any already started. */
-export function unlockedSkills(groups: SkillGroup[], skills: Record<string, SkillState>): Set<string> {
+/**
+ * Skills whose prereqs have all been started, plus any already started.
+ * With `subject`, prereqs from other subjects don't gate (chemistry shouldn't
+ * wait on the math tab), they only inform the skill tree.
+ */
+export function unlockedSkills(groups: SkillGroup[], skills: Record<string, SkillState>, subject?: string): Set<string> {
+  const inSubject = new Set(groups.filter((g) => !subject || g.subject === subject).flatMap((g) => g.skills.map((s) => s.id)));
   const out = new Set<string>();
   for (const g of groups)
     for (const s of g.skills)
-      if (skills[s.id]?.attempted || s.prereqs.every((p) => (skills[p]?.attempted ?? 0) > 0)) out.add(s.id);
+      if (skills[s.id]?.attempted || s.prereqs.every((p) => !inSubject.has(p) || (skills[p]?.attempted ?? 0) > 0)) out.add(s.id);
   return out;
 }
 
@@ -43,7 +48,7 @@ export function selectNext(input: SelectInput): Template | undefined {
     const focused = pool.filter((t) => templateSkills(t).some((s) => s.id === input.focusSkill));
     if (focused.length) pool = focused;
   } else {
-    const unlocked = unlockedSkills(input.groups, input.skills);
+    const unlocked = unlockedSkills(input.groups, input.skills, input.subject);
     const open = pool.filter((t) => unlocked.has(primarySkill(t)));
     if (open.length) pool = open;
     if (input.mode === "weakest") {
@@ -58,10 +63,13 @@ export function selectNext(input: SelectInput): Template | undefined {
   const fresh = pool.filter((t) => !input.recent.slice(0, Math.min(3, pool.length - 1)).includes(t.id));
   const candidates = fresh.length ? fresh : pool;
 
-  // Weight by closeness to target difficulty.
+  // Weight by closeness to target difficulty, split evenly across each skill's
+  // templates so a skill with many templates doesn't crowd out the others.
+  const perSkill = new Map<string, number>();
+  for (const t of candidates) perSkill.set(primarySkill(t), (perSkill.get(primarySkill(t)) ?? 0) + 1);
   const weights = candidates.map((t) => {
     const gap = (input.puzzleRatings[t.id] ?? t.rating) - (skillRating(primarySkill(t)) + 50);
-    return Math.exp(-((gap / 250) ** 2));
+    return Math.exp(-((gap / 250) ** 2)) / perSkill.get(primarySkill(t))!;
   });
   const total = weights.reduce((a, b) => a + b, 0);
   let r = rand() * total;

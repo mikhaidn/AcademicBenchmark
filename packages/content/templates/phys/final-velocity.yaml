@@ -1,0 +1,16 @@
+id: phys.final-velocity
+version: 1
+skills: [phys.kinematics]
+rating: 1200
+format: text
+instruction: Calculate the final speed in m/s
+params:
+  u: { int: [0, 20] }
+  a: { int: [1, 6] }
+  t: { int: [2, 12] }
+prompt: "A cart moving at {u} m/s speeds up at {a} m/s² for {t} s. What is its final speed?"
+answer:
+  kind: number
+  latex: "{u + a*t}"
+hints:
+  - "v = u + at"

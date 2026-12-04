@@ -1,0 +1,16 @@
+id: phys.distance-from-rest
+version: 1
+skills: [phys.kinematics]
+rating: 1350
+format: text
+instruction: Calculate the distance in meters
+params:
+  a: { int: [1, 8] }
+  t: { int: [2, 10] }
+constraints: ["(a * t * t) % 2 == 0"]
+prompt: "A runner starts from rest and accelerates at {a} m/s² for {t} s. How far does she travel?"
+answer:
+  kind: number
+  latex: "{a * t * t / 2}"
+hints:
+  - "From rest, d = ½at²."

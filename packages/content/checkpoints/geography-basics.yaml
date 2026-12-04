@@ -1,0 +1,5 @@
+id: geography-basics
+name: Geography basics?
+description: Know your way around the map at home and abroad.
+threshold: 1350
+skills: [geo.continents-oceans, geo.map-skills, geo.physical, geo.us-states, geo.world-capitals]

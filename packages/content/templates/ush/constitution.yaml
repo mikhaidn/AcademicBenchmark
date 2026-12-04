@@ -1,0 +1,19 @@
+id: ush.constitution-government
+version: 1
+skills: [ush.constitution]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "What were the first ten amendments to the Constitution called?", right: "The Bill of Rights", w1: "The Federalist Papers", w2: "The Articles of Confederation", w3: "The Reconstruction Amendments" }
+  - { q: "What was the first national plan of government, replaced by the Constitution in 1789?", right: "The Articles of Confederation", w1: "The Mayflower Compact", w2: "The Declaration of Independence", w3: "The Northwest Ordinance" }
+  - { q: "Which agreement created a Congress with one house based on population and one with equal representation?", right: "The Great (Connecticut) Compromise", w1: "The Three-Fifths Compromise", w2: "The Missouri Compromise", w3: "The Compromise of 1850" }
+  - { q: "How many senators does each state have?", right: "Two", w1: "One", w2: "Three", w3: "It depends on the state's population" }
+  - { q: "Which branch of government interprets the laws?", right: "Judicial", w1: "Legislative", w2: "Executive", w3: "Administrative" }
+  - { q: "Which 1803 Supreme Court case established judicial review?", right: "Marbury v. Madison", w1: "McCulloch v. Maryland", w2: "Brown v. Board of Education", w3: "Plessy v. Ferguson" }
+  - { q: "Which amendment protects freedom of speech, religion and the press?", right: "The First Amendment", w1: "The Second Amendment", w2: "The Fifth Amendment", w3: "The Tenth Amendment" }
+  - { q: "What vote does each house of Congress need to override a presidential veto?", right: "Two-thirds", w1: "A simple majority", w2: "Three-fourths", w3: "Unanimous consent" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

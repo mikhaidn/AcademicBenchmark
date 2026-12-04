@@ -1,0 +1,24 @@
+group: chemistry
+name: Chemistry
+subject: science
+grade_band: hs
+order: 12
+skills:
+  - id: chem.atomic-structure
+    name: Atomic structure
+    prereqs: [pre.integer-ops]
+  - id: chem.periodic-table
+    name: Periodic table & trends
+    prereqs: [chem.atomic-structure]
+  - id: chem.reactions
+    name: Balancing equations
+    prereqs: [chem.periodic-table]
+  - id: chem.moles
+    name: Moles & molar mass
+    prereqs: [chem.reactions, quant.ratios-rates]
+  - id: chem.gas-laws
+    name: Gas laws
+    prereqs: [chem.moles, alg.linear-equations]
+  - id: chem.acids-bases
+    name: Acids, bases & pH
+    prereqs: [chem.reactions, alg.exponents-logs]

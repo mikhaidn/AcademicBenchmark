@@ -1,0 +1,20 @@
+id: chem.balance-equation
+version: 1
+skills: [chem.reactions]
+rating: 1450
+format: text
+instruction: Choose the coefficients that balance the equation, in order
+prompt: "[[eq]]"
+variants:
+  - { eq: "_ H₂ + _ O₂ → _ H₂O", right: "2, 1, 2", w1: "1, 1, 1", w2: "2, 2, 2", w3: "1, 2, 2" }
+  - { eq: "_ N₂ + _ H₂ → _ NH₃", right: "1, 3, 2", w1: "1, 1, 2", w2: "2, 3, 2", w3: "1, 3, 1" }
+  - { eq: "_ CH₄ + _ O₂ → _ CO₂ + _ H₂O", right: "1, 2, 1, 2", w1: "1, 1, 1, 2", w2: "2, 3, 2, 2", w3: "1, 2, 2, 1" }
+  - { eq: "_ Fe + _ O₂ → _ Fe₂O₃", right: "4, 3, 2", w1: "2, 3, 1", w2: "2, 1, 1", w3: "4, 2, 2" }
+  - { eq: "_ Na + _ Cl₂ → _ NaCl", right: "2, 1, 2", w1: "1, 1, 1", w2: "1, 2, 2", w3: "2, 2, 1" }
+  - { eq: "_ C₃H₈ + _ O₂ → _ CO₂ + _ H₂O", right: "1, 5, 3, 4", w1: "1, 3, 3, 4", w2: "1, 5, 3, 8", w3: "2, 7, 6, 4" }
+  - { eq: "_ KClO₃ → _ KCl + _ O₂", right: "2, 2, 3", w1: "1, 1, 1", w2: "1, 1, 3", w3: "2, 2, 1" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - Count each element on both sides. Balance the element that appears in the fewest compounds first.

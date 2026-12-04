@@ -1,0 +1,15 @@
+id: phys.momentum-basic
+version: 1
+skills: [phys.momentum]
+rating: 1200
+format: text
+instruction: Calculate the momentum in kg·m/s
+params:
+  m: { int: [1, 80] }
+  v: { int: [1, 30] }
+prompt: "What is the momentum of a {m} kg object moving at {v} m/s?"
+answer:
+  kind: number
+  latex: "{m * v}"
+hints:
+  - "p = mv"

@@ -1,0 +1,23 @@
+id: geo.us-state-capitals
+version: 1
+skills: [geo.us-states]
+rating: 1250
+format: text
+instruction: Choose the state capital
+prompt: "[[state]]"
+variants:
+  - { state: "California", right: "Sacramento", w1: "Los Angeles", w2: "San Francisco", w3: "San Diego" }
+  - { state: "Texas", right: "Austin", w1: "Houston", w2: "Dallas", w3: "San Antonio" }
+  - { state: "New York", right: "Albany", w1: "New York City", w2: "Buffalo", w3: "Rochester" }
+  - { state: "Florida", right: "Tallahassee", w1: "Miami", w2: "Orlando", w3: "Jacksonville" }
+  - { state: "Illinois", right: "Springfield", w1: "Chicago", w2: "Peoria", w3: "Rockford" }
+  - { state: "Pennsylvania", right: "Harrisburg", w1: "Philadelphia", w2: "Pittsburgh", w3: "Allentown" }
+  - { state: "Washington", right: "Olympia", w1: "Seattle", w2: "Spokane", w3: "Tacoma" }
+  - { state: "Nevada", right: "Carson City", w1: "Las Vegas", w2: "Reno", w3: "Henderson" }
+  - { state: "Kentucky", right: "Frankfort", w1: "Louisville", w2: "Lexington", w3: "Bowling Green" }
+  - { state: "Vermont", right: "Montpelier", w1: "Burlington", w2: "Rutland", w3: "Stowe" }
+  - { state: "Oregon", right: "Salem", w1: "Portland", w2: "Eugene", w3: "Bend" }
+  - { state: "South Dakota", right: "Pierre", w1: "Sioux Falls", w2: "Rapid City", w3: "Aberdeen" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

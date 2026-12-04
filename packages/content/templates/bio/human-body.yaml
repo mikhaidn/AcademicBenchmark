@@ -1,0 +1,19 @@
+id: bio.human-body-systems
+version: 1
+skills: [bio.human-body]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "In the lungs, oxygen and carbon dioxide are exchanged across tiny air sacs called:", right: "Alveoli", w1: "Villi", w2: "Nephrons", w3: "Bronchi" }
+  - { q: "Most nutrients are absorbed into the blood through villi in the:", right: "Small intestine", w1: "Stomach", w2: "Large intestine", w3: "Esophagus" }
+  - { q: "Which cells carry oxygen through the blood using hemoglobin?", right: "Red blood cells", w1: "White blood cells", w2: "Platelets", w3: "Neurons" }
+  - { q: "Insulin, which lowers blood sugar, is made by the:", right: "Pancreas", w1: "Liver", w2: "Thyroid", w3: "Kidney" }
+  - { q: "The kidneys filter blood in millions of tiny units called:", right: "Nephrons", w1: "Alveoli", w2: "Neurons", w3: "Villi" }
+  - { q: "Which chamber of the heart pumps blood to the lungs?", right: "Right ventricle", w1: "Left ventricle", w2: "Right atrium", w3: "Left atrium" }
+  - { q: "Which body system fights infection with white blood cells and antibodies?", right: "Immune system", w1: "Endocrine system", w2: "Digestive system", w3: "Skeletal system" }
+  - { q: "Which body system uses hormones as chemical messengers?", right: "Endocrine system", w1: "Nervous system", w2: "Respiratory system", w3: "Muscular system" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

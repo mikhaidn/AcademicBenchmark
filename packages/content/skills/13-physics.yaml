@@ -1,0 +1,24 @@
+group: physics
+name: Physics
+subject: science
+grade_band: hs
+order: 13
+skills:
+  - id: phys.kinematics
+    name: Motion (kinematics)
+    prereqs: [alg.linear-equations]
+  - id: phys.forces
+    name: Forces & Newton's laws
+    prereqs: [phys.kinematics]
+  - id: phys.energy
+    name: Work & energy
+    prereqs: [phys.forces]
+  - id: phys.momentum
+    name: Momentum
+    prereqs: [phys.forces]
+  - id: phys.waves
+    name: Waves
+    prereqs: [phys.kinematics]
+  - id: phys.electricity
+    name: Electric circuits
+    prereqs: [alg.linear-equations]

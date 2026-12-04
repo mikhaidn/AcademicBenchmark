@@ -1,0 +1,24 @@
+id: chem.subatomic-particles
+version: 1
+skills: [chem.atomic-structure]
+rating: 1200
+format: text
+instruction: Calculate
+prompt: "[[q]]"
+variants:
+  - { q: "How many neutrons are in an atom of carbon-14 (atomic number 6)?", n: "8" }
+  - { q: "How many neutrons are in an atom of sodium-23 (atomic number 11)?", n: "12" }
+  - { q: "How many neutrons are in an atom of chlorine-35 (atomic number 17)?", n: "18" }
+  - { q: "How many neutrons are in an atom of iron-56 (atomic number 26)?", n: "30" }
+  - { q: "How many neutrons are in an atom of uranium-238 (atomic number 92)?", n: "146" }
+  - { q: "How many neutrons are in an atom of gold-197 (atomic number 79)?", n: "118" }
+  - { q: "How many electrons does a Mg²⁺ ion have? (Mg has atomic number 12)", n: "10" }
+  - { q: "How many electrons does a Cl⁻ ion have? (Cl has atomic number 17)", n: "18" }
+  - { q: "How many electrons does an Al³⁺ ion have? (Al has atomic number 13)", n: "10" }
+  - { q: "How many electrons does an O²⁻ ion have? (O has atomic number 8)", n: "10" }
+  - { q: "How many electrons does an Fe³⁺ ion have? (Fe has atomic number 26)", n: "23" }
+answer:
+  kind: number
+  latex: "[[n]]"
+hints:
+  - "Neutrons = mass number − atomic number. A positive ion has lost electrons; a negative ion has gained them."

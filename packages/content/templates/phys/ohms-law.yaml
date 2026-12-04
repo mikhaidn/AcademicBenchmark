@@ -1,0 +1,17 @@
+id: phys.ohms-law
+version: 1
+skills: [phys.electricity]
+rating: 1250
+format: text
+instruction: Calculate the current in amperes
+params:
+  r: { int: [2, 50] }
+  i: { int: [1, 10] }
+derived:
+  v: r * i
+prompt: "A {v} V battery is connected across a {r} Ω resistor. What current flows?"
+answer:
+  kind: number
+  latex: "{i}"
+hints:
+  - "Ohm's law: V = IR."

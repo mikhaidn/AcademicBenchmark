@@ -1,0 +1,21 @@
+id: bio.organelle-function
+version: 1
+skills: [bio.cells]
+rating: 1150
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Which organelle releases energy from food by cellular respiration, producing most of the cell's ATP?", right: "Mitochondrion", w1: "Ribosome", w2: "Golgi apparatus", w3: "Lysosome" }
+  - { q: "Which structure builds proteins by reading messenger RNA?", right: "Ribosome", w1: "Mitochondrion", w2: "Vacuole", w3: "Cell wall" }
+  - { q: "Where does photosynthesis take place in a plant cell?", right: "Chloroplast", w1: "Mitochondrion", w2: "Nucleus", w3: "Central vacuole" }
+  - { q: "Which organelle holds most of a eukaryotic cell's DNA?", right: "Nucleus", w1: "Ribosome", w2: "Cell membrane", w3: "Golgi apparatus" }
+  - { q: "Which structure controls what enters and leaves every cell?", right: "Cell membrane", w1: "Cell wall", w2: "Nucleus", w3: "Cytoplasm" }
+  - { q: "Which organelle modifies, sorts and packages proteins for transport?", right: "Golgi apparatus", w1: "Lysosome", w2: "Chloroplast", w3: "Nucleolus" }
+  - { q: "Which organelle uses enzymes to break down worn-out cell parts and waste?", right: "Lysosome", w1: "Ribosome", w2: "Chloroplast", w3: "Centriole" }
+  - { q: "Which structure gives plant cells a rigid outer layer that animal cells lack?", right: "Cell wall", w1: "Cell membrane", w2: "Cytoskeleton", w3: "Nuclear envelope" }
+  - { q: "Which feature separates prokaryotic cells, such as bacteria, from eukaryotic cells?", right: "Prokaryotes have no nucleus", w1: "Prokaryotes have no DNA", w2: "Prokaryotes have no ribosomes", w3: "Prokaryotes have no cell membrane" }
+  - { q: "Rough endoplasmic reticulum looks rough because it is studded with:", right: "Ribosomes", w1: "Mitochondria", w2: "Chloroplasts", w3: "Lysosomes" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

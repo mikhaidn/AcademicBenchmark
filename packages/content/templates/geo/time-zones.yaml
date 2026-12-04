@@ -1,0 +1,16 @@
+id: geo.time-zones
+version: 1
+skills: [geo.map-skills]
+rating: 1350
+format: text
+instruction: Calculate
+params:
+  k: { int: [1, 10] }
+derived:
+  deg: 15 * k
+prompt: "The Earth rotates 15° of longitude per hour. City B is {deg}° east of City A. Ignoring political time-zone borders, how many hours ahead of City A is City B?"
+answer:
+  kind: number
+  latex: "{k}"
+hints:
+  - "360° ÷ 24 hours = 15° per hour."

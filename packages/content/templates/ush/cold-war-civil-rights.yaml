@@ -1,0 +1,19 @@
+id: ush.cold-war-civil-rights
+version: 1
+skills: [ush.cold-war-civil-rights]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "What was the U.S. program to help rebuild Western Europe after World War II?", right: "The Marshall Plan", w1: "The Truman Doctrine", w2: "The New Deal", w3: "The Fourteen Points" }
+  - { q: "Which 1954 Supreme Court case ruled that segregated public schools were unconstitutional?", right: "Brown v. Board of Education", w1: "Plessy v. Ferguson", w2: "Roe v. Wade", w3: "Miranda v. Arizona" }
+  - { q: "Rosa Parks's 1955 arrest sparked which protest?", right: "The Montgomery Bus Boycott", w1: "The Greensboro sit-ins", w2: "The Selma to Montgomery marches", w3: "The Freedom Rides" }
+  - { q: "Where did Martin Luther King Jr. deliver his 'I Have a Dream' speech in 1963?", right: "At the March on Washington", w1: "In Selma, Alabama", w2: "In Montgomery, Alabama", w3: "In Memphis, Tennessee" }
+  - { q: "Which 13-day standoff in 1962 concerned Soviet nuclear missiles near Florida?", right: "The Cuban Missile Crisis", w1: "The Berlin Airlift", w2: "The Bay of Pigs invasion", w3: "The U-2 incident" }
+  - { q: "Which law banned discrimination in public places and employment based on race, color, religion, sex or national origin?", right: "The Civil Rights Act of 1964", w1: "The Voting Rights Act of 1965", w2: "The Twenty-Fourth Amendment", w3: "The Fourteenth Amendment" }
+  - { q: "Who was the first person to walk on the Moon, in 1969?", right: "Neil Armstrong", w1: "Buzz Aldrin", w2: "John Glenn", w3: "Yuri Gagarin" }
+  - { q: "The 1947 policy of supporting nations resisting communism was called:", right: "The Truman Doctrine", w1: "The Monroe Doctrine", w2: "The Marshall Plan", w3: "Détente" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

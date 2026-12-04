@@ -1,0 +1,17 @@
+id: bio.energy-pyramid
+version: 1
+skills: [bio.ecology, { id: quant.percents, weight: 0.3 }]
+rating: 1300
+format: text
+instruction: Use the 10 percent rule
+params:
+  k: { int: [1, 90] }
+  n: { choice: [1, 2, 3] }
+derived:
+  e: k * 1000
+prompt: "Producers in an ecosystem capture {e} kcal of energy. About how many kcal reach organisms {n} trophic level(s) above the producers?"
+answer:
+  kind: number
+  latex: "{e / 10^n}"
+hints:
+  - Only about 10% of the energy passes up each level.

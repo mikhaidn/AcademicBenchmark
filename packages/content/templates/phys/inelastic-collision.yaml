@@ -1,0 +1,17 @@
+id: phys.inelastic-collision
+version: 1
+skills: [phys.momentum]
+rating: 1500
+format: text
+instruction: Calculate the speed after the collision in m/s
+params:
+  m1: { int: [1, 10] }
+  m2: { int: [1, 10] }
+  v: { int: [2, 20] }
+constraints: ["(m1 * v) % (m1 + m2) == 0"]
+prompt: "A {m1} kg cart moving at {v} m/s hits a {m2} kg cart at rest, and they stick together. How fast do they move afterward?"
+answer:
+  kind: number
+  latex: "{m1 * v / (m1 + m2)}"
+hints:
+  - "Momentum is conserved: m₁v = (m₁ + m₂)v′."

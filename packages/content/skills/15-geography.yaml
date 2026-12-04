@@ -1,0 +1,19 @@
+group: geography
+name: Geography
+subject: social
+grade_band: "6-8"
+order: 15
+skills:
+  - id: geo.continents-oceans
+    name: Continents & oceans
+  - id: geo.map-skills
+    name: Map skills
+    prereqs: [geo.continents-oceans]
+  - id: geo.physical
+    name: Physical geography
+    prereqs: [geo.continents-oceans]
+  - id: geo.us-states
+    name: US states & capitals
+  - id: geo.world-capitals
+    name: World capitals
+    prereqs: [geo.continents-oceans]

@@ -1,0 +1,21 @@
+id: bio.punnett-probability
+version: 1
+skills: [bio.genetics, { id: pre.fractions, weight: 0.3 }]
+rating: 1400
+format: text
+instruction: Give the probability as a fraction or decimal
+prompt: "[[q]]"
+variants:
+  - { q: "Two parents are both Aa. What is the probability that a child is aa?", p: "\\frac{1}{4}" }
+  - { q: "Two parents are both Aa, and A is dominant. What is the probability that a child shows the dominant trait?", p: "\\frac{3}{4}" }
+  - { q: "Parents Aa × aa. What is the probability that a child is aa?", p: "\\frac{1}{2}" }
+  - { q: "Parents AA × aa. What is the probability that a child is Aa?", p: "1" }
+  - { q: "Two parents are both Aa. What is the probability that a child is heterozygous (Aa)?", p: "\\frac{1}{2}" }
+  - { q: "Two parents are both AaBb, with the genes on different chromosomes. What is the probability that a child is aabb?", p: "\\frac{1}{16}" }
+  - { q: "A carrier mother (XᴮXᵇ) and an unaffected father (XᴮY) have a son. What is the probability that the son has the X-linked recessive trait?", p: "\\frac{1}{2}" }
+  - { q: "Parents AA × Aa. What is the probability that a child is aa?", p: "0" }
+answer:
+  kind: number
+  latex: "[[p]]"
+hints:
+  - Draw a Punnett square with one parent's alleles across the top and the other's down the side.

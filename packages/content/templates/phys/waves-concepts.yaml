@@ -1,0 +1,17 @@
+id: phys.waves-concepts
+version: 1
+skills: [phys.waves]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Sound cannot travel through a vacuum because it:", right: "Needs a medium to travel through", w1: "Is an electromagnetic wave", w2: "Moves faster than light", w3: "Has no frequency" }
+  - { q: "A wave with a higher frequency, at the same speed, has a:", right: "Shorter wavelength", w1: "Longer wavelength", w2: "Larger amplitude", w3: "Lower energy" }
+  - { q: "The loudness of a sound is mainly related to its:", right: "Amplitude", w1: "Frequency", w2: "Wavelength", w3: "Speed" }
+  - { q: "Which kind of electromagnetic radiation has the longest wavelength?", right: "Radio waves", w1: "X-rays", w2: "Visible light", w3: "Gamma rays" }
+  - { q: "In a transverse wave, the particles of the medium move:", right: "Perpendicular to the wave's direction", w1: "Parallel to the wave's direction", w2: "In circles only", w3: "Not at all" }
+  - { q: "A wave has a frequency of 4 Hz. Its period is:", right: "0.25 s", w1: "4 s", w2: "2 s", w3: "0.4 s" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

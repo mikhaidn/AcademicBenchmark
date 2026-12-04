@@ -1,0 +1,18 @@
+id: bio.ecology-concepts
+version: 1
+skills: [bio.ecology]
+rating: 1250
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Fungi and bacteria that break down dead organisms are called:", right: "Decomposers", w1: "Producers", w2: "Primary consumers", w3: "Predators" }
+  - { q: "Bees get nectar and flowers get pollinated. This relationship is:", right: "Mutualism", w1: "Parasitism", w2: "Commensalism", w3: "Competition" }
+  - { q: "A tick feeding on a dog's blood is an example of:", right: "Parasitism", w1: "Mutualism", w2: "Commensalism", w3: "Predation by a producer" }
+  - { q: "The largest population an environment can support over time is its:", right: "Carrying capacity", w1: "Biodiversity", w2: "Niche", w3: "Biomass" }
+  - { q: "A species whose removal greatly changes the whole ecosystem, such as sea otters in kelp forests, is a:", right: "Keystone species", w1: "Invasive species", w2: "Pioneer species", w3: "Producer" }
+  - { q: "The first organisms to colonize bare rock, such as lichens, are called:", right: "Pioneer species", w1: "Keystone species", w2: "Apex predators", w3: "Decomposers" }
+  - { q: "In a food chain grass → grasshopper → frog → hawk, the frog is a:", right: "Secondary consumer", w1: "Producer", w2: "Primary consumer", w3: "Decomposer" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

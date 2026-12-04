@@ -1,0 +1,5 @@
+id: science-basics
+name: Science foundations solid?
+description: Hold the bar in each core topic before moving on to AP-level science.
+threshold: 1400
+skills: [bio.cells, bio.genetics, chem.atomic-structure, chem.moles, phys.forces, phys.energy]

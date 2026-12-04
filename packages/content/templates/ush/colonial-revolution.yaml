@@ -1,0 +1,19 @@
+id: ush.colonial-revolution
+version: 1
+skills: [ush.colonial-revolution]
+rating: 1250
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Founded in 1607, what was the first permanent English settlement in North America?", right: "Jamestown", w1: "Plymouth", w2: "Roanoke", w3: "Boston" }
+  - { q: "Which 1620 agreement set up self-government among the Pilgrims?", right: "The Mayflower Compact", w1: "The Articles of Confederation", w2: "The Bill of Rights", w3: "The Magna Carta" }
+  - { q: "Which 1765 British law taxed printed materials such as newspapers and legal documents?", right: "The Stamp Act", w1: "The Tea Act", w2: "The Quartering Act", w3: "The Intolerable Acts" }
+  - { q: "Which 1776 pamphlet by Thomas Paine argued for independence from Britain?", right: "Common Sense", w1: "The Federalist", w2: "Poor Richard's Almanack", w3: "The Liberator" }
+  - { q: "Who was the principal author of the Declaration of Independence?", right: "Thomas Jefferson", w1: "Benjamin Franklin", w2: "John Adams", w3: "George Washington" }
+  - { q: "In what year was the Declaration of Independence adopted?", right: "1776", w1: "1754", w2: "1787", w3: "1789" }
+  - { q: "Which 1777 American victory convinced France to ally with the United States?", right: "The Battle of Saratoga", w1: "The Battle of Yorktown", w2: "The Battle of Bunker Hill", w3: "The Battles of Lexington and Concord" }
+  - { q: "Where did British General Cornwallis surrender in 1781, effectively ending major fighting?", right: "Yorktown", w1: "Saratoga", w2: "Trenton", w3: "Valley Forge" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

@@ -64,11 +64,16 @@ answer:
 
 ## Subjects
 
-- **Math & quant**: pre-algebra through Calculus 2, plus quantitative reasoning
+- **Math & quant**: pre-algebra through Calculus 3, plus quantitative reasoning
   (percents, ratios and rates, averages, comparing quantities, word problems).
-- **Verbal**: vocabulary and usage (synonyms, antonyms, words in context,
-  grammar) and verbal reasoning (analogies, sentence completion, reading
-  inference, logical reasoning).
+- **Verbal**: vocabulary and usage, verbal reasoning, and GRE Verbal (text
+  completion, sentence equivalence, reading comprehension, argument analysis).
+- **Science**: biology, chemistry and physics fundamentals.
+- **History & geography**: US history from the colonies to civil rights, and
+  physical, political and map-skills geography.
+
+Subjects come from the `subject` field of each skills file, so adding one is a
+content change.
 
 ## Deploy
 

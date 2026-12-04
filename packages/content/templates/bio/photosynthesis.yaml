@@ -1,0 +1,18 @@
+id: bio.photosynthesis-respiration
+version: 1
+skills: [bio.energy-in-cells]
+rating: 1250
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Which are the reactants of photosynthesis?", right: "Carbon dioxide and water", w1: "Glucose and oxygen", w2: "Oxygen and water", w3: "Carbon dioxide and glucose" }
+  - { q: "Which gas do plants release as a by-product of photosynthesis?", right: "Oxygen", w1: "Carbon dioxide", w2: "Nitrogen", w3: "Hydrogen" }
+  - { q: "What are the products of aerobic cellular respiration?", right: "Carbon dioxide, water and ATP", w1: "Glucose and oxygen", w2: "Oxygen and ATP", w3: "Lactic acid only" }
+  - { q: "Which pigment absorbs light energy for photosynthesis?", right: "Chlorophyll", w1: "Hemoglobin", w2: "Melanin", w3: "Keratin" }
+  - { q: "When muscle cells run short of oxygen during hard exercise, they make ATP by:", right: "Lactic acid fermentation", w1: "Photosynthesis", w2: "Alcoholic fermentation", w3: "The Calvin cycle" }
+  - { q: "How are photosynthesis and cellular respiration related?", right: "The products of each are the reactants of the other", w1: "They happen only in animal cells", w2: "Both release oxygen", w3: "Both use light energy" }
+  - { q: "In which part of the chloroplast does the Calvin cycle (sugar building) occur?", right: "Stroma", w1: "Thylakoid membrane", w2: "Outer membrane", w3: "Cristae" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

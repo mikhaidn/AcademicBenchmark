@@ -1,0 +1,19 @@
+id: chem.periodic-trends
+version: 1
+skills: [chem.periodic-table]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Moving down a group of the periodic table, atomic radius generally:", right: "Increases", w1: "Decreases", w2: "Stays the same", w3: "Drops to zero" }
+  - { q: "Which element has the highest electronegativity?", right: "Fluorine", w1: "Cesium", w2: "Oxygen", w3: "Helium" }
+  - { q: "Why are noble gases so unreactive?", right: "Their outer electron shells are full", w1: "They have no electrons", w2: "They are all radioactive", w3: "They have very large nuclei" }
+  - { q: "Group 1 elements such as sodium and potassium are called:", right: "Alkali metals", w1: "Halogens", w2: "Noble gases", w3: "Transition metals" }
+  - { q: "Group 17 elements such as chlorine and bromine are called:", right: "Halogens", w1: "Alkali metals", w2: "Alkaline earth metals", w3: "Lanthanides" }
+  - { q: "Across a period from left to right, first ionization energy generally:", right: "Increases", w1: "Decreases", w2: "Stays the same", w3: "Is zero for metals" }
+  - { q: "Elements in the same group share similar chemical properties because they have the same number of:", right: "Valence electrons", w1: "Neutrons", w2: "Electron shells", w3: "Protons" }
+  - { q: "Which element is a metalloid?", right: "Silicon", w1: "Sodium", w2: "Neon", w3: "Iron" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

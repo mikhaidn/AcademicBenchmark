@@ -1,0 +1,15 @@
+id: phys.electric-power
+version: 1
+skills: [phys.electricity, { id: phys.energy, weight: 0.3 }]
+rating: 1300
+format: text
+instruction: Calculate the power in watts
+params:
+  v: { choice: [6, 9, 12, 24, 120, 230] }
+  i: { choice: [0.5, 1, 2, 3, 4, 5, 10] }
+prompt: "A device draws {i} A from a {v} V supply. How much power does it use?"
+answer:
+  kind: number
+  latex: "{v * i}"
+hints:
+  - "P = VI"
