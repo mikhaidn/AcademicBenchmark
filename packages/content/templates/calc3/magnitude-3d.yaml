@@ -1,0 +1,17 @@
+id: calc3.dot-product-3d
+version: 1
+skills: [calc3.vectors-3d]
+rating: 1350
+instruction: Compute the dot product
+params:
+  a: { int: [-7, 7] }
+  b: { int: [-7, 7] }
+  c: { int: [-7, 7] }
+  d: { int: [-7, 7] }
+  e: { int: [-7, 7] }
+  f: { int: [-7, 7] }
+constraints: ["a*b*c != 0", "d*e*f != 0"]
+prompt: "\\langle {a}, {b}, {c} \\rangle \\cdot \\langle {d}, {e}, {f} \\rangle"
+answer:
+  kind: number
+  latex: "{a*d + b*e + c*f}"

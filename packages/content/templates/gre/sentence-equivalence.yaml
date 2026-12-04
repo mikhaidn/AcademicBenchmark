@@ -1,0 +1,56 @@
+id: gre.sentence-equivalence
+version: 1
+skills: [gre.sentence-equivalence, { id: gre.vocabulary, weight: 0.5 }]
+rating: 1750
+format: text
+instruction: Select the two words that each complete the sentence and give it the same meaning
+prompt: "[[text]]"
+variants:
+  - text: "The director was famously ___, rarely speaking more than a few words to the cast during rehearsals."
+    r1: "taciturn"
+    r2: "reticent"
+    w1: "garrulous"
+    w2: "irascible"
+    w3: "loquacious"
+    w4: "diffident"
+  - text: "The new regulations were meant to ___ the damage caused by decades of unchecked mining."
+    r1: "mitigate"
+    r2: "alleviate"
+    w1: "exacerbate"
+    w2: "document"
+    w3: "aggravate"
+    w4: "conceal"
+  - text: "Her ___ approach to research, checking each citation three times, made her the ideal editor for the reference book."
+    r1: "meticulous"
+    r2: "punctilious"
+    w1: "cavalier"
+    w2: "desultory"
+    w3: "innovative"
+    w4: "perfunctory"
+  - text: "Despite the critics' ___ reviews, the play ran for three sold-out seasons."
+    r1: "scathing"
+    r2: "excoriating"
+    w1: "laudatory"
+    w2: "glowing"
+    w3: "tepid"
+    w4: "belated"
+  - text: "The company's ___ claims about its product's safety eventually led to a costly lawsuit."
+    r1: "specious"
+    r2: "spurious"
+    w1: "verifiable"
+    w2: "modest"
+    w3: "candid"
+    w4: "substantiated"
+  - text: "What first appeared to be a ___ trend in the data turned out to be a lasting shift in consumer behavior."
+    r1: "transient"
+    r2: "ephemeral"
+    w1: "durable"
+    w2: "pervasive"
+    w3: "significant"
+    w4: "permanent"
+answer:
+  kind: multi
+  correct_count: 2
+  choices: ["[[r1]]", "[[r2]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+  - Predict a word from the sentence, then find two options that both mean it. A lone word that fits but has no partner is a trap.

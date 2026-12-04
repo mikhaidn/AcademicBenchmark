@@ -1,0 +1,13 @@
+id: calc3.partial-chain
+version: 1
+skills: [calc3.partial-derivatives, { id: calc1.chain-rule, weight: 0.4 }]
+rating: 1600
+instruction: Find ∂f/∂y
+params:
+  a: { int: [2, 9] }
+prompt: "f(x, y) = \\sin({a}xy)"
+answer:
+  kind: expression
+  latex: "{a}x\\cos({a}xy)"
+hints:
+  - Treat x as a constant and use the chain rule.

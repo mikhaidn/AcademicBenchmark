@@ -1,0 +1,16 @@
+id: calc3.partial-polynomial
+version: 1
+skills: [calc3.partial-derivatives]
+rating: 1500
+instruction: Find ∂f/∂x
+params:
+  a: { int: [2, 9] }
+  m: { int: [2, 5] }
+  n: { int: [2, 4] }
+  b: { int: [2, 9] }
+prompt: "f(x, y) = {a}x^{{{m}}}y^{{{n}}} + {b}xy^{{2}} + y^{{3}}"
+answer:
+  kind: expression
+  latex: "{a*m}x^{{{m-1}}}y^{{{n}}} + {b}y^{{2}}"
+hints:
+  - Treat y as a constant.

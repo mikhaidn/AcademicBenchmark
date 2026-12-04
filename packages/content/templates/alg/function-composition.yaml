@@ -1,0 +1,17 @@
+id: alg.function-composition
+version: 1
+skills: [alg.functions]
+rating: 1300
+instruction: Evaluate
+params:
+  a: { int: [2, 6] }
+  b: { int: [-9, 9] }
+  c: { int: [-5, 5] }
+  k: { int: [-4, 4] }
+constraints: ["b != 0", "c != 0"]
+prompt: "f(x) = {a}x + {b},\\quad g(x) = x^{{2}} + {c}.\\quad \\text{{Find }} f(g({k}))."
+answer:
+  kind: number
+  latex: "{a*(k^2 + c) + b}"
+hints:
+  - "Work inside out: first g({k}), then put that into f."

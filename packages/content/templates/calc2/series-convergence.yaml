@@ -1,0 +1,20 @@
+id: calc2.series-convergence
+version: 1
+skills: [calc2.series]
+rating: 1650
+format: text
+instruction: Decide whether the series converges, and why
+prompt: "[[series]]"
+variants:
+  - { series: "Σ 1/n²,  n = 1 to ∞", right: "Converges: p-series with p = 2 > 1", w1: "Diverges: it behaves like the harmonic series", w2: "Diverges: the terms do not approach 0", w3: "Converges: geometric with ratio 1/2" }
+  - { series: "Σ 1/n,  n = 1 to ∞", right: "Diverges: it is the harmonic series", w1: "Converges: the terms approach 0", w2: "Converges: p-series with p = 1", w3: "Converges by the alternating series test" }
+  - { series: "Σ (−1)ⁿ/n,  n = 1 to ∞", right: "Converges by the alternating series test", w1: "Diverges: it is the harmonic series", w2: "Diverges: the terms do not approach 0", w3: "Converges absolutely by the p-test" }
+  - { series: "Σ n/(n + 1),  n = 1 to ∞", right: "Diverges: the terms approach 1, not 0", w1: "Converges by comparison with Σ 1/n", w2: "Converges: p-series with p = 1", w3: "Converges by the ratio test" }
+  - { series: "Σ 3ⁿ/n!,  n = 0 to ∞", right: "Converges by the ratio test", w1: "Diverges: the numerator grows exponentially", w2: "Diverges by the ratio test", w3: "Converges: geometric with ratio 3" }
+  - { series: "Σ 1/√n,  n = 1 to ∞", right: "Diverges: p-series with p = 1/2 ≤ 1", w1: "Converges: p-series with p = 1/2", w2: "Converges: the terms approach 0", w3: "Converges by the alternating series test" }
+  - { series: "Σ (2/3)ⁿ,  n = 0 to ∞", right: "Converges: geometric with |r| < 1", w1: "Diverges: geometric with r > 0", w2: "Diverges: the terms do not approach 0", w3: "Converges only conditionally" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - First check that the terms go to 0. If they don't, the series diverges.

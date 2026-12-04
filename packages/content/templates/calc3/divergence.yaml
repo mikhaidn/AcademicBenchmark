@@ -1,0 +1,15 @@
+id: calc3.divergence
+version: 1
+skills: [calc3.vector-fields, { id: calc3.partial-derivatives, weight: 0.4 }]
+rating: 1650
+instruction: Find div F
+params:
+  a: { int: [2, 7] }
+  b: { int: [2, 7] }
+  c: { int: [2, 7] }
+prompt: "\\vec F = \\left\\langle {a}x^{{2}}y,\\ {b}yz,\\ {c}xz^{{2}} \\right\\rangle"
+answer:
+  kind: expression
+  latex: "{2*a}xy + {b}z + {2*c}xz"
+hints:
+  - "div F = ∂P/∂x + ∂Q/∂y + ∂R/∂z."

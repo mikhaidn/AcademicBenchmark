@@ -1,0 +1,15 @@
+id: calc2.parametric-slope
+version: 1
+skills: [calc2.polar-parametric]
+rating: 1550
+instruction: Find dy/dx at the given t
+params:
+  a: { int: [1, 5] }
+  b: { int: [1, 5] }
+  k: { int: [1, 4] }
+prompt: "x = {a}t^{{2}},\\quad y = {b}t^{{3}},\\quad t = {k}"
+answer:
+  kind: number
+  latex: "\\frac{{{3*b*k}}}{{{2*a}}}"
+hints:
+  - "dy/dx = (dy/dt) / (dx/dt)."

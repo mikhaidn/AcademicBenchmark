@@ -1,0 +1,5 @@
+id: gre-verbal-ready
+name: Ready for the GRE Verbal section?
+description: Hold the bar across every question type and you are in good shape for test day.
+threshold: 1650
+skills: [gre.vocabulary, gre.text-completion, gre.sentence-equivalence, gre.reading-comprehension, gre.critical-reasoning]

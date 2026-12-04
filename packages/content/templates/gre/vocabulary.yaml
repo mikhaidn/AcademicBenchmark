@@ -1,0 +1,25 @@
+id: gre.vocabulary-synonyms
+version: 1
+skills: [gre.vocabulary]
+rating: 1700
+format: text
+instruction: Choose the word closest in meaning
+prompt: "[[word]]"
+variants:
+  - { word: "laconic", right: "terse", w1: "lazy", w2: "lachrymose", w3: "effusive" }
+  - { word: "obdurate", right: "unyielding", w1: "obedient", w2: "durable", w3: "obscure" }
+  - { word: "perfunctory", right: "cursory", w1: "meticulous", w2: "perforated", w3: "punctual" }
+  - { word: "sanguine", right: "optimistic", w1: "bloodthirsty", w2: "despondent", w3: "sanctimonious" }
+  - { word: "prodigal", right: "wasteful", w1: "gifted", w2: "frugal", w3: "prodigious" }
+  - { word: "equivocate", right: "hedge", w1: "equalize", w2: "declare", w3: "evoke" }
+  - { word: "enervate", right: "weaken", w1: "energize", w2: "irritate", w3: "innovate" }
+  - { word: "quiescent", right: "dormant", w1: "inquisitive", w2: "turbulent", w3: "quaint" }
+  - { word: "intransigent", right: "uncompromising", w1: "temporary", w2: "transparent", w3: "conciliatory" }
+  - { word: "insipid", right: "bland", w1: "insightful", w2: "piquant", w3: "insolent" }
+  - { word: "recalcitrant", right: "defiant", w1: "calculating", w2: "docile", w3: "reclusive" }
+  - { word: "pellucid", right: "lucid", w1: "murky", w2: "pallid", w3: "pedantic" }
+  - { word: "obsequious", right: "fawning", w1: "obscure", w2: "imperious", w3: "obsessive" }
+  - { word: "ebullient", right: "exuberant", w1: "sullen", w2: "eloquent", w3: "pensive" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

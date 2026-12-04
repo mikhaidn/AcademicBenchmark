@@ -6,7 +6,7 @@ export const Id = z
   .regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/, "ids are lowercase, dot or dash separated");
 
 /** K-12 grade bands. `hs` covers 9-12; finer mapping to standards comes later. */
-export const GradeBand = z.enum(["k-2", "3-5", "6-8", "hs"]);
+export const GradeBand = z.enum(["k-2", "3-5", "6-8", "hs", "college"]);
 
 export const Skill = z.object({
   id: Id,
@@ -84,13 +84,19 @@ export const Template = z
        * expression: symbolically equivalent in the free variables.
        * set: comma-separated numbers, any order (e.g. roots).
        * choice: pick one of `choices`; the first listed is correct, order is shuffled per seed.
+       * multi: pick exactly `correct_count` of `choices` (GRE sentence equivalence); the first
+       *   `correct_count` listed are correct.
        */
-      kind: z.enum(["number", "expression", "set", "choice"]),
+      kind: z.enum(["number", "expression", "set", "choice", "multi"]),
       /** Canonical answer with `{expr}` placeholders. For `choice`, defaults to the first choice. */
       latex: z.string().min(1).optional(),
       choices: z.array(z.string().min(1)).min(2).max(6).optional(),
-    }).refine((a) => (a.kind === "choice" ? !!a.choices : !!a.latex), {
-      message: "choice answers need `choices`; other kinds need `latex`",
+      /** For `multi`: how many choices are correct (default 2). */
+      correct_count: z.number().int().min(2).max(4).optional(),
+      /** For `number` and `set`: accepted relative error, e.g. 0.01 for rounded measurements. */
+      tolerance: z.number().positive().max(0.1).optional(),
+    }).refine((a) => (a.kind === "choice" || a.kind === "multi" ? !!a.choices : !!a.latex), {
+      message: "choice and multi answers need `choices`; other kinds need `latex`",
     }),
     hints: z.array(z.string()).default([]),
   })

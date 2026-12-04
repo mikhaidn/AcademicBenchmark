@@ -1,0 +1,56 @@
+id: gre.critical-reasoning
+version: 1
+skills: [gre.critical-reasoning]
+rating: 1800
+format: text
+instruction: Read the argument, then answer the question
+passage: "[[argument]]"
+prompt: "[[question]]"
+variants:
+  - argument: "Last year the town of Millbrook installed brighter streetlights downtown. Since then, reported nighttime burglaries downtown have fallen by 30 percent. Therefore the brighter lights deterred burglars."
+    question: "Which of the following, if true, most seriously weakens the argument?"
+    right: "Over the same period, reported nighttime burglaries fell by a similar amount in neighborhoods whose lighting did not change."
+    w1: "The new streetlights use less electricity than the old ones."
+    w2: "Some residents complained that the new lights were too bright."
+    w3: "Burglaries in Millbrook were already less common than in nearby towns."
+    w4: "Most downtown businesses close before dark."
+  - argument: "Students who take the optional review course score, on average, 12 points higher on the final exam than students who do not. The school should therefore require all students to take the review course."
+    question: "The argument assumes which of the following?"
+    right: "The higher scores are caused by the course rather than by differences between the students who choose to take it."
+    w1: "The review course is taught by the most experienced teachers."
+    w2: "Some students who take the course still fail the final exam."
+    w3: "Requiring the course would not increase the school's costs."
+    w4: "The final exam is the only measure of student learning."
+  - argument: "A study found that people who drink green tea daily have lower rates of heart disease. A beverage company concludes that adding green tea extract to its sodas will improve its customers' heart health."
+    question: "Which of the following, if true, most weakens the company's conclusion?"
+    right: "The daily green tea drinkers in the study also exercised more and ate less sugar than the other participants."
+    w1: "Green tea is popular in many countries."
+    w2: "The company's sodas are its best-selling products."
+    w3: "Green tea extract is inexpensive to produce."
+    w4: "Some people dislike the taste of green tea."
+  - argument: "City planners predict that widening Route 9 from two lanes to four will cut rush-hour commute times in half."
+    question: "Which of the following, if true, most strengthens the prediction?"
+    right: "Traffic studies show that most rush-hour delays on Route 9 come from too few lanes, not from traffic lights or accidents."
+    w1: "Widening the road will take two years to complete."
+    w2: "Many residents oppose the widening project."
+    w3: "Other cities have widened roads with mixed results."
+    w4: "The population of the region is expected to grow."
+  - argument: "Sales of e-books rose sharply over the past five years while sales of printed books stayed flat. Clearly, people are reading more than they did five years ago."
+    question: "The reasoning is flawed because it overlooks the possibility that"
+    right: "total reading has not grown, and some readers simply switched formats while print sales were held up by other buyers"
+    w1: "e-books are cheaper than printed books"
+    w2: "some people prefer printed books"
+    w3: "printed books will eventually disappear"
+    w4: "e-book sales may fall in the future"
+  - argument: "Ninety percent of the restaurant's online reviews give it five stars. So nearly all of its customers are highly satisfied."
+    question: "Which of the following, if true, most weakens the argument?"
+    right: "The restaurant offers a free dessert to customers who post a five-star review."
+    w1: "The restaurant has been open for ten years."
+    w2: "Most customers order the same few dishes."
+    w3: "Reviews of other restaurants in the area are mostly four stars."
+    w4: "The restaurant recently hired a new chef."
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+  - Find the conclusion and the evidence, then look for the gap between them.

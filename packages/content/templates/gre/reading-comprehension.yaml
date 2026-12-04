@@ -1,0 +1,49 @@
+id: gre.reading-comprehension
+version: 1
+skills: [gre.reading-comprehension]
+rating: 1750
+format: text
+instruction: Read the passage, then answer the question
+passage: "[[passage]]"
+prompt: "[[question]]"
+variants:
+  - passage: "For much of the twentieth century, historians described medieval Europe as an era of stagnation between the achievements of antiquity and the Renaissance. Recent scholarship has challenged this picture. Studies of monastic record-keeping, agricultural innovation and long-distance trade suggest that the period saw steady, if uneven, technical and economic development. Some historians now argue that the very notion of a Renaissance 'rebirth' depends on exaggerating the darkness that preceded it."
+    question: "The primary purpose of the passage is to"
+    right: "describe a reassessment of a long-held historical view"
+    w1: "argue that the Renaissance never took place"
+    w2: "explain why monasteries kept detailed records"
+    w3: "compare medieval and ancient trade networks"
+    w4: "defend the traditional view of medieval stagnation"
+  - passage: "Coral reefs occupy less than one percent of the ocean floor, yet they support roughly a quarter of known marine species. This concentration of life depends on a partnership between corals and photosynthetic algae living in their tissues. When water temperatures rise even briefly above normal, corals expel the algae and turn white, a process called bleaching. Bleached corals are not dead, but unless conditions improve within weeks, they often starve."
+    question: "It can be inferred from the passage that a bleached coral"
+    right: "may recover if water temperatures return to normal soon enough"
+    w1: "has already died and cannot recover"
+    w2: "no longer supports any marine species"
+    w3: "produces more algae than a healthy coral"
+    w4: "is found only on the deepest parts of the ocean floor"
+  - passage: "Early critics of photography insisted that it could never be art because it merely recorded what was in front of the lens. Yet photographers quickly showed that choices of framing, timing, light and printing could shape an image as decisively as a painter's brushwork. Ironically, the same critics who denied photography artistic status often praised paintings for their 'photographic' accuracy."
+    question: "The author mentions the critics' praise of 'photographic' accuracy in order to"
+    right: "point out an inconsistency in the critics' position"
+    w1: "show that painting is superior to photography"
+    w2: "explain how photographers chose their framing"
+    w3: "suggest that accuracy is the main goal of art"
+    w4: "prove that early photographs were inaccurate"
+  - passage: "Economists once assumed that people make financial decisions by carefully weighing costs and benefits. Behavioral research has complicated this assumption. In one well-known pattern, people are more upset by losing a sum of money than they are pleased by gaining the same amount. This asymmetry helps explain why investors often hold losing stocks too long: selling would turn a paper loss into a real one."
+    question: "Which of the following best describes the relationship between the third and fourth sentences?"
+    right: "The fourth sentence applies the pattern described in the third to a specific behavior."
+    w1: "The fourth sentence contradicts the claim made in the third."
+    w2: "The third sentence provides evidence against the first sentence's assumption, and the fourth restores it."
+    w3: "The fourth sentence introduces an unrelated example."
+    w4: "The third sentence summarizes the conclusion of the fourth."
+  - passage: "The common image of the lone genius inventor obscures how most technologies actually emerge. The light bulb, the telephone and the airplane were each pursued by several teams at once, and patent disputes over who came first were common. Historians of technology argue that when the necessary materials, knowledge and demand exist, an invention becomes likely regardless of any one individual."
+    question: "The passage suggests that the frequent patent disputes are evidence that"
+    right: "several inventors were working toward the same invention at the same time"
+    w1: "most inventors stole ideas from their rivals"
+    w2: "patent law was poorly designed in that era"
+    w3: "the lone genius model is accurate"
+    w4: "demand for new technology was low"
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+  - Answer from the passage alone. Wrong options are often too extreme or true but off-topic.

@@ -1,0 +1,21 @@
+group: gre-verbal
+name: GRE Verbal Reasoning
+subject: verbal
+grade_band: college
+order: 10
+skills:
+  - id: gre.vocabulary
+    name: GRE vocabulary
+    prereqs: [vocab.synonyms, vocab.antonyms]
+  - id: gre.text-completion
+    name: Text completion
+    prereqs: [verbal.sentence-completion, gre.vocabulary]
+  - id: gre.sentence-equivalence
+    name: Sentence equivalence
+    prereqs: [gre.vocabulary]
+  - id: gre.reading-comprehension
+    name: Reading comprehension
+    prereqs: [verbal.reading-inference]
+  - id: gre.critical-reasoning
+    name: Argument analysis
+    prereqs: [verbal.logical-reasoning]

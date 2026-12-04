@@ -1,0 +1,13 @@
+id: calc2.u-substitution-definite
+version: 1
+skills: [calc2.integration-techniques, { id: calc1.chain-rule, weight: 0.3 }]
+rating: 1600
+instruction: Evaluate the integral
+params:
+  k: { int: [1, 5] }
+prompt: "\\int_{{0}}^{{1}} 2x\\,(x^{{2}} + 1)^{{{k}}}\\,dx"
+answer:
+  kind: number
+  latex: "\\frac{{{2^(k+1) - 1}}}{{{k+1}}}"
+hints:
+  - "Let u = x² + 1, so du = 2x dx and u runs from 1 to 2."
