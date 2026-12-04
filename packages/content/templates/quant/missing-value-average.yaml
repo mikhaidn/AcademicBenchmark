@@ -1,0 +1,20 @@
+id: quant.missing-value-average
+version: 1
+skills: [quant.averages]
+rating: 1300
+format: text
+instruction: Calculate
+params:
+  m: { int: [10, 90] }
+  x: { int: [5, 99] }
+  y: { int: [5, 99] }
+  z: { int: [5, 99] }
+derived:
+  fourth: 4 * m - x - y - z
+constraints: ["fourth > 0", "fourth < 150", "fourth != m"]
+prompt: "The average of four numbers is {m}. Three of them are {x}, {y} and {z}. What is the fourth number?"
+answer:
+  kind: number
+  latex: "{fourth}"
+hints:
+  - "Four numbers averaging {m} add up to {4 * m}."

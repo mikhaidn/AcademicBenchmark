@@ -1,3 +1,6 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+import type { ContentBundle } from "./schema.ts";
 import { ContentError, loadContent } from "./load.ts";
 import { checkLock, readLock, updateLock, writeLock } from "./lock.ts";
 
@@ -16,8 +19,18 @@ try {
     if (conflicts.length) throw new ContentError(conflicts);
     writeLock(next);
     console.log(added.length ? `locked: ${added.join(", ")}` : "lock is up to date");
+  } else if (cmd === "bundle") {
+    // Validated, lock-checked content as one JSON file for the static web app.
+    const problems = checkLock(pack, lock);
+    if (problems.length) throw new ContentError(problems);
+    const out = process.argv[3];
+    if (!out) throw new Error("usage: cli.ts bundle <out.json>");
+    const bundle: ContentBundle = { groups: pack.groups, checkpoints: pack.checkpoints, templates: pack.templates.map((t) => t.template) };
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, JSON.stringify(bundle));
+    console.log(`bundled ${bundle.templates.length} templates → ${out}`);
   } else {
-    console.error("usage: cli.ts validate|lock");
+    console.error("usage: cli.ts validate|lock|bundle <out.json>");
     process.exit(2);
   }
 } catch (e) {

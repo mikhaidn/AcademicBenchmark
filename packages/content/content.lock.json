@@ -1,5 +1,6 @@
 {
   "alg.factor-monic-quadratic@1": "d8771a5ed4975117122478541824ba52e22cfdc148b1db8bb3c0feaa16fdc797",
+  "alg.factor-monic-quadratic@2": "ceac2233d9e1656c23d7737763a70eb4206f5d6762659a02ebede2bb2692b787",
   "alg.linear-two-step@1": "11ef079517a32a6b79ed9bb8d8323d3b4473b2571ae186bbbb67fd7193122cd7",
   "alg.log-of-power@1": "fa3382831271ed1bf0a759a174d8684f546b28b4800e85014cfa3bc693aefd56",
   "calc1.chain-rule-sin-poly@1": "5a01a5bfd5b3bd6b9f87b67d1a56ebd6869c80676a7a7392849c183fa84a1456",
@@ -7,5 +8,21 @@
   "calc1.power-rule-monomial@1": "aa1c29fdeaf665b72733e551e887a1ca31c9cd67fe3d9c6a44406dc806793140",
   "calc1.product-rule-poly-sin@1": "4176c46ab3d32b0df039c80a4e307a2f77f0a6af46cd50ccdd01b72129b47709",
   "pre.add-fractions@1": "3dd0ea345f9c1610b144d5789e06e436527adf07a43f1cb0c8222975e61f5c29",
-  "pre.integer-order-of-ops@1": "39309a0040360bc648c5268774661929ba6f7f7b3e2cf65c532e91629fc10e70"
+  "pre.integer-order-of-ops@1": "39309a0040360bc648c5268774661929ba6f7f7b3e2cf65c532e91629fc10e70",
+  "quant.compare-quantities@1": "43d5c2a0ea2eb1c0f763c5326368ed8213d81c3cb7e42580e2fae0c9e4c3a275",
+  "quant.missing-value-average@1": "1420a4cbd89d5eb8ab98f5563c4fa3fc5eab68525d1a3f82f1f499fefb3a5167",
+  "quant.percent-change@1": "6ba8b6e620cf603e5742c4f39366158805c7789b768e66215495b4ebb471e67e",
+  "quant.percent-of@1": "66ad6367997e1cb5de4a0f67551e2204c14eba2b7c36e2640f38dc7a466606ba",
+  "quant.ratio-part@1": "bd0169a5381da20211ff0e7cb1d6d94df01bf1128cc6395c2d809eaa523f0dec",
+  "quant.successive-percent@1": "4802dcb50d77c171d9ed69a70aca7615018fad80c30d5d0c9c2fda6c7e967a07",
+  "quant.work-rate@1": "95112e90b49abd39bbb4fde88793dd968514c2112882371a74c1d4b4b1212d19",
+  "verbal.analogies@1": "64a6a97a80835fe7d36188fb71697f323a79fde10bf1b10c3a218e4d169876c3",
+  "verbal.antonyms@1": "badaead1b917a88c2d22974c3b50f465d239118679afbc401dbe1a59f77924ba",
+  "verbal.context-clues@1": "0b7c293fea795a2a806774395f8f4d7e3e37fc611f0a7b8d388cc23c3babd633",
+  "verbal.grammar-usage@1": "151d9d3804ccf11c573dde3c3f5399847dfe792bbb265b1022094a4c2a759a9e",
+  "verbal.logical-reasoning@1": "d3acc65a537c0a77839a6313df43768c0a0d904ff24481a895f1a8b4cea7cd59",
+  "verbal.reading-inference@1": "4960f3dc2cfb8eb4825e4e3ee1e2670c55318414340f5c38786c86ec0b136001",
+  "verbal.sentence-completion@1": "b3afdfc28588382fa2917c0ca50afe2ae469f5c4e03009d3f8816f992a1cab05",
+  "verbal.synonyms-advanced@1": "b601c15bc79f723db7a5a26c4851781fb5310282012bf0f269c7e0b90087d665",
+  "verbal.synonyms-core@1": "9609f42c26eef9066db4c6a3c22f4dbfee5d6ad53c4a540faa6eaea6c70fc403"
 }

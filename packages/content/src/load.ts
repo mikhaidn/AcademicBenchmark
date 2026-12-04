@@ -6,7 +6,7 @@ import { parse } from "yaml";
 import { z } from "zod";
 import { namesIn } from "./expr.ts";
 import { generate } from "./generate.ts";
-import { Checkpoint, SkillGroup, Template } from "./schema.ts";
+import { Checkpoint, SkillGroup, Template, templateSkills } from "./schema.ts";
 
 export const CONTENT_ROOT = fileURLToPath(new URL("..", import.meta.url));
 
@@ -51,8 +51,6 @@ export function canonical(v: unknown): string {
 
 export const hashOf = (v: unknown) => createHash("sha256").update(canonical(v)).digest("hex");
 
-export const templateSkills = (t: Template) =>
-  t.skills.map((s) => (typeof s === "string" ? { id: s, weight: 1 } : s));
 
 function parseFile<T>(schema: z.ZodType<T>, file: string, root: string, problems: string[]): T | undefined {
   const rel = relative(root, file);
@@ -134,10 +132,28 @@ export function loadContent(root = CONTENT_ROOT): ContentPack {
       known.add(name);
     }
     t.constraints.forEach((c, i) => check(c, `constraints.${i}`));
-    for (const [where, text] of [["prompt", t.prompt], ["answer.latex", t.answer.latex], ...t.hints.map((h, i) => [`hints.${i}`, h])] as const)
+    const texts: [string, string][] = [
+      ["instruction", t.instruction],
+      ["prompt", t.prompt],
+      ...(t.answer.latex ? [["answer.latex", t.answer.latex] as [string, string]] : []),
+      ...(t.answer.choices ?? []).map((c, i): [string, string] => [`answer.choices.${i}`, c]),
+      ...t.hints.map((h, i): [string, string] => [`hints.${i}`, h]),
+      ...(t.passage ? [["passage", t.passage] as [string, string]] : []),
+    ];
+    const fields = t.variants ? Object.keys(t.variants[0]!) : [];
+    t.variants?.forEach((row, i) => {
+      const keys = Object.keys(row);
+      if (keys.length !== fields.length || !fields.every((f) => f in row))
+        problems.push(`${file}: variants.${i}: fields must match the first variant (${fields.join(", ")})`);
+    });
+    for (const [where, text] of texts) {
       for (const m of text.replaceAll("{{", "").replaceAll("}}", "").matchAll(/\{([^{}]+)\}/g)) check(m[1]!, where);
+      for (const m of text.matchAll(/\[\[([a-z][a-z0-9_]*)\]\]/gi))
+        if (!fields.includes(m[1]!)) problems.push(`${file}: ${where}: unknown variant field '${m[1]}'`);
+    }
     try {
-      for (let seed = 1; seed <= 50; seed++) generate(t, seed);
+      const n = Math.max(50, (t.variants?.length ?? 0) * 20);
+      for (let seed = 1; seed <= n; seed++) generate(t, seed);
     } catch (e) {
       problems.push(`${file}: generation failed: ${(e as Error).message}`);
     }

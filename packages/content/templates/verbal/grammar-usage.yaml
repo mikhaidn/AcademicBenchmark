@@ -1,0 +1,19 @@
+id: verbal.grammar-usage
+version: 1
+skills: [vocab.grammar-usage]
+rating: 1250
+format: text
+instruction: Choose the option that correctly completes the sentence
+prompt: "[[sentence]]"
+variants:
+  - { sentence: "Neither the teacher nor the students ___ ready for the fire drill.", right: "were", w1: "was", w2: "is being", w3: "has been" }
+  - { sentence: "Each of the puppies ___ its own blanket.", right: "has", w1: "have", w2: "are having", w3: "were having" }
+  - { sentence: "The team celebrated ___ win with a pizza party.", right: "its", w1: "it's", w2: "their's", w3: "its'" }
+  - { sentence: "Jordan and ___ went to the library after school.", right: "I", w1: "me", w2: "myself", w3: "mine" }
+  - { sentence: "If I ___ taller, I could reach the top shelf.", right: "were", w1: "am", w2: "will be", w3: "be" }
+  - { sentence: "The results were better ___ we expected.", right: "than", w1: "then", w2: "that", w3: "as" }
+  - { sentence: "She has ___ finished her homework, so she can go outside.", right: "already", w1: "all ready", w2: "allready", w3: "all-ready" }
+  - { sentence: "The gift was for my brother and ___.", right: "me", w1: "I", w2: "myself", w3: "mine's" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

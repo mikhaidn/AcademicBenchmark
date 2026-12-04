@@ -1,0 +1,21 @@
+id: verbal.context-clues
+version: 1
+skills: [vocab.context-clues]
+rating: 1350
+format: text
+instruction: Choose the meaning of the word in parentheses, as it is used in the sentence
+prompt: "[[sentence]]"
+variants:
+  - { sentence: "After hiking all day, the campers were famished and ate everything in the cooler. (famished)", right: "very hungry", w1: "very famous", w2: "lost", w3: "cheerful" }
+  - { sentence: "The coach's terse reply, just two words, made it clear she did not want to talk. (terse)", right: "brief and curt", w1: "thoughtful", w2: "angry and loud", w3: "confusing" }
+  - { sentence: "The old bridge was so precarious that the town closed it before it could collapse. (precarious)", right: "unsafe", w1: "beautiful", w2: "expensive", w3: "crowded" }
+  - { sentence: "Maya was elated when she learned she had won the scholarship. (elated)", right: "overjoyed", w1: "surprised", w2: "relieved", w3: "late" }
+  - { sentence: "Unlike his gregarious sister, who loved parties, Theo preferred quiet evenings alone. (gregarious)", right: "sociable", w1: "older", w2: "shy", w3: "greedy" }
+  - { sentence: "The scientist was skeptical of the claim until she saw the data for herself. (skeptical)", right: "doubtful", w1: "excited", w2: "unaware", w3: "certain" }
+  - { sentence: "The rules were so ambiguous that every player read them differently. (ambiguous)", right: "unclear", w1: "strict", w2: "outdated", w3: "lengthy" }
+  - { sentence: "Years of drought had made the once-fertile valley arid and dusty. (arid)", right: "very dry", w1: "very cold", w2: "crowded", w3: "flooded" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - Look for a clue elsewhere in the sentence, such as a contrast or an example.

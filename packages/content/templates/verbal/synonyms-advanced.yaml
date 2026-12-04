@@ -1,0 +1,21 @@
+id: verbal.synonyms-advanced
+version: 1
+skills: [vocab.synonyms]
+rating: 1600
+format: text
+instruction: Choose the word closest in meaning
+prompt: "[[word]]"
+variants:
+  - { word: "ephemeral", right: "fleeting", w1: "ethereal", w2: "ancient", w3: "eternal" }
+  - { word: "candid", right: "frank", w1: "sweet", w2: "cautious", w3: "hidden" }
+  - { word: "obstinate", right: "stubborn", w1: "obvious", w2: "polite", w3: "obsolete" }
+  - { word: "lucid", right: "clear", w1: "lucky", w2: "bright-colored", w3: "lazy" }
+  - { word: "meticulous", right: "thorough", w1: "miniature", w2: "hurried", w3: "nervous" }
+  - { word: "benevolent", right: "kind", w1: "wealthy", w2: "powerful", w3: "spiteful" }
+  - { word: "austere", right: "plain", w1: "wealthy", w2: "southern", w3: "gloomy" }
+  - { word: "garrulous", right: "talkative", w1: "angry", w2: "greedy", w3: "silent" }
+  - { word: "pragmatic", right: "practical", w1: "dramatic", w2: "idealistic", w3: "stubborn" }
+  - { word: "tenuous", right: "weak", w1: "tense", w2: "lasting", w3: "tenfold" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]

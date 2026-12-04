@@ -66,13 +66,31 @@ export const Template = z
     derived: z.record(z.string().regex(/^[a-z][a-z0-9_]*$/i), z.string()).default({}),
     /** Boolean expressions; sampling retries until all hold. */
     constraints: z.array(z.string()).default([]),
-    /** LaTeX shown to the student. `{expr}` placeholders are evaluated and inlined. */
+    /**
+     * Word-bank rows for non-numeric items (vocabulary, analogies, passages).
+     * The seed picks one row; `[[field]]` in any text is replaced by its value.
+     * Optional with no default, so templates without it keep their locked hash.
+     */
+    variants: z.array(z.record(z.string().regex(/^[a-z][a-z0-9_]*$/i), z.string())).min(1).optional(),
+    /** `latex` (default) renders prompt and choices as math; `text` as plain prose. */
+    format: z.enum(["latex", "text"]).optional(),
+    /** Optional passage or context shown above the prompt (text format). */
+    passage: z.string().optional(),
+    /** Shown to the student. `{expr}` placeholders are evaluated and inlined. */
     prompt: z.string().min(1),
     answer: z.object({
-      /** How the checker compares answers. Expression equivalence arrives with the engine. */
-      kind: z.enum(["number", "expression"]),
-      /** Canonical answer, LaTeX with `{expr}` placeholders. */
-      latex: z.string().min(1),
+      /**
+       * number: one numeric value (fractions and decimals both accepted).
+       * expression: symbolically equivalent in the free variables.
+       * set: comma-separated numbers, any order (e.g. roots).
+       * choice: pick one of `choices`; the first listed is correct, order is shuffled per seed.
+       */
+      kind: z.enum(["number", "expression", "set", "choice"]),
+      /** Canonical answer with `{expr}` placeholders. For `choice`, defaults to the first choice. */
+      latex: z.string().min(1).optional(),
+      choices: z.array(z.string().min(1)).min(2).max(6).optional(),
+    }).refine((a) => (a.kind === "choice" ? !!a.choices : !!a.latex), {
+      message: "choice answers need `choices`; other kinds need `latex`",
     }),
     hints: z.array(z.string()).default([]),
   })
@@ -83,3 +101,14 @@ export type SkillGroup = z.infer<typeof SkillGroup>;
 export type Checkpoint = z.infer<typeof Checkpoint>;
 export type Param = z.infer<typeof Param>;
 export type Template = z.infer<typeof Template>;
+
+/** A template's skill tags with weights filled in. The first is primary. */
+export const templateSkills = (t: Template) =>
+  t.skills.map((s) => (typeof s === "string" ? { id: s, weight: 1 } : s));
+
+/** The JSON a browser loads: validated content, no file system needed. */
+export interface ContentBundle {
+  groups: SkillGroup[];
+  checkpoints: Checkpoint[];
+  templates: Template[];
+}

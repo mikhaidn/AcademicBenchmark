@@ -1,0 +1,17 @@
+id: quant.work-rate
+version: 1
+skills: [quant.ratios-rates, { id: quant.word-problems, weight: 0.7 }]
+rating: 1450
+format: text
+instruction: Calculate
+params:
+  w: { int: [2, 12] }
+  d: { int: [2, 15] }
+  w2: { int: [2, 12] }
+constraints: ["w != w2", "(w * d) % w2 == 0"]
+prompt: "{w} painters can paint a school in {d} days. Working at the same rate, how many days would {w2} painters take?"
+answer:
+  kind: number
+  latex: "{w * d / w2}"
+hints:
+  - "The whole job takes {w * d} painter-days."

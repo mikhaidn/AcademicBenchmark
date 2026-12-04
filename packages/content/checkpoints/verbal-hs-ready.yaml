@@ -1,0 +1,5 @@
+id: verbal-hs-ready
+name: Ready for high school verbal reasoning?
+description: Hold the bar in each topic below and you are ready for analogies, completions and inference.
+threshold: 1400
+skills: [vocab.synonyms, vocab.antonyms, vocab.context-clues, vocab.grammar-usage]

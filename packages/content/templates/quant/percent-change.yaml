@@ -1,0 +1,18 @@
+id: quant.percent-change
+version: 1
+skills: [quant.percents, { id: quant.word-problems, weight: 0.5 }]
+rating: 1350
+format: text
+instruction: Calculate
+params:
+  p: { int: [2, 30] }
+  r: { choice: [5, 10, 15, 20, 25, 30, 50] }
+derived:
+  price: p * 20
+constraints: ["(price * r) % 100 == 0"]
+prompt: "A jacket costs ${price}. The price goes up {r}%. What is the new price, in dollars?"
+answer:
+  kind: number
+  latex: "{price * (100 + r) / 100}"
+hints:
+  - "The increase is {r}% of {price}."

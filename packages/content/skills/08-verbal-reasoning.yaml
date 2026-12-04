@@ -1,0 +1,19 @@
+group: verbal-reasoning
+name: Verbal reasoning
+subject: verbal
+grade_band: hs
+order: 8
+skills:
+  - id: verbal.analogies
+    name: Analogies
+    prereqs: [vocab.synonyms, vocab.antonyms]
+  - id: verbal.sentence-completion
+    name: Sentence completion
+    prereqs: [vocab.context-clues]
+  - id: verbal.reading-inference
+    name: Reading inference
+    prereqs: [vocab.context-clues]
+    standards: [CCSS.ELA-LITERACY.RI.9-10.1]
+  - id: verbal.logical-reasoning
+    name: Logical reasoning
+    prereqs: [verbal.reading-inference]

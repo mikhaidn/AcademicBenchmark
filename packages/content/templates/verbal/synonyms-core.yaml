@@ -1,0 +1,21 @@
+id: verbal.synonyms-core
+version: 1
+skills: [vocab.synonyms]
+rating: 1150
+format: text
+instruction: Choose the word closest in meaning
+prompt: "[[word]]"
+variants:
+  - { word: "rapid", right: "quick", w1: "steady", w2: "loud", w3: "careful" }
+  - { word: "fragile", right: "delicate", w1: "heavy", w2: "ancient", w3: "useful" }
+  - { word: "reluctant", right: "unwilling", w1: "eager", w2: "confused", w3: "tired" }
+  - { word: "vast", right: "enormous", w1: "empty", w2: "distant", w3: "narrow" }
+  - { word: "conceal", right: "hide", w1: "reveal", w2: "damage", w3: "collect" }
+  - { word: "accurate", right: "correct", w1: "quick", w2: "honest", w3: "complete" }
+  - { word: "timid", right: "shy", w1: "angry", w2: "small", w3: "lazy" }
+  - { word: "abundant", right: "plentiful", w1: "scarce", w2: "valuable", w3: "colorful" }
+  - { word: "ponder", right: "consider", w1: "wander", w2: "argue", w3: "forget" }
+  - { word: "drowsy", right: "sleepy", w1: "thirsty", w2: "dizzy", w3: "grumpy" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
