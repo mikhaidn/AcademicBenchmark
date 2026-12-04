@@ -1,0 +1,16 @@
+id: calc1.implicit-ellipse
+version: 1
+skills: [calc1.implicit-differentiation]
+rating: 1550
+instruction: Find dy/dx in terms of x and y
+params:
+  a: { int: [2, 9] }
+  b: { int: [2, 9] }
+  c: { int: [10, 99] }
+constraints: ["a != b"]
+prompt: "{a}x^{{2}} + {b}y^{{2}} = {c}"
+answer:
+  kind: expression
+  latex: "-\\frac{{{a}x}}{{{b}y}}"
+hints:
+  - "Differentiate both sides; the derivative of y² is 2y · dy/dx."

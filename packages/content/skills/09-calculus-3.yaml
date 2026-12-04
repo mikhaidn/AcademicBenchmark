@@ -1,0 +1,24 @@
+group: calculus-3
+name: Calculus 3
+subject: math
+grade_band: college
+order: 9
+skills:
+  - id: calc3.vectors-3d
+    name: Vectors in 3D
+    prereqs: [trig.vectors-2d]
+  - id: calc3.partial-derivatives
+    name: Partial derivatives
+    prereqs: [calc1.chain-rule, calc1.power-rule]
+  - id: calc3.gradient
+    name: Gradient & directional derivatives
+    prereqs: [calc3.partial-derivatives, calc3.vectors-3d]
+  - id: calc3.multivariable-optimization
+    name: Multivariable optimization
+    prereqs: [calc3.partial-derivatives, calc1.optimization]
+  - id: calc3.multiple-integrals
+    name: Double & triple integrals
+    prereqs: [calc2.integration-techniques]
+  - id: calc3.vector-fields
+    name: Vector fields (div, curl, line integrals)
+    prereqs: [calc3.gradient, calc3.multiple-integrals]

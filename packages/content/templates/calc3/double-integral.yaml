@@ -1,0 +1,16 @@
+id: calc3.double-integral-rectangle
+version: 1
+skills: [calc3.multiple-integrals]
+rating: 1550
+instruction: Evaluate
+params:
+  c: { int: [1, 8] }
+  p: { int: [1, 4] }
+  q: { int: [1, 4] }
+constraints: ["(c * p^2 * q^2) % 4 == 0"]
+prompt: "\\int_{{0}}^{{{p}}}\\int_{{0}}^{{{q}}} {c}xy\\,dy\\,dx"
+answer:
+  kind: number
+  latex: "{c * p^2 * q^2 / 4}"
+hints:
+  - The integrand splits, so this is a product of two single integrals.

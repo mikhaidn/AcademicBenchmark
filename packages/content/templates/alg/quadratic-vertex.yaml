@@ -1,0 +1,18 @@
+id: alg.quadratic-vertex
+version: 1
+skills: [alg.quadratics, { id: alg.functions, weight: 0.5 }]
+rating: 1450
+instruction: Find the minimum value of the function
+params:
+  h: { int: [-6, 6] }
+  k: { int: [-9, 9] }
+derived:
+  b: -2 * h
+  c: h^2 + k
+constraints: ["h != 0", "c != 0"]
+prompt: "y = x^{{2}} + {b}x + {c}"
+answer:
+  kind: number
+  latex: "{k}"
+hints:
+  - "The vertex is at x = -b / 2 = {h}."

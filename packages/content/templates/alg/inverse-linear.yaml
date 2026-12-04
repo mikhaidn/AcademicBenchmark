@@ -1,0 +1,15 @@
+id: alg.inverse-linear
+version: 1
+skills: [alg.functions, { id: alg.linear-equations, weight: 0.5 }]
+rating: 1350
+instruction: Find the inverse function f⁻¹(x)
+params:
+  a: { int: [2, 9] }
+  b: { int: [-9, 9] }
+constraints: ["b != 0"]
+prompt: "f(x) = {a}x + {b}"
+answer:
+  kind: expression
+  latex: "\\frac{{x - {b}}}{{{a}}}"
+hints:
+  - Swap x and y, then solve for y.

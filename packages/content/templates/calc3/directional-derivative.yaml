@@ -1,0 +1,17 @@
+id: calc3.directional-derivative
+version: 1
+skills: [calc3.gradient]
+rating: 1700
+instruction: Find the directional derivative at the point, in the direction of u
+params:
+  a: { int: [1, 6] }
+  b: { int: [1, 6] }
+  p: { int: [-4, 4] }
+  q: { int: [-4, 4] }
+constraints: ["p != 0", "q != 0"]
+prompt: "f(x, y) = {a}x^{{2}} + {b}y^{{2}},\\quad ({p}, {q}),\\quad \\vec u = \\left\\langle \\tfrac{{3}}{{5}}, \\tfrac{{4}}{{5}} \\right\\rangle"
+answer:
+  kind: number
+  latex: "\\frac{{{6*a*p + 8*b*q}}}{{5}}"
+hints:
+  - "D_u f = ∇f · u, and ∇f = ⟨2ax, 2by⟩ here."

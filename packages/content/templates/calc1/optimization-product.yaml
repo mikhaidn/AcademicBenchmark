@@ -1,0 +1,16 @@
+id: calc1.optimization-perimeter
+version: 1
+skills: [calc1.optimization]
+rating: 1450
+format: text
+instruction: Calculate
+params:
+  k: { int: [3, 30] }
+derived:
+  p: 4 * k
+prompt: "A rectangle has a perimeter of {p} cm. What is the largest area it can have, in cm²?"
+answer:
+  kind: number
+  latex: "{k^2}"
+hints:
+  - The best rectangle for a fixed perimeter is a square.

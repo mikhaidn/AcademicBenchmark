@@ -1,0 +1,15 @@
+id: trig.vector-magnitude
+version: 1
+skills: [trig.vectors-2d]
+rating: 1300
+instruction: Find the magnitude
+params:
+  a: { int: [-9, 9] }
+  b: { int: [-9, 9] }
+constraints: ["a != 0", "b != 0"]
+prompt: "\\vec v = \\langle {a}, {b} \\rangle, \\quad \\lVert \\vec v \\rVert = \\,?"
+answer:
+  kind: number
+  latex: "\\sqrt{{{a^2 + b^2}}}"
+hints:
+  - "Pythagoras: square each component, add, take the square root."

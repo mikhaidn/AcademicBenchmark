@@ -1,0 +1,18 @@
+id: calc3.conservative-line-integral
+version: 1
+skills: [calc3.vector-fields, { id: calc3.gradient, weight: 0.4 }]
+rating: 1750
+instruction: Evaluate the line integral along any path from (0, 0, 0) to the point
+params:
+  a: { int: [1, 5] }
+  b: { int: [1, 9] }
+  p: { int: [1, 4] }
+  q: { int: [-4, 4] }
+  r: { int: [-5, 5] }
+constraints: ["q != 0", "r != 0"]
+prompt: "\\int_{{C}} \\vec F \\cdot d\\vec r,\\quad \\vec F = \\left\\langle {2*a}xy,\\ {a}x^{{2}},\\ {b} \\right\\rangle,\\quad \\text{{end }} ({p}, {q}, {r})"
+answer:
+  kind: number
+  latex: "{a*p^2*q + b*r}"
+hints:
+  - "F is a gradient field: find f with ∇f = F, then evaluate f at the endpoints."

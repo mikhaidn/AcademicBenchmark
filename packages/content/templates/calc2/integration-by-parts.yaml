@@ -1,0 +1,13 @@
+id: calc2.integration-by-parts
+version: 1
+skills: [calc2.integration-techniques, { id: calc1.product-rule, weight: 0.3 }]
+rating: 1700
+instruction: Evaluate the integral (exact, you can use e)
+params:
+  a: { int: [2, 4] }
+prompt: "\\int_{{0}}^{{{a}}} x e^{{x}}\\,dx"
+answer:
+  kind: number
+  latex: "{a-1}e^{{{a}}} + 1"
+hints:
+  - "Parts with u = x, dv = eˣ dx gives x eˣ − eˣ."

@@ -1,0 +1,16 @@
+id: calc3.gradient-magnitude
+version: 1
+skills: [calc3.gradient, { id: calc3.vectors-3d, weight: 0.3 }]
+rating: 1600
+instruction: "Find the largest rate of increase of f at the point (that is, ‖∇f‖)"
+params:
+  a: { int: [1, 5] }
+  b: { int: [1, 5] }
+  p: { int: [1, 4] }
+  q: { int: [1, 4] }
+prompt: "f(x, y) = {a}x^{{2}} + {b}xy,\\quad ({p}, {q})"
+answer:
+  kind: number
+  latex: "\\sqrt{{{(2*a*p + b*q)^2 + (b*p)^2}}}"
+hints:
+  - "∇f = ⟨2ax + by, bx⟩. Its length is the steepest slope."

@@ -1,0 +1,16 @@
+id: alg.exponent-rules
+version: 1
+skills: [alg.exponents-logs]
+rating: 1200
+instruction: Simplify to a single power of x
+params:
+  a: { int: [2, 9] }
+  b: { int: [2, 9] }
+  c: { int: [1, 9] }
+constraints: ["a + b - c >= 2"]
+prompt: "\\frac{{x^{{{a}}} \\cdot x^{{{b}}}}}{{x^{{{c}}}}}"
+answer:
+  kind: expression
+  latex: "x^{{{a + b - c}}}"
+hints:
+  - Add exponents when multiplying, subtract when dividing.

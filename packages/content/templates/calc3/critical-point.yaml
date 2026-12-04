@@ -1,0 +1,19 @@
+id: calc3.critical-point-min
+version: 1
+skills: [calc3.multivariable-optimization]
+rating: 1650
+instruction: Find the minimum value of f
+params:
+  h: { int: [-5, 5] }
+  k: { int: [-5, 5] }
+  c: { int: [-9, 9] }
+derived:
+  a: -2 * h
+  b: -2 * k
+constraints: ["h != 0", "k != 0", "c != 0"]
+prompt: "f(x, y) = x^{{2}} + {a}x + y^{{2}} + {b}y + {c}"
+answer:
+  kind: number
+  latex: "{c - h^2 - k^2}"
+hints:
+  - "Set ∂f/∂x = 0 and ∂f/∂y = 0 to find the critical point."

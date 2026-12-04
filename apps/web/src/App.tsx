@@ -11,7 +11,7 @@ export type View = "practice" | "skills";
 export function App() {
   const { progress, setProgress, reset } = useProgress();
   const [view, setView] = useState<View>("practice");
-  const [subject, setSubject] = useState<Subject>("math");
+  const [subject, setSubject] = useState<Subject>(SUBJECTS[0]?.id ?? "math");
   const [mode, setMode] = useState<Mode>("adaptive");
   const [focusSkill, setFocusSkill] = useState<string>();
 

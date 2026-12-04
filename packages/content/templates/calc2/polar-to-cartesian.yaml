@@ -1,0 +1,20 @@
+id: calc2.polar-to-cartesian
+version: 1
+skills: [calc2.polar-parametric, { id: trig.unit-circle, weight: 0.3 }]
+rating: 1450
+instruction: Find the x-coordinate of the point (exact)
+params:
+  r: { int: [2, 10] }
+prompt: "(r, \\theta) = \\left({r},\\ [[angle]]\\right)"
+variants:
+  - { angle: "\\frac{\\pi}{3}", cos: "\\frac{1}{2}" }
+  - { angle: "\\frac{\\pi}{6}", cos: "\\frac{\\sqrt{3}}{2}" }
+  - { angle: "\\frac{\\pi}{4}", cos: "\\frac{\\sqrt{2}}{2}" }
+  - { angle: "\\frac{2\\pi}{3}", cos: "-\\frac{1}{2}" }
+  - { angle: "\\pi", cos: "-1" }
+  - { angle: "\\frac{5\\pi}{6}", cos: "-\\frac{\\sqrt{3}}{2}" }
+answer:
+  kind: number
+  latex: "{r}\\left([[cos]]\\right)"
+hints:
+  - "x = r cos θ."

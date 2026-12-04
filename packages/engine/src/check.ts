@@ -12,11 +12,13 @@ const FUNCS = ["arcsin", "arccos", "arctan", "sinh", "cosh", "tanh", "sin", "cos
  */
 export function normalizeInput(raw: string): string {
   let s = raw.trim().replace(/[−–]/g, "-").replace(/×|·/g, "*").replace(/÷/g, "/");
-  s = s.replace(/²/g, "^2").replace(/³/g, "^3");
+  s = s.replace(/²/g, "^2").replace(/³/g, "^3").replace(/π/g, "\\pi ").replace(/√/g, "sqrt");
+  s = s.replace(/(?<![\\a-zA-Z])pi(?![a-zA-Z])/g, "\\pi ");
   // bare function names → LaTeX commands (skip ones already escaped)
   s = s.replace(new RegExp(`(?<![\\\\a-zA-Z])(${FUNCS.join("|")})`, "g"), "\\$1");
   // \sqrt(...) → \sqrt{...} for a simple parenthesized argument
   s = s.replace(/\\sqrt\s*\(([^()]*)\)/g, "\\sqrt{$1}");
+  s = s.replace(/\\sqrt\s*(\d+(?:\.\d+)?|[a-zA-Z])/g, "\\sqrt{$1}");
   s = s.replace(/\*/g, "\\cdot ");
   // a/b with simple operands → \frac{a}{b}, so "3/2" parses as a rational
   s = s.replace(/(?<![\w}])(-?\d+)\s*\/\s*(\d+)(?![\w{])/g, "\\frac{$1}{$2}");
@@ -38,7 +40,13 @@ function numeric(e: BoxedExpression, subs: Record<string, number> = {}): number 
   return re;
 }
 
-const close = (a: number, b: number) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
+const close = (a: number, b: number, rel = 1e-6) => Math.abs(a - b) <= rel * Math.max(1, Math.abs(a), Math.abs(b));
+
+/** A typed decimal with 2+ places is accepted to within rounding of its last digits. */
+function roundingTolerance(raw: string): number {
+  const m = /\.(\d+)/.exec(raw);
+  return m && m[1]!.length >= 2 ? 0.006 : 0;
+}
 
 /** Free variables, from the parsed expression's symbols (constants like Pi excluded). */
 function variables(e: BoxedExpression): string[] {
@@ -86,8 +94,15 @@ export interface CheckResult {
 }
 
 /** Grade a response. `response` is typed text (any kind) or the chosen index (choice). */
-export function checkAnswer(instance: Instance, response: string | number): CheckResult {
-  // exhaustive over answer kinds
+export function checkAnswer(instance: Instance, response: string | number | number[]): CheckResult {
+  if (instance.kind === "multi") {
+    const picked = Array.isArray(response) ? [...response].sort((a, b) => a - b) : [];
+    const want = instance.correctIndices ?? [];
+    if (picked.length !== want.length) return { correct: false, unreadable: true };
+    return { correct: picked.every((v, i) => v === want[i]) };
+  }
+  if (Array.isArray(response)) return { correct: false, unreadable: true };
+  const rel = Math.max(instance.tolerance ?? 1e-6, roundingTolerance(String(response)) * (instance.kind === "expression" ? 0 : 1), 1e-6);
   switch (instance.kind) {
     case "choice":
       return { correct: Number(response) === instance.correctIndex };
@@ -95,7 +110,7 @@ export function checkAnswer(instance: Instance, response: string | number): Chec
       const given = numbersIn(normalizeInput(String(response)));
       const expected = numbersIn(instance.answerLatex);
       if (!given || given.length !== 1) return { correct: false, unreadable: true };
-      return { correct: !!expected && close(expected[0]!, given[0]!) };
+      return { correct: !!expected && close(expected[0]!, given[0]!, rel) };
     }
     case "set": {
       const given = numbersIn(normalizeInput(String(response)));
@@ -104,7 +119,7 @@ export function checkAnswer(instance: Instance, response: string | number): Chec
       if (!expected || given.length !== expected.length) return { correct: false };
       const sort = (xs: number[]) => [...xs].sort((p, q) => p - q);
       const [g, e] = [sort(given), sort(expected)];
-      return { correct: g.every((v, i) => close(v, e[i]!)) };
+      return { correct: g.every((v, i) => close(v, e[i]!, rel)) };
     }
     case "expression": {
       const input = normalizeInput(String(response).replace(/^\s*(y'|dy\/dx|f'\(x\))\s*=\s*/i, ""));

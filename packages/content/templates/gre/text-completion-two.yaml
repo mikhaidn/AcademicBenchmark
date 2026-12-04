@@ -1,0 +1,49 @@
+id: gre.text-completion-two-blank
+version: 1
+skills: [gre.text-completion]
+rating: 1850
+format: text
+instruction: Choose the pair of words that best completes the text (blank i … blank ii)
+prompt: "[[text]]"
+variants:
+  - text: "The professor's lectures were notoriously (i) ___, yet students who persevered found that beneath the jargon lay ideas of remarkable (ii) ___."
+    right: "opaque … clarity"
+    w1: "lucid … obscurity"
+    w2: "opaque … confusion"
+    w3: "engaging … simplicity"
+    w4: "tedious … triviality"
+  - text: "Initially (i) ___ about the merger, the board grew enthusiastic once the projected savings proved (ii) ___."
+    right: "skeptical … substantial"
+    w1: "eager … negligible"
+    w2: "skeptical … illusory"
+    w3: "indifferent … modest"
+    w4: "elated … substantial"
+  - text: "The architect's designs, once (i) ___ as eccentric, are now so widely imitated that they seem almost (ii) ___."
+    right: "derided … conventional"
+    w1: "celebrated … radical"
+    w2: "derided … idiosyncratic"
+    w3: "praised … conventional"
+    w4: "ignored … novel"
+  - text: "Rather than (i) ___ the controversy, the spokesperson's vague statement only (ii) ___ public suspicion."
+    right: "defusing … intensified"
+    w1: "inflaming … allayed"
+    w2: "defusing … allayed"
+    w3: "ignoring … dispelled"
+    w4: "provoking … heightened"
+  - text: "Though the novel's plot is (i) ___, its prose is so (ii) ___ that readers rarely notice how little happens."
+    right: "slight … captivating"
+    w1: "intricate … pedestrian"
+    w2: "slight … tedious"
+    w3: "convoluted … captivating"
+    w4: "eventful … plain"
+  - text: "The scientist was (i) ___ in her methods, refusing to publish any result until it had been (ii) ___ by independent replication."
+    right: "scrupulous … confirmed"
+    w1: "careless … refuted"
+    w2: "scrupulous … questioned"
+    w3: "hasty … confirmed"
+    w4: "innovative … ignored"
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+  - Solve the blank with the stronger clue first, then check that the pair works together.

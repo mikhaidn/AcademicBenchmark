@@ -1,0 +1,20 @@
+id: trig.identities-simplify
+version: 1
+skills: [trig.identities]
+rating: 1450
+instruction: Simplify
+prompt: "[[expr]]"
+variants:
+  - { expr: "\\sin^{2} x + \\cos^{2} x", right: "1", w1: "0", w2: "2", w3: "\\sin 2x" }
+  - { expr: "1 + \\tan^{2} x", right: "\\sec^{2} x", w1: "\\csc^{2} x", w2: "\\cot^{2} x", w3: "1" }
+  - { expr: "2\\sin x \\cos x", right: "\\sin 2x", w1: "\\cos 2x", w2: "2\\sin x", w3: "\\sin(x^{2})" }
+  - { expr: "\\cos^{2} x - \\sin^{2} x", right: "\\cos 2x", w1: "\\sin 2x", w2: "1", w3: "-1" }
+  - { expr: "\\tan x \\cos x", right: "\\sin x", w1: "\\cos x", w2: "1", w3: "\\sec x" }
+  - { expr: "\\frac{1 - \\cos^{2} x}{\\sin x}", right: "\\sin x", w1: "\\cos x", w2: "1", w3: "\\tan x" }
+  - { expr: "\\sin(-x)", right: "-\\sin x", w1: "\\sin x", w2: "\\cos x", w3: "-\\cos x" }
+  - { expr: "\\cos\\left(\\frac{\\pi}{2} - x\\right)", right: "\\sin x", w1: "\\cos x", w2: "-\\sin x", w3: "-\\cos x" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - Rewrite everything in terms of sin and cos.

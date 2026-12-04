@@ -42,6 +42,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
   const [current, setCurrent] = useState(() => pick(subject, mode, focusSkill, progress));
   const [input, setInput] = useState("");
   const [choice, setChoice] = useState<number>();
+  const [picked, setPicked] = useState<number[]>([]);
   const [hintsShown, setHintsShown] = useState(0);
   const [result, setResult] = useState<AttemptRecord>();
   const [unreadable, setUnreadable] = useState(false);
@@ -52,6 +53,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
     setCurrent(pick(subject, m, f, progress));
     setInput("");
     setChoice(undefined);
+    setPicked([]);
     setHintsShown(0);
     setResult(undefined);
     setUnreadable(false);
@@ -89,7 +91,8 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
 
   const submit = () => {
     if (!current || result) return;
-    const response = current.instance.kind === "choice" ? choice : input;
+    const kind = current.instance.kind;
+    const response = kind === "choice" ? choice : kind === "multi" ? picked : input;
     if (response === undefined || response === "") return;
     const r = checkAnswer(current.instance, response);
     if (r.unreadable) {
@@ -119,7 +122,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
   const tags = templateSkills(template);
   const primary = tags[0]!.id;
   const isText = instance.format === "text";
-  const preview = instance.kind !== "choice" && !isText && input ? previewInput(input) : undefined;
+  const preview = instance.kind !== "choice" && instance.kind !== "multi" && !isText && input ? previewInput(input) : undefined;
   const sessionAttempts = progress.attempts.filter((a) => templateById.get(a.templateId) && groupsFor(subject).some((g) => g.skills.some((s) => s.id === templateSkills(templateById.get(a.templateId)!)[0]!.id)));
 
   return (
@@ -154,7 +157,30 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
               submit();
             }}
           >
-            {instance.kind === "choice" ? (
+            {instance.kind === "multi" ? (
+              <fieldset className="choices" disabled={!!result}>
+                <legend className="small muted">
+                  Select exactly {instance.correctIndices!.length}
+                </legend>
+                {instance.choices!.map((c, i) => {
+                  const on = picked.includes(i);
+                  const right = instance.correctIndices!.includes(i);
+                  const state = result ? (right ? "right" : on ? "wrong" : "") : on ? "picked" : "";
+                  return (
+                    <label key={i} className={`choice ${state}`}>
+                      <input
+                        type="checkbox"
+                        checked={on}
+                        onChange={() => { setUnreadable(false); setPicked((p) => (on ? p.filter((x) => x !== i) : [...p, i])); }}
+                      />
+                      <span className="letter">{String.fromCharCode(65 + i)}</span>
+                      <Tex latex={c} text={isText} />
+                    </label>
+                  );
+                })}
+                {unreadable && <div className="warn">Pick exactly {instance.correctIndices!.length} answers.</div>}
+              </fieldset>
+            ) : instance.kind === "choice" ? (
               <fieldset className="choices" disabled={!!result}>
                 <legend className="sr-only">Choices</legend>
                 {instance.choices!.map((c, i) => {
@@ -228,7 +254,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
                 {result.correct ? "Correct." : result.skipped ? "Skipped." : "Not quite."}{" "}
                 {!result.correct && (
                   <>
-                    Answer: <Tex latex={instance.answerLatex} text={isText} />
+                    Answer: <Tex latex={instance.answerLatex} text={instance.kind === "choice" || instance.kind === "multi" ? isText : false} />
                   </>
                 )}
               </div>

@@ -1,0 +1,61 @@
+id: gre.text-completion-one-blank
+version: 1
+skills: [gre.text-completion]
+rating: 1700
+format: text
+instruction: Choose the word that best completes the text
+prompt: "[[text]]"
+variants:
+  - text: "Although the senator was known for her ___ speeches, which could run for hours, her written statements were models of brevity."
+    right: "prolix"
+    w1: "succinct"
+    w2: "incisive"
+    w3: "candid"
+    w4: "partisan"
+  - text: "The documentary avoids the ___ tone of many nature films; instead of gushing over every creature, it observes animals with cool detachment."
+    right: "effusive"
+    w1: "clinical"
+    w2: "dispassionate"
+    w3: "laconic"
+    w4: "austere"
+  - text: "Far from being ___, the new evidence merely confirmed what researchers had suspected for a decade."
+    right: "revelatory"
+    w1: "corroborative"
+    w2: "redundant"
+    w3: "predictable"
+    w4: "tentative"
+  - text: "Critics who dismissed the novelist as a mere entertainer were forced to reassess when her later work revealed unexpected ___."
+    right: "profundity"
+    w1: "levity"
+    w2: "popularity"
+    w3: "frivolity"
+    w4: "brevity"
+  - text: "The committee's decision seemed ___: it ignored every precedent and offered no reasons at all."
+    right: "arbitrary"
+    w1: "judicious"
+    w2: "methodical"
+    w3: "unanimous"
+    w4: "deliberate"
+  - text: "Because the manuscript had been copied by many hands over the centuries, scholars treated every unusual spelling as potentially ___ rather than original."
+    right: "spurious"
+    w1: "authentic"
+    w2: "archaic"
+    w3: "canonical"
+    w4: "legible"
+  - text: "His reputation for ___ was well earned; he once returned a cashier's overpayment of a single cent."
+    right: "probity"
+    w1: "parsimony"
+    w2: "audacity"
+    w3: "indolence"
+    w4: "duplicity"
+  - text: "The economist's forecasts were so consistently ___ that colleagues began to treat her warnings of recession as background noise."
+    right: "alarmist"
+    w1: "sanguine"
+    w2: "prescient"
+    w3: "cautious"
+    w4: "equivocal"
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+  - Find the clue in the sentence (a contrast word, an example, or a restatement) and predict a word before reading the options.

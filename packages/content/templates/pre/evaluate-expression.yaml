@@ -1,0 +1,17 @@
+id: pre.evaluate-expression
+version: 1
+skills: [pre.expressions]
+rating: 1150
+instruction: Evaluate
+params:
+  p: { int: [2, 5] }
+  q: { int: [2, 9] }
+  a: { int: [-5, 5] }
+  b: { int: [-6, 6] }
+constraints: ["a != 0", "b != 0"]
+prompt: "{p}a^{{2}} - {q}b \\quad \\text{{when }} a = {a},\\ b = {b}"
+answer:
+  kind: number
+  latex: "{p*a^2 - q*b}"
+hints:
+  - Square a before multiplying, and watch the sign when b is negative.

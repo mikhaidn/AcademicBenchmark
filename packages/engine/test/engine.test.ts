@@ -40,9 +40,27 @@ describe("checkAnswer", () => {
     for (const t of templates)
       for (let seed = 1; seed <= 10; seed++) {
         const i = generate(t, seed);
-        const r = i.kind === "choice" ? i.correctIndex! : i.answerLatex;
+        const r = i.kind === "choice" ? i.correctIndex! : i.kind === "multi" ? i.correctIndices! : i.answerLatex;
         expect(checkAnswer(i, r).correct, `${t.id} seed ${seed}: ${i.answerLatex}`).toBe(true);
       }
+  });
+
+  it("grades select-two answers as a set, and asks again on the wrong count", () => {
+    const i = generate(byId("gre.sentence-equivalence"), 5);
+    const [a, b] = i.correctIndices!;
+    expect(checkAnswer(i, [b!, a!]).correct).toBe(true);
+    const wrong = [0, 1, 2, 3, 4, 5].find((x) => !i.correctIndices!.includes(x))!;
+    expect(checkAnswer(i, [a!, wrong]).correct).toBe(false);
+    expect(checkAnswer(i, [a!]).unreadable).toBe(true);
+  });
+
+  it("accepts pi, square roots and rounded decimals", () => {
+    const rr = { ...generate(byId("calc1.related-rates-circle"), 1), answerLatex: "40\\pi" };
+    for (const r of ["40pi", "40π", "125.66"]) expect(checkAnswer(rr, r).correct, r).toBe(true);
+    const trig = { ...generate(byId("trig.solve-equation"), 1), answerLatex: "\\frac{\\pi}{6}, \\frac{5\\pi}{6}" };
+    expect(checkAnswer(trig, "5pi/6, pi/6").correct).toBe(true);
+    const mag = { ...generate(byId("trig.vector-magnitude"), 1), answerLatex: "\\sqrt{29}" };
+    for (const r of ["sqrt(29)", "√29", "5.39"]) expect(checkAnswer(mag, r).correct, r).toBe(true);
   });
 
   it("puts the correct choice in every position across seeds", () => {

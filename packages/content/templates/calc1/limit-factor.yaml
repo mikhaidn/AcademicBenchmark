@@ -1,0 +1,13 @@
+id: calc1.limit-factor
+version: 1
+skills: [calc1.limits, { id: alg.quadratics, weight: 0.3 }]
+rating: 1350
+instruction: Evaluate the limit
+params:
+  a: { int: [2, 9] }
+prompt: "\\lim_{{x \\to {a}}} \\frac{{x^{{2}} - {a*a}}}{{x - {a}}}"
+answer:
+  kind: number
+  latex: "{2*a}"
+hints:
+  - Factor the numerator as a difference of squares.

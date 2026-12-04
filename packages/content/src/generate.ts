@@ -34,6 +34,10 @@ export interface Instance {
   /** Shuffled choices, for `choice` answers. */
   choices?: string[];
   correctIndex?: number;
+  /** For `multi`: indices of every correct choice, ascending. */
+  correctIndices?: number[];
+  /** Accepted relative error for numeric answers. */
+  tolerance?: number;
   hints: string[];
 }
 
@@ -96,14 +100,16 @@ export function generate(t: Template, seed: number): Instance {
   const variant = t.variants ? t.variants[Math.floor(side() * t.variants.length)] : undefined;
   const format = t.format ?? "latex";
   const render = (text: string) => {
-    const filled = fill(fillVariant(text, variant), values);
+    // Placeholders first, then the word bank, so variant values may contain LaTeX braces.
+    const filled = fillVariant(fill(text, values), variant);
     return format === "latex" ? tidy(filled) : filled.trim();
   };
 
   let choices: string[] | undefined;
   let correctIndex: number | undefined;
+  let correctIndices: number[] | undefined;
   let answerLatex: string;
-  if (t.answer.kind === "choice") {
+  if (t.answer.kind === "choice" || t.answer.kind === "multi") {
     const rendered = t.answer.choices!.map(render);
     if (new Set(rendered).size !== rendered.length)
       throw new Error(`duplicate choices for seed ${seed}: ${rendered.join(" | ")}`);
@@ -113,8 +119,15 @@ export function generate(t: Template, seed: number): Instance {
       [order[i], order[j]] = [order[j]!, order[i]!];
     }
     choices = order.map((i) => rendered[i]!);
-    correctIndex = order.indexOf(0);
-    answerLatex = rendered[0]!;
+    if (t.answer.kind === "multi") {
+      const n = t.answer.correct_count ?? 2;
+      if (n >= rendered.length) throw new Error("multi needs more choices than correct answers");
+      correctIndices = order.map((orig, pos) => (orig < n ? pos : -1)).filter((p) => p >= 0);
+      answerLatex = rendered.slice(0, n).join(", ");
+    } else {
+      correctIndex = order.indexOf(0);
+      answerLatex = rendered[0]!;
+    }
   } else {
     answerLatex = render(t.answer.latex!);
   }
@@ -131,7 +144,10 @@ export function generate(t: Template, seed: number): Instance {
     ...(t.passage ? { passage: fillVariant(t.passage, variant).trim() } : {}),
     promptLatex: render(t.prompt),
     answerLatex,
-    ...(choices ? { choices, correctIndex } : {}),
+    ...(choices ? { choices } : {}),
+    ...(correctIndex !== undefined ? { correctIndex } : {}),
+    ...(correctIndices ? { correctIndices } : {}),
+    ...(t.answer.tolerance ? { tolerance: t.answer.tolerance } : {}),
     hints: t.hints.map(render),
   };
 }
@@ -141,8 +157,8 @@ export function tidy(latex: string): string {
   return latex
     .replace(/\+\s*-/g, "- ")
     .replace(/-\s*-/g, "+ ")
-    .replace(/(^|[^0-9.])1([a-z\\])/g, "$1$2")
-    .replace(/\^\{1\}/g, "")
+    .replace(/(^|[^0-9.])1([a-z]|\\(?:sin|cos|tan|sec|csc|cot|ln|log|pi)(?![a-zA-Z]))/g, "$1$2")
+    .replace(/([a-zA-Z)])\^\{1\}/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
 }

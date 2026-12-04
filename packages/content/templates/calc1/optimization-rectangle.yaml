@@ -1,0 +1,16 @@
+id: calc1.optimization-fence
+version: 1
+skills: [calc1.optimization]
+rating: 1550
+format: text
+instruction: Calculate
+params:
+  k: { int: [5, 40] }
+derived:
+  length: 4 * k
+prompt: "A farmer has {length} m of fence for a rectangular pen along a river. The river side needs no fence. What is the largest area the pen can enclose, in m²?"
+answer:
+  kind: number
+  latex: "{2*k^2}"
+hints:
+  - "With width w, the long side is {length} − 2w. Maximize w({length} − 2w)."
