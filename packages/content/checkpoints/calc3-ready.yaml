@@ -1,0 +1,5 @@
+id: calc3-ready
+name: Ready for Calculus 3?
+description: A gut check, not a gate. Hold 1,500 in each topic below and you know you're ready to move on.
+threshold: 1500
+skills: [calc1.chain-rule, trig.vectors-2d, calc2.integration-techniques, calc2.series, calc2.polar-parametric]

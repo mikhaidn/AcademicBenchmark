@@ -1,0 +1,15 @@
+group: calculus-2
+name: Calculus 2
+subject: math
+grade_band: hs
+order: 5
+skills:
+  - id: calc2.integration-techniques
+    name: Integration techniques
+    prereqs: [calc1.chain-rule, calc1.product-rule]
+  - id: calc2.series
+    name: Series
+    prereqs: [calc1.limits-at-infinity]
+  - id: calc2.polar-parametric
+    name: Polar & parametric
+    prereqs: [calc1.chain-rule, trig.vectors-2d]

@@ -1,0 +1,19 @@
+{
+  "name": "@academic-benchmark/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "migrate": "tsx src/migrate.ts",
+    "seed": "tsx src/seed.ts"
+  },
+  "dependencies": {
+    "@academic-benchmark/content": "workspace:*",
+    "postgres": "^4.2.0"
+  }
+}

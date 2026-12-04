@@ -1,0 +1,11 @@
+{
+  "alg.factor-monic-quadratic@1": "d8771a5ed4975117122478541824ba52e22cfdc148b1db8bb3c0feaa16fdc797",
+  "alg.linear-two-step@1": "11ef079517a32a6b79ed9bb8d8323d3b4473b2571ae186bbbb67fd7193122cd7",
+  "alg.log-of-power@1": "fa3382831271ed1bf0a759a174d8684f546b28b4800e85014cfa3bc693aefd56",
+  "calc1.chain-rule-sin-poly@1": "5a01a5bfd5b3bd6b9f87b67d1a56ebd6869c80676a7a7392849c183fa84a1456",
+  "calc1.limit-rational-at-infinity@1": "c467d825e3b3e123e8bf39cef5dca1c1788b2c839296812059bbd39afdeb88b7",
+  "calc1.power-rule-monomial@1": "aa1c29fdeaf665b72733e551e887a1ca31c9cd67fe3d9c6a44406dc806793140",
+  "calc1.product-rule-poly-sin@1": "4176c46ab3d32b0df039c80a4e307a2f77f0a6af46cd50ccdd01b72129b47709",
+  "pre.add-fractions@1": "3dd0ea345f9c1610b144d5789e06e436527adf07a43f1cb0c8222975e61f5c29",
+  "pre.integer-order-of-ops@1": "39309a0040360bc648c5268774661929ba6f7f7b3e2cf65c532e91629fc10e70"
+}

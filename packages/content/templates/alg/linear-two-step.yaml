@@ -1,0 +1,18 @@
+id: alg.linear-two-step
+version: 1
+skills: [alg.linear-equations]
+rating: 1250
+instruction: Solve for x
+params:
+  a: { int: [2, 9] }
+  x: { int: [-9, 9] }
+  b: { int: [-12, 12] }
+derived:
+  c: a*x + b
+constraints: ["b != 0"]
+prompt: "{a}x + {b} = {c}"
+answer:
+  kind: number
+  latex: "{x}"
+hints:
+  - "Subtract {b} from both sides first."

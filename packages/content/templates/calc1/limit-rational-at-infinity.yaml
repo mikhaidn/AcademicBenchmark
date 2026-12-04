@@ -1,0 +1,19 @@
+id: calc1.limit-rational-at-infinity
+version: 1
+skills: [calc1.limits-at-infinity]
+rating: 1600
+instruction: Evaluate the limit
+params:
+  a: { int: [1, 9] }
+  b: { int: [-9, 9] }
+  c: { int: [2, 9] }
+  d: { int: [1, 9] }
+derived:
+  g: gcd(a, c)
+constraints: ["c / g != 1", "b != 0"]
+prompt: "\\lim_{{x \\to \\infty}} \\frac{{{a}x^{{2}} + {b}x}}{{{c}x^{{2}} + {d}}}"
+answer:
+  kind: number
+  latex: "\\frac{{{a / g}}}{{{c / g}}}"
+hints:
+  - Divide top and bottom by the highest power of x.

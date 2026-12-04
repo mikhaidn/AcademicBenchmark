@@ -1,0 +1,17 @@
+group: pre-algebra
+name: Pre-algebra
+subject: math
+grade_band: "6-8"
+order: 1
+skills:
+  - id: pre.integer-ops
+    name: Integer operations
+    standards: [CCSS.MATH.CONTENT.7.NS.A.1, CCSS.MATH.CONTENT.7.NS.A.2]
+  - id: pre.fractions
+    name: Fraction arithmetic
+    prereqs: [pre.integer-ops]
+    standards: [CCSS.MATH.CONTENT.6.NS.A.1]
+  - id: pre.expressions
+    name: Evaluating expressions
+    prereqs: [pre.integer-ops]
+    standards: [CCSS.MATH.CONTENT.6.EE.A.2]

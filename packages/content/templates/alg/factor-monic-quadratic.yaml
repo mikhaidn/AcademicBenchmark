@@ -1,0 +1,18 @@
+id: alg.factor-monic-quadratic
+version: 1
+skills: [alg.quadratics]
+rating: 1400
+instruction: Solve for x
+params:
+  r: { int: [-9, 9] }
+  s: { int: [-9, 9] }
+derived:
+  sum: -(r + s)
+  prod: r * s
+constraints: ["r < s", "sum != 0", "prod != 0"]
+prompt: "x^{{2}} + {sum}x + {prod} = 0"
+answer:
+  kind: expression
+  latex: "x = {r}, \\ x = {s}"
+hints:
+  - "Find two numbers that multiply to {prod} and add to {sum}."

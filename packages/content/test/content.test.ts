@@ -1,0 +1,111 @@
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { checkLock, ContentError, fill, generate, loadContent, readLock, updateLock } from "../src/index.ts";
+
+describe("repo content", () => {
+  const pack = loadContent();
+
+  it("is valid and matches the lockfile", () => {
+    expect(pack.templates.length).toBeGreaterThan(0);
+    expect(checkLock(pack, readLock())).toEqual([]);
+  });
+
+  it("generates deterministically from template@version + seed", () => {
+    for (const { template } of pack.templates) {
+      expect(generate(template, 42)).toEqual(generate(template, 42));
+    }
+  });
+
+  it("varies across seeds", () => {
+    for (const { template } of pack.templates) {
+      if (!Object.keys(template.params).length) continue;
+      const prompts = new Set(Array.from({ length: 20 }, (_, s) => generate(template, s).promptLatex));
+      expect(prompts.size, template.id).toBeGreaterThan(1);
+    }
+  });
+});
+
+describe("fill", () => {
+  it("evaluates placeholders and keeps doubled braces literal", () => {
+    expect(fill("x^{{{n-1}}}", { n: 4 })).toBe("x^{3}");
+    expect(fill("\\frac{{{a}}}{{{b}}}", { a: 1, b: 2 })).toBe("\\frac{1}{2}");
+  });
+});
+
+function fixture(files: Record<string, string>) {
+  const root = mkdtempSync(join(tmpdir(), "content-"));
+  for (const d of ["skills", "checkpoints", "templates"]) mkdirSync(join(root, d));
+  for (const [p, body] of Object.entries(files)) writeFileSync(join(root, p), body);
+  return root;
+}
+
+const group = (skills: string) => `group: g\nname: G\nsubject: math\ngrade_band: hs\norder: 1\nskills:\n${skills}`;
+
+describe("validation", () => {
+  const problems = (root: string) => {
+    try {
+      loadContent(root);
+      return [];
+    } catch (e) {
+      if (e instanceof ContentError) return e.problems;
+      throw e;
+    }
+  };
+
+  it("finds prereq cycles", () => {
+    const root = fixture({
+      "skills/g.yaml": group("  - { id: a, name: A, prereqs: [c] }\n  - { id: b, name: B, prereqs: [a] }\n  - { id: c, name: C, prereqs: [b] }\n"),
+    });
+    expect(problems(root).join()).toMatch(/prereq cycle/);
+  });
+
+  it("finds unknown references and names", () => {
+    const root = fixture({
+      "skills/g.yaml": group("  - { id: a, name: A, prereqs: [nope] }\n"),
+      "checkpoints/c.yaml": "id: c\nname: C\nthreshold: 1500\nskills: [ghost]\n",
+      "templates/t.yaml":
+        "id: t\nversion: 1\nskills: [missing]\ninstruction: Do\nparams: { a: { int: [1, 2] } }\nprompt: '{a + zz}'\nanswer: { kind: number, latex: '{a}' }\n",
+    });
+    const p = problems(root).join("\n");
+    expect(p).toMatch(/unknown prereq nope/);
+    expect(p).toMatch(/unknown skill ghost/);
+    expect(p).toMatch(/unknown skill missing/);
+    expect(p).toMatch(/unknown name 'zz'/);
+  });
+
+  it("finds unsatisfiable constraints", () => {
+    const root = fixture({
+      "skills/g.yaml": group("  - { id: a, name: A }\n"),
+      "templates/t.yaml":
+        "id: t\nversion: 1\nskills: [a]\ninstruction: Do\nparams: { a: { int: [1, 2] } }\nconstraints: ['a > 5']\nprompt: '{a}'\nanswer: { kind: number, latex: '{a}' }\n",
+    });
+    expect(problems(root).join()).toMatch(/no values satisfy constraints/);
+  });
+});
+
+describe("lock", () => {
+  const root = fixture({
+    "skills/g.yaml": group("  - { id: a, name: A }\n"),
+    "templates/t.yaml": "id: t\nversion: 1\nskills: [a]\ninstruction: Do\nprompt: '1'\nanswer: { kind: number, latex: '1' }\n",
+  });
+  const pack = loadContent(root);
+  const { lock } = updateLock(pack, {});
+
+  it("requires new versions to be locked", () => {
+    expect(checkLock(pack, {}).join()).toMatch(/not in content.lock.json/);
+    expect(checkLock(pack, lock)).toEqual([]);
+  });
+
+  it("refuses edits to a locked version", () => {
+    writeFileSync(join(root, "templates/t.yaml"), "id: t\nversion: 1\nskills: [a]\ninstruction: Do it\nprompt: '1'\nanswer: { kind: number, latex: '1' }\n");
+    const edited = loadContent(root);
+    expect(checkLock(edited, lock).join()).toMatch(/changed after it was locked/);
+    expect(updateLock(edited, lock).conflicts.length).toBe(1);
+  });
+
+  it("refuses going back to an older version", () => {
+    expect(checkLock(pack, { ...lock, "t@2": "x" }).join()).toMatch(/older than locked version 2/);
+  });
+});

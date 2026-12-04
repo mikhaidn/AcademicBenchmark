@@ -1,0 +1,16 @@
+id: pre.integer-order-of-ops
+version: 1
+skills: [pre.integer-ops, pre.expressions]
+rating: 1050
+instruction: Evaluate
+params:
+  a: { int: [-12, 12] }
+  b: { int: [-9, 9] }
+  c: { int: [-9, 9] }
+constraints: ["b != 0", "c != 0", "a != 0"]
+prompt: "{a} + ({b}) \\cdot ({c})"
+answer:
+  kind: number
+  latex: "{a + b*c}"
+hints:
+  - Multiply before you add.

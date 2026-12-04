@@ -1,0 +1,18 @@
+group: trigonometry
+name: Trigonometry
+subject: math
+grade_band: hs
+order: 3
+skills:
+  - id: trig.unit-circle
+    name: Unit circle
+    prereqs: [alg.functions]
+  - id: trig.identities
+    name: Identities
+    prereqs: [trig.unit-circle]
+  - id: trig.equations
+    name: Trig equations
+    prereqs: [trig.identities, alg.quadratics]
+  - id: trig.vectors-2d
+    name: Vectors in 2D
+    prereqs: [trig.unit-circle]
