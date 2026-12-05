@@ -95,10 +95,16 @@ export const Primer = z
     /** A short worked-intuition paragraph: how to think about it, not how to answer a puzzle. */
     intuition: z.string().min(1),
     reading: z.array(Reading).min(1),
-    /** Optional gate: answer these to unlock the course's practice. */
-    check: z.array(ConceptCheck).max(4).default([]),
+    /**
+     * Optional gate: a pool of concept questions. Each attempt draws `serve` of
+     * them in a fresh order; all must be right to unlock the course's practice.
+     */
+    check: z.array(ConceptCheck).max(8).default([]),
+    /** How many pool questions to serve per attempt. Defaults to all of them, at most 4. */
+    serve: z.number().int().min(1).max(4).optional(),
   })
-  .strict();
+  .strict()
+  .refine((p) => !p.serve || p.serve <= p.check.length, { message: "serve can't exceed the number of check questions" });
 
 /**
  * A course equivalent: the skills a typical course of that name covers, as units.

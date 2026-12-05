@@ -15,3 +15,45 @@ units:
   - verbal.reading-inference
   - verbal.logical-reasoning
   planned: [Argument writing]
+primer:
+  ideas:
+  - Context clues (definitions, examples, contrasts) often reveal an unfamiliar word's meaning.
+  - 'Roots, prefixes and suffixes are building blocks: un-, re-, -able and bene- carry meaning.'
+  - 'Synonyms differ in tone: ''thrifty'' and ''stingy'' both mean careful with money, but only one is a compliment.'
+  - An inference is a conclusion the text supports but doesn't state; point to the words that support it.
+  terms:
+  - term: Context clue
+    meaning: Nearby words that hint at a word's meaning.
+  - term: Connotation
+    meaning: The feeling a word carries, beyond its dictionary meaning.
+  - term: Inference
+    meaning: A conclusion drawn from evidence in the text.
+  - term: Main idea
+    meaning: What most of the passage is about.
+  intuition: When you meet a hard word, cover it and guess what word would fit. Your guess plus the signal words around
+    it (but, because, such as) usually get you most of the way there.
+  reading:
+  - title: Writing Guide with Handbook
+    source: OpenStax
+    url: https://openstax.org/details/books/writing-guide
+    license: CC BY 4.0
+  check:
+  - q: '''Unlike his garrulous sister, Ben barely spoke.'' Garrulous means:'
+    choices: [Talkative, Quiet, Angry, Tall]
+    why: '''Unlike … barely spoke'' signals the opposite of quiet.'
+  - q: 'The prefix ''re-'' in ''rebuild'' means:'
+    choices: [Again, Not, Before, Against]
+    why: Rebuild means build again.
+  - q: Which word has the most positive connotation?
+    choices: [Confident, Arrogant, Cocky, Smug]
+    why: The others suggest too much pride.
+  - q: '''Maya grabbed her umbrella and frowned at the dark clouds.'' You can infer that:'
+    choices: [Maya expects rain, Maya is going swimming, It is sunny, Maya lost her umbrella]
+    why: The umbrella and dark clouds support the inference.
+  - q: 'A passage lists bees'' roles in pollination, honey and crop yields. Its main idea is probably:'
+    choices: [Bees are important to people and plants, Honey is sweet, Crops need water, Bees can sting]
+    why: Each detail supports the idea that bees matter.
+  - q: '''The audience was rapt, hanging on every word.'' Rapt means:'
+    choices: [Fully absorbed, Bored, Confused, Leaving]
+    why: '''Hanging on every word'' explains it.'
+  serve: 3

@@ -12,3 +12,46 @@ units:
   skills: [bio.genetics, bio.evolution]
 - name: Ecology and the body
   skills: [bio.ecology, bio.human-body]
+primer:
+  ideas:
+  - Cells are the units of life; organelles divide the work, and membranes control what enters and leaves.
+  - Photosynthesis stores the Sun's energy in sugar; cellular respiration releases it as ATP.
+  - DNA carries instructions for proteins; inheritance follows from how chromosomes are passed on.
+  - Populations evolve by natural selection, and ecosystems move energy up food chains with large losses at each step.
+  terms:
+  - term: Organelle
+    meaning: A structure inside a cell with a specific job.
+  - term: ATP
+    meaning: The molecule cells use to carry usable energy.
+  - term: Allele
+    meaning: One version of a gene.
+  - term: Natural selection
+    meaning: Inherited traits that improve survival and reproduction become more common.
+  intuition: Follow the energy. Sunlight becomes sugar in a leaf, sugar becomes ATP in your cells, and about 90% is lost
+    as heat at each step of a food chain. That one idea explains why there are far fewer lions than gazelles.
+  reading:
+  - title: Biology 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/biology-2e
+    license: CC BY 4.0
+    sections: 'Chapters 4, 6-8, 12-15 and 18-19: cells, energy, genetics and evolution'
+  check:
+  - q: Which organelle releases energy from food as ATP?
+    choices: [Mitochondrion, Ribosome, Nucleus, Cell wall]
+    why: Mitochondria carry out aerobic respiration.
+  - q: 'Photosynthesis takes in:'
+    choices: [Carbon dioxide and water, Oxygen and glucose, ATP and oxygen, Nitrogen and water]
+    why: It produces glucose and oxygen.
+  - q: 'Two Aa parents have a child. The chance it is aa is:'
+    choices: [1/4, 1/2, 3/4, '0']
+    why: Each parent passes a with probability 1/2.
+  - q: 'Natural selection acts on:'
+    choices: [Inherited variation, Traits gained in a lifetime, Wishes of organisms, Only harmful traits]
+    why: Only heritable differences pass on.
+  - q: In a food chain, roughly what fraction of energy passes to the next level?
+    choices: [10%, 50%, 90%, 100%]
+    why: Most is lost as heat.
+  - q: 'DNA''s instructions are used to build:'
+    choices: [Proteins, Fats only, Sugars, Minerals]
+    why: Genes code for proteins.
+  serve: 3

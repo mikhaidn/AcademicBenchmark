@@ -12,3 +12,48 @@ units:
   skills: [ush.expansion-civil-war, ush.industrial-progressive]
 - name: The modern era
   skills: [ush.world-wars, ush.cold-war-civil-rights]
+primer:
+  ideas:
+  - 'History is cause and effect: events grow out of earlier conditions and choices.'
+  - The Constitution balances power between branches and between nation and states, and it changes by amendment.
+  - Conflicts over slavery, expansion and rights run through the whole story, from the founding to the civil rights movement.
+  - Read every source by asking who wrote it, when and why.
+  terms:
+  - term: Federalism
+    meaning: Power shared between the national and state governments.
+  - term: Amendment
+    meaning: A formal change to the Constitution.
+  - term: Primary source
+    meaning: A document or object made at the time being studied.
+  - term: Sectionalism
+    meaning: Loyalty to one's region over the nation as a whole.
+  intuition: Anchor a few dates (1776, 1787, 1861-65, 1929, 1941-45, 1954-65) and hang events on them. Knowing what came
+    before and after is often enough to answer 'why did this happen?'
+  reading:
+  - title: U.S. History
+    source: OpenStax
+    url: https://openstax.org/details/books/us-history
+    license: CC BY 4.0
+    sections: 'Chapters 5-8, 14-16 and 25-29: revolution, constitution, civil war, depression, war and civil rights'
+  check:
+  - q: 'Checks and balances means:'
+    choices: [Each branch can limit the powers of the others, States can ignore federal law, The president makes all
+        laws, Courts elect Congress]
+    why: For example, the president can veto and Congress can override.
+  - q: Which came first?
+    choices: [The Declaration of Independence, The Constitution, The Civil War, The New Deal]
+    why: 1776, before the Constitution of 1787.
+  - q: 'A diary written by a Civil War soldier is a:'
+    choices: [Primary source, Secondary source, Textbook, Encyclopedia]
+    why: It was created at the time.
+  - q: 'The Thirteenth Amendment:'
+    choices: [Abolished slavery, Gave women the vote, Created the income tax, Ended Prohibition]
+    why: Ratified in 1865.
+  - q: 'The Great Depression began with:'
+    choices: [The 1929 stock market crash, The end of World War II, The Louisiana Purchase, The Cold War]
+    why: Black Tuesday was in October 1929.
+  - q: 'Brown v. Board of Education (1954) ruled that:'
+    choices: [Segregated public schools were unconstitutional, Slavery was legal, Women could vote, The Bill of Rights
+        applied only to states]
+    why: It overturned 'separate but equal' in schools.
+  serve: 3

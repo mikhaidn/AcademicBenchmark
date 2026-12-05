@@ -13,3 +13,46 @@ units:
   skills: [stats.scatter]
   labs: [stats]
   planned: [Probability rules, Normal distribution, Confidence intervals and tests]
+primer:
+  ideas:
+  - Describe a distribution by its shape, center and spread, and note any outliers.
+  - A sample is useful only if it represents the population; random sampling is the safeguard.
+  - Scatter plots show relationships; a trend line summarizes them, but correlation isn't causation.
+  - Box plots split data into quarters; the IQR is the spread of the middle half.
+  terms:
+  - term: Distribution
+    meaning: The pattern of values a variable takes and how often.
+  - term: Interquartile range (IQR)
+    meaning: 'Q3 − Q1: the spread of the middle 50%.'
+  - term: Correlation
+    meaning: How closely two variables follow a straight-line pattern.
+  - term: Random sample
+    meaning: A sample where every member has an equal chance of being chosen.
+  intuition: A survey of 10,000 people outside a gym will badly overestimate how often people exercise. Who you ask matters
+    more than how many you ask.
+  reading:
+  - title: Statistics
+    source: OpenStax
+    url: https://openstax.org/details/books/statistics
+    license: CC BY 4.0
+    sections: 'Chapters 1-2 and 12: sampling, descriptive statistics and regression'
+  check:
+  - q: Which measure of center is least affected by an outlier?
+    choices: [Median, Mean, Range, Maximum]
+    why: The median depends only on the middle position.
+  - q: 'In a box plot, the box spans:'
+    choices: [Q1 to Q3, Minimum to maximum, Mean to median, Q2 to Q4]
+    why: The box holds the middle half.
+  - q: 'A survey of students in one honors class about the whole school''s study habits is likely:'
+    choices: [Biased, Random, Representative, A census]
+    why: The sample doesn't represent all students.
+  - q: 'A scatter plot shows taller people tend to weigh more. This is a:'
+    choices: [Positive association, Negative association, No association, Proof of cause]
+    why: Both rise together.
+  - q: 'A histogram with a long tail to the right is:'
+    choices: [Right-skewed, Left-skewed, Symmetric, Uniform]
+    why: The tail points to the skew.
+  - q: 'Data 2, 4, 6, 8, 10: the range is:'
+    choices: ['8', '6', '10', '5']
+    why: 10 − 2.
+  serve: 3

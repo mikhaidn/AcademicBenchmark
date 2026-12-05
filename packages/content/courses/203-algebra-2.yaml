@@ -13,3 +13,47 @@ units:
   skills: [alg.functions, alg.quadratics]
   labs: [graphing]
   planned: [Polynomial and rational functions, Complex numbers, Sequences and series]
+primer:
+  ideas:
+  - Quadratics make parabolas; their roots are where the graph crosses the x-axis.
+  - Exponential functions multiply by a constant factor each step; logarithms undo them.
+  - Function transformations shift, stretch and reflect a parent graph in predictable ways.
+  - Polynomials and rational functions are built from simple pieces, and their behavior far out is set by the leading
+    terms.
+  terms:
+  - term: Root (zero)
+    meaning: An input that makes the function equal zero.
+  - term: Discriminant
+    meaning: 'b² − 4ac: tells how many real roots a quadratic has.'
+  - term: Logarithm
+    meaning: 'The exponent you need: log₂ 8 = 3 because 2³ = 8.'
+  - term: Asymptote
+    meaning: A line a graph approaches but doesn't reach.
+  intuition: Linear growth adds the same amount each year; exponential growth multiplies. Doubling a penny daily looks
+    tiny for a week and becomes over $5 million by day 30. That's why compound interest and viruses surprise people.
+  reading:
+  - title: Intermediate Algebra 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/intermediate-algebra-2e
+    license: CC BY 4.0
+    sections: 'Chapters 9-10: quadratics, exponential and logarithmic functions'
+  check:
+  - q: 'The roots of x² − 5x + 6 = 0 are:'
+    choices: [2 and 3, −2 and −3, 1 and 6, 5 and 6]
+    why: (x − 2)(x − 3) = 0.
+  - q: log₁₀ 1000 =
+    choices: ['3', '10', '100', '30']
+    why: 10³ = 1000.
+  - q: 'If b² − 4ac < 0, the quadratic has:'
+    choices: [No real roots, Two real roots, One real root, Infinitely many roots]
+    why: A negative discriminant has no real square root.
+  - q: 'y = (x − 3)² is the graph of y = x² shifted:'
+    choices: [3 units right, 3 units left, 3 units up, 3 units down]
+    why: Subtracting inside shifts right.
+  - q: Which grows fastest for large x?
+    choices: [2^x, x², 100x, x³ / 1000 for x up to 10]
+    why: Exponentials eventually beat any polynomial.
+  - q: 2³ · 2⁴ =
+    choices: [2⁷, 2¹², 4⁷, 2¹]
+    why: Add exponents with the same base.
+  serve: 3

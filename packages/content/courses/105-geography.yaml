@@ -12,3 +12,47 @@ units:
 - name: Countries and states
   skills: [geo.us-states, geo.world-capitals]
   labs: [map]
+primer:
+  ideas:
+  - Latitude measures north–south from the equator; longitude measures east–west from the prime meridian.
+  - Earth has seven continents and five oceans; hemispheres split the globe at the equator and prime meridian.
+  - Physical features (mountains, rivers, climate) shape where people live and how they earn a living.
+  - Every flat map distorts something, because a sphere can't be flattened without stretching.
+  terms:
+  - term: Latitude
+    meaning: Distance north or south of the equator, 0° to 90°.
+  - term: Longitude
+    meaning: Distance east or west of the prime meridian, 0° to 180°.
+  - term: Scale
+    meaning: How map distance relates to real distance.
+  - term: Biome
+    meaning: A large region defined by climate and living things.
+  intuition: Ask 'why here?' about any city. Most big cities sit on coasts, rivers or crossroads, because water and trade
+    routes made them reachable long before roads and railways.
+  reading:
+  - title: 'World Regional Geography: People, Places and Globalization'
+    source: University of Minnesota Libraries Publishing
+    url: https://open.umn.edu/opentextbooks/textbooks/world-regional-geography-people-places-and-globalization
+    license: CC BY-NC-SA 3.0
+    sections: 'Chapter 1: introduction to the world'
+  check:
+  - q: 'Lines of latitude measure distance:'
+    choices: [North or south of the equator, East or west of London, Above sea level, Between continents]
+    why: Latitude runs from 0° at the equator to 90° at the poles.
+  - q: Which ocean is largest?
+    choices: [Pacific, Atlantic, Indian, Arctic]
+    why: The Pacific covers about a third of Earth's surface.
+  - q: A map's scale says 1 cm = 10 km. Two towns are 4 cm apart on the map. How far apart are they?
+    choices: [40 km, 14 km, 4 km, 400 km]
+    why: 4 × 10 km.
+  - q: Why do many large cities sit on rivers or coasts?
+    choices: ['Water provided transport, trade and drinking water', Rivers keep cities cold, Coasts have no weather,
+      Mountains block cities elsewhere]
+    why: Access to water shaped early settlement.
+  - q: Which continent lies entirely in the Southern Hemisphere?
+    choices: [Australia, Africa, Asia, South America]
+    why: Africa and South America cross the equator.
+  - q: 'The Mercator map makes Greenland look as big as Africa because:'
+    choices: [Flat maps stretch areas near the poles, Greenland is that big, Africa is shrinking, It uses a small scale]
+    why: Africa is about 14 times larger.
+  serve: 3

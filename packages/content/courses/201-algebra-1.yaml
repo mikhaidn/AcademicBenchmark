@@ -17,3 +17,47 @@ units:
   skills: [alg.quadratics]
   labs: [graphing]
   planned: [Polynomial arithmetic]
+primer:
+  ideas:
+  - 'An equation is a balance: whatever you do to one side, do to the other.'
+  - Solve by undoing operations in reverse order until the variable is alone.
+  - A linear function changes by the same amount for each step in x; that constant rate is the slope.
+  - Graphs, tables and equations are three views of the same relationship.
+  terms:
+  - term: Variable
+    meaning: A letter standing for an unknown or changing number.
+  - term: Slope
+    meaning: 'Rise over run: how much y changes per unit of x.'
+  - term: y-intercept
+    meaning: Where a line crosses the y-axis (x = 0).
+  - term: Function
+    meaning: A rule giving exactly one output for each input.
+  intuition: A taxi charges $3 plus $2 per mile. The $3 is the y-intercept (what you pay at zero miles) and the $2 is
+    the slope. Writing y = 2x + 3 is just recording the fare rule in shorthand.
+  reading:
+  - title: Elementary Algebra 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/elementary-algebra-2e
+    license: CC BY 4.0
+    sections: 'Chapters 2-4: solving linear equations and graphing'
+  check:
+  - q: Solve 3x + 5 = 20.
+    choices: [x = 5, x = 15, x = 25/3, x = 8]
+    why: Subtract 5, then divide by 3.
+  - q: 'The slope of y = 4x − 7 is:'
+    choices: ['4', −7, '7', −4]
+    why: In y = mx + b, m is the slope.
+  - q: 'A line passes through (0, 2) and (1, 5). Its slope is:'
+    choices: ['3', '2', '5', '7']
+    why: Rise 3 over run 1.
+  - q: If f(x) = 2x + 1, then f(3) =
+    choices: ['7', '6', '5', '9']
+    why: 2 × 3 + 1.
+  - q: 'Solving 2x = 10, you divide both sides by 2 because:'
+    choices: [Division undoes multiplication and keeps the balance, It makes x bigger, Only the left side matters, It's
+        a rule with no reason]
+    why: Same operation on both sides keeps the equation true.
+  - q: 'The y-intercept of y = −2x + 6 is:'
+    choices: ['6', −2, '3', '0']
+    why: Set x = 0.
+  serve: 3

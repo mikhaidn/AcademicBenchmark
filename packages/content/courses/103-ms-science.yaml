@@ -12,3 +12,48 @@ units:
   planned:
   - Earth and space science
   - 'Physical science basics: matter and energy'
+primer:
+  ideas:
+  - A fair test changes one thing (the independent variable) and measures one result (the dependent variable).
+  - Everything else stays the same; those are the controlled variables.
+  - Repeat trials and average them to reduce the effect of random error.
+  - Look for trends in data, but remember that two things rising together doesn't prove one causes the other.
+  terms:
+  - term: Independent variable
+    meaning: What you deliberately change.
+  - term: Dependent variable
+    meaning: What you measure in response.
+  - term: Control
+    meaning: A comparison group or condition with no change applied.
+  - term: Hypothesis
+    meaning: A testable prediction, often 'if … then …'.
+  intuition: If you test whether fertilizer helps plants but put the fertilized plants in the sunny window, you can't
+    tell which made them grow. A fair test makes the change you care about the only difference.
+  reading:
+  - title: Biology 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/biology-2e
+    license: CC BY 4.0
+    sections: 'Section 1.2: the process of science'
+  check:
+  - q: 'A student tests how ramp height affects how far a car rolls. The independent variable is:'
+    choices: [Ramp height, Distance rolled, The car's mass, The floor surface]
+    why: It's the thing deliberately changed.
+  - q: 'In the same experiment, the dependent variable is:'
+    choices: [Distance rolled, Ramp height, The car's color, The number of trials]
+    why: It's what's measured.
+  - q: Why repeat each trial several times?
+    choices: [To reduce the effect of random errors, To change the variable, To make the graph bigger, To prove the hypothesis
+        is true]
+    why: Averaging repeated trials smooths out chance variation.
+  - q: 'Ice cream sales and sunburns both rise in summer. This shows:'
+    choices: ['A correlation, not necessarily cause', Ice cream causes sunburn, Sunburn causes ice cream sales, No relationship]
+    why: Hot, sunny weather drives both.
+  - q: Which keeps a plant-growth test fair?
+    choices: [Giving every plant the same light and water, Using different pot sizes, Measuring some plants weekly and
+        others daily, Using different seeds for each group]
+    why: Control everything except the variable being tested.
+  - q: 'A good hypothesis is:'
+    choices: [Testable, Always correct, A question, An opinion]
+    why: It must be possible to check it with evidence.
+  serve: 3
