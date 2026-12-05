@@ -236,6 +236,7 @@ function CoursePage(props: Props & { course: Course }) {
       </div>
       <section className="card">
         <div>{c.summary}</div>
+        {c.notice && <div className="muted small">{c.notice}</div>}
         {s.total > 0 ? (
           <>
             <Progressbar met={s.met} total={s.total} />

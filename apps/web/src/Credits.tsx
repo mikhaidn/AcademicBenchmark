@@ -74,6 +74,15 @@ export function Credits() {
           ))}
         </tbody>
       </table>
+      <h2>Trademarks</h2>
+      <ul className="muted">
+        {content.courses
+          .filter((c) => c.notice)
+          .map((c) => (
+            <li key={c.id}>{c.notice}</li>
+          ))}
+        <li>Other product and test names are trademarks of their owners and are used only to describe what a course prepares for.</li>
+      </ul>
     </div>
   );
 }
