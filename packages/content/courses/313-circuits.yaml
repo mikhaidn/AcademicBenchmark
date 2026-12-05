@@ -1,0 +1,19 @@
+id: circuits
+name: Intro circuits
+stage: college-y1
+equivalent: University Circuits I
+summary: DC analysis, switching, RC transients, AC phasors and filters.
+order: 13
+prereqs: [physics-2]
+units:
+- name: DC circuits
+  skills: [circ.series-parallel, circ.switching]
+  labs: [circuits]
+  planned: [Nodal and mesh analysis, Thevenin and Norton]
+- name: Transients
+  skills: [circ.rc-transients]
+  labs: [circuits]
+- name: AC circuits
+  skills: [circ.ac-phase, circ.filters, circ.resonance]
+  labs: [circuits]
+  planned: [Op-amps]

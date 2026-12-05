@@ -23,6 +23,7 @@ export const packs = loadPacks();
 export const content: ContentBundle = {
   groups: [...builtin.groups, ...packs.flatMap((p) => p.groups)],
   checkpoints: builtin.checkpoints,
+  courses: builtin.courses ?? [],
   templates: [...builtin.templates, ...packs.flatMap((p) => p.templates.map((e) => e.template))],
 };
 

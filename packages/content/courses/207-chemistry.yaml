@@ -1,0 +1,14 @@
+id: chemistry
+name: Chemistry
+stage: high
+equivalent: High school Chemistry
+summary: Atoms, the periodic table, reactions, moles, gases and acids.
+order: 7
+prereqs: [algebra-1]
+units:
+- name: Atoms and the periodic table
+  skills: [chem.atomic-structure, chem.periodic-table]
+- name: Reactions and moles
+  skills: [chem.reactions, chem.moles]
+- name: Gases and acids
+  skills: [chem.gas-laws, chem.acids-bases]

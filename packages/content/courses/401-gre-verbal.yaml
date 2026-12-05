@@ -1,0 +1,12 @@
+id: gre-verbal
+name: GRE Verbal
+stage: test-prep
+equivalent: GRE General Test, Verbal Reasoning
+summary: Vocabulary in context, text completion and critical reasoning.
+order: 1
+prereqs: [ela]
+units:
+- name: Vocabulary
+  skills: [gre.vocabulary, gre.sentence-equivalence, gre.text-completion]
+- name: Reading
+  skills: [gre.reading-comprehension, gre.critical-reasoning]

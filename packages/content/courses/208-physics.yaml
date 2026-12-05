@@ -1,0 +1,16 @@
+id: physics
+name: Physics
+stage: high
+equivalent: High school Physics; AP Physics 1
+summary: Algebra-based motion, forces, energy, waves and circuits.
+order: 8
+prereqs: [algebra-1]
+units:
+- name: Motion
+  skills: [phys.kinematics]
+  labs: [motion-graphs, motion]
+- name: Forces, energy and momentum
+  skills: [phys.forces, phys.energy, phys.momentum]
+  labs: [motion]
+- name: Waves and electricity
+  skills: [phys.waves, phys.electricity]

@@ -1,0 +1,17 @@
+id: intro-engineering
+name: Intro to engineering
+stage: college-y1
+equivalent: First-year engineering design / problem solving
+summary: 'Ratios, data, fitting lines and mechanisms: the habits of engineering problem solving.'
+order: 9
+prereqs: [algebra-1]
+units:
+- name: Mechanisms
+  skills: [mech.gears]
+  labs: [mechanics]
+- name: Measurement and data
+  skills: [sci.data, stats.scatter]
+  labs: [stats]
+  planned: [Units and dimensional analysis, Significant figures and error]
+- name: Design process
+  planned: [Requirements and trade-offs, Spreadsheet modeling]

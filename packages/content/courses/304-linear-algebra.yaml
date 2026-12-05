@@ -1,0 +1,12 @@
+id: linear-algebra
+name: Linear algebra and differential equations
+stage: college-y1
+equivalent: University linear algebra; intro ODEs
+summary: Matrices and first-order ODEs. Not on the site yet.
+order: 4
+prereqs: [calculus-2]
+units:
+- name: Matrices
+  planned: [Row reduction, Determinants, Eigenvalues]
+- name: Differential equations
+  planned: [Separable equations, First-order linear ODEs, Second-order constant-coefficient ODEs]

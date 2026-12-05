@@ -1,0 +1,16 @@
+id: calculus-1
+name: Calculus I
+stage: college-y1
+equivalent: AP Calculus AB; university Calculus I
+summary: Limits and derivatives, with related rates and optimization.
+order: 1
+prereqs: [precalculus]
+units:
+- name: Limits
+  skills: [calc1.limits, calc1.limits-at-infinity]
+- name: Derivative rules
+  skills: [calc1.power-rule, calc1.product-rule, calc1.chain-rule, calc1.trig-derivatives]
+  labs: [graphing]
+- name: Applications
+  skills: [calc1.implicit-differentiation, calc1.related-rates, calc1.optimization]
+  planned: [Curve sketching, Intro to the definite integral]

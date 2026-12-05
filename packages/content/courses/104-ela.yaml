@@ -1,0 +1,17 @@
+id: ela
+name: 'English: vocabulary and reading'
+stage: middle
+equivalent: ELA 6-10
+summary: Word knowledge, usage and reading for inference.
+order: 4
+prereqs: []
+units:
+- name: Vocabulary and usage
+  skills: [vocab.synonyms, vocab.antonyms, vocab.context-clues, vocab.grammar-usage]
+- name: Reasoning with text
+  skills:
+  - verbal.analogies
+  - verbal.sentence-completion
+  - verbal.reading-inference
+  - verbal.logical-reasoning
+  planned: [Argument writing]

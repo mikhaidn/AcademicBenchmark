@@ -1,0 +1,12 @@
+id: geometry
+name: Geometry
+stage: high
+equivalent: High school Geometry
+summary: Shapes, measurement and proof. Not on the site yet.
+order: 2
+prereqs: [algebra-1]
+units:
+- name: Triangles and proof
+  planned: [Congruence and similarity, Pythagorean theorem, Proof]
+- name: Measurement
+  planned: [Area and volume, Circles, Coordinate geometry]

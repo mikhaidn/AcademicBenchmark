@@ -13,7 +13,7 @@ try {
     const problems = checkLock(pack, lock);
     if (problems.length) throw new ContentError(problems);
     const skills = pack.groups.reduce((n, g) => n + g.skills.length, 0);
-    console.log(`ok: ${pack.groups.length} groups, ${skills} skills, ${pack.checkpoints.length} checkpoints, ${pack.templates.length} templates`);
+    console.log(`ok: ${pack.groups.length} groups, ${skills} skills, ${pack.checkpoints.length} checkpoints, ${pack.courses.length} courses, ${pack.templates.length} templates`);
   } else if (cmd === "lock") {
     const { lock: next, added, conflicts } = updateLock(pack, lock);
     if (conflicts.length) throw new ContentError(conflicts);
@@ -25,7 +25,7 @@ try {
     if (problems.length) throw new ContentError(problems);
     const out = process.argv[3];
     if (!out) throw new Error("usage: cli.ts bundle <out.json>");
-    const bundle: ContentBundle = { groups: pack.groups, checkpoints: pack.checkpoints, templates: pack.templates.map((t) => t.template) };
+    const bundle: ContentBundle = { groups: pack.groups, checkpoints: pack.checkpoints, templates: pack.templates.map((t) => t.template), courses: pack.courses };
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, JSON.stringify(bundle));
     console.log(`bundled ${bundle.templates.length} templates → ${out}`);

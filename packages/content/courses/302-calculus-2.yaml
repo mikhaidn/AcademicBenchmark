@@ -1,0 +1,17 @@
+id: calculus-2
+name: Calculus II
+stage: college-y1
+equivalent: AP Calculus BC; university Calculus II
+summary: Integration techniques, series, and polar and parametric curves.
+order: 2
+prereqs: [calculus-1]
+units:
+- name: Integration
+  skills: [calc2.integration-techniques]
+  planned: [Area and volume by integration, Improper integrals]
+- name: Series
+  skills: [calc2.series]
+  planned: [Taylor series]
+- name: Polar and parametric
+  skills: [calc2.polar-parametric]
+  planned: [Intro to differential equations]

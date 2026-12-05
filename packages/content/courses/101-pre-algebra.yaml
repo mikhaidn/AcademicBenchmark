@@ -1,0 +1,18 @@
+id: pre-algebra
+name: Pre-algebra
+stage: middle
+equivalent: Math 6-8; pre-algebra
+summary: Signed numbers, fractions, ratios and expressions.
+order: 1
+prereqs: [arithmetic]
+units:
+- name: Integers and order of operations
+  skills: [pre.integer-ops]
+- name: Fractions
+  skills: [pre.fractions]
+- name: Ratios, rates and percents
+  skills: [quant.ratios-rates, quant.percents]
+  planned: [Proportional relationships]
+- name: Expressions
+  skills: [pre.expressions]
+  planned: [One-step equations and inequalities]

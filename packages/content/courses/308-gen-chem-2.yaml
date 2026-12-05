@@ -1,0 +1,19 @@
+id: gen-chem-2
+name: General Chemistry II
+stage: college-y1
+equivalent: AP Chemistry (second half); university General Chemistry II
+summary: Kinetics, equilibrium, acids and bases, and entropy.
+order: 8
+prereqs: [gen-chem-1]
+units:
+- name: Kinetics
+  skills: [kin.half-life, kin.rate-laws, kin.arrhenius]
+  labs: [kinetics]
+- name: Equilibrium
+  skills: [kin.equilibrium, chem.acids-bases]
+  labs: [kinetics]
+  planned: [Buffers and titration, Solubility]
+- name: Thermodynamics
+  skills: [thermo.entropy]
+  labs: [thermo]
+  planned: [Free energy, Electrochemistry]

@@ -1,0 +1,17 @@
+id: physics-1
+name: 'Physics I: mechanics'
+stage: college-y1
+equivalent: 'AP Physics C: Mechanics; university Physics I'
+summary: Calculus-based motion, forces, energy and momentum.
+order: 5
+prereqs: [calculus-1, physics]
+units:
+- name: Kinematics and vectors
+  skills: [phys.kinematics, trig.vectors-2d]
+  labs: [motion-graphs, motion]
+- name: Newton's laws
+  skills: [phys.forces]
+  labs: [motion]
+- name: Energy and momentum
+  skills: [phys.energy, phys.momentum]
+  planned: [Rotation and torque, Oscillations, Gravitation]

@@ -1,0 +1,14 @@
+id: geography
+name: World geography
+stage: middle
+equivalent: Social studies 6-8
+summary: Continents, maps, coordinates and capitals.
+order: 5
+prereqs: []
+units:
+- name: Maps and places
+  skills: [geo.continents-oceans, geo.map-skills, geo.physical]
+  labs: [map]
+- name: Countries and states
+  skills: [geo.us-states, geo.world-capitals]
+  labs: [map]

@@ -1,0 +1,15 @@
+id: statics
+name: Statics
+stage: college-y1
+equivalent: University Statics
+summary: Vectors, free-body diagrams, trusses and beams.
+order: 12
+prereqs: [physics-1, calculus-1]
+units:
+- name: Vectors and equilibrium
+  skills: [trig.vectors-2d, calc3.vectors-3d, phys.forces]
+  planned: [Moments and rigid-body equilibrium]
+- name: Structures
+  skills: [mech.statics-trusses, mech.beams]
+  labs: [mechanics]
+  planned: [Centroids, Friction]

@@ -1,0 +1,12 @@
+id: programming
+name: Intro programming
+stage: college-y1
+equivalent: University intro programming (Python or MATLAB)
+summary: Variables, control flow, functions and arrays. Not on the site yet.
+order: 10
+prereqs: [algebra-1]
+units:
+- name: Basics
+  planned: [Variables and types, Conditionals, Loops]
+- name: Structure
+  planned: [Functions, Arrays and lists, Plotting data, Debugging]

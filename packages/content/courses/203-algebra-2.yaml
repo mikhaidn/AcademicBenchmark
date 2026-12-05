@@ -1,0 +1,15 @@
+id: algebra-2
+name: Algebra II
+stage: high
+equivalent: High school Algebra II
+summary: Exponentials, logarithms and working with functions.
+order: 3
+prereqs: [algebra-1]
+units:
+- name: Exponentials and logarithms
+  skills: [alg.exponents-logs]
+  labs: [graphing]
+- name: Function families
+  skills: [alg.functions, alg.quadratics]
+  labs: [graphing]
+  planned: [Polynomial and rational functions, Complex numbers, Sequences and series]

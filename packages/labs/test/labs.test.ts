@@ -311,3 +311,11 @@ describe("statistics lab", () => {
       }
     });
 });
+
+describe("courses", () => {
+  it("only point at labs that exist", () => {
+    const ids = new Set(LABS.map((l) => l.id));
+    const unknown = loadContent().courses.flatMap((c) => c.units.flatMap((u) => u.labs.filter((l) => !ids.has(l)).map((l) => `${c.id}: ${l}`)));
+    expect(unknown).toEqual([]);
+  });
+});

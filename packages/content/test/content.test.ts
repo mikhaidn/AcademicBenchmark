@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkLock, ContentError, fill, generate, loadContent, readLock, updateLock } from "../src/index.ts";
+import { checkLock, ContentError, courseSkills, fill, generate, loadContent, readLock, updateLock } from "../src/index.ts";
 
 describe("repo content", () => {
   const pack = loadContent();
@@ -27,6 +27,21 @@ describe("repo content", () => {
   });
 });
 
+describe("courses", () => {
+  const pack = loadContent();
+
+  it("place every skill in the tree in at least one course", () => {
+    const covered = new Set(pack.courses.flatMap(courseSkills));
+    const missing = pack.groups.flatMap((g) => g.skills.map((s) => s.id)).filter((id) => !covered.has(id));
+    expect(missing).toEqual([]);
+  });
+
+  it("span middle school to a first year of engineering", () => {
+    const stages = new Set(pack.courses.map((c) => c.stage));
+    for (const s of ["middle", "high", "college-y1"]) expect(stages.has(s as never)).toBe(true);
+  });
+});
+
 describe("fill", () => {
   it("evaluates placeholders and keeps doubled braces literal", () => {
     expect(fill("x^{{{n-1}}}", { n: 4 })).toBe("x^{3}");
@@ -36,7 +51,7 @@ describe("fill", () => {
 
 function fixture(files: Record<string, string>) {
   const root = mkdtempSync(join(tmpdir(), "content-"));
-  for (const d of ["skills", "checkpoints", "templates"]) mkdirSync(join(root, d));
+  for (const d of ["skills", "checkpoints", "templates", "courses"]) mkdirSync(join(root, d));
   for (const [p, body] of Object.entries(files)) writeFileSync(join(root, p), body);
   return root;
 }
@@ -53,6 +68,21 @@ describe("validation", () => {
       throw e;
     }
   };
+
+  it("checks course skills, prereqs and cycles", () => {
+    const course = (id: string, prereqs: string, skill: string) =>
+      `id: ${id}\nname: ${id}\nstage: high\nequivalent: x\nsummary: x\norder: 1\nprereqs: [${prereqs}]\nunits:\n  - { name: U, skills: [${skill}] }\n`;
+    const root = fixture({
+      "skills/g.yaml": group("  - { id: a, name: A }\n"),
+      "courses/x.yaml": course("x", "y", "a"),
+      "courses/y.yaml": course("y", "x", "nope"),
+      "courses/z.yaml": course("z", "missing", "a"),
+    });
+    const p = problems(root);
+    expect(p.some((m) => /course y: U: unknown skill nope/.test(m))).toBe(true);
+    expect(p.some((m) => /course z: unknown prereq missing/.test(m))).toBe(true);
+    expect(p.some((m) => /course prereq cycle/.test(m))).toBe(true);
+  });
 
   it("finds prereq cycles", () => {
     const root = fixture({

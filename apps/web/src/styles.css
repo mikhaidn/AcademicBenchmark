@@ -240,3 +240,8 @@ fieldset:disabled .choice { cursor: default; }
 .sketch-grid .cell.extra { background: #fbeceb; border: 2px solid var(--bad); }
 .sketch-grid .cell:disabled { cursor: default; }
 .tiny-label { font-size: 12px; fill: var(--muted); font-family: Inter, system-ui, sans-serif; }
+
+/* Courses */
+.course-card { gap: 8px; }
+.course-card .chip { padding: 2px 8px; }
+.done-chip { background: #eaf5ee; color: var(--ok-dark); }
