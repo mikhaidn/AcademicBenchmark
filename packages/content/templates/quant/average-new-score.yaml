@@ -1,0 +1,28 @@
+id: quant.average-new-score
+version: 1
+skills: [quant.averages]
+rating: 1300
+format: text
+instruction: Calculate
+params:
+  n: { int: [3, 9] }
+  m: { int: [60, 88] }
+  up: { int: [1, 4] }
+derived:
+  need: m + up*(n + 1)
+constraints: ["need <= 100"]
+prompt: "[[who]] has a mean score of {m} on {n} quizzes. What score on the next quiz would raise the mean to {m + up}?"
+variants:
+  - { who: "Priya" }
+  - { who: "Jordan" }
+  - { who: "Kenji" }
+  - { who: "Amara" }
+answer:
+  kind: number
+  latex: "{need}"
+hints:
+  - Work with totals, not averages.
+solution:
+  - "Current total: {n} × {m} = {n*m}."
+  - "Needed total after {n + 1} quizzes: {n + 1} × {m + up} = {(n + 1)*(m + up)}."
+  - "Next score: {(n + 1)*(m + up)} − {n*m} = {need}."

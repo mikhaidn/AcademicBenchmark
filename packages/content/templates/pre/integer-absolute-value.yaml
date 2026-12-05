@@ -1,0 +1,19 @@
+id: pre.integer-absolute-value
+version: 1
+skills: [pre.integer-ops]
+rating: 1150
+instruction: Evaluate
+params:
+  a: { int: [-15, 15] }
+  b: { int: [-15, 15] }
+  c: { int: [-9, 9] }
+constraints: ["a < 0", "b != 0", "c != 0"]
+prompt: "|{a}| - |{b}| + ({c})"
+answer:
+  kind: number
+  latex: "{abs(a) - abs(b) + c}"
+hints:
+  - Absolute value is distance from zero, so it is never negative.
+solution:
+  - "$ |{a}| = {abs(a)} $ and $ |{b}| = {abs(b)} $."
+  - "$ {abs(a)} - {abs(b)} + ({c}) = {abs(a) - abs(b) + c} $."

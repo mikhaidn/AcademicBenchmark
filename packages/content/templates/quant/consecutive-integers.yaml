@@ -1,0 +1,22 @@
+id: quant.consecutive-integers
+version: 1
+skills: [quant.word-problems, { id: alg.linear-equations, weight: 0.5 }]
+rating: 1300
+format: text
+instruction: Calculate
+params:
+  h: { int: [-10, 30] }
+  k: { choice: [3, 4, 5] }
+derived:
+  n: 2*h
+  total: k*n + k*(k - 1)
+prompt: "The sum of {k} consecutive even integers is {total}. What is the smallest of them?"
+answer:
+  kind: number
+  latex: "{n}"
+hints:
+  - "Call the smallest n. The next ones are n + 2, n + 4, and so on."
+solution:
+  - "Write them as n, n + 2, …, n + {2*(k - 1)}. Their sum is {k}n + {k*(k - 1)}."
+  - "{k}n + {k*(k - 1)} = {total}, so {k}n = {total - k*(k - 1)} and n = {n}."
+  - "Check: the {k} integers from {n} up to {n + 2*(k - 1)} add to {total}."

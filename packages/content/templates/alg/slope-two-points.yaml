@@ -1,0 +1,24 @@
+id: alg.slope-two-points
+version: 1
+skills: [alg.functions, { id: alg.linear-equations, weight: 0.4 }]
+rating: 1200
+instruction: Find the slope of the line through the two points
+params:
+  x1: { int: [-8, 8] }
+  y1: { int: [-8, 8] }
+  dx: { int: [1, 6] }
+  dy: { int: [-9, 9] }
+derived:
+  x2: x1 + dx
+  y2: y1 + dy
+  g: gcd(dy, dx)
+constraints: ["dy != 0", "dx / g != 1"]
+prompt: "({x1}, {y1}) \\text{{ and }} ({x2}, {y2})"
+answer:
+  kind: number
+  latex: "\\frac{{{dy / g}}}{{{dx / g}}}"
+hints:
+  - Slope is rise over run, (y₂ − y₁) / (x₂ − x₁).
+solution:
+  - "Rise: $ {y2} - ({y1}) = {dy} $. Run: $ {x2} - ({x1}) = {dx} $."
+  - "Slope $ = \\frac{{{dy}}}{{{dx}}} = \\frac{{{dy / g}}}{{{dx / g}}} $."

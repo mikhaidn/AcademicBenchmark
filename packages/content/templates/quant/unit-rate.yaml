@@ -1,0 +1,28 @@
+id: quant.unit-rate
+version: 1
+skills: [quant.ratios-rates]
+rating: 1150
+format: text
+instruction: Calculate
+params:
+  n: { int: [3, 12] }
+  u: { choice: [0.25, 0.4, 0.5, 0.75, 1.2, 1.5, 2.25, 3.5] }
+  m: { int: [2, 20] }
+derived:
+  cost: n*u
+constraints: ["m != n"]
+prompt: "{n} [[item]] cost ${cost}. At the same price each, how much do {m} [[item]] cost, in dollars?"
+variants:
+  - { item: "notebooks" }
+  - { item: "apples" }
+  - { item: "bus tickets" }
+  - { item: "packs of seeds" }
+answer:
+  kind: number
+  latex: "{m*u}"
+  tolerance: 0.001
+hints:
+  - Find the price of one first.
+solution:
+  - "One costs {cost} ÷ {n} = ${u}."
+  - "{m} cost {m} × {u} = ${m*u}."

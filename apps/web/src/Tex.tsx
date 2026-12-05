@@ -7,12 +7,15 @@ export function Tex({ latex, display = false, text = false }: { latex: string; d
   return <span dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-/** Prose with `$...$` inline math, for worked solutions and feedback. */
+/**
+ * Prose with `$...$` inline math, for worked solutions and feedback. A `$`
+ * followed by a digit is a dollar amount ("$12"), not the start of math.
+ */
 export function MixedTex({ text }: { text: string }) {
-  const parts = text.split(/(\$[^$]+\$)/g);
+  const parts = text.split(/(\$(?![\d.])[^$]+\$)/g);
   return (
     <span>
-      {parts.map((p, i) => (p.length > 2 && p.startsWith("$") && p.endsWith("$") ? <Tex key={i} latex={p.slice(1, -1)} /> : <span key={i}>{p}</span>))}
+      {parts.map((p, i) => (i % 2 ? <Tex key={i} latex={p.slice(1, -1)} /> : <span key={i}>{p}</span>))}
     </span>
   );
 }

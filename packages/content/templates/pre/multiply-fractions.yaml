@@ -1,0 +1,25 @@
+id: pre.multiply-fractions
+version: 1
+skills: [pre.fractions]
+rating: 1100
+instruction: Multiply and simplify
+params:
+  a: { int: [1, 9] }
+  b: { int: [2, 12] }
+  c: { int: [1, 9] }
+  d: { int: [2, 12] }
+derived:
+  num: a*c
+  den: b*d
+  g: gcd(num, den)
+constraints: ["a < b", "c < d", "gcd(a, b) == 1", "gcd(c, d) == 1", "g > 1", "den / g != 1"]
+prompt: "\\frac{{{a}}}{{{b}}} \\times \\frac{{{c}}}{{{d}}}"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{den / g}}}"
+hints:
+  - Multiply numerators together and denominators together, then simplify.
+solution:
+  - "Multiply straight across: $\\frac{{{a} \\times {c}}}{{{b} \\times {d}}} = \\frac{{{num}}}{{{den}}}$."
+  - "Both {num} and {den} divide by {g}, so the answer is $\\frac{{{num / g}}}{{{den / g}}}$."
+  - "Tip: you can cancel common factors before multiplying to keep the numbers small."

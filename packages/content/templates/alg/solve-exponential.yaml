@@ -1,0 +1,21 @@
+id: alg.solve-exponential
+version: 1
+skills: [alg.exponents-logs]
+rating: 1400
+instruction: Solve for x
+params:
+  b: { choice: [2, 3, 5] }
+  n: { int: [2, 5] }
+  a: { int: [-4, 4] }
+derived:
+  p: b^n
+constraints: ["a != 0", "p < 1000"]
+prompt: "{b}^{{x + {a}}} = {p}"
+answer:
+  kind: number
+  latex: "{n - a}"
+hints:
+  - "Write {p} as a power of {b}."
+solution:
+  - "$ {p} = {b}^{{{n}}} $, so $ {b}^{{x + {a}}} = {b}^{{{n}}} $."
+  - "Equal bases mean equal exponents: $ x + {a} = {n} $, so $ x = {n - a} $."

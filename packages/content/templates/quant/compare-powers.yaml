@@ -1,0 +1,24 @@
+id: quant.compare-powers
+version: 1
+skills: [quant.compare-quantities]
+rating: 1500
+format: text
+instruction: Compare Quantity A and Quantity B
+prompt: "[[given]] Quantity A: [[a]]. Quantity B: [[b]]."
+variants:
+  - { given: "", a: "2¹⁰", b: "10³", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined", why: "2¹⁰ = 1024, which is more than 1000." }
+  - { given: "", a: "√50", b: "7", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined", why: "7² = 49 < 50, so √50 > 7." }
+  - { given: "0 < x < 1.", a: "√x", b: "x", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined", why: "For x between 0 and 1, taking the square root makes it larger (√0.25 = 0.5)." }
+  - { given: "", a: "3⁴ × 3²", b: "9³", right: "They are equal", w1: "A is greater", w2: "B is greater", w3: "It cannot be determined", why: "3⁶ = (3²)³ = 9³." }
+  - { given: "x > 0.", a: "(x²)³", b: "x⁵ · x", right: "They are equal", w1: "A is greater", w2: "B is greater", w3: "It cannot be determined", why: "Both equal x⁶." }
+  - { given: "", a: "4⁵", b: "2⁹", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined", why: "4⁵ = 2¹⁰, which is twice 2⁹." }
+  - { given: "x is a real number.", a: "x⁴", b: "x²", right: "It cannot be determined", w1: "A is greater", w2: "B is greater", w3: "They are equal", why: "x = 2 makes A bigger; x = 1/2 makes B bigger." }
+  - { given: "", a: "(1/2)⁻³", b: "2²", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined", why: "(1/2)⁻³ = 2³ = 8, and 2² = 4." }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - "Rewrite both sides with the same base, or test values."
+solution:
+  - "Use exponent rules to rewrite both sides on a common base."
+  - "[[why]]"

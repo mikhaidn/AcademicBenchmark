@@ -1,0 +1,19 @@
+id: pre.integer-temperature
+version: 1
+skills: [pre.integer-ops]
+rating: 1000
+format: text
+instruction: Calculate
+params:
+  t: { int: [-10, 8] }
+  d: { int: [5, 18] }
+  r: { int: [2, 12] }
+prompt: "At dawn the temperature was {t}°C. By midnight it had fallen {d} degrees, then it rose {r} degrees by morning. What was the morning temperature, in °C?"
+answer:
+  kind: number
+  latex: "{t - d + r}"
+hints:
+  - A fall subtracts; a rise adds.
+solution:
+  - "Falling {d} degrees: {t} − {d} = {t - d}."
+  - "Rising {r} degrees: {t - d} + {r} = {t - d + r}."

@@ -1,0 +1,28 @@
+id: alg.linear-word-plan
+version: 1
+skills: [alg.linear-equations, { id: quant.word-problems, weight: 0.5 }]
+rating: 1250
+format: text
+instruction: Calculate
+params:
+  f: { int: [20, 90] }
+  r: { int: [8, 45] }
+  n: { int: [2, 18] }
+derived:
+  t: f + r*n
+prompt: "[[service]] charges a one-time fee of ${f} plus ${r} per [[unit]]. A customer paid ${t} in total. How many [[units]] did they pay for?"
+variants:
+  - { service: "A gym", unit: "month", units: "months" }
+  - { service: "A phone plan", unit: "month", units: "months" }
+  - { service: "A bike rental shop", unit: "day", units: "days" }
+  - { service: "A storage company", unit: "week", units: "weeks" }
+  - { service: "A music school", unit: "lesson", units: "lessons" }
+answer:
+  kind: number
+  latex: "{n}"
+hints:
+  - "Write {f} + {r}n = {t} and solve for n."
+solution:
+  - "Let n be the number of [[units]]: {f} + {r}n = {t}."
+  - "Subtract the fee: {r}n = {t - f}."
+  - "Divide by {r}: n = {n}."

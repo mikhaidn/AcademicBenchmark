@@ -1,0 +1,30 @@
+id: quant.mixture-price
+version: 1
+skills: [quant.word-problems, { id: quant.averages, weight: 0.5 }]
+rating: 1450
+format: text
+instruction: Calculate (kilograms)
+params:
+  p: { int: [4, 9] }
+  q: { int: [10, 18] }
+  x: { int: [2, 12] }
+  y: { int: [2, 12] }
+derived:
+  total: x + y
+  cost: p*x + q*y
+constraints: ["cost % total == 0"]
+prompt: "A shop mixes [[a]] at ${p}/kg with [[b]] at ${q}/kg to make {total} kg of a blend that sells for ${cost / total}/kg. How many kilograms of [[a]] are in the blend?"
+variants:
+  - { a: "peanuts", b: "cashews" }
+  - { a: "black tea", b: "green tea" }
+  - { a: "oats", b: "dried fruit" }
+  - { a: "house coffee", b: "single-origin coffee" }
+answer:
+  kind: number
+  latex: "{x}"
+hints:
+  - "Let a be the kilograms of [[a]]; the rest, {total} − a, is [[b]]. Total cost is the same either way."
+solution:
+  - "Let a kg be [[a]] and {total} − a kg be [[b]]. The blend's value is {total} × {cost / total} = ${cost}."
+  - "{p}a + {q}({total} − a) = {cost}, so {q*total} − {q - p}a = {cost}."
+  - "{q - p}a = {q*total - cost}, so a = {x}."

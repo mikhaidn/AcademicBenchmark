@@ -1,0 +1,25 @@
+id: pre.subtract-fractions
+version: 1
+skills: [pre.fractions]
+rating: 1200
+instruction: Subtract and simplify
+params:
+  a: { int: [1, 9] }
+  b: { int: [2, 9] }
+  c: { int: [1, 9] }
+  d: { int: [2, 9] }
+derived:
+  num: a*d - c*b
+  den: b*d
+  g: gcd(num, den)
+constraints: ["a < b", "c < d", "b != d", "gcd(a, b) == 1", "gcd(c, d) == 1", "num > 0", "den / g != 1"]
+prompt: "\\frac{{{a}}}{{{b}}} - \\frac{{{c}}}{{{d}}}"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{den / g}}}"
+hints:
+  - "Rewrite both fractions over the common denominator {den}."
+solution:
+  - "Use the common denominator $ {den} $: $\\frac{{{a}}}{{{b}}} = \\frac{{{a*d}}}{{{den}}}$ and $\\frac{{{c}}}{{{d}}} = \\frac{{{c*b}}}{{{den}}}$."
+  - "Subtract the numerators: $ {a*d} - {c*b} = {num} $, giving $\\frac{{{num}}}{{{den}}}$."
+  - "Divide top and bottom by their greatest common factor, $ {g} $: $\\frac{{{num / g}}}{{{den / g}}}$."

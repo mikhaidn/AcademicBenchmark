@@ -1,0 +1,18 @@
+id: pre.integer-subtract
+version: 1
+skills: [pre.integer-ops]
+rating: 1000
+instruction: Evaluate
+params:
+  a: { int: [-20, 20] }
+  b: { int: [-20, 20] }
+constraints: ["b < 0", "a != 0"]
+prompt: "{a} - ({b})"
+answer:
+  kind: number
+  latex: "{a - b}"
+hints:
+  - Subtracting a negative is the same as adding its opposite.
+solution:
+  - "Subtracting $ {b} $ is the same as adding $ {-b} $."
+  - "$ {a} + {-b} = {a - b} $."

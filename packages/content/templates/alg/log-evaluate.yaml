@@ -1,0 +1,22 @@
+id: alg.log-evaluate
+version: 1
+skills: [alg.exponents-logs]
+rating: 1350
+instruction: Evaluate
+params:
+  b: { choice: [2, 3, 4, 5, 10] }
+  n: { int: [-2, 5] }
+  m: { int: [1, 3] }
+derived:
+  p: b^(n + m)
+  q: b^m
+constraints: ["p < 200000", "n + m >= 0"]
+prompt: "\\log_{{{b}}} {p} - \\log_{{{b}}} {q}"
+answer:
+  kind: number
+  latex: "{n}"
+hints:
+  - The difference of two logs with the same base is the log of the quotient.
+solution:
+  - "$ \\log_{{{b}}} {p} = {n + m} $ because $ {b}^{{{n + m}}} = {p} $, and $ \\log_{{{b}}} {q} = {m} $."
+  - "So the difference is $ {n + m} - {m} = {n} $. (Equivalently, $ \\log_{{{b}}} \\frac{{{p}}}{{{q}}} $.)"

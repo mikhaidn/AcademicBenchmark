@@ -1,0 +1,21 @@
+id: quant.average-five
+version: 1
+skills: [quant.averages]
+rating: 1050
+instruction: Find the mean
+params:
+  a: { int: [2, 40] }
+  b: { int: [2, 40] }
+  c: { int: [2, 40] }
+  d: { int: [2, 40] }
+  e: { int: [2, 40] }
+constraints: ["(a + b + c + d + e) % 5 == 0"]
+prompt: "{a},\\ {b},\\ {c},\\ {d},\\ {e}"
+answer:
+  kind: number
+  latex: "{(a + b + c + d + e) / 5}"
+hints:
+  - Add the values, then divide by how many there are.
+solution:
+  - "Sum: $ {a} + {b} + {c} + {d} + {e} = {a + b + c + d + e} $."
+  - "There are 5 values, so the mean is $ {a + b + c + d + e} \\div 5 = {(a + b + c + d + e) / 5} $."

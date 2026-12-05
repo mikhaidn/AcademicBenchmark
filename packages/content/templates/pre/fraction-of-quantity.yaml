@@ -1,0 +1,28 @@
+id: pre.fraction-of-quantity
+version: 1
+skills: [pre.fractions]
+rating: 1050
+format: text
+instruction: Calculate
+params:
+  a: { int: [1, 8] }
+  b: { int: [2, 9] }
+  k: { int: [2, 15] }
+derived:
+  n: b * k
+constraints: ["a < b", "gcd(a, b) == 1"]
+prompt: "[[who]] has {n} [[things]] and [[uses]] {a}/{b} of them. How many is that?"
+variants:
+  - { who: "A baker", things: "eggs", uses: "uses" }
+  - { who: "A class", things: "pencils", uses: "hands out" }
+  - { who: "A gardener", things: "seeds", uses: "plants" }
+  - { who: "A library", things: "books", uses: "lends out" }
+  - { who: "A team", things: "water bottles", uses: "fills" }
+answer:
+  kind: number
+  latex: "{a * k}"
+hints:
+  - "Find 1/{b} of {n} first, then multiply by {a}."
+solution:
+  - "One {b}th of {n} is {n} ÷ {b} = {k}."
+  - "{a} of those parts is {a} × {k} = {a * k}."

@@ -1,0 +1,21 @@
+id: alg.discriminant
+version: 1
+skills: [alg.quadratics]
+rating: 1400
+instruction: How many real solutions does the equation have?
+params:
+  a: { int: [1, 5] }
+  b: { int: [-10, 10] }
+  c: { int: [-9, 9] }
+derived:
+  D: b^2 - 4*a*c
+constraints: ["c != 0"]
+prompt: "{a}x^{{2}} + {b}x + {c} = 0"
+answer:
+  kind: number
+  latex: "{(D > 0) * 2 + (D == 0)}"
+hints:
+  - Compute the discriminant b² − 4ac and check its sign.
+solution:
+  - "The discriminant is $ b^2 - 4ac = ({b})^2 - 4({a})({c}) = {D} $."
+  - "Positive means 2 real solutions, zero means 1, negative means none. Here that gives {(D > 0) * 2 + (D == 0)}."

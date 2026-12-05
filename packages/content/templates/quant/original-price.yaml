@@ -1,0 +1,28 @@
+id: quant.original-price
+version: 1
+skills: [quant.percents]
+rating: 1350
+format: text
+instruction: Calculate (dollars)
+params:
+  d: { choice: [10, 15, 20, 25, 30, 40, 50, 60] }
+  o: { int: [4, 60] }
+derived:
+  orig: o*20
+  sale: orig*(100 - d)/100
+constraints: ["sale == floor(sale)"]
+prompt: "After a {d}% discount, a [[item]] costs ${sale}. What was the original price?"
+variants:
+  - { item: "jacket" }
+  - { item: "bicycle" }
+  - { item: "pair of headphones" }
+  - { item: "backpack" }
+answer:
+  kind: number
+  latex: "{orig}"
+hints:
+  - "The sale price is {100 - d}% of the original, not the original minus {d}% of the sale price."
+solution:
+  - "The sale price is {100 - d}% of the original: {(100 - d)/100} × original = {sale}."
+  - "Original = {sale} ÷ {(100 - d)/100} = ${orig}."
+  - "A common mistake is adding {d}% of ${sale} back on, which gives the wrong answer."

@@ -1,0 +1,17 @@
+id: quant.map-scale
+version: 1
+skills: [quant.ratios-rates]
+rating: 1200
+format: text
+instruction: Calculate (km)
+params:
+  s: { choice: [2, 5, 10, 20, 25, 50] }
+  c: { choice: [1.5, 2, 3, 4.5, 6, 7, 8.5, 12] }
+prompt: "On a map, 1 cm represents {s} km. Two towns are {c} cm apart on the map. How far apart are they in real life, in km?"
+answer:
+  kind: number
+  latex: "{c*s}"
+hints:
+  - Each centimetre stands for the same distance, so multiply.
+solution:
+  - "{c} cm × {s} km per cm = {c*s} km."
