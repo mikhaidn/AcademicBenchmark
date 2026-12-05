@@ -1,0 +1,20 @@
+id: calc3.polar-double-integral
+version: 1
+skills: [calc3.multiple-integrals, {id: calc2.polar-parametric, weight: 0.3}]
+rating: 1600
+instruction: "Evaluate (in terms of \\pi)"
+params:
+  R: {int: [1, 5]}
+  c: {int: [1, 4]}
+derived:
+  num: "c*R^4"
+  g: "gcd(num, 2)"
+prompt: "\\iint_{{x^2 + y^2 \\le {R*R}}} {c}(x^{{2}} + y^{{2}})\\,dA"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{2 / g}}}\\pi"
+hints:
+- "Switch to polar: x² + y² = r² and dA = r dr dθ."
+solution:
+- "$ \\int_0^{{2\\pi}}\\int_0^{{{R}}} {c}r^2 \\cdot r\\,dr\\,d\\theta = 2\\pi \\cdot {c} \\cdot \\frac{{{R}^4}}{{4}} $."
+- "$ = \\frac{{{num / g}}}{{{2 / g}}}\\pi $."

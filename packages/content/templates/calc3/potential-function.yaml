@@ -1,0 +1,19 @@
+id: calc3.potential-line-integral
+version: 1
+skills: [calc3.vector-fields, {id: calc3.gradient, weight: 0.4}]
+rating: 1550
+instruction: "Evaluate the line integral from (0, 0) to the point"
+params:
+  a: {int: [1, 4]}
+  b: {int: [1, 4]}
+  p: {int: [1, 4]}
+  q: {int: [1, 4]}
+prompt: "\\vec F = \\langle {2*a}x + {b}y,\\ {b}x \\rangle,\\quad \\text{{to }} ({p}, {q})"
+answer:
+  kind: number
+  latex: "{a*p*p + b*p*q}"
+hints:
+- "F is conservative. Find f with ∇f = F."
+solution:
+- "$ f(x, y) = {a}x^2 + {b}xy $ has $ \\nabla f = F $."
+- "Integral $ = f({p}, {q}) - f(0, 0) = {a*p*p} + {b*p*q} = {a*p*p + b*p*q} $."

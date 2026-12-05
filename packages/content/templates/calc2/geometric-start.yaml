@@ -1,0 +1,23 @@
+id: calc2.geometric-series-shifted
+version: 1
+skills: [calc2.series]
+rating: 1450
+instruction: Find the sum
+params:
+  a: {int: [1, 9]}
+  p: {int: [1, 4]}
+  q: {int: [2, 6]}
+derived:
+  num: "a*p"
+  den: q - p
+  g: "gcd(num, den)"
+constraints: ["p < q", "gcd(p, q) == 1"]
+prompt: "\\sum_{{n=1}}^{{\\infty}} {a}\\left(\\frac{{{p}}}{{{q}}}\\right)^{{n}}"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{den / g}}}"
+hints:
+- "First term over (1 − ratio). Careful: the first term is at n = 1."
+solution:
+- "First term ($ n = 1 $): $ {a} \\cdot \\frac{{{p}}}{{{q}}} $. Ratio: $ \\frac{{{p}}}{{{q}}} $."
+- "Sum $ = \\frac{{{a}\\cdot{p}/{q}}}{{1 - {p}/{q}}} = \\frac{{{num}}}{{{den}}} = \\frac{{{num / g}}}{{{den / g}}} $."

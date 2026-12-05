@@ -1,0 +1,20 @@
+id: calc3.mixed-partial
+version: 1
+skills: [calc3.partial-derivatives]
+rating: 1500
+instruction: "Find f_{{xy}}"
+params:
+  a: {int: [1, 6]}
+  m: {int: [2, 4]}
+  n: {int: [2, 4]}
+  b: {int: [-6, 6]}
+constraints: ["b != 0"]
+prompt: "f(x, y) = {a}x^{{{m}}}y^{{{n}}} + {b}x^{{2}}"
+answer:
+  kind: expression
+  latex: "{a*m*n}x^{{{m-1}}}y^{{{n-1}}}"
+hints:
+- "Differentiate in x, then in y. The bx² term drops out."
+solution:
+- "$ f_x = {a*m}x^{{{m-1}}}y^{{{n}}} + {2*b}x $."
+- "$ f_{{xy}} = {a*m*n}x^{{{m-1}}}y^{{{n-1}}} $."

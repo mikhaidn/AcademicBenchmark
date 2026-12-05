@@ -171,6 +171,8 @@ export function tidyMath(text: string): string {
 /** Cosmetic clean-up of generated LaTeX: `+ -3` → `- 3`, `1x` → `x`, `x^{1}` → `x`. */
 export function tidy(latex: string): string {
   return latex
+    .replace(/\\frac\{(-?\d+)\}\{1\}/g, "$1")
+    .replace(/\\frac\{-(\d+)\}\{(\d+)\}/g, "-\\frac{$1}{$2}")
     .replace(/\+\s*-/g, "- ")
     .replace(/-\s*-/g, "+ ")
     .replace(/(^|[^0-9.])1([a-z]|\\(?:sin|cos|tan|sec|csc|cot|ln|log|pi)(?![a-zA-Z]))/g, "$1$2")

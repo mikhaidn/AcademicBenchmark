@@ -1,0 +1,18 @@
+id: calc2.average-value
+version: 1
+skills: [calc2.area-volume]
+rating: 1400
+instruction: Find the average value on the interval
+params:
+  a: {int: [1, 4]}
+  b: {int: [-6, 6]}
+  t: {int: [1, 6]}
+prompt: "f(x) = {3*a}x^{{2}} + {b} \\text{{ on }} [0, {t}]"
+answer:
+  kind: number
+  latex: "{a*t*t + b}"
+hints:
+- "Average value = (1 / length) × ∫ f(x) dx."
+solution:
+- "$ \\int_0^{{{t}}} ({3*a}x^2 + {b})\\,dx = {a}({t})^3 + {b}({t}) = {a*t^3 + b*t} $."
+- "Divide by the length $ {t} $: $ {a*t*t + b} $."

@@ -1,0 +1,23 @@
+id: calc2.cartesian-to-polar-r
+version: 1
+skills: [calc2.polar-parametric]
+rating: 1300
+instruction: Find r for the point
+params:
+  m: {int: [2, 6]}
+  n: {int: [1, 5]}
+  sx: {choice: [-1, 1]}
+  sy: {choice: [-1, 1]}
+derived:
+  x: "sx*(m*m - n*n)"
+  y: "sy*2*m*n"
+  r: "m*m + n*n"
+constraints: ["m > n", "gcd(m, n) == 1", "(m - n) % 2 == 1"]
+prompt: "(x, y) = ({x}, {y})"
+answer:
+  kind: number
+  latex: "{r}"
+hints:
+- "r = √(x² + y²)."
+solution:
+- "$ r = \\sqrt{{({x})^2 + ({y})^2}} = \\sqrt{{{x*x + y*y}}} = {r} $."

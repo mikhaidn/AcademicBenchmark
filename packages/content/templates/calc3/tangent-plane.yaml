@@ -1,0 +1,22 @@
+id: calc3.tangent-plane
+version: 1
+skills: [calc3.gradient, {id: calc3.partial-derivatives, weight: 0.4}]
+rating: 1550
+instruction: Find z on the tangent plane
+params:
+  a: {int: [1, 3]}
+  b: {int: [1, 3]}
+  p: {int: [-2, 2]}
+  q: {int: [-2, 2]}
+  dx: {choice: [0.1, 0.2, -0.1]}
+  dy: {choice: [0.1, -0.2, 0.3]}
+prompt: "z = {a}x^{{2}} + {b}y^{{2}};\\ \\text{{tangent plane at }} ({p}, {q});\\ \\text{{estimate }} z({p + dx}, {q + dy})"
+answer:
+  kind: number
+  latex: "{a*p*p + b*q*q + 2*a*p*dx + 2*b*q*dy}"
+  tolerance: 0.001
+hints:
+- "z ≈ f(p, q) + f_x(p, q)Δx + f_y(p, q)Δy."
+solution:
+- "$ f({p}, {q}) = {a*p*p + b*q*q} $, $ f_x = {2*a*p} $, $ f_y = {2*b*q} $."
+- "$ z \\approx {a*p*p + b*q*q} + {2*a*p}({dx}) + {2*b*q}({dy}) = {a*p*p + b*q*q + 2*a*p*dx + 2*b*q*dy} $."

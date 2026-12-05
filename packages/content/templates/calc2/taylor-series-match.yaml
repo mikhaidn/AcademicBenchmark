@@ -1,0 +1,22 @@
+id: calc2.taylor-series-match
+version: 1
+skills: [calc2.taylor]
+rating: 1500
+format: text
+instruction: Choose the Maclaurin series
+prompt: "[[f]]"
+variants:
+- {f: sin x, right: "x − x³/3! + x⁵/5! − …", w1: "1 − x²/2! + x⁴/4! − …", w2: "1 + x + x²/2! + …", w3: "x + x³/3! + x⁵/5! + …", why: "Sine is odd, so only odd powers appear, with alternating signs."}
+- {f: cos x, right: "1 − x²/2! + x⁴/4! − …", w1: "x − x³/3! + x⁵/5! − …", w2: "1 + x²/2! + x⁴/4! + …", w3: "1 − x + x²/2! − …", why: "Cosine is even: even powers, alternating signs."}
+- {f: 1/(1 − x), right: 1 + x + x² + x³ + …, w1: 1 − x + x² − x³ + …, w2: x + x²/2 + x³/3 + …, w3: "1 + x/1! + x²/2! + …", why: "The geometric series, valid for |x| < 1."}
+- {f: ln(1 + x), right: x − x²/2 + x³/3 − …, w1: 1 + x + x² + …, w2: x + x²/2 + x³/3 + …, w3: 1 − x + x²/2 − …, why: "Integrate 1/(1 + x) = 1 − x + x² − … term by term."}
+- {f: eˣ, right: "1 + x + x²/2! + x³/3! + …", w1: x + x²/2 + x³/3 + …, w2: "1 − x + x²/2! − …", w3: 1 + x + x² + x³ + …, why: "Every derivative of eˣ is eˣ = 1 at 0, so the coefficients are 1/n!."}
+- {f: 1/(1 + x²), right: 1 − x² + x⁴ − x⁶ + …, w1: 1 + x² + x⁴ + …, w2: x − x³/3 + x⁵/5 − …, w3: 1 − x + x² − …, why: Substitute −x² into the geometric series.}
+- {f: arctan x, right: x − x³/3 + x⁵/5 − …, w1: "x − x³/3! + x⁵/5! − …", w2: 1 − x² + x⁴ − …, w3: x + x³/3 + x⁵/5 + …, why: "Integrate 1/(1 + x²) = 1 − x² + x⁴ − … term by term."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Check the value at 0 and whether the function is odd or even.
+solution:
+- "[[why]]"

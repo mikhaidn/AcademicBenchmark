@@ -1,0 +1,21 @@
+id: calc3.cross-product-z
+version: 1
+skills: [calc3.vectors-3d]
+rating: 1400
+instruction: Find the z-component of u × v
+params:
+  a: {int: [-5, 5]}
+  b: {int: [-5, 5]}
+  c: {int: [-5, 5]}
+  d: {int: [-5, 5]}
+  e: {int: [-5, 5]}
+  f: {int: [-5, 5]}
+constraints: ["a*e - b*d != 0"]
+prompt: "\\vec u = \\langle {a}, {b}, {c} \\rangle,\\quad \\vec v = \\langle {d}, {e}, {f} \\rangle"
+answer:
+  kind: number
+  latex: "{a*e - b*d}"
+hints:
+- The z-component of u × v is u₁v₂ − u₂v₁.
+solution:
+- "$ (\\vec u \\times \\vec v)_z = u_1 v_2 - u_2 v_1 = ({a})({e}) - ({b})({d}) = {a*e - b*d} $."

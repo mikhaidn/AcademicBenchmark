@@ -1,0 +1,17 @@
+id: calc2.telescoping-series
+version: 1
+skills: [calc2.series]
+rating: 1550
+instruction: Find the sum
+params:
+  k: {int: [1, 6]}
+  c: {int: [1, 5]}
+prompt: "\\sum_{{n={k}}}^{{\\infty}} \\left(\\frac{{{c}}}{{n}} - \\frac{{{c}}}{{n+1}}\\right)"
+answer:
+  kind: number
+  latex: "\\frac{{{c}}}{{{k}}}"
+hints:
+- Write out a few terms; most of them cancel.
+solution:
+- "Partial sums telescope: $ \\left(\\frac{{{c}}}{{{k}}} - \\frac{{{c}}}{{{k + 1}}}\\right) + \\left(\\frac{{{c}}}{{{k + 1}}} - \\frac{{{c}}}{{{k + 2}}}\\right) + \\cdots $."
+- "Only the first term survives as $ N \\to \\infty $: the sum is $ \\frac{{{c}}}{{{k}}} $."

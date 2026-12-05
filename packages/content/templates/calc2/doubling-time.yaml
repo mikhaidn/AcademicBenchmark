@@ -1,0 +1,23 @@
+id: calc2.exponential-model
+version: 1
+skills: [calc2.separable-odes, {id: alg.exponents-logs, weight: 0.4}]
+rating: 1450
+format: text
+instruction: Calculate
+params:
+  p0: {int: [50, 900]}
+  d: {int: [2, 8]}
+  n: {int: [2, 4]}
+prompt: "A [[thing]] grows at a rate proportional to its size and doubles every {d} hours. It starts at {p0}. How large is it after {d*n} hours?"
+variants:
+- {thing: bacteria culture}
+- {thing: yeast colony}
+- {thing: algae bloom (in cells per mL)}
+answer:
+  kind: number
+  latex: "{p0*2^n}"
+hints:
+- "dP/dt = kP gives P = P₀eᵏᵗ; with a doubling time, P = P₀ · 2^(t/{d})."
+solution:
+- "P(t) = {p0} · 2^(t/{d})."
+- "{d*n} hours is {n} doubling times: {p0} × 2^{n} = {p0*2^n}."

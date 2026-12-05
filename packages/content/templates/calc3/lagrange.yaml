@@ -1,0 +1,18 @@
+id: calc3.lagrange-product
+version: 1
+skills: [calc3.multivariable-optimization]
+rating: 1600
+instruction: Find the maximum value
+params:
+  k: {int: [1, 12]}
+derived:
+  s: "2*k"
+prompt: "f(x, y) = xy \\text{{ subject to }} x + y = {s}"
+answer:
+  kind: number
+  latex: "{k*k}"
+hints:
+- "Lagrange: ∇f = λ∇g gives y = λ and x = λ."
+solution:
+- "$ \\nabla f = \\langle y, x \\rangle $, $ \\nabla g = \\langle 1, 1 \\rangle $, so $ y = \\lambda $ and $ x = \\lambda $: $ x = y $."
+- "With $ x + y = {s} $: $ x = y = {k} $, and $ f = {k*k} $."

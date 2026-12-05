@@ -1,0 +1,25 @@
+id: calc3.scalar-projection
+version: 1
+skills: [calc3.vectors-3d]
+rating: 1500
+instruction: Find the scalar projection of u onto v
+params:
+  a: {int: [-6, 6]}
+  b: {int: [-6, 6]}
+  c: {int: [-6, 6]}
+  p: {int: [1, 2]}
+  q: {int: [1, 2]}
+  r: {int: [0, 2]}
+derived:
+  n2: "p*p + q*q + r*r"
+  dot: "a*p + b*q + c*r"
+constraints: ["sqrt(n2) == floor(sqrt(n2))", "dot != 0"]
+prompt: "\\vec u = \\langle {a}, {b}, {c} \\rangle,\\quad \\vec v = \\langle {p}, {q}, {r} \\rangle"
+answer:
+  kind: number
+  latex: "\\frac{{{dot}}}{{{sqrt(n2)}}}"
+hints:
+- "comp_v u = (u · v) / |v|."
+solution:
+- "$ \\vec u \\cdot \\vec v = {dot} $ and $ |\\vec v| = \\sqrt{{{n2}}} = {sqrt(n2)} $."
+- "Scalar projection $ = \\frac{{{dot}}}{{{sqrt(n2)}}} $."

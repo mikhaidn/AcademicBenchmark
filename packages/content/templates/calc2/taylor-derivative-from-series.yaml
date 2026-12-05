@@ -1,0 +1,19 @@
+id: calc2.derivative-from-series
+version: 1
+skills: [calc2.taylor]
+rating: 1550
+instruction: Find the derivative value
+params:
+  c: {int: [-9, 9]}
+  n: {int: [2, 4]}
+derived:
+  fact: "(n == 2)*2 + (n == 3)*6 + (n == 4)*24"
+constraints: ["c != 0"]
+prompt: "f(x) = \\sum a_k x^k \\text{{ with }} a_{{{n}}} = {c},\\quad f^{{({n})}}(0) = \\,?"
+answer:
+  kind: number
+  latex: "{c*fact}"
+hints:
+- "In a Maclaurin series, aₙ = f⁽ⁿ⁾(0) / n!."
+solution:
+- "$ a_{{{n}}} = \\frac{{f^{{({n})}}(0)}}{{{n}!}} $, so $ f^{{({n})}}(0) = {n}! \\cdot a_{{{n}}} = {fact} \\cdot {c} = {c*fact} $."
