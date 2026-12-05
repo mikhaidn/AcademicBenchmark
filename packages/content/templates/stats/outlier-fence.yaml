@@ -1,0 +1,21 @@
+id: stats.outlier-fence
+version: 1
+skills: [stats.center-spread]
+rating: 1450
+format: text
+instruction: Calculate
+params:
+  q1: {int: [10, 60]}
+  w: {int: [2, 20]}
+derived:
+  q3: "q1 + 2*w"
+  iqr: "2*w"
+prompt: "A data set has Q1 = {q1} and Q3 = {q3}. Using the 1.5 × IQR rule, above what value is a data point an outlier?"
+answer:
+  kind: number
+  latex: "{q3 + 3*w}"
+hints:
+- "Upper fence = Q3 + 1.5 × IQR."
+solution:
+- "IQR = {q3} − {q1} = {iqr}."
+- "Upper fence = {q3} + 1.5 × {iqr} = {q3} + {3*w} = {q3 + 3*w}."

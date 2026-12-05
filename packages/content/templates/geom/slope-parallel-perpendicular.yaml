@@ -1,0 +1,22 @@
+id: geom.perpendicular-slope
+version: 1
+skills: [geom.coordinate, {id: alg.functions, weight: 0.4}]
+rating: 1300
+instruction: Find the slope of a line perpendicular to this one
+params:
+  p: {int: [-6, 6]}
+  q: {int: [1, 5]}
+  c: {int: [-9, 9]}
+derived:
+  g: "gcd(p, q)"
+constraints: ["p != 0", "g == 1"]
+prompt: "y = \\frac{{{p}}}{{{q}}}x + {c}"
+answer:
+  kind: number
+  latex: "\\frac{{{-q}}}{{{p}}}"
+hints:
+- "Perpendicular slopes are negative reciprocals: their product is −1."
+solution:
+- "The line's slope is $ \\frac{{{p}}}{{{q}}} $."
+- "Flip it and change the sign: $ -\\frac{{{q}}}{{{p}}} $."
+- "Check: $ \\frac{{{p}}}{{{q}}} \\times \\left(-\\frac{{{q}}}{{{p}}}\\right) = -1 $."

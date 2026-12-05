@@ -1,0 +1,16 @@
+id: geom.special-45-45-90
+version: 1
+skills: [geom.right-triangles]
+rating: 1350
+instruction: Give the exact length
+params:
+  s: {int: [2, 20]}
+prompt: "\\text{{An isosceles right triangle has legs of }} {s}. \\text{{ How long is the hypotenuse?}}"
+answer:
+  kind: number
+  latex: "{s}\\sqrt{{2}}"
+hints:
+- "Use a² + b² = c² with both legs equal, or the ratio 1 : 1 : √2."
+solution:
+- "$ c^2 = {s}^2 + {s}^2 = {2*s*s} $."
+- "$ c = \\sqrt{{{2*s*s}}} = {s}\\sqrt{{2}} $."

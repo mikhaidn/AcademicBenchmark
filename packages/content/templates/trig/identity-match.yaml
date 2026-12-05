@@ -1,0 +1,27 @@
+id: trig.identity-match
+version: 1
+skills: [trig.identities]
+rating: 1400
+instruction: Simplify
+prompt: "[[expr]]"
+variants:
+- {expr: "\\sin^2\\theta + \\cos^2\\theta", right: '1', w1: '2', w2: "\\sin 2\\theta", w3: "\\tan^2\\theta", why: The Pythagorean identity.}
+- {expr: "\\frac{\\sin\\theta}{\\cos\\theta}", right: "\\tan\\theta", w1: "\\cot\\theta", w2: "\\sec\\theta", w3: '1', why: Tangent is sine over cosine.}
+- {expr: "1 + \\tan^2\\theta", right: "\\sec^2\\theta", w1: "\\csc^2\\theta", w2: "\\cos^2\\theta", w3: "\\cot^2\\theta", why: "Divide sin² + cos² = 1 by cos²."}
+- {expr: "1 - \\sin^2\\theta", right: "\\cos^2\\theta", w1: "\\sin^2\\theta", w2: "1 + \\cos^2\\theta", w3: "\\tan^2\\theta", why: Rearranged Pythagorean identity.}
+- {expr: "2\\sin\\theta\\cos\\theta", right: "\\sin 2\\theta", w1: "\\cos 2\\theta", w2: "2\\sin\\theta", w3: "\\sin\\theta^2", why: The double-angle formula for sine.}
+- {expr: "\\cos^2\\theta - \\sin^2\\theta", right: "\\cos 2\\theta", w1: "\\sin 2\\theta", w2: '1', w3: "-1", why: One form of the double-angle formula for cosine.}
+- {expr: "\\sec\\theta\\cos\\theta", right: '1', w1: "\\sec^2\\theta", w2: "\\tan\\theta", w3: '0', why: "Secant is 1/cos, so the product is 1."}
+- {expr: "\\sin(-\\theta)", right: "-\\sin\\theta", w1: "\\sin\\theta", w2: "\\cos\\theta", w3: "-\\cos\\theta", why: Sine is an odd function.}
+- {expr: "\\cos(-\\theta)", right: "\\cos\\theta", w1: "-\\cos\\theta", w2: "\\sin\\theta", w3: "-\\sin\\theta", why: Cosine is an even function.}
+- {expr: "\\sin\\left(\\frac{\\pi}{2} - \\theta\\right)", right: "\\cos\\theta", w1: "\\sin\\theta", w2: "-\\cos\\theta", w3: "\\tan\\theta", why: Cofunction identity.}
+- {expr: "\\csc^2\\theta - \\cot^2\\theta", right: '1', w1: "-1", w2: "\\tan^2\\theta", w3: "\\sec^2\\theta", why: "Divide sin² + cos² = 1 by sin²."}
+- {expr: "\\tan\\theta\\cos\\theta", right: "\\sin\\theta", w1: "\\cos\\theta", w2: "\\cot\\theta", w3: "\\sec\\theta", why: "tan θ cos θ = (sin θ / cos θ) cos θ."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Rewrite everything in terms of sine and cosine.
+solution:
+- "[[why]]"
+- "So the expression equals $ [[right]] $."

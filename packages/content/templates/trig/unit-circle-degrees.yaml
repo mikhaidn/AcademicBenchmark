@@ -1,0 +1,31 @@
+id: trig.unit-circle-degrees
+version: 1
+skills: [trig.unit-circle]
+rating: 1300
+instruction: Give the exact value
+prompt: "\\[[fn]]\\left([[deg]]^\\circ\\right)"
+variants:
+- {fn: sin, deg: '30', val: "\\frac{1}{2}"}
+- {fn: sin, deg: '45', val: "\\frac{\\sqrt{2}}{2}"}
+- {fn: cos, deg: '60', val: "\\frac{1}{2}"}
+- {fn: sin, deg: '120', val: "\\frac{\\sqrt{3}}{2}"}
+- {fn: cos, deg: '135', val: "-\\frac{\\sqrt{2}}{2}"}
+- {fn: cos, deg: '150', val: "-\\frac{\\sqrt{3}}{2}"}
+- {fn: sin, deg: '210', val: "-\\frac{1}{2}"}
+- {fn: tan, deg: '225', val: '1'}
+- {fn: cos, deg: '240', val: "-\\frac{1}{2}"}
+- {fn: sin, deg: '300', val: "-\\frac{\\sqrt{3}}{2}"}
+- {fn: cos, deg: '315', val: "\\frac{\\sqrt{2}}{2}"}
+- {fn: tan, deg: '330', val: "-\\frac{\\sqrt{3}}{3}"}
+- {fn: cos, deg: '90', val: '0'}
+- {fn: cos, deg: '180', val: "-1"}
+- {fn: sin, deg: '270', val: "-1"}
+- {fn: tan, deg: '60', val: "\\sqrt{3}"}
+answer:
+  kind: number
+  latex: "[[val]]"
+hints:
+- "Convert to a reference angle of 30°, 45° or 60°, then use the quadrant for the sign."
+solution:
+- "Find the reference angle for [[deg]]° (its distance to the x-axis) and the quadrant it lands in."
+- "Use the 30-45-60 values, then the quadrant's sign: $ \\[[fn]]([[deg]]^\\circ) = [[val]] $."

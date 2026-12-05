@@ -1,0 +1,19 @@
+id: stats.slope-interpret
+version: 1
+skills: [stats.scatter]
+rating: 1400
+format: text
+instruction: Choose the best interpretation
+prompt: "[[q]]"
+variants:
+- {q: A regression of fuel used (L) on distance driven (km) has slope 0.07., right: "Each extra km goes with about 0.07 L more fuel, on average", w1: The car uses 7 L in total, w2: Every trip uses exactly 0.07 L, w3: Fuel causes distance, why: The slope is the average change in y per unit of x.}
+- {q: A regression of house price ($1000s) on floor area (m²) has intercept 40., right: "It's the predicted price at 0 m², which has no practical meaning here", w1: "Every house costs at least $40,000", w2: "Each m² adds $40,000", w3: "The average house costs $40,000", why: "The intercept is ŷ at x = 0, which is outside any real data here."}
+- {q: A regression of reaction time (ms) on hours awake has slope 4.5., right: "Each extra hour awake goes with about 4.5 ms slower reactions, on average", w1: Reaction time is 4.5 ms, w2: Being awake 4.5 hours is best, w3: Faster reactions keep people awake, why: "Slope: change in reaction time per extra hour awake."}
+- {q: A regression of daily ice cream sales on temperature (°C) has slope 12., right: "Each 1 °C warmer goes with about 12 more sales, on average", w1: 12 °C is the best temperature, w2: Sales are always 12, w3: Ice cream raises the temperature, why: "Slope: change in sales per degree."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Slope: change in y for each one-unit increase in x, on average."
+solution:
+- "[[why]]"

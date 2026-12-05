@@ -1,0 +1,19 @@
+id: geom.circle-equation-radius
+version: 1
+skills: [geom.coordinate, {id: geom.circles, weight: 0.4}]
+rating: 1450
+instruction: Find the radius
+params:
+  h: {int: [-6, 6]}
+  k: {int: [-6, 6]}
+  r: {int: [1, 9]}
+constraints: ["h != 0", "k != 0"]
+prompt: "x^{{2}} + y^{{2}} + {-2*h}x + {-2*k}y + {h*h + k*k - r*r} = 0"
+answer:
+  kind: number
+  latex: "{r}"
+hints:
+- "Complete the square in x and in y to get (x − h)² + (y − k)² = r²."
+solution:
+- "Group and complete the square: $ (x^2 + {-2*h}x + {h*h}) + (y^2 + {-2*k}y + {k*k}) = {h*h} + {k*k} - ({h*h + k*k - r*r}) $."
+- "So $ (x + {-h})^2 + (y + {-k})^2 = {r*r} $: center $ ({h}, {k}) $, radius $ \\sqrt{{{r*r}}} = {r} $."

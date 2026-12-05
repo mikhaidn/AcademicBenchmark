@@ -1,0 +1,27 @@
+id: geom.parallel-lines
+version: 1
+skills: [geom.angles, {id: alg.linear-equations, weight: 0.4}]
+rating: 1350
+format: text
+instruction: Find x
+params:
+  a: {int: [2, 7]}
+  c: {int: [1, 6]}
+  x: {int: [4, 20]}
+  b: {int: [-15, 25]}
+derived:
+  d: "a*x + b - c*x"
+constraints: ["a != c", "a*x + b > 0", "a*x + b < 180", "b != 0", "d != 0"]
+prompt: "Two parallel lines are cut by a transversal. A pair of [[pair]] angles measure ({a}x + {b})° and ({c}x + {d})°. Find x."
+variants:
+- {pair: alternate interior}
+- {pair: corresponding}
+- {pair: alternate exterior}
+answer:
+  kind: number
+  latex: "{x}"
+hints:
+- "With parallel lines, [[pair]] angles are equal."
+solution:
+- "[[pair]] angles are equal when the lines are parallel: {a}x + {b} = {c}x + {d}."
+- "{a - c}x = {d - b}, so x = {x}. Each angle is {a*x + b}°."

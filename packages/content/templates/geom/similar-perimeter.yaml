@@ -1,0 +1,21 @@
+id: geom.similar-perimeter
+version: 1
+skills: [geom.similarity]
+rating: 1250
+format: text
+instruction: Calculate
+params:
+  a: {int: [3, 12]}
+  b: {int: [3, 12]}
+  c: {int: [3, 12]}
+  k: {int: [2, 5]}
+constraints: ["a + b > c", "a + c > b", "b + c > a"]
+prompt: "A triangle has sides {a}, {b} and {c}. A similar triangle's shortest side is {k * min(a, min(b, c))}. What is the perimeter of the larger triangle?"
+answer:
+  kind: number
+  latex: "{k*(a + b + c)}"
+hints:
+- Find the scale factor from the shortest sides; perimeter scales by the same factor.
+solution:
+- "The shortest side goes from {min(a, min(b, c))} to {k * min(a, min(b, c))}, a scale factor of {k}."
+- "The original perimeter is {a} + {b} + {c} = {a + b + c}, so the new one is {k} × {a + b + c} = {k*(a + b + c)}."

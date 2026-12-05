@@ -1,0 +1,27 @@
+id: stats.z-score
+version: 1
+skills: [stats.distributions]
+rating: 1350
+format: text
+instruction: Calculate the z-score
+params:
+  mu: {int: [40, 120]}
+  s: {int: [2, 12]}
+  z2: {int: [-6, 6]}
+derived:
+  z: z2/2
+  x: "mu + z*s"
+constraints: ["z2 != 0", "x == floor(x)"]
+prompt: "[[who]] scored {x} on a test with mean {mu} and standard deviation {s}. What is the z-score?"
+variants:
+- {who: Ines}
+- {who: Tomás}
+- {who: Yara}
+- {who: Dev}
+answer:
+  kind: number
+  latex: "{z}"
+hints:
+- "z = (value − mean) / standard deviation."
+solution:
+- "z = ({x} − {mu}) / {s} = {x - mu} / {s} = {z}."

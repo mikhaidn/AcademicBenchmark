@@ -1,0 +1,34 @@
+id: stats.iqr
+version: 1
+skills: [stats.center-spread]
+rating: 1350
+instruction: Find the interquartile range
+params:
+  a: {int: [1, 9]}
+  d1: {int: [1, 6]}
+  d2: {int: [1, 6]}
+  d3: {int: [1, 6]}
+  d4: {int: [1, 6]}
+  d5: {int: [1, 6]}
+  d6: {int: [1, 6]}
+  d7: {int: [1, 6]}
+derived:
+  b: a + d1
+  c: b + d2
+  d: c + d3
+  e: d + d4
+  f: e + d5
+  g: f + d6
+  h: g + d7
+  q1: (b + c)/2
+  q3: (f + g)/2
+prompt: "{a},\\ {b},\\ {c},\\ {d},\\ {e},\\ {f},\\ {g},\\ {h}"
+answer:
+  kind: number
+  latex: "{q3 - q1}"
+hints:
+- Split the ordered data into a lower and upper half; Q1 and Q3 are the medians of those halves.
+solution:
+- "Lower half $ {a}, {b}, {c}, {d} $: $ Q_1 = \\frac{{{b} + {c}}}{{2}} = {q1} $."
+- "Upper half $ {e}, {f}, {g}, {h} $: $ Q_3 = \\frac{{{f} + {g}}}{{2}} = {q3} $."
+- "$ IQR = Q_3 - Q_1 = {q3 - q1} $."

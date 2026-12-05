@@ -1,0 +1,20 @@
+id: geom.similar-altitude
+version: 1
+skills: [geom.similarity, {id: alg.linear-equations, weight: 0.3}]
+rating: 1400
+format: text
+instruction: Calculate
+params:
+  x: {int: [2, 9]}
+  d: {int: [2, 9]}
+  k: {int: [2, 4]}
+prompt: "In triangle ABC, point D is on AB and E is on AC with DE parallel to BC. AD = {x}, DB = {(k - 1)*x}, and DE = {d}. How long is BC?"
+answer:
+  kind: number
+  latex: "{k*d}"
+hints:
+- DE ∥ BC makes triangle ADE similar to triangle ABC.
+solution:
+- Triangles ADE and ABC are similar because DE ∥ BC.
+- "AB = {x} + {(k - 1)*x} = {k*x}, so the scale factor from ADE to ABC is {k*x} / {x} = {k}."
+- "BC = {k} × {d} = {k*d}."

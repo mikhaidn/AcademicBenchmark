@@ -1,0 +1,21 @@
+id: stats.distribution-shape
+version: 1
+skills: [stats.distributions, {id: stats.center-spread, weight: 0.3}]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Household incomes in a city have a long tail of very high earners. How do the mean and median compare?", right: The mean is greater than the median, w1: The median is greater than the mean, w2: They are equal, w3: The mode is greater than both, why: A right (positive) skew pulls the mean toward the long tail; the median resists outliers.}
+- {q: "Scores on an easy quiz pile up near 100 with a few low scores. The distribution is:", right: Skewed left, w1: Skewed right, w2: Symmetric, w3: Uniform, why: "The tail points toward the low scores, the left."}
+- {q: "Which measure of center is best for a strongly skewed distribution?", right: The median, w1: The mean, w2: The range, w3: The standard deviation, why: "The median isn't pulled by extreme values."}
+- {q: "Rolling a fair die many times, the counts of each face form what shape?", right: Roughly uniform, w1: Bell-shaped, w2: Skewed right, w3: Bimodal, why: "Each face is equally likely, so the bars are about the same height."}
+- {q: "Heights of adults including both men and women can show two peaks. This is called:", right: Bimodal, w1: Uniform, w2: Skewed left, w3: Normal, why: Two groups with different centers produce two humps.}
+- {q: "In a perfectly symmetric bell-shaped distribution:", right: "Mean, median and mode are equal", w1: The mean is larger than the median, w2: The median is larger than the mean, w3: There is no mode, why: Symmetry puts all three measures at the center.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "The mean follows the tail; the median doesn't."
+solution:
+- "[[why]]"

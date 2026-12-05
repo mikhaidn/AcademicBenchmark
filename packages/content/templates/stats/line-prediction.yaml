@@ -1,0 +1,24 @@
+id: stats.line-prediction
+version: 1
+skills: [stats.scatter, {id: alg.functions, weight: 0.3}]
+rating: 1250
+format: text
+instruction: Calculate
+params:
+  m: {int: [2, 15]}
+  b: {int: [10, 80]}
+  x: {int: [2, 12]}
+prompt: "A trend line for [[ctx]] is ŷ = {m}x + {b}, where x is [[xname]]. What does it predict when x = {x}?"
+variants:
+- {ctx: plant height (cm), xname: weeks since planting}
+- {ctx: monthly earnings ($), xname: hours of tutoring}
+- {ctx: test score, xname: hours studied}
+- {ctx: lemonade cups sold, xname: the temperature above 20 °C}
+answer:
+  kind: number
+  latex: "{m*x + b}"
+hints:
+- Substitute x into the equation of the line.
+solution:
+- "ŷ = {m}({x}) + {b} = {m*x + b}."
+- "It's a prediction from the trend, not a guarantee for any one case."

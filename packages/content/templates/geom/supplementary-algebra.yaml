@@ -1,0 +1,23 @@
+id: geom.supplementary-algebra
+version: 1
+skills: [geom.angles, {id: alg.linear-equations, weight: 0.4}]
+rating: 1300
+instruction: Find x
+params:
+  a: {int: [2, 6]}
+  c: {int: [1, 5]}
+  x: {int: [5, 25]}
+  b: {int: [-20, 30]}
+derived:
+  d: "180 - a*x - b - c*x"
+constraints: ["a*x + b > 0", "c*x + d > 0", "b != 0", "d != 0"]
+prompt: "\\text{{Two angles forming a straight line measure }} ({a}x + {b})^\\circ \\text{{ and }} ({c}x + {d})^\\circ."
+answer:
+  kind: number
+  latex: "{x}"
+hints:
+- Angles on a straight line add to 180°.
+solution:
+- "Supplementary: $ ({a}x + {b}) + ({c}x + {d}) = 180 $."
+- "$ {a + c}x + {b + d} = 180 $, so $ {a + c}x = {180 - b - d} $ and $ x = {x} $."
+- "Check: $ {a*x + b}^\\circ + {c*x + d}^\\circ = 180^\\circ $."

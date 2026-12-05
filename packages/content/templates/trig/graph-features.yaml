@@ -1,0 +1,23 @@
+id: trig.graph-features
+version: 1
+skills: [trig.graphs]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which change to y = sin x doubles its period?", right: "y = sin(x/2)", w1: "y = sin(2x)", w2: "y = 2 sin x", w3: "y = sin x + 2", why: "Dividing x by 2 stretches the graph horizontally by 2, so the period goes from 2π to 4π."}
+- {q: "y = −3 cos x compared with y = cos x is:", right: Reflected over the x-axis and stretched vertically by 3, w1: Shifted down 3, w2: Shifted left 3, w3: Compressed horizontally by 3, why: "The −3 multiplies the output: a vertical stretch by 3 and a flip."}
+- {q: "What is the period of y = tan x?", right: π, w1: 2π, w2: π/2, w3: 4π, why: "Tangent repeats every π, half the period of sine and cosine."}
+- {q: "Where does y = sin x first reach its maximum for x > 0?", right: "x = π/2", w1: "x = π", w2: "x = 0", w3: "x = 3π/2", why: "sin(π/2) = 1, its largest value."}
+- {q: "The graph of y = cos x is the graph of y = sin x shifted:", right: π/2 to the left, w1: π/2 to the right, w2: π to the left, w3: Up 1, why: "cos x = sin(x + π/2), a shift left by π/2."}
+- {q: "A sine model has maximum 18 and minimum 4. What is its amplitude?", right: '7', w1: '14', w2: '11', w3: '22', why: "Amplitude is half the distance from max to min: (18 − 4)/2 = 7."}
+- {q: "Which function has vertical asymptotes?", right: "y = tan x", w1: "y = sin x", w2: "y = cos x", w3: "y = 2 sin x + 1", why: "tan x = sin x / cos x is undefined where cos x = 0."}
+- {q: "y = sin(x) + 4 has its midline at:", right: "y = 4", w1: "y = 0", w2: "y = 1", w3: "x = 4", why: Adding 4 moves the whole graph up 4.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Inside the function changes the x-direction; outside changes the y-direction.
+solution:
+- "[[why]]"

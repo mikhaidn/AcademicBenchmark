@@ -1,0 +1,21 @@
+id: geom.sector-area
+version: 1
+skills: [geom.circles, {id: geom.area, weight: 0.3}]
+rating: 1400
+instruction: "Give the exact area (in terms of \\pi)"
+params:
+  r: {int: [2, 12]}
+  a: {choice: [30, 45, 60, 90, 120, 135, 150, 180, 240, 270]}
+derived:
+  num: "a*r*r"
+  g: "gcd(num, 360)"
+prompt: "\\text{{Sector with radius }} {r} \\text{{ and central angle }} {a}^\\circ"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{360 / g}}}\\pi"
+hints:
+- "The sector is (angle ÷ 360) of the whole circle's area."
+solution:
+- "Whole circle: $ \\pi r^2 = {r*r}\\pi $."
+- "Fraction of it: $ \\frac{{{a}}}{{360}} $."
+- "Sector: $ \\frac{{{a}}}{{360}} \\cdot {r*r}\\pi = \\frac{{{num / g}}}{{{360 / g}}}\\pi $."

@@ -1,0 +1,21 @@
+id: trig.vector-add-scale
+version: 1
+skills: [trig.vectors-2d]
+rating: 1200
+instruction: Find the x-component of the result
+params:
+  a: {int: [-6, 6]}
+  b: {int: [-6, 6]}
+  c: {int: [-6, 6]}
+  d: {int: [-6, 6]}
+  k: {int: [2, 4]}
+constraints: ["a != 0", "c != 0"]
+prompt: "{k}\\langle {a}, {b} \\rangle - \\langle {c}, {d} \\rangle"
+answer:
+  kind: number
+  latex: "{k*a - c}"
+hints:
+- "Scale each component, then subtract component by component."
+solution:
+- "$ {k}\\langle {a}, {b} \\rangle = \\langle {k*a}, {k*b} \\rangle $."
+- "Subtract: $ \\langle {k*a} - ({c}), {k*b} - ({d}) \\rangle = \\langle {k*a - c}, {k*b - d} \\rangle $; the x-component is $ {k*a - c} $."

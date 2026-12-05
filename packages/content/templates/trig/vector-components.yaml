@@ -1,0 +1,19 @@
+id: trig.vector-components
+version: 1
+skills: [trig.vectors-2d, {id: trig.unit-circle, weight: 0.3}]
+rating: 1400
+instruction: Find the horizontal component (exact)
+params:
+  m: {int: [2, 20]}
+prompt: "\\text{{A vector of magnitude }} {m} \\text{{ at }} [[ang]]^\\circ \\text{{ from the positive x-axis}}"
+variants:
+- {ang: '60', rt: "", cosv: "\\frac{1}{2}"}
+- {ang: '30', rt: "\\sqrt{3}", cosv: "\\frac{\\sqrt{3}}{2}"}
+- {ang: '45', rt: "\\sqrt{2}", cosv: "\\frac{\\sqrt{2}}{2}"}
+answer:
+  kind: number
+  latex: "\\frac{{{m}[[rt]]}}{{2}}"
+hints:
+- "The x-component is |v| cos θ."
+solution:
+- "$ v_x = {m}\\cos [[ang]]^\\circ = {m} \\cdot [[cosv]] = \\frac{{{m}[[rt]]}}{{2}} $."

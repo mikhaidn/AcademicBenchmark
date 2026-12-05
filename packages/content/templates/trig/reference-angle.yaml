@@ -1,0 +1,18 @@
+id: trig.coterminal-angle
+version: 1
+skills: [trig.unit-circle]
+rating: 1250
+instruction: Find the coterminal angle between 0° and 360°
+params:
+  a: {int: [1, 359]}
+  k: {int: [-3, 3]}
+constraints: ["k != 0"]
+prompt: "{a + 360*k}^\\circ"
+answer:
+  kind: number
+  latex: "{a}"
+hints:
+- "Add or subtract 360° until the angle lands in [0°, 360°)."
+solution:
+- "Coterminal angles differ by multiples of $ 360^\\circ $."
+- "$ {a + 360*k}^\\circ + ({-k})(360^\\circ) = {a}^\\circ $."

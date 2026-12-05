@@ -1,0 +1,18 @@
+id: geom.triangle-area
+version: 1
+skills: [geom.area]
+rating: 1050
+format: text
+instruction: Calculate
+params:
+  b: {int: [3, 30]}
+  h: {int: [2, 20]}
+constraints: ["(b*h) % 2 == 0"]
+prompt: "A triangle has a base of {b} cm and a height of {h} cm. What is its area, in cm²?"
+answer:
+  kind: number
+  latex: "{b*h/2}"
+hints:
+- "Area of a triangle = ½ × base × height."
+solution:
+- "½ × {b} × {h} = {b*h/2} cm²."
