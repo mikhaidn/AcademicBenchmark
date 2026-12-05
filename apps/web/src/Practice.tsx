@@ -198,7 +198,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
   if (!current)
     return (
       <div className="card">
-        <p>No puzzles match this mode yet.</p>
+        <p>No puzzles match this mode yet. Some subjects, like Engineering, are labs-only for now: open the Labs tab.</p>
         <button className="primary" onClick={() => changeMode("adaptive")}>
           Back to adaptive mix
         </button>

@@ -184,3 +184,37 @@ fieldset:disabled .choice { cursor: default; }
 .credits h1 { margin-top: 0; }
 .credits-table td { vertical-align: top; font-size: 14px; }
 .credits-table { max-width: none; }
+
+/* Predict-then-run engineering labs */
+.plot.scene { touch-action: auto; }
+.part-label { font-size: 14px; font-weight: 600; fill: var(--ink); font-family: Inter, system-ui, sans-serif; }
+.questions { gap: 18px; }
+.q { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.q legend { padding: 0; margin-bottom: 8px; }
+.options { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { min-height: 40px; padding: 6px 12px; border: 1px solid #c9c9c4; border-radius: 9px; background: #fff; color: var(--ink); cursor: pointer; text-align: left; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
+.opt.right { border-color: var(--ok); background: #eaf5ee; color: var(--ok-dark); }
+.opt.wrong { border-color: var(--bad); background: #fbeceb; color: var(--bad); }
+.opt:disabled { cursor: default; }
+.text-input.short { width: 160px; }
+.rank-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.rank-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; }
+.rank-item select { min-height: 36px; padding: 4px 8px; border-radius: 8px; border: 1px solid #c9c9c4; background: #fff; }
+.mark { font-weight: 600; margin-left: 6px; }
+.mark.ok { color: var(--ok); }
+.mark.bad { color: var(--bad); }
+.segmented.fit { align-self: flex-start; }
+.setup-cards { display: flex; flex-wrap: wrap; gap: 12px; }
+.setup-card { flex: 1 1 180px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fbfbfa; }
+.setup-card dl { margin: 6px 0 0; display: grid; gap: 4px; }
+.setup-card dl div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.setup-card dd { margin: 0; font-weight: 500; text-align: right; }
+.chart-placeholder { border: 1px dashed #c9c9c4; border-radius: 12px; padding: 40px 16px; text-align: center; }
+.chart { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.notes { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.sweep { transform-box: fill-box; transform-origin: left center; animation: sweep 1.8s ease-out both; }
+@keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .sweep { animation: none; } }
+.plot .halo { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; fill: var(--ink); }

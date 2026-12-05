@@ -1,0 +1,15 @@
+group: thermo
+name: Heat & thermodynamics
+subject: engineering
+grade_band: college
+order: 19
+skills:
+  - id: thermo.heat-capacity
+    name: Heat capacity & mixing
+    prereqs: [phys.energy]
+  - id: thermo.heat-transfer
+    name: Cooling & heat flow rates
+    prereqs: [thermo.heat-capacity]
+  - id: thermo.conduction
+    name: Conduction & diffusion time
+    prereqs: [thermo.heat-transfer]
