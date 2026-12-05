@@ -7,15 +7,24 @@ skills:
   - id: alg.linear-equations
     name: Linear equations
     prereqs: [pre.expressions, pre.fractions]
+    objective: "Solve linear equations and interpret their solutions."
+    success: ["Isolates the variable with inverse operations", "Checks a solution by substituting it back"]
     standards: [CCSS.MATH.CONTENT.HSA.REI.B.3]
   - id: alg.quadratics
     name: Quadratics
     prereqs: [alg.linear-equations]
+    objective: "Solve quadratic equations and relate roots to graphs."
+    success: ["Factors, completes the square or uses the formula as appropriate", "Uses the discriminant to tell how many real roots there are"]
     standards: [CCSS.MATH.CONTENT.HSA.REI.B.4]
   - id: alg.exponents-logs
     name: Exponents & logs
     prereqs: [alg.linear-equations]
+    objective: "Use exponent rules and logarithms to rewrite expressions and solve equations."
+    success: ["Applies product, quotient and power rules", "Solves exponential equations with logarithms"]
+    standards: [CCSS.MATH.CONTENT.HSF.LE.A.4, CCSS.MATH.CONTENT.HSA.SSE.B.3.C]
   - id: alg.functions
     name: Functions
     prereqs: [alg.linear-equations]
-    standards: [CCSS.MATH.CONTENT.HSF.IF.A.1]
+    objective: "Read, evaluate and compose functions."
+    success: ["Evaluates f(x) from a formula, table or graph", "Composes and inverts simple functions"]
+    standards: [CCSS.MATH.CONTENT.HSF.IF.A.1, CCSS.MATH.CONTENT.HSF.IF.A.2, CCSS.MATH.CONTENT.HSF.BF.B.4]

@@ -7,30 +7,59 @@ skills:
   - id: phys.kinematics
     name: Motion (kinematics)
     prereqs: [alg.linear-equations]
+    objective: "Describe motion with graphs and equations."
+    success: ["Uses the constant-acceleration equations", "Reads velocity and acceleration from motion graphs"]
+    standards: [NGSS.HS-PS2-1]
   - id: phys.forces
     name: Forces & Newton's laws
     prereqs: [phys.kinematics]
+    objective: "Apply Newton's laws to predict motion."
+    success: ["Draws free-body diagrams", "Uses F = ma with friction and inclines"]
+    standards: [NGSS.HS-PS2-1]
   - id: phys.energy
     name: Work & energy
     prereqs: [phys.forces]
+    objective: "Use work and energy conservation to solve problems."
+    success: ["Computes kinetic and potential energy", "Applies conservation with and without friction"]
+    standards: [NGSS.HS-PS3-1, NGSS.HS-PS3-2]
   - id: phys.momentum
     name: Momentum
     prereqs: [phys.forces]
+    objective: "Apply conservation of momentum and impulse."
+    success: ["Solves collision problems", "Relates impulse to change in momentum"]
+    standards: [NGSS.HS-PS2-2, NGSS.HS-PS2-3]
   - id: phys.waves
     name: Waves
     prereqs: [phys.kinematics]
+    objective: "Relate wave speed, frequency and wavelength."
+    success: ["Uses v = fλ", "Describes reflection, refraction and interference"]
+    standards: [NGSS.HS-PS4-1]
   - id: phys.electricity
     name: Electric circuits
     prereqs: [alg.linear-equations]
+    objective: "Analyze simple DC circuits."
+    success: ["Applies Ohm's law", "Finds power and equivalent resistance"]
+    standards: [NGSS.HS-PS3-1]
   - id: phys.coulomb
     name: Electric force and field
     prereqs: [phys.forces, phys.electricity]
+    objective: "Calculate electric forces and fields."
+    success: ["Applies Coulomb's law and its inverse-square scaling", "Finds the field from a point charge"]
+    standards: [NGSS.HS-PS2-4]
   - id: phys.magnetism
     name: Magnetic force
     prereqs: [phys.coulomb, trig.vectors-2d]
+    objective: "Predict magnetic forces on moving charges and currents."
+    success: ["Uses F = qvB and F = BIL", "Finds force direction with the right-hand rule"]
+    standards: [NGSS.HS-PS2-5]
   - id: phys.induction
     name: Induction and transformers
     prereqs: [phys.magnetism]
+    objective: "Explain electromagnetic induction and transformers."
+    success: ["Applies Faraday's law qualitatively and quantitatively", "Uses the transformer turns ratio"]
+    standards: [NGSS.HS-PS2-5, NGSS.HS-PS3-3]
   - id: phys.rotation
     name: Torque and rotation
     prereqs: [phys.forces, phys.energy]
+    objective: "Analyze torque and rotational motion."
+    success: ["Computes torque from force and lever arm", "Applies rotational equilibrium"]

@@ -11,9 +11,10 @@ import { Playground } from "./playground/Playground.tsx";
 import { hasSharedHash } from "./playground/python/share.ts";
 import { Practice } from "./Practice.tsx";
 import { Skills } from "./Skills.tsx";
+import { Standards } from "./Standards.tsx";
 import { fmt, useProgress } from "./store.ts";
 
-export type View = "practice" | "labs" | "playground" | "skills" | "courses" | "credits" | "privacy" | "terms";
+export type View = "practice" | "labs" | "playground" | "skills" | "courses" | "credits" | "privacy" | "terms" | "standards";
 
 export function App() {
   const { progress, setProgress, reset } = useProgress();
@@ -119,6 +120,8 @@ export function App() {
           />
         ) : view === "credits" ? (
           <Credits />
+        ) : view === "standards" ? (
+          <Standards onPractice={practice} />
         ) : view === "privacy" ? (
           <Privacy />
         ) : view === "terms" ? (
@@ -141,10 +144,15 @@ export function App() {
             }}
             onPlacement={placement}
             onReset={reset}
+            onStandards={() => setView("standards")}
           />
         )}
       </main>
       <footer className="site-footer small muted">
+        <button className="link" onClick={() => setView("standards")}>
+          Objectives and standards
+        </button>
+        {" · "}
         <button className="link" onClick={() => setView("privacy")}>
           Privacy
         </button>

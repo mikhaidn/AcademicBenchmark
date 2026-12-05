@@ -7,18 +7,30 @@ skills:
   - id: calc3.vectors-3d
     name: Vectors in 3D
     prereqs: [trig.vectors-2d]
+    objective: "Compute with vectors in three dimensions."
+    success: ["Finds dot and cross products", "Uses them for angles, projections and areas"]
   - id: calc3.partial-derivatives
     name: Partial derivatives
     prereqs: [calc1.chain-rule, calc1.power-rule]
+    objective: "Compute partial derivatives."
+    success: ["Holds other variables constant", "Finds higher-order and mixed partials"]
   - id: calc3.gradient
     name: Gradient & directional derivatives
     prereqs: [calc3.partial-derivatives, calc3.vectors-3d]
+    objective: "Use gradients and directional derivatives."
+    success: ["Computes the gradient vector", "Finds the rate of change in a given direction"]
   - id: calc3.multivariable-optimization
     name: Multivariable optimization
     prereqs: [calc3.partial-derivatives, calc1.optimization]
+    objective: "Find and classify critical points of functions of two variables."
+    success: ["Solves for critical points", "Classifies them with the second-derivative test"]
   - id: calc3.multiple-integrals
     name: Double & triple integrals
     prereqs: [calc2.integration-techniques]
+    objective: "Set up and evaluate double and triple integrals."
+    success: ["Chooses limits of integration for a region", "Switches order or coordinates when it helps"]
   - id: calc3.vector-fields
     name: Vector fields (div, curl, line integrals)
     prereqs: [calc3.gradient, calc3.multiple-integrals]
+    objective: "Work with divergence, curl and line integrals."
+    success: ["Computes divergence and curl", "Evaluates line integrals along a path"]

@@ -8,18 +8,33 @@ skills:
     name: Orthographic views
     description: Read and match front, top and side views of a solid.
     prereqs: []
+    objective: "Read and match orthographic views of a solid."
+    success: ["Identifies front, top and side views", "Interprets hidden and center lines"]
+    standards: [ABET.SO-2]
   - id: cad.mental-rotation
     name: Mental rotation
     prereqs: [cad.ortho-views]
+    objective: "Mentally rotate objects in 2D and 3D."
+    success: ["Tracks faces through a sequence of rotations", "Tells rotations from reflections"]
+    standards: [ABET.SO-2]
   - id: cad.sketching
     name: Sketching & constraints
     description: Sketch views, and count what a CAD sketch still needs to be fully defined.
     prereqs: [cad.ortho-views]
+    objective: "Constrain CAD sketches to capture design intent."
+    success: ["Counts remaining degrees of freedom", "Chooses constraints that keep intent when dimensions change"]
+    standards: [ABET.SO-2]
   - id: cad.solid-modeling
     name: Solid modeling
     description: Build 3D parts from features (extrude, revolve, cut, pattern) to match a drawing.
     prereqs: [cad.sketching]
+    objective: "Build parts from features in parametric CAD."
+    success: ["Chooses extrude, revolve, cut, shell or pattern for a shape", "Computes volumes of simple features"]
+    standards: [ABET.SO-2]
   - id: cad.print-design
     name: Design for 3D printing
     description: Clearances, wall thickness, overhangs and print orientation.
     prereqs: [cad.solid-modeling]
+    objective: "Design parts that print well on FDM printers."
+    success: ["Plans orientation, overhangs and supports", "Allows for clearances and layer strength"]
+    standards: [ABET.SO-2]

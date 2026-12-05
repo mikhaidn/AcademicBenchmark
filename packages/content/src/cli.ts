@@ -1,9 +1,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
 import type { ContentBundle } from "./schema.ts";
 import { ContentError, loadContent } from "./load.ts";
 import { checkLock, readLock, updateLock, writeLock } from "./lock.ts";
 import { bankDepth, depthReport } from "./depth.ts";
+import { crosswalkReport } from "./crosswalk.ts";
+import { curriculumProblems } from "./standards.ts";
 
 const cmd = process.argv[2];
 
@@ -11,7 +13,7 @@ try {
   const pack = loadContent();
   const lock = readLock();
   if (cmd === "validate") {
-    const problems = checkLock(pack, lock);
+    const problems = [...checkLock(pack, lock), ...curriculumProblems(pack.groups)];
     if (problems.length) throw new ContentError(problems);
     const skills = pack.groups.reduce((n, g) => n + g.skills.length, 0);
     console.log(`ok: ${pack.groups.length} groups, ${skills} skills, ${pack.checkpoints.length} checkpoints, ${pack.courses.length} courses, ${pack.templates.length} templates`);
@@ -23,6 +25,10 @@ try {
     if (out) {
       writeFileSync(out, md);
       console.log(`${rows.filter((r) => r.deep).length} of ${rows.length} skills meet the depth target → ${out}`);
+      // The standards crosswalk lives next to the depth report.
+      const cw = join(dirname(out), "standards-crosswalk.md");
+      writeFileSync(cw, crosswalkReport(pack.groups));
+      console.log(`standards crosswalk → ${cw}`);
     } else console.log(md);
   } else if (cmd === "lock") {
     const { lock: next, added, conflicts } = updateLock(pack, lock);

@@ -7,27 +7,45 @@ skills:
   - id: calc1.limits
     name: Limits
     prereqs: [alg.functions]
+    objective: "Evaluate limits graphically and algebraically."
+    success: ["Uses factoring or substitution for 0/0 forms", "Reads one-sided limits from graphs"]
   - id: calc1.limits-at-infinity
     name: Limits at infinity
     prereqs: [calc1.limits]
+    objective: "Find limits at infinity and horizontal asymptotes."
+    success: ["Compares leading terms of rational functions", "States the horizontal asymptote"]
   - id: calc1.power-rule
     name: Power rule
     prereqs: [calc1.limits, alg.exponents-logs]
+    objective: "Differentiate polynomials and power functions."
+    success: ["Applies the power rule including negative and fractional exponents", "Finds a slope at a point"]
   - id: calc1.product-rule
     name: Product rule
     prereqs: [calc1.power-rule]
+    objective: "Differentiate products and quotients."
+    success: ["Applies the product rule correctly", "Applies the quotient rule correctly"]
   - id: calc1.trig-derivatives
     name: Trig derivatives
     prereqs: [calc1.power-rule, trig.unit-circle]
+    objective: "Differentiate trigonometric functions."
+    success: ["Knows the derivatives of sin, cos and tan", "Combines them with other rules"]
   - id: calc1.chain-rule
     name: Chain rule
     prereqs: [calc1.power-rule]
+    objective: "Differentiate composite functions with the chain rule."
+    success: ["Identifies inner and outer functions", "Multiplies by the inner derivative"]
   - id: calc1.implicit-differentiation
     name: Implicit differentiation
     prereqs: [calc1.chain-rule]
+    objective: "Find dy/dx for implicitly defined curves."
+    success: ["Differentiates both sides with respect to x", "Solves for dy/dx and evaluates at a point"]
   - id: calc1.related-rates
     name: Related rates
     prereqs: [calc1.implicit-differentiation]
+    objective: "Solve related-rates problems."
+    success: ["Writes an equation linking the quantities", "Differentiates with respect to time and substitutes known rates"]
   - id: calc1.optimization
     name: Optimization
     prereqs: [calc1.product-rule, calc1.chain-rule]
+    objective: "Use derivatives to find maximum and minimum values."
+    success: ["Sets up the function to optimize with its constraint", "Finds critical points and checks they give the extreme"]

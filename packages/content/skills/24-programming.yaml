@@ -8,19 +8,37 @@ skills:
     name: Variables and arithmetic
     description: Assignment, reassignment, integer division and remainder.
     prereqs: [pre.expressions]
+    objective: "Trace assignments and arithmetic in code."
+    success: ["Tracks variable values through reassignment", "Uses integer division and remainder correctly"]
+    standards: [CSTA.2-AP-11]
   - id: prog.conditionals
     name: Conditionals
     prereqs: [prog.variables]
+    objective: "Predict which branch of a conditional runs."
+    success: ["Evaluates compound conditions with and, or and not", "Traces if/elif/else chains"]
+    standards: [CSTA.2-AP-12]
   - id: prog.loops
     name: Loops
     prereqs: [prog.conditionals]
+    objective: "Trace for and while loops."
+    success: ["Counts iterations including range bounds", "Traces nested loops and early exits"]
+    standards: [CSTA.2-AP-12, CSTA.3A-AP-15]
   - id: prog.functions
     name: Functions
     prereqs: [prog.variables, alg.functions]
+    objective: "Trace function calls, parameters and return values."
+    success: ["Distinguishes return from print", "Traces default arguments and recursion"]
+    standards: [CSTA.2-AP-14, CSTA.3A-AP-18]
   - id: prog.lists
     name: Lists and indexing
     prereqs: [prog.loops]
+    objective: "Index, slice and build lists."
+    success: ["Uses zero-based and negative indexes", "Predicts results of append, slice and comprehension"]
+    standards: [CSTA.3A-AP-14]
   - id: prog.debugging
     name: Debugging
     description: Off-by-one errors, wrong initial values, and other classic bugs.
     prereqs: [prog.loops, prog.lists]
+    objective: "Find and fix common bugs."
+    success: ["Finds off-by-one and initialization errors", "Tests code by hand on small inputs"]
+    standards: [CSTA.2-AP-17, CSTA.3A-AP-21]

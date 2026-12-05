@@ -6,18 +6,36 @@ order: 14
 skills:
   - id: ush.colonial-revolution
     name: Colonies & Revolution
+    objective: "Explain the causes, events and ideas of the American Revolution."
+    success: ["Links British policies to colonial resistance", "Explains the ideas in the Declaration of Independence"]
+    standards: [C3.D2.His.1.9-12, C3.D2.His.14.9-12]
   - id: ush.constitution
     name: Constitution & government
     prereqs: [ush.colonial-revolution]
+    objective: "Explain the principles and structure of the US Constitution."
+    success: ["Describes separation of powers, checks and balances and federalism", "Matches amendments to the rights they protect"]
+    standards: [C3.D2.Civ.3.9-12, C3.D2.Civ.4.9-12]
   - id: ush.expansion-civil-war
     name: Expansion & Civil War
     prereqs: [ush.constitution]
+    objective: "Explain westward expansion, sectional conflict and Reconstruction."
+    success: ["Orders key events from 1803 to 1877", "Explains how the slavery dispute led to war"]
+    standards: [C3.D2.His.1.9-12, C3.D2.His.14.9-12]
   - id: ush.industrial-progressive
     name: Industrial & Progressive eras
     prereqs: [ush.expansion-civil-war]
+    objective: "Explain industrialization and Progressive reforms."
+    success: ["Describes business practices and labor conflict", "Matches reforms to the problems they addressed"]
+    standards: [C3.D2.His.1.9-12, C3.D2.Eco.1.9-12]
   - id: ush.world-wars
     name: World wars & Depression
     prereqs: [ush.industrial-progressive]
+    objective: "Explain the world wars, the Depression and the New Deal."
+    success: ["Orders key events from 1914 to 1945", "Explains causes and effects of US involvement"]
+    standards: [C3.D2.His.1.9-12, C3.D2.His.14.9-12]
   - id: ush.cold-war-civil-rights
     name: Cold War & civil rights
     prereqs: [ush.world-wars]
+    objective: "Explain the Cold War and the civil rights movement."
+    success: ["Describes containment and major Cold War crises", "Explains civil rights strategies, laws and court rulings"]
+    standards: [C3.D2.His.1.9-12, C3.D2.His.3.9-12]

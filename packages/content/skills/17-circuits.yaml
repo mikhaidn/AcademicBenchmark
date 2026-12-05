@@ -8,30 +8,57 @@ skills:
     name: Series & parallel intuition
     description: Predict how current splits and how bright identical bulbs glow.
     prereqs: [phys.electricity]
+    objective: "Predict currents, voltages and brightness in series and parallel circuits."
+    success: ["Finds equivalent resistance", "Predicts how adding a component changes others"]
+    standards: [NGSS.HS-PS3-1, ABET.SO-1]
   - id: circ.switching
     name: Switches, shorts & branches
     description: Predict what changes when a path opens, closes or is bypassed.
     prereqs: [circ.series-parallel]
+    objective: "Predict the effect of opening, closing or shorting a path."
+    success: ["Traces current paths after a change", "Relates switch wiring to AND and OR logic"]
+    standards: [ABET.SO-1]
   - id: circ.rc-transients
     name: Capacitors over time
     description: An empty capacitor is a wire, a full one is a gap; filling takes about RC.
     prereqs: [circ.switching, alg.exponents-logs]
+    objective: "Describe and calculate capacitor charging and discharging."
+    success: ["Computes τ = RC and uses it to estimate times", "Sketches voltage and current versus time"]
+    standards: [ABET.SO-1]
   - id: circ.ac-phase
     name: AC phase & reactance
     description: Capacitor current leads, inductor current lags, and how each responds to frequency.
     prereqs: [circ.rc-transients, trig.unit-circle]
+    objective: "Explain phase and reactance in AC circuits."
+    success: ["Computes capacitive and inductive reactance", "States which quantity leads in R, L and C"]
+    standards: [ABET.SO-1]
   - id: circ.filters
     name: Filters (what frequencies pass)
     prereqs: [circ.ac-phase]
+    objective: "Predict which frequencies a filter passes."
+    success: ["Identifies low-pass, high-pass and band-pass circuits", "Computes an RC cutoff frequency"]
+    standards: [ABET.SO-1]
   - id: circ.resonance
     name: Resonance
     prereqs: [circ.ac-phase]
+    objective: "Analyze resonant LC and RLC circuits."
+    success: ["Computes resonant frequency", "Relates Q to bandwidth"]
+    standards: [ABET.SO-1]
   - id: circ.nodal
     name: Nodal analysis and dividers
     prereqs: [circ.series-parallel, alg.linear-equations]
+    objective: "Apply Kirchhoff's laws, nodal analysis and dividers."
+    success: ["Writes KCL and KVL equations", "Uses voltage and current dividers"]
+    standards: [ABET.SO-1]
   - id: circ.thevenin
     name: Thevenin equivalents
     prereqs: [circ.nodal]
+    objective: "Find and use Thevenin equivalents."
+    success: ["Finds V_th and R_th", "Predicts load current and maximum power"]
+    standards: [ABET.SO-1]
   - id: circ.opamps
     name: Op-amps
     prereqs: [circ.nodal]
+    objective: "Analyze ideal op-amp circuits."
+    success: ["Uses the virtual-short and no-current rules", "Computes gain for standard configurations"]
+    standards: [ABET.SO-1]

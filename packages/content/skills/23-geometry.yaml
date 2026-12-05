@@ -7,28 +7,42 @@ skills:
   - id: geom.angles
     name: Angles and polygons
     prereqs: [pre.expressions]
+    objective: "Use angle relationships in lines and polygons."
+    success: ["Finds missing angles with parallel lines and triangles", "Computes interior and exterior polygon angles"]
     standards: [CCSS.MATH.CONTENT.8.G.A.5]
   - id: geom.right-triangles
     name: Pythagorean theorem
     prereqs: [geom.angles, alg.quadratics]
-    standards: [CCSS.MATH.CONTENT.8.G.B.7]
+    objective: "Apply the Pythagorean theorem and right-triangle trig."
+    success: ["Finds missing sides", "Recognizes Pythagorean triples"]
+    standards: [CCSS.MATH.CONTENT.8.G.B.7, CCSS.MATH.CONTENT.HSG.SRT.C.8]
   - id: geom.similarity
     name: Similar figures
     prereqs: [geom.angles, quant.ratios-rates]
+    objective: "Use similarity to find lengths and areas."
+    success: ["Sets up proportions between similar figures", "Scales areas by k² and volumes by k³"]
     standards: [CCSS.MATH.CONTENT.HSG.SRT.B.5]
   - id: geom.area
     name: Area and perimeter
     prereqs: [pre.fractions]
+    objective: "Find area and perimeter of plane figures."
+    success: ["Uses formulas for triangles, quadrilaterals and composites", "Keeps units consistent"]
     standards: [CCSS.MATH.CONTENT.7.G.B.6]
   - id: geom.circles
     name: Circles
     prereqs: [geom.area, geom.angles]
-    standards: [CCSS.MATH.CONTENT.HSG.C.A.2]
+    objective: "Solve problems with circles, arcs and sectors."
+    success: ["Finds arc length and sector area", "Uses inscribed-angle relationships"]
+    standards: [CCSS.MATH.CONTENT.HSG.C.A.2, CCSS.MATH.CONTENT.HSG.C.B.5]
   - id: geom.volume
     name: Volume and surface area
     prereqs: [geom.area, geom.circles]
-    standards: [CCSS.MATH.CONTENT.HSG.GMD.A.3]
+    objective: "Find volume and surface area of solids."
+    success: ["Uses formulas for prisms, cylinders, cones and spheres", "Finds surface area from nets"]
+    standards: [CCSS.MATH.CONTENT.HSG.GMD.A.3, CCSS.MATH.CONTENT.7.G.B.6]
   - id: geom.coordinate
     name: Coordinate geometry
     prereqs: [geom.right-triangles, alg.linear-equations]
-    standards: [CCSS.MATH.CONTENT.HSG.GPE.B.7]
+    objective: "Use coordinates to compute distances, midpoints and slopes."
+    success: ["Applies distance and midpoint formulas", "Uses slope to test parallel and perpendicular lines"]
+    standards: [CCSS.MATH.CONTENT.HSG.GPE.B.7, CCSS.MATH.CONTENT.HSG.GPE.B.5]

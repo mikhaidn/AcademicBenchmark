@@ -81,6 +81,13 @@ answer:
 - **Bank depth.** Aim for 5+ templates and 30+ distinct instances per skill,
   so ratings measure the skill, not memory of a few items. `pnpm
   content:depth` regenerates `docs/item-bank.md`; CI fails if it is stale.
+- **Skills state their objectives.** Each skill in `skills/*.yaml` has an
+  `objective` (one sentence: what you can do), 2-4 `success` criteria, and
+  optional `standards` codes prefixed by framework (`CCSS.MATH.CONTENT.`,
+  `CCSS.ELA-LITERACY.`, `NGSS.`, `C3.`, `CSTA.`, `ABET.`; see
+  `packages/content/src/standards.ts`). `pnpm content:validate` fails without
+  them. `pnpm content:depth` also writes `docs/standards-crosswalk.md`, and
+  the site shows the same on its "Objectives and standards" page.
 - **Versions are immutable.** After `pnpm content:lock`, a `template@version`
   is pinned to its content hash in `content.lock.json`. To change a template,
   bump `version` and lock again. CI fails if a locked version changes.

@@ -6,18 +6,36 @@ order: 11
 skills:
   - id: bio.cells
     name: Cells & organelles
+    objective: "Explain cell structures and how materials cross membranes."
+    success: ["Matches organelles to functions", "Predicts osmosis and transport outcomes"]
+    standards: [NGSS.MS-LS1-2, NGSS.HS-LS1-2]
   - id: bio.energy-in-cells
     name: Photosynthesis & respiration
     prereqs: [bio.cells]
+    objective: "Explain photosynthesis and cellular respiration."
+    success: ["Traces inputs and outputs of each process", "Explains where ATP is made"]
+    standards: [NGSS.HS-LS1-5, NGSS.HS-LS1-7]
   - id: bio.genetics
     name: Genetics & heredity
     prereqs: [bio.cells, pre.fractions]
+    objective: "Predict inheritance and explain how DNA codes for traits."
+    success: ["Uses Punnett squares and probability", "Explains transcription and translation"]
+    standards: [NGSS.HS-LS1-1, NGSS.HS-LS3-1, NGSS.HS-LS3-3]
   - id: bio.evolution
     name: Evolution
     prereqs: [bio.genetics]
+    objective: "Explain natural selection and the evidence for evolution."
+    success: ["Describes how selection changes allele frequencies", "Interprets fossil, anatomical and molecular evidence"]
+    standards: [NGSS.HS-LS4-1, NGSS.HS-LS4-2, NGSS.HS-LS4-4]
   - id: bio.ecology
     name: Ecology
     prereqs: [bio.energy-in-cells]
+    objective: "Explain energy flow and population dynamics in ecosystems."
+    success: ["Uses the 10% rule for energy transfer", "Interprets population growth and carrying capacity"]
+    standards: [NGSS.HS-LS2-1, NGSS.HS-LS2-4]
   - id: bio.human-body
     name: Human body systems
     prereqs: [bio.cells]
+    objective: "Explain how body systems work together."
+    success: ["Matches organs to systems and functions", "Explains feedback and homeostasis"]
+    standards: [NGSS.HS-LS1-2, NGSS.HS-LS1-3]

@@ -6,6 +6,12 @@ order: 16
 skills:
   - id: sci.variables
     name: Fair tests & variables
+    objective: "Design fair tests and identify variables."
+    success: ["Names independent, dependent and controlled variables", "Spots flaws in experimental design"]
+    standards: [NGSS.SEP.3, NGSS.MS-ETS1-3]
   - id: sci.data
     name: Reading trends in data
     prereqs: [sci.variables]
+    objective: "Read and interpret trends in data."
+    success: ["Reads values and rates from tables and graphs", "Interpolates and computes percent error"]
+    standards: [NGSS.SEP.4, NGSS.SEP.5]

@@ -7,15 +7,30 @@ skills:
   - id: trig.unit-circle
     name: Unit circle
     prereqs: [alg.functions]
+    objective: "Find exact trig values from the unit circle."
+    success: ["Gives sine, cosine and tangent at multiples of 30° and 45°", "Uses reference angles and signs by quadrant"]
+    standards: [CCSS.MATH.CONTENT.HSF.TF.A.2, CCSS.MATH.CONTENT.HSF.TF.A.3]
   - id: trig.identities
     name: Identities
     prereqs: [trig.unit-circle]
+    objective: "Use trig identities to simplify and evaluate expressions."
+    success: ["Applies the Pythagorean identity", "Uses double-angle and sum formulas"]
+    standards: [CCSS.MATH.CONTENT.HSF.TF.C.8, CCSS.MATH.CONTENT.HSF.TF.C.9]
   - id: trig.equations
     name: Trig equations
     prereqs: [trig.identities, alg.quadratics]
+    objective: "Solve trigonometric equations over an interval."
+    success: ["Finds all solutions in a given interval", "Uses inverse functions and periodicity correctly"]
+    standards: [CCSS.MATH.CONTENT.HSF.TF.B.7]
   - id: trig.graphs
     name: Graphs of sine & cosine
     prereqs: [trig.unit-circle, alg.functions]
+    objective: "Read amplitude, period and shifts from sine and cosine graphs."
+    success: ["Finds amplitude and period from an equation or graph", "Identifies phase and vertical shifts"]
+    standards: [CCSS.MATH.CONTENT.HSF.TF.B.5, CCSS.MATH.CONTENT.HSF.BF.B.3]
   - id: trig.vectors-2d
     name: Vectors in 2D
     prereqs: [trig.unit-circle]
+    objective: "Add vectors and resolve them into components."
+    success: ["Finds components from magnitude and direction", "Adds vectors and finds the resultant's magnitude"]
+    standards: [CCSS.MATH.CONTENT.HSN.VM.A.1, CCSS.MATH.CONTENT.HSN.VM.B.4]

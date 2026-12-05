@@ -7,18 +7,30 @@ skills:
   - id: quant.percents
     name: Percents
     prereqs: [pre.fractions]
+    objective: "Solve percent, percent-change and markup problems."
+    success: ["Converts between fractions, decimals and percents", "Finds percent change and works backward from it"]
     standards: [CCSS.MATH.CONTENT.6.RP.A.3.C, CCSS.MATH.CONTENT.7.RP.A.3]
   - id: quant.ratios-rates
     name: Ratios & rates
     prereqs: [pre.fractions]
+    objective: "Reason with ratios, rates and unit rates."
+    success: ["Finds unit rates and equivalent ratios", "Solves proportions in context"]
     standards: [CCSS.MATH.CONTENT.6.RP.A.3]
   - id: quant.averages
     name: Averages
     prereqs: [pre.integer-ops]
+    objective: "Use the mean, including weighted averages."
+    success: ["Finds a missing value from a known average", "Computes weighted averages"]
     standards: [CCSS.MATH.CONTENT.6.SP.B.5.C]
   - id: quant.compare-quantities
     name: Comparing quantities
     prereqs: [pre.expressions, pre.fractions]
+    objective: "Compare two quantities without full calculation."
+    success: ["Tests special and extreme cases", "Decides when the relationship can't be determined"]
+    standards: [CCSS.MATH.CONTENT.6.NS.C.7]
   - id: quant.word-problems
     name: Multi-step word problems
     prereqs: [quant.ratios-rates, alg.linear-equations]
+    objective: "Translate multi-step word problems into calculations."
+    success: ["Identifies the quantities and the question asked", "Checks that the answer is reasonable"]
+    standards: [CCSS.MATH.CONTENT.7.EE.B.3, CCSS.MATH.CONTENT.7.EE.B.4]

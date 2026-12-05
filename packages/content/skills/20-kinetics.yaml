@@ -7,12 +7,24 @@ skills:
   - id: kin.half-life
     name: Half-lives
     prereqs: [chem.moles, alg.exponents-logs]
+    objective: "Use half-lives to predict decay."
+    success: ["Counts half-lives to find remaining amount", "Finds a half-life from data"]
+    standards: [NGSS.HS-PS1-8]
   - id: kin.rate-laws
     name: Rate laws & reaction order
     prereqs: [kin.half-life]
+    objective: "Use rate laws and reaction order."
+    success: ["Finds order from concentration-rate data", "Computes rates from a rate law"]
+    standards: [NGSS.HS-PS1-5]
   - id: kin.arrhenius
     name: Temperature & activation energy
     prereqs: [kin.rate-laws]
+    objective: "Explain how temperature and catalysts change reaction rates."
+    success: ["Relates activation energy to rate", "Reads reaction energy diagrams"]
+    standards: [NGSS.HS-PS1-5]
   - id: kin.equilibrium
     name: Dynamic equilibrium
     prereqs: [kin.rate-laws]
+    objective: "Describe dynamic equilibrium and predict shifts."
+    success: ["Writes and computes K and Q", "Applies Le Chatelier's principle"]
+    standards: [NGSS.HS-PS1-6]

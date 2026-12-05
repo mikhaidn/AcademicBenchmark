@@ -6,12 +6,18 @@ order: 1
 skills:
   - id: pre.integer-ops
     name: Integer operations
+    objective: "Add, subtract, multiply and divide positive and negative numbers."
+    success: ["Gets the sign right in all four operations", "Uses order of operations with negatives and parentheses"]
     standards: [CCSS.MATH.CONTENT.7.NS.A.1, CCSS.MATH.CONTENT.7.NS.A.2]
   - id: pre.fractions
     name: Fraction arithmetic
     prereqs: [pre.integer-ops]
-    standards: [CCSS.MATH.CONTENT.6.NS.A.1]
+    objective: "Compute with fractions and mixed numbers."
+    success: ["Finds common denominators to add and subtract", "Multiplies and divides fractions and simplifies the result"]
+    standards: [CCSS.MATH.CONTENT.6.NS.A.1, CCSS.MATH.CONTENT.5.NF.A.1]
   - id: pre.expressions
     name: Evaluating expressions
     prereqs: [pre.integer-ops]
-    standards: [CCSS.MATH.CONTENT.6.EE.A.2]
+    objective: "Evaluate and simplify algebraic expressions."
+    success: ["Substitutes values and follows order of operations", "Combines like terms and applies the distributive property"]
+    standards: [CCSS.MATH.CONTENT.6.EE.A.2, CCSS.MATH.CONTENT.7.EE.A.1]
