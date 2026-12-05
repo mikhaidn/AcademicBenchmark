@@ -10,7 +10,8 @@ soft readiness check.
 | --- | --- |
 | `packages/content` | The question bank as code: skill tree, checkpoints, puzzle templates (YAML), schema validation, seeded generator, version lockfile. |
 | `packages/engine` | Answer checking (numbers, sets, symbolic expressions via Compute Engine, multiple choice), per-skill Elo ratings, next-puzzle selection. Runs in browser and server. |
-| `apps/web` | Static practice app (Puzzles + Skills screens), deployed to GitHub Pages. Progress is stored in the browser. |
+| `packages/labs` | Self-guided labs: interactive challenges that feed the same skill ratings. First one: the graphing lab. |
+| `apps/web` | Static practice app (Puzzles, Labs and Skills screens), deployed to GitHub Pages. Progress is stored in the browser. |
 | `packages/db` | Postgres schema (plain SQL migrations), migrate and seed scripts, for when accounts arrive. |
 | `docs/architecture.md` | The decisions that matter, and why. |
 
@@ -74,6 +75,25 @@ answer:
 
 Subjects come from the `subject` field of each skills file, so adding one is a
 content change.
+
+## Labs
+
+Labs are hands-on sandboxes. The student shapes something (a graph today; a
+circuit, a titration or a program later), the lab checks the result, and the
+outcome moves the same per-skill Elo ratings as puzzles.
+
+- A **lab** (`packages/labs/src/types.ts`) has a `reasoning` kind and a list of
+  **challenges**. Each challenge has skill tags, a rating, a seeded `generate`,
+  a `check` that returns a one-sentence feedback, and hints. Like templates,
+  `id@version + seed` regenerates the exact instance.
+- A **workbench** (`apps/web/src/labs/workbench.ts`) is the UI for one
+  reasoning kind. The lab shell handles picking, hints, rating and history.
+- The **graphing lab** has 9 challenges: matching lines, |x|, parabolas and
+  sine waves; passing through points; growth and decay; typing the equation of
+  a graph; and finding a tangent line. Students drag handles or use sliders.
+
+To add a lab: write its challenges in `packages/labs/src/<lab>/`, add it to
+`LABS`, and register a workbench for its reasoning kind (or reuse one).
 
 ## Deploy
 

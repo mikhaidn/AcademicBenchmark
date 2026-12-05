@@ -33,6 +33,12 @@ export interface RatingUpdate {
   puzzleAfter: number;
 }
 
+/** A skill tag with its weight; the first tag in a list is primary. */
+export interface SkillTag {
+  id: string;
+  weight: number;
+}
+
 /**
  * Elo update across every skill a puzzle tags, scaled by each skill's weight.
  * The puzzle moves the opposite way, judged against its primary skill.
@@ -43,9 +49,21 @@ export function rate(
   skills: Record<string, SkillState | undefined>,
   outcome: Outcome,
 ): RatingUpdate {
+  return rateTags(templateSkills(template), puzzleRating, skills, outcome);
+}
+
+/**
+ * The same update for anything that tags skills: template puzzles, lab
+ * challenges, or any future activity type.
+ */
+export function rateTags(
+  tags: SkillTag[],
+  puzzleRating: number,
+  skills: Record<string, SkillState | undefined>,
+  outcome: Outcome,
+): RatingUpdate {
   const s = score(outcome);
   const out: RatingUpdate = { skills: {}, puzzleBefore: puzzleRating, puzzleAfter: puzzleRating };
-  const tags = templateSkills(template);
   for (const { id, weight } of tags) {
     const st = skills[id] ?? { rating: START_RATING, attempted: 0, solved: 0 };
     const delta = studentK(st.attempted) * weight * (s - expected(st.rating, puzzleRating));
