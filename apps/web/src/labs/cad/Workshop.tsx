@@ -41,7 +41,7 @@ const STARTERS: { label: string; model: () => Model }[] = [
 ];
 
 /** Free modeling with no rating: design your own part and send it to your printer. */
-export default function Workshop({ onClose }: { onClose: () => void }) {
+export default function Workshop({ onClose, closeLabel = "Back to challenges" }: { onClose: () => void; closeLabel?: string }) {
   const { w, err } = useManifold();
   const [saved, setSaved] = useState<Saved>(() => {
     try {
@@ -100,7 +100,7 @@ export default function Workshop({ onClose }: { onClose: () => void }) {
           <div className="muted small">Model anything, check it's printable, and download it for your slicer. Not rated; your work is saved in this browser.</div>
         </div>
         <button className="link" onClick={onClose}>
-          Back to challenges
+          {closeLabel}
         </button>
       </div>
       <div className="row cad-workshop-bar">

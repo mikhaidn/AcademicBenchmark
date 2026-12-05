@@ -12,6 +12,7 @@ export * as thermo from "./thermo/index.ts";
 export * as kinetics from "./kinetics/index.ts";
 export * as views from "./views/index.ts";
 export * as cad from "./cad/index.ts";
+export * as chem from "./chem/index.ts";
 export type { ChartScene, Series } from "./sim/chart.ts";
 export type { PredictInstance, PredictResponse, Question } from "./sim/predict.ts";
 export { graphingLab, type GraphInstance, type GraphResponse } from "./graphing/index.ts";

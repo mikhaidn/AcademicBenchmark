@@ -7,13 +7,13 @@ const { LAND_PATH, initialMapResponse, formatCoords } = map;
 // Equirectangular: x = lon + 180, y = 90 - lat, in a 360 x 180 box, plus a margin for labels.
 const M = 14;
 const ML = 26; // left margin, room for latitude labels
-const X = (lon: number) => lon + 180 + ML;
-const Y = (lat: number) => 90 - lat + M;
+export const X = (lon: number) => lon + 180 + ML;
+export const Y = (lat: number) => 90 - lat + M;
 const LATS = [-60, -30, 0, 30, 60];
 const LONS = [-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150];
 const hemi = (v: number, pos: string, neg: string) => (v === 0 ? "0°" : `${Math.abs(v)}°${v > 0 ? pos : neg}`);
 
-function WorldMap({ children, onPick, label }: { children?: React.ReactNode; onPick?: (lon: number, lat: number) => void; label: string }) {
+export function WorldMap({ children, onPick, label }: { children?: React.ReactNode; onPick?: (lon: number, lat: number) => void; label: string }) {
   const svg = useRef<SVGSVGElement>(null);
   const pick = (e: PointerEvent<SVGSVGElement>) => {
     const m = svg.current?.getScreenCTM();
@@ -62,7 +62,7 @@ function WorldMap({ children, onPick, label }: { children?: React.ReactNode; onP
   );
 }
 
-const Marker = ({ lon, lat, kind }: { lon: number; lat: number; kind: "student" | "answer" | "city" }) =>
+export const Marker = ({ lon, lat, kind }: { lon: number; lat: number; kind: "student" | "answer" | "city" }) =>
   kind === "answer" ? (
     <circle cx={X(lon)} cy={Y(lat)} r="5" fill="none" stroke="#1E7B45" strokeWidth="1.6" />
   ) : (

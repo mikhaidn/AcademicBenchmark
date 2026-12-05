@@ -6,6 +6,8 @@ type Viewport = graphing.Viewport;
 export interface Curve {
   fn: (x: number) => number;
   kind: "target" | "student" | "base" | "answer";
+  /** Overrides the stroke colour of the kind (e.g. the playground's several curves). */
+  color?: string;
 }
 
 interface Props {
@@ -174,7 +176,7 @@ export function Plot({ view, curves, points = [], dots = [], axes, handle, handl
       <g clipPath={`url(#${clip})`}>
         {curves.map((c, i) => {
           const s = STYLE[c.kind];
-          return <path key={i} d={path(c.fn)} fill="none" stroke={s.stroke} strokeWidth={s.width} strokeDasharray={s.dash} strokeLinecap="round" strokeLinejoin="round" />;
+          return <path key={i} d={path(c.fn)} fill="none" stroke={c.color ?? s.stroke} strokeWidth={s.width} strokeDasharray={s.dash} strokeLinecap="round" strokeLinejoin="round" />;
         })}
         {dots.map(([x, y], i) => (
           <circle key={`d${i}`} cx={sx(x)} cy={sy(y)} r={5} fill="#C77A1A" />

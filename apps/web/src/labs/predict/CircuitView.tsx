@@ -7,8 +7,8 @@ type Scene = circuits.CircuitScene;
 type Placed = circuits.Placed;
 const { FULL } = circuits;
 
-const U = 96;
-const PAD = 44;
+export const U = 96;
+export const PAD = 44;
 
 const pct = (p: number) => `${Math.round((100 * p) / FULL)}%`;
 
@@ -31,7 +31,7 @@ function Bulb({ cx, cy, id, power }: { cx: number; cy: number; id: string; power
   );
 }
 
-function Part({ p, closed, power }: { p: Placed; closed: boolean; power?: number }) {
+export function Part({ p, closed, power }: { p: Placed; closed: boolean; power?: number }) {
   const [ax, ay] = [PAD + p.a[0] * U, PAD + p.a[1] * U];
   const [bx, by] = [PAD + p.b[0] * U, PAD + p.b[1] * U];
   const cx = (ax + bx) / 2;
