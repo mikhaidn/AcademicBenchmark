@@ -7,16 +7,17 @@ order: 13
 prereqs: [physics-2]
 units:
 - name: DC circuits
-  skills: [circ.series-parallel, circ.switching]
+  skills: [circ.series-parallel, circ.switching, circ.nodal, circ.thevenin]
   labs: [circuits]
-  planned: [Nodal and mesh analysis, Thevenin and Norton]
+  planned: [Mesh analysis, Norton equivalents]
 - name: Transients
   skills: [circ.rc-transients]
   labs: [circuits]
 - name: AC circuits
   skills: [circ.ac-phase, circ.filters, circ.resonance]
   labs: [circuits]
-  planned: [Op-amps]
+- name: Op-amps
+  skills: [circ.opamps]
 primer:
   ideas:
   - 'Kirchhoff''s laws are conservation: current in equals current out at a node (charge), and voltages around a

@@ -1,0 +1,16 @@
+id: phys.transformer
+version: 1
+skills: [phys.induction]
+rating: 1400
+format: text
+instruction: Calculate the voltage
+params:
+  v: { choice: [120, 240] }
+  np: { choice: [100, 200, 400, 500] }
+  k: { choice: [2, 4, 5, 10, 20] }
+prompt: "An ideal transformer has {np} turns on its primary and {np / k} on its secondary. The primary is connected to {v} V AC. What is the secondary voltage?"
+answer:
+  kind: number
+  latex: "{v / k}"
+hints:
+  - Voltage scales with the turns ratio.

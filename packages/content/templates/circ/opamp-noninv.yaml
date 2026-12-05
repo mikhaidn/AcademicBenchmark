@@ -1,0 +1,18 @@
+id: circ.opamp-noninverting
+version: 1
+skills: [circ.opamps]
+rating: 1600
+format: text
+instruction: Find the output voltage in volts
+params:
+  rf: { choice: [10, 20, 30, 40, 90] }
+  rg: { choice: [10] }
+  vin: { choice: [0.1, 0.2, 0.5, 1] }
+constraints: ["vin * (1 + rf / rg) <= 12"]
+prompt: "An ideal op-amp is wired as a non-inverting amplifier: the input goes to the + pin, {rf} kΩ runs from the output to the − pin, and {rg} kΩ runs from the − pin to ground. The input is {vin} V. What is the output?"
+answer:
+  kind: number
+  latex: "{vin * (1 + rf / rg)}"
+  tolerance: 0.01
+hints:
+  - The − pin follows the + pin. The output must be big enough that the divider brings the − pin back to the input voltage.

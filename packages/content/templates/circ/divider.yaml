@@ -1,0 +1,18 @@
+id: circ.voltage-divider
+version: 1
+skills: [circ.nodal]
+rating: 1350
+format: text
+instruction: Find the voltage in volts
+params:
+  v: { choice: [5, 9, 12, 24] }
+  r1: { choice: [1, 2, 3, 4, 5, 10] }
+  r2: { choice: [1, 2, 3, 4, 5, 10] }
+constraints: ["(v * r2 * 100) % (r1 + r2) == 0"]
+prompt: "A {v} V source drives a {r1} kΩ resistor in series with a {r2} kΩ resistor. What is the voltage across the {r2} kΩ resistor?"
+answer:
+  kind: number
+  latex: "{v * r2 / (r1 + r2)}"
+  tolerance: 0.01
+hints:
+  - Series resistors share the voltage in proportion to their resistance.

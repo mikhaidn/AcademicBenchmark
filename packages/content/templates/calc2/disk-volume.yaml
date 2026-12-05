@@ -1,0 +1,13 @@
+id: calc2.disk-volume
+version: 1
+skills: [calc2.area-volume]
+rating: 1650
+instruction: Revolve the region under the curve about the x-axis. Find the volume, in terms of π
+params:
+  b: { int: [1, 4] }
+prompt: "y = \\sqrt{{x}},\\quad 0 \\le x \\le {b * 2}"
+answer:
+  kind: expression
+  latex: "{2 * b * b}\\pi"
+hints:
+  - Each disk has radius y, so its area is π y². Integrate that along x.

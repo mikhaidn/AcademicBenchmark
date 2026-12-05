@@ -1,0 +1,15 @@
+id: phys.field-force
+version: 1
+skills: [phys.coulomb]
+rating: 1350
+format: text
+instruction: Calculate the force in newtons
+params:
+  e: { choice: [200, 500, 1000, 2000, 4000] }
+  q: { int: [2, 9] }
+prompt: "A {q} μC charge sits in a uniform electric field of {e} N/C. How large is the force on it? Give your answer in millinewtons (mN)."
+answer:
+  kind: number
+  latex: "{e * q / 1000}"
+hints:
+  - F = qE. Convert microcoulombs to coulombs, then newtons to millinewtons.

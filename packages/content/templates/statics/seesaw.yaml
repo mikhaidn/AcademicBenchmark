@@ -1,0 +1,18 @@
+id: mech.seesaw-balance
+version: 1
+skills: [mech.moments]
+rating: 1300
+format: text
+instruction: Find the distance in meters
+params:
+  m1: { int: [20, 60] }
+  d1: { choice: [1, 1.5, 2] }
+  m2: { int: [20, 80] }
+constraints: ["m1 != m2", "(m1 * d1 * 10) % m2 == 0", "m1 * d1 / m2 < 4"]
+prompt: "A {m1} kg child sits {d1} m from the pivot of a seesaw. How far from the pivot, on the other side, must a {m2} kg child sit to balance it?"
+answer:
+  kind: number
+  latex: "{m1 * d1 / m2}"
+  tolerance: 0.01
+hints:
+  - Balance means the clockwise and counterclockwise moments about the pivot are equal.

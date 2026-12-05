@@ -1,0 +1,17 @@
+id: mech.beam-reactions
+version: 1
+skills: [mech.moments, { id: mech.beams, weight: 0.3 }]
+rating: 1500
+format: text
+instruction: Find the reaction force in newtons
+params:
+  l: { choice: [4, 5, 6, 8, 10] }
+  a: { int: [1, 9] }
+  p: { choice: [100, 200, 300, 400, 600, 1000] }
+constraints: ["a < l", "(p * a) % l == 0"]
+prompt: "A {l} m beam rests on supports at each end. A {p} N load sits {a} m from the left support. Ignoring the beam's weight, what force does the right support push up with?"
+answer:
+  kind: number
+  latex: "{p * a / l}"
+hints:
+  - Sum moments about the left support. The left reaction drops out.

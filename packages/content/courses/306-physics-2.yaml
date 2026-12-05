@@ -13,7 +13,8 @@ units:
   skills: [phys.waves]
   labs: [waves]
 - name: Fields
-  planned: [Coulomb's law and electric fields, Gauss's law, Magnetic fields, Induction]
+  skills: [phys.coulomb, phys.magnetism, phys.induction]
+  planned: [Gauss's law]
 primer:
   ideas:
   - Charges create electric fields, and fields push on other charges. Voltage is energy per unit charge, the 'height'

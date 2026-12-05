@@ -26,3 +26,12 @@ skills:
   - id: circ.resonance
     name: Resonance
     prereqs: [circ.ac-phase]
+  - id: circ.nodal
+    name: Nodal analysis and dividers
+    prereqs: [circ.series-parallel, alg.linear-equations]
+  - id: circ.thevenin
+    name: Thevenin equivalents
+    prereqs: [circ.nodal]
+  - id: circ.opamps
+    name: Op-amps
+    prereqs: [circ.nodal]

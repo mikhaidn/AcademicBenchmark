@@ -1,0 +1,18 @@
+id: circ.opamp-inverting
+version: 1
+skills: [circ.opamps]
+rating: 1550
+format: text
+instruction: Find the output voltage in volts
+params:
+  rf: { choice: [10, 20, 50, 100] }
+  ri: { choice: [1, 2, 5, 10] }
+  vin: { choice: [0.1, 0.2, 0.5, -0.1, -0.2] }
+constraints: ["abs(vin * rf / ri) <= 12", "rf > ri"]
+prompt: "An ideal op-amp is wired as an inverting amplifier with input resistor {ri} kΩ and feedback resistor {rf} kΩ. The input is {vin} V. What is the output?"
+answer:
+  kind: number
+  latex: "{-vin * rf / ri}"
+  tolerance: 0.01
+hints:
+  - Negative feedback holds the inverting input at 0 V, so the input current all flows through the feedback resistor.
