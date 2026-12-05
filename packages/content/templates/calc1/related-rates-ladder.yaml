@@ -1,0 +1,27 @@
+id: calc1.related-rates-ladder
+version: 1
+skills: [calc1.related-rates, {id: geom.right-triangles, weight: 0.3}]
+rating: 1600
+format: text
+instruction: "Calculate (m/s, as a positive speed)"
+params:
+  m: {int: [2, 4]}
+  n: {int: [1, 3]}
+  v: {int: [1, 3]}
+derived:
+  x: "m*m - n*n"
+  y: "2*m*n"
+  L: "m*m + n*n"
+  num: "x*v"
+  g: "gcd(num, y)"
+constraints: ["m > n", "gcd(m, n) == 1", "(m - n) % 2 == 1"]
+prompt: "A {L} m ladder leans against a wall. Its foot slides away from the wall at {v} m/s. How fast is the top sliding down when the foot is {x} m from the wall?"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{y / g}}}"
+hints:
+- "x² + y² = {L}². Differentiate: 2x x' + 2y y' = 0."
+solution:
+- "When $ x = {x} $, the top is at $ y = \\sqrt{{{L*L} - {x*x}}} = {y} $."
+- "$ 2x\\,x' + 2y\\,y' = 0 $, so $ y' = -\\frac{{x\\,x'}}{{y}} = -\\frac{{{x} \\cdot {v}}}{{{y}}} $."
+- "The top slides down at $ \\frac{{{num / g}}}{{{y / g}}} $ m/s."

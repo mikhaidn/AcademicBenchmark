@@ -1,0 +1,18 @@
+id: calc1.trig-derivative-tan
+version: 1
+skills: [calc1.trig-derivatives]
+rating: 1350
+instruction: Find the derivative
+params:
+  a: {int: [-6, 6]}
+  b: {int: [-6, 6]}
+constraints: ["a != 0", "b != 0"]
+prompt: "y = {a}\\tan x + {b}\\sec x"
+answer:
+  kind: expression
+  latex: "{a}\\sec^{{2}}x + {b}\\sec x\\tan x"
+hints:
+- "(tan x)' = sec²x and (sec x)' = sec x tan x."
+solution:
+- "$ \\frac{{d}}{{dx}}\\tan x = \\sec^2 x $ and $ \\frac{{d}}{{dx}}\\sec x = \\sec x \\tan x $."
+- "$ y' = {a}\\sec^2 x + {b}\\sec x \\tan x $."

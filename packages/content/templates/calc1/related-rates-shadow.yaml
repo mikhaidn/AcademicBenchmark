@@ -1,0 +1,29 @@
+id: calc1.related-rates-distance
+version: 1
+skills: [calc1.related-rates, {id: geom.right-triangles, weight: 0.3}]
+rating: 1600
+format: text
+instruction: Calculate (km/h)
+params:
+  m: {int: [2, 4]}
+  n: {int: [1, 3]}
+  u: {int: [2, 6]}
+  w: {int: [2, 6]}
+  k: {int: [1, 4]}
+derived:
+  x: "k*(m*m - n*n)"
+  y: "k*2*m*n"
+  d: "k*(m*m + n*n)"
+  num: "x*u*10 + y*w*10"
+  g: "gcd(num, d)"
+constraints: ["m > n", "gcd(m, n) == 1", "(m - n) % 2 == 1"]
+prompt: "Two ships leave the same port, one sailing east at {u*10} km/h and the other north at {w*10} km/h. How fast is the distance between them growing when they are {x} km and {y} km from port?"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{d / g}}}"
+hints:
+- "D² = x² + y², so D D' = x x' + y y'."
+solution:
+- "At that moment $ D = \\sqrt{{{x}^2 + {y}^2}} = {d} $."
+- "$ D\\,D' = x\\,x' + y\\,y' $: $ {d}\\,D' = {x}({u*10}) + {y}({w*10}) = {num} $."
+- "$ D' = \\frac{{{num}}}{{{d}}} = \\frac{{{num / g}}}{{{d / g}}} $ km/h."

@@ -1,0 +1,20 @@
+id: calc1.optimization-open-box
+version: 1
+skills: [calc1.optimization]
+rating: 1650
+format: text
+instruction: Calculate (cm)
+params:
+  k: {int: [1, 8]}
+derived:
+  s: "6*k"
+prompt: "An open box is made from a {s} cm square sheet by cutting equal squares from the corners and folding up the sides. What side length of the cut squares gives the largest volume?"
+answer:
+  kind: number
+  latex: "{k}"
+hints:
+- "V(x) = x({s} − 2x)². Set V'(x) = 0 on 0 < x < {s/2}."
+solution:
+- "$ V(x) = x({s} - 2x)^2 $."
+- "$ V'(x) = ({s} - 2x)^2 - 4x({s} - 2x) = ({s} - 2x)({s} - 6x) $."
+- "$ x = {s/2} $ gives zero volume, so the maximum is at $ x = \\frac{{{s}}}{{6}} = {k} $ cm."

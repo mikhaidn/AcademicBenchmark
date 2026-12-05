@@ -1,0 +1,18 @@
+id: calc1.limit-factor-quadratic
+version: 1
+skills: [calc1.limits]
+rating: 1350
+instruction: Evaluate the limit
+params:
+  a: {int: [-6, 6]}
+  b: {int: [-6, 6]}
+constraints: ["a != 0", "a != b"]
+prompt: "\\lim_{{x \\to {a}}} \\frac{{x^{{2}} + {-(a + b)}x + {a*b}}}{{x - {a}}}"
+answer:
+  kind: number
+  latex: "{a - b}"
+hints:
+- "The numerator is zero at x = {a}, so (x − {a}) is a factor."
+solution:
+- "Direct substitution gives $ \\frac{{0}}{{0}} $, so factor: $ x^2 + {-(a + b)}x + {a*b} = (x - {a})(x - {b}) $."
+- "Cancel $ (x - {a}) $: the limit is $ \\lim_{{x \\to {a}}} (x - {b}) = {a - b} $."

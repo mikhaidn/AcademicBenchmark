@@ -1,0 +1,17 @@
+id: calc1.product-rule-ln
+version: 1
+skills: [calc1.product-rule]
+rating: 1450
+instruction: Find the derivative
+params:
+  n: {int: [1, 5]}
+  a: {int: [1, 5]}
+prompt: "y = {a}x^{{{n}}}\\ln x"
+answer:
+  kind: expression
+  latex: "{a*n}x^{{{n-1}}}\\ln x + {a}x^{{{n-1}}}"
+hints:
+- The derivative of ln x is 1/x.
+solution:
+- "$ f = {a}x^{{{n}}} $, $ f' = {a*n}x^{{{n-1}}} $; $ g = \\ln x $, $ g' = \\frac{{1}}{{x}} $."
+- "$ y' = {a*n}x^{{{n-1}}}\\ln x + {a}x^{{{n}}} \\cdot \\frac{{1}}{{x}} = {a*n}x^{{{n-1}}}\\ln x + {a}x^{{{n-1}}} $."

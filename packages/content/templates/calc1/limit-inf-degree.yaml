@@ -1,0 +1,23 @@
+id: calc1.limit-infinity-degrees
+version: 1
+skills: [calc1.limits-at-infinity]
+rating: 1350
+format: text
+instruction: Choose the limit as x → ∞
+prompt: "[[f]]"
+variants:
+- {f: (3x² + 1)/(x³ − 4), right: '0', w1: '3', w2: ∞, w3: 1/3, why: "The denominator's degree (3) is higher than the numerator's (2)."}
+- {f: (5x³ − x)/(2x³ + 7), right: 5/2, w1: '0', w2: ∞, w3: '5', why: "Equal degrees: the limit is the ratio of leading coefficients, 5/2."}
+- {f: (x⁴ + 2)/(3x² + x), right: ∞, w1: 1/3, w2: '0', w3: 4/2, why: "The numerator's degree is higher, so it grows without bound."}
+- {f: (−4x² + x)/(2x² − 9), right: −2, w1: '2', w2: '0', w3: −∞, why: "Equal degrees: −4/2 = −2."}
+- {f: (7x + 3)/(x² + 1), right: '0', w1: '7', w2: ∞, w3: '3', why: Higher degree on the bottom.}
+- {f: √(9x² + 1)/(x + 4), right: '3', w1: '9', w2: '0', w3: 1/3, why: "For large x, √(9x² + 1) ≈ 3x, so the ratio tends to 3."}
+- {f: eˣ / x², right: ∞, w1: '0', w2: '1', w3: e, why: Exponentials outgrow every power of x.}
+- {f: ln(x) / x, right: '0', w1: ∞, w2: '1', w3: e, why: x grows faster than ln x.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Compare the fastest-growing terms on top and bottom.
+solution:
+- "[[why]]"

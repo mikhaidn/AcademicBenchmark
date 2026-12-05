@@ -1,0 +1,18 @@
+id: calc1.related-rates-sphere
+version: 1
+skills: [calc1.related-rates]
+rating: 1550
+format: text
+instruction: "Calculate (exact, in terms of π)"
+params:
+  r: {int: [2, 12]}
+  v: {int: [1, 5]}
+prompt: "A spherical balloon's radius grows at {v} cm/s. How fast is its volume growing, in cm³/s, when the radius is {r} cm?"
+answer:
+  kind: number
+  latex: "{4*r*r*v}\\pi"
+hints:
+- "V = (4/3)πr³. Differentiate with respect to time."
+solution:
+- "$ \\frac{{dV}}{{dt}} = 4\\pi r^2 \\frac{{dr}}{{dt}} $."
+- "$ = 4\\pi({r})^2({v}) = {4*r*r*v}\\pi $ cm³/s."

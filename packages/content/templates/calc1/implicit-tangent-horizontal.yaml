@@ -1,0 +1,21 @@
+id: calc1.implicit-concepts
+version: 1
+skills: [calc1.implicit-differentiation]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Differentiating y³ with respect to x gives:", right: 3y² · dy/dx, w1: 3y², w2: 3x², w3: y³ · dy/dx, why: "Chain rule: y depends on x, so multiply by dy/dx."}
+- {q: "On x² + y² = 25, where is the tangent line horizontal?", right: "At (0, 5) and (0, −5)", w1: "At (5, 0) and (−5, 0)", w2: Nowhere, w3: "At (3, 4) only", why: "dy/dx = −x/y is zero when x = 0."}
+- {q: "On x² + y² = 25, where is the tangent line vertical?", right: "At (5, 0) and (−5, 0)", w1: "At (0, 5) and (0, −5)", w2: Everywhere, w3: "At (4, 3) only", why: "dy/dx = −x/y is undefined when y = 0."}
+- {q: "Implicit differentiation is needed when:", right: y is mixed into the equation and hard to isolate, w1: The function is a polynomial in x, w2: x is constant, w3: The derivative is zero, why: It lets you find dy/dx without solving for y.}
+- {q: "d/dx (sin y) equals:", right: cos y · dy/dx, w1: cos y, w2: cos x, w3: −cos y · dy/dx, why: Chain rule with inside function y(x).}
+- {q: "d/dx (x²y) equals:", right: 2xy + x² · dy/dx, w1: 2x · dy/dx, w2: 2xy, w3: x² · dy/dx, why: "Product rule, with y' for the derivative of y."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Every y term picks up a factor of dy/dx.
+solution:
+- "[[why]]"

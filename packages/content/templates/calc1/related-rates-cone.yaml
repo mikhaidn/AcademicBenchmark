@@ -1,0 +1,23 @@
+id: calc1.related-rates-square
+version: 1
+skills: [calc1.related-rates]
+rating: 1450
+format: text
+instruction: Calculate
+params:
+  s: {int: [2, 20]}
+  v: {int: [1, 6]}
+prompt: "The sides of a square [[thing]] grow at {v} cm/min. How fast is its area growing, in cm²/min, when each side is {s} cm?"
+variants:
+- {thing: ice sheet}
+- {thing: crystal face}
+- {thing: stain}
+- {thing: photo being enlarged}
+answer:
+  kind: number
+  latex: "{2*s*v}"
+hints:
+- "A = s². Differentiate with respect to time."
+solution:
+- "$ \\frac{{dA}}{{dt}} = 2s \\frac{{ds}}{{dt}} $."
+- "$ = 2({s})({v}) = {2*s*v} $ cm²/min."

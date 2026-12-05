@@ -1,0 +1,18 @@
+id: calc1.power-rule-negative
+version: 1
+skills: [calc1.power-rule]
+rating: 1300
+instruction: Find the derivative
+params:
+  a: {int: [-9, 9]}
+  n: {int: [1, 5]}
+constraints: ["a != 0"]
+prompt: "y = \\frac{{{a}}}{{x^{{{n}}}}}"
+answer:
+  kind: expression
+  latex: "{-a*n}x^{{{-n-1}}}"
+hints:
+- "Rewrite as {a}x^(−{n}) first."
+solution:
+- "Rewrite: $ y = {a}x^{{-{n}}} $."
+- "Power rule: $ y' = {a}(-{n})x^{{-{n}-1}} = {-a*n}x^{{{-n-1}}} $."

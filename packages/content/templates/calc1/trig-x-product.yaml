@@ -1,0 +1,21 @@
+id: calc1.trig-derivative-concepts
+version: 1
+skills: [calc1.trig-derivatives]
+rating: 1400
+format: text
+instruction: Choose the derivative
+prompt: "[[f]]"
+variants:
+- {f: "y = cos x", right: −sin x, w1: sin x, w2: −cos x, w3: sec²x, why: The derivative of cosine is negative sine.}
+- {f: "y = cot x", right: −csc²x, w1: csc²x, w2: −csc x cot x, w3: sec²x, why: "(cot x)' = −csc²x."}
+- {f: "y = csc x", right: −csc x cot x, w1: csc x cot x, w2: −csc²x, w3: sec x tan x, why: "(csc x)' = −csc x cot x."}
+- {f: "y = sin x cos x", right: cos²x − sin²x, w1: −sin x cos x, w2: cos²x + sin²x, w3: 2 sin x, why: "Product rule: cos x · cos x + sin x · (−sin x)."}
+- {f: "y = x sin x", right: sin x + x cos x, w1: cos x, w2: x cos x, w3: sin x − x cos x, why: "Product rule: 1 · sin x + x · cos x."}
+- {f: "y = sin x / x", right: (x cos x − sin x)/x², w1: cos x, w2: (sin x − x cos x)/x², w3: cos x / x, why: "Quotient rule: (cos x · x − sin x · 1)/x²."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "The co-functions (cos, cot, csc) all have a minus sign in their derivatives."
+solution:
+- "[[why]]"

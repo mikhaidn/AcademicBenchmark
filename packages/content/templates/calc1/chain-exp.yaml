@@ -1,0 +1,19 @@
+id: calc1.chain-rule-exp
+version: 1
+skills: [calc1.chain-rule]
+rating: 1400
+instruction: Find the derivative
+params:
+  a: {int: [1, 6]}
+  b: {int: [-5, 5]}
+  c: {int: [1, 5]}
+constraints: ["b != 0"]
+prompt: "y = {c}e^{{{a}x^{{2}} + {b}x}}"
+answer:
+  kind: expression
+  latex: "{c}({2*a}x + {b})e^{{{a}x^{{2}} + {b}x}}"
+hints:
+- "The derivative of e^u is e^u · u'."
+solution:
+- "Inside $ u = {a}x^2 + {b}x $, so $ u' = {2*a}x + {b} $."
+- "$ y' = {c}e^{{u}} \\cdot u' = {c}({2*a}x + {b})e^{{{a}x^2 + {b}x}} $."

@@ -1,0 +1,25 @@
+id: calc1.implicit-circle-slope
+version: 1
+skills: [calc1.implicit-differentiation]
+rating: 1450
+instruction: Find dy/dx at the point
+params:
+  m: {int: [2, 6]}
+  n: {int: [1, 5]}
+  sx: {choice: [-1, 1]}
+  sy: {choice: [-1, 1]}
+derived:
+  x0: "sx*(m*m - n*n)"
+  y0: "sy*2*m*n"
+  r2: "(m*m + n*n)^2"
+  g: "gcd(x0, y0)"
+constraints: ["m > n", "gcd(m, n) == 1", "(m - n) % 2 == 1", "r2 < 2000"]
+prompt: "x^{{2}} + y^{{2}} = {r2} \\text{{ at }} ({x0}, {y0})"
+answer:
+  kind: number
+  latex: "\\frac{{{-x0 / g}}}{{{y0 / g}}}"
+hints:
+- "Differentiate both sides: 2x + 2y y' = 0."
+solution:
+- "$ 2x + 2y\\,y' = 0 $, so $ y' = -\\frac{{x}}{{y}} $."
+- "At $ ({x0}, {y0}) $: $ y' = -\\frac{{{x0}}}{{{y0}}} = \\frac{{{-x0 / g}}}{{{y0 / g}}} $."
