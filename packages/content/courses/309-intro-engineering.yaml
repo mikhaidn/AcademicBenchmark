@@ -13,5 +13,7 @@ units:
   skills: [sci.data, stats.scatter]
   labs: [stats]
   planned: [Units and dimensional analysis, Significant figures and error]
+- name: Computing
+  skills: [prog.variables, prog.loops]
 - name: Design process
   planned: [Requirements and trade-offs, Spreadsheet modeling]

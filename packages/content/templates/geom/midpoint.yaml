@@ -1,0 +1,17 @@
+id: geom.midpoint
+version: 1
+skills: [geom.coordinate]
+rating: 1250
+instruction: Find the midpoint
+params:
+  a: { int: [-9, 9] }
+  b: { int: [-9, 9] }
+  c: { int: [-9, 9] }
+  d: { int: [-9, 9] }
+constraints: ["(a + c) % 2 == 0", "(b + d) % 2 == 0", "a != c", "b != d", "(a + c) != (b + d)", "!((c - a) == (b + d) && (d - b) == (a + c))", "a != 0 || b != 0", "a + c != 0 || b + d != 0", "!(2*(a + c) == (c - a) && 2*(b + d) == (d - b))"]
+prompt: "({a}, {b}) \\text{{ and }} ({c}, {d})"
+answer:
+  kind: choice
+  choices: ["({(a + c) / 2}, {(b + d) / 2})", "({(b + d) / 2}, {(a + c) / 2})", "({(c - a) / 2}, {(d - b) / 2})", "({a + c}, {b + d})"]
+hints:
+  - Average the x-coordinates, then average the y-coordinates.

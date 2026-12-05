@@ -1,0 +1,26 @@
+id: prog.list-filter-count
+version: 1
+skills: [prog.lists, { id: prog.loops, weight: 0.5 }]
+rating: 1450
+format: text
+instruction: Trace the Python code
+params:
+  a: { int: [1, 30] }
+  b: { int: [1, 30] }
+  c: { int: [1, 30] }
+  d: { int: [1, 30] }
+  e: { int: [1, 30] }
+  k: { choice: [2, 3] }
+code: |
+  data = [{a}, {b}, {c}, {d}, {e}]
+  hits = 0
+  for v in data:
+      if v % {k} == 0:
+          hits = hits + v
+  print(hits)
+prompt: What does it print?
+answer:
+  kind: number
+  latex: "{a * (a % k == 0) + b * (b % k == 0) + c * (c % k == 0) + d * (d % k == 0) + e * (e % k == 0)}"
+hints:
+  - The loop adds v itself, not 1, when the test passes.

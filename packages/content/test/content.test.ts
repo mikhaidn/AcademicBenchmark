@@ -21,7 +21,11 @@ describe("repo content", () => {
   it("varies across seeds", () => {
     for (const { template } of pack.templates) {
       if (!Object.keys(template.params).length) continue;
-      const prompts = new Set(Array.from({ length: 20 }, (_, s) => generate(template, s).promptLatex));
+      const shown = (s: number) => {
+        const i = generate(template, s);
+        return `${i.code ?? ""}\n${i.promptLatex}`;
+      };
+      const prompts = new Set(Array.from({ length: 20 }, (_, s) => shown(s)));
       expect(prompts.size, template.id).toBeGreaterThan(1);
     }
   });

@@ -1,0 +1,17 @@
+id: geom.l-shape-area
+version: 1
+skills: [geom.area]
+rating: 1250
+format: text
+instruction: Find the area
+params:
+  w: { int: [6, 14] }
+  h: { int: [6, 14] }
+  cw: { int: [2, 5] }
+  ch: { int: [2, 5] }
+prompt: "A rectangular room measures {w} m by {h} m and has a {cw} m by {ch} m closet cut out of one corner. What is the floor area of the room, in m², not counting the closet?"
+answer:
+  kind: number
+  latex: "{w * h - cw * ch}"
+hints:
+  - Area of the whole rectangle, minus the piece that's missing.

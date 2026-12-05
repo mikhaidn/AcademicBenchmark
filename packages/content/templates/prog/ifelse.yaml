@@ -1,0 +1,25 @@
+id: prog.if-elif
+version: 1
+skills: [prog.conditionals]
+rating: 1300
+format: text
+instruction: Trace the Python code
+params:
+  t: { int: [-10, 40] }
+  lo: { choice: [0, 5, 10] }
+  hi: { choice: [20, 25, 30] }
+code: |
+  t = {t}
+  if t < {lo}:
+      level = 1
+  elif t < {hi}:
+      level = 2
+  else:
+      level = 3
+  print(level)
+prompt: What does it print?
+answer:
+  kind: number
+  latex: "{(t < lo) * 1 + (t >= lo && t < hi) * 2 + (t >= hi) * 3}"
+hints:
+  - Branches are tested top to bottom, and only the first true one runs.

@@ -1,0 +1,23 @@
+id: prog.trace-reassign
+version: 1
+skills: [prog.variables]
+rating: 1250
+format: text
+instruction: Trace the Python code
+params:
+  a: { int: [2, 9] }
+  b: { int: [2, 9] }
+constraints: ["a != b"]
+code: |
+  x = {a}
+  y = {b}
+  x = x + y
+  y = x - y
+  x = x - y
+  print(x * 10 + y)
+prompt: What does it print?
+answer:
+  kind: number
+  latex: "{b * 10 + a}"
+hints:
+  - Keep a two-column table for x and y and update it one line at a time.

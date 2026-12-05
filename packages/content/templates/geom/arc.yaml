@@ -1,0 +1,15 @@
+id: geom.arc-length
+version: 1
+skills: [geom.circles]
+rating: 1500
+instruction: Find the arc length, in terms of π
+params:
+  r: { int: [2, 12] }
+  a: { choice: [30, 45, 60, 90, 120, 135, 150, 180, 270] }
+constraints: ["(r * a) % 180 == 0 || (r * a) % 90 == 0 || (r * a) % 60 == 0 || (r * a) % 45 == 0 || (r * a) % 30 == 0"]
+prompt: "\\text{{radius }} {r},\\ \\text{{central angle }} {a}^\\circ"
+answer:
+  kind: expression
+  latex: "\\frac{{{r * a / gcd(r * a, 180)}}}{{{180 / gcd(r * a, 180)}}}\\pi"
+hints:
+  - The arc is the same fraction of the circumference as the angle is of 360°.

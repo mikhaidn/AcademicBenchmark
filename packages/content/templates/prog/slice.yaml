@@ -1,0 +1,19 @@
+id: prog.list-slice
+version: 1
+skills: [prog.lists]
+rating: 1550
+format: text
+instruction: Trace the Python code
+params:
+  i: { int: [1, 3] }
+  j: { int: [4, 6] }
+code: |
+  vals = [10, 20, 30, 40, 50, 60, 70]
+  part = vals[{i}:{j}]
+  print(sum(part))
+prompt: What does it print?
+answer:
+  kind: number
+  latex: "{10 * ((i + 1) + j) * (j - i) / 2}"
+hints:
+  - A slice [i:j] starts at index i and stops before index j.

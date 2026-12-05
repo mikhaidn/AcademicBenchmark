@@ -1,0 +1,34 @@
+group: geometry
+name: Geometry
+subject: math
+grade_band: hs
+order: 23
+skills:
+  - id: geom.angles
+    name: Angles and polygons
+    prereqs: [pre.expressions]
+    standards: [CCSS.MATH.CONTENT.8.G.A.5]
+  - id: geom.right-triangles
+    name: Pythagorean theorem
+    prereqs: [geom.angles, alg.quadratics]
+    standards: [CCSS.MATH.CONTENT.8.G.B.7]
+  - id: geom.similarity
+    name: Similar figures
+    prereqs: [geom.angles, quant.ratios-rates]
+    standards: [CCSS.MATH.CONTENT.HSG.SRT.B.5]
+  - id: geom.area
+    name: Area and perimeter
+    prereqs: [pre.fractions]
+    standards: [CCSS.MATH.CONTENT.7.G.B.6]
+  - id: geom.circles
+    name: Circles
+    prereqs: [geom.area, geom.angles]
+    standards: [CCSS.MATH.CONTENT.HSG.C.A.2]
+  - id: geom.volume
+    name: Volume and surface area
+    prereqs: [geom.area, geom.circles]
+    standards: [CCSS.MATH.CONTENT.HSG.GMD.A.3]
+  - id: geom.coordinate
+    name: Coordinate geometry
+    prereqs: [geom.right-triangles, alg.linear-equations]
+    standards: [CCSS.MATH.CONTENT.HSG.GPE.B.7]

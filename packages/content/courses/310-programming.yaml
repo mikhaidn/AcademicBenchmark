@@ -2,11 +2,15 @@ id: programming
 name: Intro programming
 stage: college-y1
 equivalent: University intro programming (Python or MATLAB)
-summary: Variables, control flow, functions and arrays. Not on the site yet.
+summary: Read and trace Python the way you'd step through it in a debugger. Writing code comes next.
 order: 10
 prereqs: [algebra-1]
 units:
 - name: Basics
-  planned: [Variables and types, Conditionals, Loops]
+  skills: [prog.variables, prog.conditionals, prog.loops]
 - name: Structure
-  planned: [Functions, Arrays and lists, Plotting data, Debugging]
+  skills: [prog.functions, prog.lists]
+  planned: [Plotting data]
+- name: Debugging
+  skills: [prog.debugging]
+  planned: [Writing and running your own code]

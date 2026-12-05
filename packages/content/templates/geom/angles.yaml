@@ -1,0 +1,16 @@
+id: geom.triangle-third-angle
+version: 1
+skills: [geom.angles]
+rating: 1150
+format: text
+instruction: Find the angle in degrees
+params:
+  a: { int: [25, 95] }
+  b: { int: [20, 70] }
+constraints: ["a + b < 170"]
+prompt: "Two angles of a triangle measure {a}° and {b}°. What is the third angle?"
+answer:
+  kind: number
+  latex: "{180 - a - b}"
+hints:
+  - The angles of any triangle add up to the same total.

@@ -1,0 +1,15 @@
+id: geom.inscribed-angle
+version: 1
+skills: [geom.circles, { id: geom.angles, weight: 0.3 }]
+rating: 1450
+format: text
+instruction: Find the angle in degrees
+params:
+  c: { int: [20, 170] }
+constraints: ["c % 2 == 0"]
+prompt: "A central angle of a circle measures {c}°. What does an inscribed angle that cuts off the same arc measure?"
+answer:
+  kind: number
+  latex: "{c / 2}"
+hints:
+  - The inscribed angle is a fixed fraction of the central angle on the same arc.
