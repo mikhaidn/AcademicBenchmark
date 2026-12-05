@@ -1,11 +1,13 @@
 import { courseSkills, templateSkills, type Course, type CourseStage, type Primer } from "@academic-benchmark/content/browser";
-import { FINAL_MAX_ITEMS, masteryPlan, retakeAt, UNIT_ITEMS_PER_SKILL, UNIT_MAX_ITEMS } from "@academic-benchmark/engine";
+import { FINAL_LAB_ITEMS, FINAL_MAX_ITEMS, LAB_ONLY_UNIT_ITEMS, masteryPlan, retakeAt, UNIT_ITEMS_PER_SKILL, UNIT_LAB_ITEMS, UNIT_MAX_ITEMS } from "@academic-benchmark/engine";
+import { challengeTags } from "@academic-benchmark/labs";
 import { LABS } from "@academic-benchmark/labs";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { content, skillById } from "./content.ts";
 import { inTime } from "./review.ts";
 import { fmt, type Progress } from "./store.ts";
-import { TestOut } from "./TestOut.tsx";
+import { benchFor } from "./labs/workbench.ts";
+import { TestOut, type LabChoice, type LabSpec } from "./TestOut.tsx";
 
 const STAGES: { id: CourseStage; name: string; note: string }[] = [
   { id: "elementary", name: "Elementary", note: "Grades 3-5" },
@@ -30,6 +32,22 @@ const known = (progress: Progress, id: string) => {
 
 /** Puzzle-playable skills, in order, that a test-out check can ask about. */
 const testable = (ids: string[]) => [...new Set(ids.filter((id) => playable.has(id)))];
+/** Lab challenges from these labs whose primary skill is one of these skills. */
+const labChoices = (labIds: string[], skills: string[]): LabChoice[] =>
+  [...new Set(labIds)].flatMap((id) => {
+    const lab = labById.get(id);
+    if (!lab || !benchFor(lab)) return [];
+    return lab.challenges.filter((ch) => skills.includes(challengeTags(ch)[0]!.id)).map((challenge) => ({ lab, challenge }));
+  });
+type CourseUnitT = Course["units"][number];
+/** The lab part of a unit check: one challenge next to puzzles, a few when the unit is labs-only. */
+function unitLabs(u: CourseUnitT): LabSpec {
+  const choices = labChoices(u.labs, u.skills);
+  const puzzles = testable(u.skills).length > 0;
+  return { choices, count: Math.min(choices.length, puzzles ? UNIT_LAB_ITEMS : LAB_ONLY_UNIT_ITEMS), prefer: u.skills.filter((id) => !playable.has(id)) };
+}
+/** A unit has a check if it has puzzles or lab challenges to ask. */
+const unitCheckable = (u: CourseUnitT) => testable(u.skills).length > 0 || unitLabs(u).count > 0;
 const unitKey = (c: Course, i: number) => `${c.id}/u${i}`;
 const finalKey = (c: Course) => `${c.id}/final`;
 const passed = (progress: Progress, key: string) => !!progress.mastery?.[key]?.passedAt;
@@ -38,7 +56,7 @@ export const unitMastered = (c: Course, i: number, progress: Progress) => passed
 /** A course is mastered by its final, or by passing every unit that has a check. */
 export function courseMastered(c: Course, progress: Progress) {
   if (passed(progress, finalKey(c))) return true;
-  const units = c.units.map((u, i) => i).filter((i) => testable(c.units[i]!.skills).length);
+  const units = c.units.map((u, i) => i).filter((i) => unitCheckable(c.units[i]!));
   return units.length > 0 && units.every((i) => unitMastered(c, i, progress));
 }
 
@@ -205,12 +223,15 @@ function CourseLinks({ label, ids, progress, setCourseId }: { label: string; ids
 
 function CoursePage(props: Props & { course: Course }) {
   const { course: c, progress, setProgress, setCourseId, onPractice, onLab } = props;
-  const [exam, setExam] = useState<{ key: string; title: string; plan: string[] }>();
+  const [exam, setExam] = useState<{ key: string; title: string; plan: string[]; labs: LabSpec }>();
   const s = courseStatus(c, progress);
   const mastered = courseMastered(c, progress);
   const primerLocked = !!c.primer && !progress.primers?.[c.id];
   const finalSkills = testable(courseSkills(c));
   const finalPlan = masteryPlan(finalSkills, 1, FINAL_MAX_ITEMS);
+  const finalChoices = labChoices(c.units.flatMap((u) => u.labs), courseSkills(c));
+  const finalLabs: LabSpec = { choices: finalChoices, count: Math.min(finalChoices.length, FINAL_LAB_ITEMS), prefer: courseSkills(c).filter((id) => !playable.has(id)) };
+  const finalCount = (finalSkills.length ? finalPlan.length : 0) + finalLabs.count;
   if (exam)
     return (
       <TestOut
@@ -218,6 +239,7 @@ function CoursePage(props: Props & { course: Course }) {
         examKey={exam.key}
         title={exam.title}
         plan={exam.plan}
+        labs={exam.labs}
         bar={c.threshold}
         progress={progress}
         setProgress={setProgress}
@@ -254,13 +276,13 @@ function CoursePage(props: Props & { course: Course }) {
         ) : (
           <div className="muted small">This course is planned: the topics below aren't on the site yet.</div>
         )}
-        {finalSkills.length > 1 && (
+        {c.units.filter(unitCheckable).length > 1 && finalCount > 0 && (
           <TestOutButton
-            label={`Test out of the course (${finalPlan.length} questions)`}
+            label={`Test out of the course (${finalCount} questions${finalLabs.count ? `, ${finalLabs.count} in labs` : ""})`}
             examKey={finalKey(c)}
             progress={progress}
             done={passed(progress, finalKey(c))}
-            onStart={() => setExam({ key: finalKey(c), title: c.name, plan: finalPlan })}
+            onStart={() => setExam({ key: finalKey(c), title: c.name, plan: finalSkills.length ? finalPlan : [], labs: finalLabs })}
           />
         )}
         <CourseLinks label="Builds on" ids={c.prereqs} progress={progress} setCourseId={setCourseId} />
@@ -273,6 +295,7 @@ function CoursePage(props: Props & { course: Course }) {
         const unitDone = unitMastered(c, i, progress);
         const locked = primerLocked && !unitDone && !mastered;
         const unitSkills = testable(u.skills);
+        const labSpec = unitLabs(u);
         return (
         <section key={u.name} className="card checkpoint">
           <div className="between wrap baseline">
@@ -329,13 +352,13 @@ function CoursePage(props: Props & { course: Course }) {
               <strong>Not on the site yet:</strong> {u.planned.join(", ")}.
             </div>
           )}
-          {unitSkills.length > 0 && (
+          {(unitSkills.length > 0 || labSpec.count > 0) && (
             <TestOutButton
               label="Already know this? Test out"
               examKey={unitKey(c, i)}
               progress={progress}
               done={unitDone}
-              onStart={() => setExam({ key: unitKey(c, i), title: u.name, plan: masteryPlan(unitSkills, UNIT_ITEMS_PER_SKILL, UNIT_MAX_ITEMS) })}
+              onStart={() => setExam({ key: unitKey(c, i), title: u.name, plan: unitSkills.length ? masteryPlan(unitSkills, UNIT_ITEMS_PER_SKILL, UNIT_MAX_ITEMS) : [], labs: labSpec })}
             />
           )}
         </section>

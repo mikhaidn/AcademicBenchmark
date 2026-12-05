@@ -1,6 +1,6 @@
 import { courseSkills, loadContent, templateSkills } from "@academic-benchmark/content";
 import { describe, expect, it } from "vitest";
-import { MASTERY_COOLDOWN, masteryBoost, masteryItems, masteryPassed, masteryPlan, MIN_ITEMS, recordMastery, retakeAt, templatesOf } from "../src/index.ts";
+import { labPicks, MASTERY_COOLDOWN, masteryBoost, masteryItems, masteryPassed, masteryPlan, MIN_ITEMS, recordMastery, retakeAt, templatesOf } from "../src/index.ts";
 
 const pack = loadContent();
 const templates = templatesOf(pack);
@@ -46,5 +46,19 @@ describe("mastery checks", () => {
     const skills = { a: { rating: 1100, attempted: 3, solved: 1 }, b: { rating: 1500, attempted: 9, solved: 8 }, c: { rating: 1000, attempted: 2, solved: 0 } };
     const boost = masteryBoost(skills, ["a", "b", "d"], 1300);
     expect(boost).toEqual({ a: { rating: 1300, attempted: 3, solved: 1 }, d: { rating: 1300, attempted: 0, solved: 0 } });
+  });
+
+  it("picks distinct lab challenges, covering lab-only skills first", () => {
+    const opts = [
+      { id: "l1", skill: "a", rating: 1300 },
+      { id: "l2", skill: "a", rating: 1310 },
+      { id: "l3", skill: "b", rating: 1900 },
+      { id: "l4", skill: "c", rating: 1300 },
+    ];
+    expect(labPicks(opts, new Set(["b"]), 1300, 1, () => 0).map((o) => o.id)).toEqual(["l3"]);
+    const three = labPicks(opts, new Set(), 1300, 3, () => 0);
+    expect(new Set(three.map((o) => o.skill)).size).toBe(3);
+    expect(labPicks(opts, new Set(), 1300, 9)).toHaveLength(4);
+    expect(labPicks([], new Set(), 1300, 2)).toEqual([]);
   });
 });
