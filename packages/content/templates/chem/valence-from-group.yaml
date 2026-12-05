@@ -1,0 +1,23 @@
+id: chem.ionic-charge
+version: 1
+skills: [chem.periodic-table, {id: chem.atomic-structure, weight: 0.4}]
+rating: 1300
+format: text
+instruction: Choose the usual ion
+prompt: "What ion does [[el]] usually form?"
+variants:
+- {el: sodium (group 1), right: Na⁺, w1: Na⁻, w2: Na²⁺, w3: Na²⁻, why: Group 1 atoms lose their one valence electron.}
+- {el: magnesium (group 2), right: Mg²⁺, w1: Mg⁺, w2: Mg²⁻, w3: Mg³⁺, why: Group 2 atoms lose two electrons.}
+- {el: chlorine (group 17), right: Cl⁻, w1: Cl⁺, w2: Cl²⁻, w3: Cl⁷⁺, why: Group 17 atoms gain one electron to fill their shell.}
+- {el: oxygen (group 16), right: O²⁻, w1: O²⁺, w2: O⁻, w3: O⁶⁺, why: Group 16 atoms gain two electrons.}
+- {el: aluminum (group 13), right: Al³⁺, w1: Al³⁻, w2: Al⁺, w3: Al⁵⁻, why: Group 13 metals lose three electrons.}
+- {el: nitrogen (group 15), right: N³⁻, w1: N³⁺, w2: N⁵⁺, w3: N⁻, why: Group 15 nonmetals gain three electrons.}
+- {el: potassium (group 1), right: K⁺, w1: K⁻, w2: K²⁺, w3: K⁷⁻, why: "Group 1: lose one electron."}
+- {el: calcium (group 2), right: Ca²⁺, w1: Ca²⁻, w2: Ca⁺, w3: Ca⁶⁻, why: "Group 2: lose two electrons."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Atoms gain or lose electrons to reach a noble-gas configuration.
+solution:
+- "[[why]]"

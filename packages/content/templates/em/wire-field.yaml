@@ -1,0 +1,20 @@
+id: phys.wire-field-scaling
+version: 1
+skills: [phys.magnetism]
+rating: 1400
+format: text
+instruction: Calculate (μT)
+params:
+  b: {int: [2, 60]}
+  k: {choice: [2, 3, 4, 5]}
+  c: {choice: [1, 2, 3, 6]}
+constraints: ["(b*c) % k == 0"]
+prompt: "The magnetic field at a point near a long straight wire is {b} μT. The current is multiplied by {c} and the point is moved {k} times as far from the wire. What is the new field?"
+answer:
+  kind: number
+  latex: "{b*c/k}"
+hints:
+- "B = μ₀I/(2πr): proportional to I, inversely proportional to r."
+solution:
+- "Multiplying I by {c} multiplies B by {c}; multiplying r by {k} divides B by {k}."
+- "New field = {b} × {c} / {k} = {b*c/k} μT."

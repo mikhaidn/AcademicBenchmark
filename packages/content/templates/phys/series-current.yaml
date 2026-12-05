@@ -1,0 +1,22 @@
+id: phys.series-circuit-current
+version: 1
+skills: [phys.electricity]
+rating: 1300
+format: text
+instruction: Calculate (A)
+params:
+  r1: {int: [1, 20]}
+  r2: {int: [1, 20]}
+  r3: {int: [1, 20]}
+  i: {choice: [0.5, 1, 2, 3]}
+derived:
+  v: "i*(r1 + r2 + r3)"
+prompt: "Resistors of {r1} Ω, {r2} Ω and {r3} Ω are connected in series to a {v} V battery. What current flows?"
+answer:
+  kind: number
+  latex: "{i}"
+hints:
+- Series resistances add.
+solution:
+- "R = {r1} + {r2} + {r3} = {r1 + r2 + r3} Ω."
+- "I = V / R = {v} / {r1 + r2 + r3} = {i} A."

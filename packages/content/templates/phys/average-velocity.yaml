@@ -1,0 +1,21 @@
+id: phys.average-velocity
+version: 1
+skills: [phys.kinematics]
+rating: 1250
+format: text
+instruction: Calculate (m/s)
+params:
+  d1: {int: [10, 90]}
+  t1: {int: [2, 10]}
+  d2: {int: [10, 90]}
+  t2: {int: [2, 10]}
+constraints: ["(d1 + d2) % (t1 + t2) == 0", "d1 != d2"]
+prompt: "A cyclist rides {d1} m east in {t1} s, then {d2} m further east in {t2} s. What is the average velocity for the whole trip?"
+answer:
+  kind: number
+  latex: "{(d1 + d2)/(t1 + t2)}"
+hints:
+- "Average velocity = total displacement ÷ total time, not the average of the two speeds."
+solution:
+- "Total displacement: {d1} + {d2} = {d1 + d2} m east. Total time: {t1} + {t2} = {t1 + t2} s."
+- "Average velocity = {d1 + d2} ÷ {t1 + t2} = {(d1 + d2)/(t1 + t2)} m/s east."

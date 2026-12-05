@@ -1,0 +1,20 @@
+id: phys.recoil
+version: 1
+skills: [phys.momentum]
+rating: 1400
+format: text
+instruction: "Calculate (m/s, as a speed)"
+params:
+  M: {int: [40, 90]}
+  m: {int: [1, 10]}
+  v: {int: [2, 20]}
+constraints: ["(m*v) % M == 0"]
+prompt: "A {M} kg skater at rest throws a {m} kg ball forward at {v} m/s. How fast does the skater recoil backward?"
+answer:
+  kind: number
+  latex: "{m*v/M}"
+hints:
+- Total momentum starts at zero and stays zero.
+solution:
+- "0 = {m}({v}) + {M}V, so V = −{m*v} / {M}."
+- "The skater recoils at {m*v/M} m/s."

@@ -1,0 +1,20 @@
+id: phys.magnetic-force-charge
+version: 1
+skills: [phys.magnetism]
+rating: 1450
+format: text
+instruction: Calculate (×10⁻¹⁴ N)
+params:
+  v: {int: [1, 9]}
+  b: {choice: [0.1, 0.2, 0.5, 1, 2]}
+derived:
+  f: "1.6*v*b"
+prompt: "A proton (charge 1.6 × 10⁻¹⁹ C) moves at {v} × 10⁵ m/s perpendicular to a {b} T magnetic field. How large is the force, in units of 10⁻¹⁴ N?"
+answer:
+  kind: number
+  latex: "{f}"
+  tolerance: 0.002
+hints:
+- "F = qvB when v is perpendicular to B."
+solution:
+- "F = (1.6 × 10⁻¹⁹)({v} × 10⁵)({b}) = {f} × 10⁻¹⁴ N."

@@ -1,0 +1,18 @@
+id: phys.angular-to-linear
+version: 1
+skills: [phys.rotation]
+rating: 1300
+format: text
+instruction: Calculate (m/s)
+params:
+  w: {int: [2, 20]}
+  r: {choice: [0.1, 0.2, 0.25, 0.5, 1, 2]}
+prompt: "A wheel of radius {r} m spins at {w} rad/s. How fast is a point on its rim moving?"
+answer:
+  kind: number
+  latex: "{w*r}"
+  tolerance: 0.002
+hints:
+- "v = ωr."
+solution:
+- "v = ωr = {w} × {r} = {w*r} m/s."

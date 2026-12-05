@@ -1,0 +1,22 @@
+id: chem.average-atomic-mass
+version: 1
+skills: [chem.atomic-structure, {id: quant.averages, weight: 0.3}]
+rating: 1400
+format: text
+instruction: Calculate (amu)
+params:
+  m1: {int: [10, 60]}
+  p: {choice: [10, 20, 25, 30, 40, 60, 75, 80, 90]}
+derived:
+  m2: m1 + 2
+  avg: "(m1*p + (m1 + 2)*(100 - p))/100"
+prompt: "An element has two isotopes: mass {m1} amu ({p}% abundance) and mass {m1 + 2} amu ({100 - p}%). What is its average atomic mass?"
+answer:
+  kind: number
+  latex: "{avg}"
+  tolerance: 0.001
+hints:
+- Weight each mass by its fractional abundance.
+solution:
+- "({m1} × {p/100}) + ({m1 + 2} × {(100 - p)/100}) = {avg} amu."
+- The average sits closer to the more abundant isotope.

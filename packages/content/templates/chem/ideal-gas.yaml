@@ -1,0 +1,22 @@
+id: chem.ideal-gas-moles
+version: 1
+skills: [chem.gas-laws, {id: chem.moles, weight: 0.3}]
+rating: 1500
+format: text
+instruction: "Calculate (mol), using R = 8.3 L·kPa/(mol·K)"
+params:
+  n: {choice: [0.5, 1, 2, 4]}
+  t: {choice: [250, 300, 400, 500]}
+  v: {choice: [5, 10, 20, 25]}
+derived:
+  p: "n*8.3*t/v"
+prompt: "A {v} L container holds gas at {p} kPa and {t} K. How many moles of gas are there?"
+answer:
+  kind: number
+  latex: "{n}"
+  tolerance: 0.002
+hints:
+- "PV = nRT, so n = PV/(RT)."
+solution:
+- "n = PV/(RT) = ({p} × {v}) / (8.3 × {t})."
+- "= {n} mol."

@@ -1,0 +1,21 @@
+id: chem.reaction-types
+version: 1
+skills: [chem.reactions]
+rating: 1250
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "2H₂ + O₂ → 2H₂O is a:", right: Synthesis (combination) reaction, w1: Decomposition reaction, w2: Single replacement, w3: Double replacement, why: Two reactants combine into one product.}
+- {q: "2H₂O₂ → 2H₂O + O₂ is a:", right: Decomposition reaction, w1: Synthesis reaction, w2: Combustion, w3: Double replacement, why: One reactant breaks into simpler products.}
+- {q: "Zn + CuSO₄ → ZnSO₄ + Cu is a:", right: Single replacement reaction, w1: Double replacement, w2: Synthesis, w3: Decomposition, why: Zinc replaces copper in the compound.}
+- {q: "AgNO₃ + NaCl → AgCl + NaNO₃ is a:", right: Double replacement (precipitation), w1: Single replacement, w2: Synthesis, w3: Combustion, why: The cations swap partners and solid AgCl forms.}
+- {q: "CH₄ + 2O₂ → CO₂ + 2H₂O is a:", right: Combustion reaction, w1: Decomposition, w2: Single replacement, w3: Synthesis, why: A hydrocarbon burns in oxygen to make CO₂ and water.}
+- {q: "HCl + NaOH → NaCl + H₂O is a:", right: Neutralization (acid-base) reaction, w1: Combustion, w2: Decomposition, w3: Synthesis, why: An acid and a base make a salt and water.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Look at how many reactants and products there are and what swaps.
+solution:
+- "[[why]]"

@@ -1,0 +1,22 @@
+id: chem.avogadro
+version: 1
+skills: [chem.moles]
+rating: 1300
+format: text
+instruction: Calculate (×10²³ molecules)
+params:
+  n: {choice: [0.5, 1, 2, 2.5, 3, 4, 5, 10]}
+prompt: "How many molecules are in {n} mol of [[name]]? Give the answer in units of 10²³ (Avogadro's number is 6.02 × 10²³)."
+variants:
+- {name: water}
+- {name: oxygen gas}
+- {name: ammonia}
+- {name: ethanol}
+answer:
+  kind: number
+  latex: "{6.02*n}"
+  tolerance: 0.002
+hints:
+- "Multiply moles by Avogadro's number."
+solution:
+- "{n} × 6.02 × 10²³ = {6.02*n} × 10²³ molecules."

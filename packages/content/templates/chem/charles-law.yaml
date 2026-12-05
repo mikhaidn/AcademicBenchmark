@@ -1,0 +1,18 @@
+id: chem.charles-law
+version: 1
+skills: [chem.gas-laws]
+rating: 1350
+format: text
+instruction: Calculate (L)
+params:
+  v1: {int: [1, 10]}
+  t1: {choice: [200, 250, 300, 400]}
+  k: {choice: [1.5, 2, 3]}
+prompt: "A gas occupies {v1} L at {t1} K. At constant pressure, what volume does it occupy at {t1*k} K?"
+answer:
+  kind: number
+  latex: "{v1*k}"
+hints:
+- "Charles's law: V₁/T₁ = V₂/T₂, with temperatures in kelvin."
+solution:
+- "V₂ = V₁ × T₂/T₁ = {v1} × {t1*k}/{t1} = {v1*k} L."

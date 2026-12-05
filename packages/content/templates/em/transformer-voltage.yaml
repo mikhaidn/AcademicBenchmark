@@ -1,0 +1,21 @@
+id: phys.transformer-voltage
+version: 1
+skills: [phys.induction]
+rating: 1300
+format: text
+instruction: Calculate (V)
+params:
+  vp: {choice: [120, 240, 2400, 12000]}
+  np: {choice: [100, 200, 500, 1000, 2000]}
+  k: {choice: [2, 4, 5, 10, 20]}
+derived:
+  ns: np/k
+constraints: ["np % k == 0"]
+prompt: "A transformer has {np} primary turns and {ns} secondary turns. The primary voltage is {vp} V. What is the secondary voltage?"
+answer:
+  kind: number
+  latex: "{vp/k}"
+hints:
+- "Vs/Vp = Ns/Np."
+solution:
+- "Vs = Vp × Ns/Np = {vp} × {ns}/{np} = {vp/k} V. It's a step-down transformer."

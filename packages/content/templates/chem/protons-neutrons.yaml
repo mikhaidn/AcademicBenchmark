@@ -1,0 +1,30 @@
+id: chem.isotope-neutrons
+version: 1
+skills: [chem.atomic-structure]
+rating: 1150
+format: text
+instruction: Calculate
+prompt: "How many neutrons are in an atom of [[name]]-[[mass]] (atomic number [[z]])?"
+variants:
+- {name: carbon, mass: '14', z: '6', nn: '8'}
+- {name: carbon, mass: '12', z: '6', nn: '6'}
+- {name: oxygen, mass: '18', z: '8', nn: '10'}
+- {name: uranium, mass: '235', z: '92', nn: '143'}
+- {name: uranium, mass: '238', z: '92', nn: '146'}
+- {name: chlorine, mass: '37', z: '17', nn: '20'}
+- {name: chlorine, mass: '35', z: '17', nn: '18'}
+- {name: iron, mass: '56', z: '26', nn: '30'}
+- {name: hydrogen, mass: '3', z: '1', nn: '2'}
+- {name: nitrogen, mass: '15', z: '7', nn: '8'}
+- {name: potassium, mass: '40', z: '19', nn: '21'}
+- {name: cobalt, mass: '60', z: '27', nn: '33'}
+- {name: iodine, mass: '131', z: '53', nn: '78'}
+- {name: lead, mass: '208', z: '82', nn: '126'}
+answer:
+  kind: number
+  latex: "[[nn]]"
+hints:
+- "Neutrons = mass number − atomic number."
+solution:
+- "The mass number [[mass]] counts protons plus neutrons; the atomic number [[z]] counts protons."
+- "Neutrons = [[mass]] − [[z]] = [[nn]]."

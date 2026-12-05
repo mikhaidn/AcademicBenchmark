@@ -1,0 +1,22 @@
+id: phys.seesaw-balance
+version: 1
+skills: [phys.rotation]
+rating: 1300
+format: text
+instruction: Calculate (m)
+params:
+  m1: {int: [20, 60]}
+  d1: {choice: [0.5, 1, 1.5, 2, 2.5]}
+  m2: {int: [20, 60]}
+derived:
+  d2: "m1*d1/m2"
+constraints: ["m1 != m2", "d2 * 10 == floor(d2 * 10)", "d2 <= 3"]
+prompt: "A {m1} kg child sits {d1} m from the pivot of a seesaw. How far from the pivot, on the other side, must a {m2} kg child sit to balance it?"
+answer:
+  kind: number
+  latex: "{d2}"
+hints:
+- "Balance the torques: m₁d₁ = m₂d₂ (g cancels)."
+solution:
+- "{m1} × {d1} = {m2} × d."
+- "d = {m1*d1} / {m2} = {d2} m."

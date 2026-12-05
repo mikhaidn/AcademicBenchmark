@@ -1,0 +1,20 @@
+id: phys.angular-acceleration
+version: 1
+skills: [phys.rotation]
+rating: 1450
+format: text
+instruction: Calculate (rad/s²)
+params:
+  t: {int: [2, 40]}
+  i: {choice: [0.5, 1, 2, 4, 5, 8]}
+derived:
+  a: t/i
+constraints: ["a * 4 == floor(a * 4)"]
+prompt: "A net torque of {t} N·m acts on a flywheel with moment of inertia {i} kg·m². What is its angular acceleration?"
+answer:
+  kind: number
+  latex: "{a}"
+hints:
+- "Newton's second law for rotation: τ = Iα."
+solution:
+- "α = τ / I = {t} / {i} = {a} rad/s²."

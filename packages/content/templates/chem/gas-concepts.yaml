@@ -1,0 +1,21 @@
+id: chem.gas-concepts
+version: 1
+skills: [chem.gas-laws]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Squeezing a gas into half the volume at constant temperature makes its pressure:", right: Double, w1: Halve, w2: Stay the same, w3: Quadruple, why: "Boyle's law: P and V are inversely proportional."}
+- {q: "A balloon shrinks when moved from a warm room into a freezer because:", right: Gas volume falls as temperature falls, w1: Air leaks out, w2: Pressure outside drops, w3: The rubber gets thicker, why: "Charles's law: V is proportional to absolute temperature."}
+- {q: "Gas pressure is caused by:", right: Molecules colliding with the container walls, w1: Molecules repelling each other, w2: Gravity on the gas, w3: Heat escaping, why: "Kinetic theory: each collision pushes on the wall."}
+- {q: "At the same temperature and pressure, equal volumes of different gases contain:", right: Equal numbers of molecules, w1: Equal masses, w2: Equal densities, w3: Different numbers of molecules, why: "Avogadro's law."}
+- {q: "Absolute zero is:", right: "0 K, about −273 °C", w1: 0 °C, w2: −100 °C, w3: The freezing point of air, why: The kelvin scale starts there.}
+- {q: "Why do tire pressures rise after a long drive?", right: The air inside warms up at constant volume, w1: Air is pumped in, w2: The tires shrink, w3: Air leaks in from outside, why: "Gay-Lussac's law: P is proportional to T at constant V."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Picture the molecules: faster and more crowded means more pressure."
+solution:
+- "[[why]]"

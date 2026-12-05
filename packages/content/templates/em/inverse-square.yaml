@@ -1,0 +1,20 @@
+id: phys.coulomb-distance-charge
+version: 1
+skills: [phys.coulomb]
+rating: 1400
+format: text
+instruction: Calculate (N)
+params:
+  f: {int: [2, 90]}
+  k: {choice: [2, 3, 4]}
+  c: {choice: [1, 2, 3]}
+prompt: "Two charges exert a force of {f} N on each other. The distance between them is multiplied by {k} and one charge is multiplied by {c}. What is the new force?"
+answer:
+  kind: number
+  latex: "{f*c/(k*k)}"
+  tolerance: 0.002
+hints:
+- Force is proportional to each charge and to 1/r².
+solution:
+- "The charge change multiplies F by {c}; the distance change divides it by {k}² = {k*k}."
+- "New force = {f} × {c} / {k*k} = {f*c/(k*k)} N."

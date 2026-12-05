@@ -1,0 +1,17 @@
+id: phys.echo-distance
+version: 1
+skills: [phys.waves]
+rating: 1300
+format: text
+instruction: "Calculate (m), using 340 m/s for sound"
+params:
+  t: {choice: [0.5, 1, 1.5, 2, 3, 4]}
+prompt: "You shout toward a cliff and hear the echo {t} s later. How far away is the cliff?"
+answer:
+  kind: number
+  latex: "{340*t/2}"
+hints:
+- The sound travels there and back.
+solution:
+- "Total path: 340 × {t} = {340*t} m."
+- "That's a round trip, so the cliff is {340*t/2} m away."

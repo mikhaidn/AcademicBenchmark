@@ -1,0 +1,21 @@
+id: chem.atomic-concepts
+version: 1
+skills: [chem.atomic-structure]
+rating: 1250
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Isotopes of an element differ in their number of:", right: Neutrons, w1: Protons, w2: Electrons in a neutral atom, w3: Energy levels, why: Same element means same protons; isotopes differ in neutrons.}
+- {q: "Rutherford's gold foil experiment showed that:", right: "Atoms have a small, dense, positive nucleus", w1: Electrons orbit in fixed shells, w2: Atoms are solid spheres, w3: Neutrons exist, why: "Most alpha particles passed through, but a few bounced back sharply."}
+- {q: "Which particle has almost no mass compared with the others?", right: Electron, w1: Proton, w2: Neutron, w3: Nucleus, why: An electron is about 1/1836 the mass of a proton.}
+- {q: "Atoms emit light of specific colors because electrons:", right: Drop between fixed energy levels, w1: Spin faster, w2: Leave the nucleus, w3: Collide with protons, why: Each drop releases a photon of a definite energy.}
+- {q: "An element's identity is set by its:", right: Atomic number (protons), w1: Mass number, w2: Number of neutrons, w3: Number of electron shells, why: Change the protons and you change the element.}
+- {q: "Valence electrons are:", right: The electrons in the outermost shell, w1: All electrons, w2: Electrons in the nucleus, w3: The inner-shell electrons, why: "They're the ones involved in bonding."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Protons fix the element; neutrons make isotopes; electrons do the chemistry.
+solution:
+- "[[why]]"

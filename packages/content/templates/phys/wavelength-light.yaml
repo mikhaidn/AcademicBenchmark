@@ -1,0 +1,18 @@
+id: phys.wavelength-from-speed
+version: 1
+skills: [phys.waves]
+rating: 1250
+format: text
+instruction: Calculate (m)
+params:
+  v: {choice: [1.5, 3, 340, 1500]}
+  f: {choice: [0.5, 2, 5, 10, 20, 50, 100]}
+prompt: "A wave travels at {v} m/s with a frequency of {f} Hz. What is its wavelength?"
+answer:
+  kind: number
+  latex: "{v/f}"
+  tolerance: 0.001
+hints:
+- "v = fλ."
+solution:
+- "λ = v / f = {v} / {f} = {v/f} m."
