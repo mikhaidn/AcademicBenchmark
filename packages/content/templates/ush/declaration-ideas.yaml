@@ -1,0 +1,21 @@
+id: ush.declaration-ideas
+version: 1
+skills: [ush.colonial-revolution, {id: ush.constitution, weight: 0.3}]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The Declaration of Independence says people have unalienable rights to:", right: "Life, liberty and the pursuit of happiness", w1: "Property, voting and trial by jury", w2: "Free speech, religion and the press", w3: "Peace, order and good government", why: "Jefferson adapted John Locke's 'life, liberty and property.'"}
+- {q: "Which Enlightenment thinker's ideas about natural rights most influenced the Declaration?", right: John Locke, w1: Thomas Hobbes, w2: Niccolò Machiavelli, w3: Karl Marx, why: Locke argued government exists to protect natural rights.}
+- {q: "According to the Declaration, governments get their just powers from:", right: The consent of the governed, w1: The king, w2: God alone, w3: The military, why: This is the principle of popular sovereignty.}
+- {q: "Most of the Declaration's text is devoted to:", right: A list of grievances against King George III, w1: A plan of government, w2: A bill of rights, w3: Peace terms with Britain, why: The grievances justify breaking away.}
+- {q: "The Declaration says that when a government destroys people's rights, the people may:", right: Alter or abolish it, w1: Only petition the king, w2: Leave the country, w3: Ask Parliament for help, why: This is the right of revolution.}
+- {q: "Which body adopted the Declaration of Independence?", right: The Second Continental Congress, w1: The Constitutional Convention, w2: Parliament, w3: The Virginia House of Burgesses, why: "It met in Philadelphia and voted on July 2 and 4, 1776."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Natural rights, consent of the governed, right of revolution."
+solution:
+- "[[why]]"

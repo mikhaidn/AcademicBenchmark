@@ -1,0 +1,21 @@
+id: ush.cold-war-chronology
+version: 1
+skills: [ush.cold-war-civil-rights]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which happened first?", right: The Marshall Plan, w1: The Korean War began, w2: Brown v. Board of Education, w3: Sputnik was launched, why: 1948; 1950; 1954; 1957.}
+- {q: "Which happened last?", right: The Moon landing, w1: The Cuban Missile Crisis, w2: The March on Washington, w3: The Civil Rights Act of 1964, why: 1962; 1963; 1964; 1969.}
+- {q: "Which happened first?", right: The Montgomery Bus Boycott, w1: The Freedom Rides, w2: The Voting Rights Act, w3: The Tet Offensive, why: 1955; 1961; 1965; 1968.}
+- {q: "Which happened last?", right: The fall of the Berlin Wall, w1: Nixon resigned, w2: The Vietnam War ended with the fall of Saigon, w3: Nixon visited China, why: 1972; 1974; 1975; 1989.}
+- {q: "Which happened first?", right: NATO was formed, w1: The Berlin Wall was built, w2: The Bay of Pigs invasion, w3: The Gulf of Tonkin Resolution, why: "1949; 1961 (Bay of Pigs April, Wall August); 1964."}
+- {q: "Which happened last?", right: The Twenty-sixth Amendment lowered the voting age, w1: Martin Luther King Jr. was assassinated, w2: Sputnik was launched, w3: The Little Rock Nine integrated Central High, why: 1957; 1957; 1968; 1971.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Anchor dates: 1947, 1950, 1954, 1962, 1964, 1968, 1974, 1989."
+solution:
+- "[[why]]"

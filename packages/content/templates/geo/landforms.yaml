@@ -1,0 +1,22 @@
+id: geo.landforms
+version: 1
+skills: [geo.physical]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A large area of land surrounded by water on three sides is a:", right: Peninsula, w1: Island, w2: Isthmus, w3: Plateau, why: Florida and Italy are peninsulas.}
+- {q: "A large, flat area of land raised high above its surroundings is a:", right: Plateau, w1: Valley, w2: Delta, w3: Basin, why: The Tibetan Plateau is the highest.}
+- {q: "Land built up from sediment at a river's mouth is a:", right: Delta, w1: Canyon, w2: Mesa, w3: Fjord, why: The Nile and Mississippi deltas are famous examples.}
+- {q: "A narrow, deep sea inlet between steep cliffs, carved by glaciers, is a:", right: Fjord, w1: Lagoon, w2: Bay, w3: Delta, why: "Norway's coast is famous for fjords."}
+- {q: "A body of water partly enclosed by land but open to the sea is a:", right: Bay, w1: Lake, w2: Strait, w3: River, why: The Bay of Bengal is the largest.}
+- {q: "A ring-shaped coral island surrounding a lagoon is an:", right: Atoll, w1: Archipelago, w2: Isthmus, w3: Oasis, why: Many atolls dot the Pacific.}
+- {q: "A group of islands is called an:", right: Archipelago, w1: Atoll, w2: Isthmus, w3: Peninsula, why: Indonesia and the Philippines are archipelagos.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Match each landform to its shape.
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: geo.capital-regions
+version: 1
+skills: [geo.world-capitals, {id: geo.continents-oceans, weight: 0.3}]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which of these capitals is in Africa?", right: Accra, w1: Amman, w2: Ankara, w3: Athens, why: Accra is the capital of Ghana.}
+- {q: "Which of these capitals is in South America?", right: Quito, w1: Havana, w2: Managua, w3: Madrid, why: "Quito is Ecuador's capital."}
+- {q: "Which of these capitals is in Asia?", right: Kathmandu, w1: Kampala, w2: Caracas, w3: Copenhagen, why: "Kathmandu is Nepal's capital."}
+- {q: "Which of these capitals is in Europe?", right: Warsaw, w1: Windhoek, w2: Wellington, w3: "Washington, D.C.", why: "Warsaw is Poland's capital."}
+- {q: "Which of these capitals is in Oceania?", right: Suva, w1: Seoul, w2: Sofia, w3: San José, why: Suva is the capital of Fiji.}
+- {q: "Which of these capitals is in North America?", right: Ottawa, w1: Oslo, w2: Ouagadougou, w3: Muscat, why: "Ottawa is Canada's capital."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Place the country first, then its continent."
+solution:
+- "[[why]]"

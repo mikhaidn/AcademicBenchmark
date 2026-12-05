@@ -1,0 +1,22 @@
+id: ush.westward-expansion
+version: 1
+skills: [ush.expansion-civil-war]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The belief that the U.S. was destined to spread across North America was called:", right: Manifest Destiny, w1: The Monroe Doctrine, w2: Popular sovereignty, w3: Nullification, why: The phrase was coined in 1845.}
+- {q: "Who led the expedition that explored the Louisiana Purchase from 1804 to 1806?", right: Lewis and Clark, w1: Zebulon Pike and Daniel Boone, w2: John Frémont and Kit Carson, w3: Sam Houston and Stephen Austin, why: Sacagawea helped guide them to the Pacific.}
+- {q: "The Mexican-American War (1846–1848) ended with the Treaty of:", right: Guadalupe Hidalgo, w1: Paris, w2: Ghent, w3: Fort Laramie, why: Mexico ceded California and much of the Southwest.}
+- {q: "Which 1849 event drew hundreds of thousands of people to California?", right: The Gold Rush, w1: The Homestead Act, w2: The transcontinental railroad, w3: The Oregon Treaty, why: "Gold was found at Sutter's Mill in 1848."}
+- {q: "The 1823 Monroe Doctrine warned European nations against:", right: New colonization in the Western Hemisphere, w1: Trading with the U.S., w2: Settling in Canada, w3: Joining Mexico, why: It became a cornerstone of U.S. foreign policy.}
+- {q: "Which president signed the Indian Removal Act of 1830?", right: Andrew Jackson, w1: Thomas Jefferson, w2: James Monroe, w3: Abraham Lincoln, why: It led to the Trail of Tears.}
+- {q: "Which war did the U.S. fight against Britain from 1812 to 1815?", right: The War of 1812, w1: The French and Indian War, w2: The Mexican-American War, w3: The Spanish-American War, why: It ended with the Treaty of Ghent.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Map the growth: Louisiana 1803, Texas 1845, Oregon 1846, Mexican Cession 1848."
+solution:
+- "[[why]]"

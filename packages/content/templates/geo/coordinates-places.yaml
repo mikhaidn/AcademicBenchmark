@@ -1,0 +1,22 @@
+id: geo.coordinates-places
+version: 1
+skills: [geo.map-skills]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which city lies closest to 0° latitude?", right: "Quito, Ecuador", w1: "Cairo, Egypt", w2: "London, UK", w3: "Tokyo, Japan", why: Quito is just south of the equator.}
+- {q: "Which city lies closest to 0° longitude?", right: "London, UK", w1: "New York, USA", w2: "Moscow, Russia", w3: "Sydney, Australia", why: The prime meridian runs through Greenwich in London.}
+- {q: "A place at 40° N, 74° W is in:", right: North America, w1: Europe, w2: Asia, w3: South America, why: "That's near New York City."}
+- {q: "A place at 34° S, 151° E is in:", right: Australia, w1: South America, w2: Africa, w3: Europe, why: "That's near Sydney."}
+- {q: "A place at 35° N, 139° E is in:", right: Asia, w1: Europe, w2: North America, w3: Africa, why: "That's near Tokyo."}
+- {q: "A place at 23° S, 43° W is in:", right: South America, w1: Africa, w2: Australia, w3: North America, why: "That's near Rio de Janeiro."}
+- {q: "The Tropic of Cancer is at about:", right: 23.5° N, w1: 23.5° S, w2: 66.5° N, w3: 0°, why: The sun is directly overhead there at the June solstice.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- N/S latitude and E/W longitude place the hemisphere first.
+solution:
+- "[[why]]"

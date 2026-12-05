@@ -1,0 +1,22 @@
+id: ush.road-to-war
+version: 1
+skills: [ush.expansion-civil-war]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The Kansas–Nebraska Act (1854) let settlers decide on slavery by:", right: Popular sovereignty, w1: Federal decree, w2: Supreme Court ruling, w3: The Missouri Compromise line, why: "It led to violent clashes known as 'Bleeding Kansas.'"}
+- {q: "Which 1850 law required citizens in free states to help return escaped enslaved people?", right: The Fugitive Slave Act, w1: The Kansas–Nebraska Act, w2: The Homestead Act, w3: The Missouri Compromise, why: It was part of the Compromise of 1850 and enraged many Northerners.}
+- {q: "Harriet Beecher Stowe's novel that turned many Northerners against slavery was:", right: "Uncle Tom's Cabin", w1: The Jungle, w2: Common Sense, w3: Narrative of the Life of Frederick Douglass, why: "Published in 1852, it sold hundreds of thousands of copies."}
+- {q: "Which abolitionist led raids on Harpers Ferry in 1859?", right: John Brown, w1: Frederick Douglass, w2: William Lloyd Garrison, w3: Nat Turner, why: The raid deepened sectional tensions.}
+- {q: "Who guided many people to freedom on the Underground Railroad?", right: Harriet Tubman, w1: Sojourner Truth, w2: Clara Barton, w3: Dorothea Dix, why: She made about 13 trips back into Maryland.}
+- {q: "The election of which president in 1860 led Southern states to begin seceding?", right: Abraham Lincoln, w1: Stephen Douglas, w2: James Buchanan, w3: Andrew Johnson, why: South Carolina seceded in December 1860.}
+- {q: "Where were the first shots of the Civil War fired in April 1861?", right: Fort Sumter, w1: Gettysburg, w2: Bull Run, w3: Antietam, why: Confederate forces fired on the federal fort in Charleston Harbor.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- The fight over slavery in new territories drove North and South apart.
+solution:
+- "[[why]]"

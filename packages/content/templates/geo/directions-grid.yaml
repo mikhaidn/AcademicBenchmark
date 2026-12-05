@@ -1,0 +1,22 @@
+id: geo.map-reading
+version: 1
+skills: [geo.map-skills]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "On most maps, which direction is at the top?", right: North, w1: South, w2: East, w3: West, why: Look for the compass rose to confirm.}
+- {q: "The part of a map that explains its symbols is the:", right: Legend (key), w1: Compass rose, w2: Scale bar, w3: Title, why: It tells you what each symbol and color means.}
+- {q: "Which direction is halfway between north and east?", right: Northeast, w1: Northwest, w2: Southeast, w3: Southwest, why: Intermediate directions combine cardinal ones.}
+- {q: "Lines of latitude measure distance:", right: North or south of the equator, w1: East or west of the prime meridian, w2: Above sea level, w3: From the North Pole only, why: Latitude runs 0° to 90° north or south.}
+- {q: "Lines on a map connecting points of equal elevation are:", right: Contour lines, w1: Isobars, w2: Meridians, w3: Parallels, why: Close contour lines mean steep terrain.}
+- {q: "A map showing elevation and landforms is a:", right: Physical map, w1: Political map, w2: Road map, w3: Climate map, why: Political maps show borders and cities.}
+- {q: "Every map projection of the whole Earth distorts something because:", right: "A sphere can't be flattened without stretching", w1: Maps are drawn by hand, w2: The equator is curved, w3: Oceans are too large, why: "Mercator, for example, exaggerates areas near the poles."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Legend, compass rose, scale, grid."
+solution:
+- "[[why]]"

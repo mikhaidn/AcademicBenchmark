@@ -1,0 +1,21 @@
+id: ush.world-wars-chronology
+version: 1
+skills: [ush.world-wars]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which happened first?", right: The U.S. entered World War I, w1: The stock market crash, w2: The New Deal began, w3: Pearl Harbor was attacked, why: 1917; 1929; 1933; 1941.}
+- {q: "Which happened last?", right: D-Day, w1: The Dust Bowl peaked, w2: The Nineteenth Amendment was ratified, w3: The Treaty of Versailles was signed, why: Versailles 1919; Nineteenth 1920; Dust Bowl mid-1930s; D-Day 1944.}
+- {q: "Which happened first?", right: The sinking of the Lusitania, w1: The Zimmermann Telegram, w2: The armistice ending WWI, w3: The Treaty of Versailles, why: 1915; 1917; 1918; 1919.}
+- {q: "Which happened last?", right: The atomic bombing of Hiroshima, w1: The Battle of Midway, w2: D-Day, w3: Lend-Lease began, why: Lend-Lease 1941; Midway 1942; D-Day 1944; Hiroshima 1945.}
+- {q: "Which happened first?", right: "FDR's first inauguration", w1: Germany invaded Poland, w2: The attack on Pearl Harbor, w3: The Battle of Midway, why: 1933; 1939; 1941; 1942.}
+- {q: "Which happened last?", right: Japanese American internment began, w1: The Social Security Act passed, w2: The stock market crashed, w3: Prohibition ended, why: Crash 1929; Prohibition ended 1933; Social Security 1935; internment 1942.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Anchor dates: 1917, 1919, 1929, 1933, 1939, 1941, 1945."
+solution:
+- "[[why]]"

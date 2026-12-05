@@ -1,0 +1,22 @@
+id: ush.wwi
+version: 1
+skills: [ush.world-wars]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which event in 1914 triggered World War I?", right: The assassination of Archduke Franz Ferdinand, w1: The sinking of the Lusitania, w2: The Zimmermann Telegram, w3: The Russian Revolution, why: He was killed in Sarajevo by a Serbian nationalist.}
+- {q: "In what year did the U.S. enter World War I?", right: '1917', w1: '1914', w2: '1915', w3: '1918', why: Congress declared war in April 1917.}
+- {q: "Which international organization did Wilson propose, though the U.S. never joined?", right: The League of Nations, w1: The United Nations, w2: NATO, w3: The Warsaw Pact, why: The Senate refused to ratify the Treaty of Versailles.}
+- {q: "The treaty ending World War I that blamed Germany for the war was the Treaty of:", right: Versailles, w1: Paris (1783), w2: Ghent, w3: Brest-Litovsk, why: It imposed heavy reparations on Germany.}
+- {q: "Germany's policy of sinking ships without warning was called:", right: Unrestricted submarine warfare, w1: Blitzkrieg, w2: Total war, w3: Island hopping, why: It drew the U.S. toward war.}
+- {q: "Fighting from long, fortified ditches on the Western Front is called:", right: Trench warfare, w1: Guerrilla warfare, w2: Naval blockade, w3: Island hopping, why: It led to stalemate and huge casualties.}
+- {q: "The 1918–1919 crisis that killed millions worldwide, including about 675,000 Americans, was:", right: The influenza pandemic, w1: The Dust Bowl, w2: The Great Depression, w3: The polio epidemic, why: It spread rapidly through troop movements.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "1914 start, 1917 U.S. entry, 1918 armistice, 1919 Versailles."
+solution:
+- "[[why]]"

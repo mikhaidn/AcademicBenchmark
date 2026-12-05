@@ -1,0 +1,22 @@
+id: geo.rivers
+version: 1
+skills: [geo.physical]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which river carries the most water in the world?", right: The Amazon, w1: The Nile, w2: The Mississippi, w3: The Yangtze, why: It discharges more than the next several rivers combined.}
+- {q: "Which is the longest river in the United States system?", right: The Missouri–Mississippi, w1: The Colorado, w2: The Hudson, w3: The Ohio, why: "Together they form one of the world's longest river systems."}
+- {q: "Which river flows through the Grand Canyon?", right: The Colorado River, w1: The Rio Grande, w2: The Columbia River, w3: The Snake River, why: It carved the canyon over millions of years.}
+- {q: "Which is the longest river in Asia?", right: The Yangtze, w1: The Ganges, w2: The Mekong, w3: The Indus, why: It flows across China to the East China Sea.}
+- {q: "Which river is sacred in Hinduism and flows across northern India?", right: The Ganges, w1: The Indus, w2: The Yangtze, w3: The Tigris, why: It empties into the Bay of Bengal.}
+- {q: "Ancient Mesopotamia developed between which two rivers?", right: The Tigris and Euphrates, w1: The Nile and Congo, w2: The Indus and Ganges, w3: The Danube and Rhine, why: "Mesopotamia means 'land between rivers.'"}
+- {q: "Which river flows through Vienna, Budapest and Belgrade?", right: The Danube, w1: The Rhine, w2: The Volga, w3: The Seine, why: It flows from Germany to the Black Sea.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Rivers made the valleys where civilizations began.
+solution:
+- "[[why]]"

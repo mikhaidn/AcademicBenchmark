@@ -1,0 +1,22 @@
+id: ush.civil-war-reconstruction
+version: 1
+skills: [ush.expansion-civil-war]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Where did Robert E. Lee surrender to Ulysses S. Grant in April 1865?", right: Appomattox Court House, w1: Gettysburg, w2: Richmond, w3: Vicksburg, why: The surrender effectively ended the war.}
+- {q: "The Union's plan to blockade Southern ports and control the Mississippi was called:", right: The Anaconda Plan, w1: The Marshall Plan, w2: The Ten Percent Plan, w3: The Virginia Plan, why: It aimed to squeeze the South economically.}
+- {q: "Which Union victory in 1863 gave the North control of the Mississippi River?", right: Vicksburg, w1: Fredericksburg, w2: Chancellorsville, w3: Bull Run, why: "Grant's siege split the Confederacy in two."}
+- {q: "Who was president of the Confederacy?", right: Jefferson Davis, w1: Robert E. Lee, w2: Stonewall Jackson, w3: Alexander Stephens, why: Davis led the Confederate government from Richmond.}
+- {q: "The period of rebuilding the South after the Civil War is called:", right: Reconstruction, w1: The Gilded Age, w2: The Progressive Era, w3: The Era of Good Feelings, why: It lasted from 1865 to 1877.}
+- {q: "Which compromise ended Reconstruction in 1877?", right: The Compromise of 1877, w1: The Compromise of 1850, w2: The Missouri Compromise, w3: The Great Compromise, why: Federal troops left the South in exchange for Hayes winning the presidency.}
+- {q: "Laws passed by Southern states after the war to restrict freed African Americans were called:", right: Black Codes, w1: Jim Crow Acts of 1865, w2: The Reconstruction Acts, w3: "Freedmen's Laws", why: "They limited rights to work, travel and own property."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "1861–1865 war, then Reconstruction to 1877."
+solution:
+- "[[why]]"

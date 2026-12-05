@@ -1,0 +1,22 @@
+id: geo.state-regions
+version: 1
+skills: [geo.us-states]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which state does NOT border Canada?", right: Iowa, w1: Minnesota, w2: Montana, w3: Maine, why: "Iowa is in the Midwest, well south of the border."}
+- {q: "Which state does NOT border Mexico?", right: Nevada, w1: California, w2: Arizona, w3: New Mexico, why: Texas is the fourth border state.}
+- {q: "Which state borders the most other states (eight)?", right: Tennessee, w1: Kentucky, w2: Ohio, w3: Colorado, why: Missouri also borders eight.}
+- {q: "Which state is NOT one of the six New England states?", right: New York, w1: Vermont, w2: New Hampshire, w3: Connecticut, why: "New England: Maine, New Hampshire, Vermont, Massachusetts, Rhode Island, Connecticut."}
+- {q: "Which Great Lake lies entirely within the United States?", right: Lake Michigan, w1: Lake Superior, w2: Lake Erie, w3: Lake Ontario, why: The other four are shared with Canada.}
+- {q: "Which state is located entirely east of the Mississippi River?", right: Ohio, w1: Iowa, w2: Missouri, w3: Arkansas, why: The other three lie west of it.}
+- {q: "Which state is made up of two large peninsulas?", right: Michigan, w1: Florida, w2: Wisconsin, w3: Maine, why: The Upper and Lower Peninsulas are joined by the Mackinac Bridge.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Picture the U.S. map: borders, regions and lakes."
+solution:
+- "[[why]]"

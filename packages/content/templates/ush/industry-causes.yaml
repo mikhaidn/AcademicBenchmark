@@ -1,0 +1,22 @@
+id: ush.industrial-growth
+version: 1
+skills: [ush.industrial-progressive]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A business combination that controls an entire industry is called a:", right: Monopoly, w1: Union, w2: Cooperative, w3: Tariff, why: Monopolies can raise prices without competition.}
+- {q: "Owning all the businesses in each step of making a product (mines, mills, railroads) is:", right: Vertical integration, w1: Horizontal integration, w2: Laissez-faire, w3: Collective bargaining, why: Carnegie used it to control steel production.}
+- {q: "Buying up competitors in the same industry is:", right: Horizontal integration, w1: Vertical integration, w2: A strike, w3: Social Darwinism, why: Rockefeller used it in oil refining.}
+- {q: "The belief that government should not interfere in business is:", right: Laissez-faire, w1: Socialism, w2: Progressivism, w3: Populism, why: "French for 'let them do.'"}
+- {q: "Which 1894 strike against a railroad car company was broken by federal troops?", right: The Pullman Strike, w1: The Homestead Strike, w2: The Lawrence Strike, w3: The Haymarket Strike, why: Eugene Debs led the American Railway Union.}
+- {q: "The Populist Party of the 1890s mainly represented:", right: Farmers, w1: Factory owners, w2: Bankers, w3: Immigrant miners only, why: Farmers sought railroad regulation and looser money.}
+- {q: "Which 1862 law gave settlers 160 acres of western land if they farmed it for five years?", right: The Homestead Act, w1: The Dawes Act, w2: The Morrill Act, w3: The Pacific Railway Act, why: It drew millions of settlers west.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Key ideas: trusts, integration, laissez-faire, labor conflict."
+solution:
+- "[[why]]"

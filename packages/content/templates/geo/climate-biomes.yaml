@@ -1,0 +1,22 @@
+id: geo.climate-biomes
+version: 1
+skills: [geo.physical, {id: bio.ecology, weight: 0.2}]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which biome gets the most rainfall and has the greatest biodiversity?", right: Tropical rainforest, w1: Desert, w2: Tundra, w3: Grassland, why: Rainforests often get over 200 cm of rain a year.}
+- {q: "Which biome has permanently frozen subsoil called permafrost?", right: Tundra, w1: Taiga, w2: Savanna, w3: Chaparral, why: "Tundra is cold, treeless and found in the far north."}
+- {q: "The world's largest hot desert is the:", right: Sahara, w1: Gobi, w2: Kalahari, w3: Mojave, why: It covers much of North Africa.}
+- {q: "The vast forest of conifers across Canada, Scandinavia and Russia is the:", right: Taiga (boreal forest), w1: Tropical rainforest, w2: Savanna, w3: Temperate deciduous forest, why: It is the largest land biome.}
+- {q: "Grasslands with scattered trees in East Africa are called:", right: Savanna, w1: Steppe, w2: Pampas, w3: Tundra, why: They support large herds of grazing animals.}
+- {q: "Generally, as you move from the equator toward the poles, average temperature:", right: Decreases, w1: Increases, w2: Stays the same, w3: Rises then falls sharply, why: Sunlight strikes at a lower angle at high latitudes.}
+- {q: "The dry side of a mountain range, where descending air warms and dries, is the:", right: Rain shadow, w1: Windward side, w2: Monsoon zone, w3: Tropic, why: Rising air on the windward side drops its moisture first.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Climate depends on latitude, rainfall, elevation and nearby oceans."
+solution:
+- "[[why]]"

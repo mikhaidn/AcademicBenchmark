@@ -1,0 +1,22 @@
+id: ush.amendments
+version: 1
+skills: [ush.constitution]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which amendment guarantees equal protection of the laws to all citizens?", right: The Fourteenth Amendment, w1: The Thirteenth Amendment, w2: The First Amendment, w3: The Twenty-sixth Amendment, why: "Ratified in 1868, it also defines citizenship."}
+- {q: "Which amendment lowered the voting age to 18?", right: The Twenty-sixth Amendment, w1: The Nineteenth Amendment, w2: The Fifteenth Amendment, w3: The Twenty-second Amendment, why: "Ratified in 1971, during the Vietnam War."}
+- {q: "Which amendment protects against self-incrimination ('pleading the Fifth')?", right: The Fifth Amendment, w1: The Fourth Amendment, w2: The Sixth Amendment, w3: The Eighth Amendment, why: It also guarantees due process.}
+- {q: "Which amendment protects against unreasonable searches and seizures?", right: The Fourth Amendment, w1: The Second Amendment, w2: The Seventh Amendment, w3: The Ninth Amendment, why: Searches generally need a warrant based on probable cause.}
+- {q: "Which amendment limits a president to two elected terms?", right: The Twenty-second Amendment, w1: The Twelfth Amendment, w2: The Twentieth Amendment, w3: The Twenty-fifth Amendment, why: "Ratified in 1951, after FDR won four terms."}
+- {q: "Which amendment bans cruel and unusual punishment?", right: The Eighth Amendment, w1: The Sixth Amendment, w2: The Fourth Amendment, w3: The Tenth Amendment, why: It also bans excessive bail and fines.}
+- {q: "Which amendment said the right to vote can't be denied because of race?", right: The Fifteenth Amendment, w1: The Fourteenth Amendment, w2: The Nineteenth Amendment, w3: The Twenty-fourth Amendment, why: Ratified in 1870 during Reconstruction.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Bill of Rights is 1–10; Reconstruction is 13–15; voting expansions came later.
+solution:
+- "[[why]]"

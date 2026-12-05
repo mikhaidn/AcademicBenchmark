@@ -1,0 +1,22 @@
+id: ush.twenties-depression
+version: 1
+skills: [ush.world-wars]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The 1920s flowering of African American art, music and literature was:", right: The Harlem Renaissance, w1: The Great Migration, w2: The Progressive Era, w3: The Gilded Age, why: Langston Hughes and Zora Neale Hurston were leading figures.}
+- {q: "The severe drought and dust storms on the Great Plains in the 1930s were called:", right: The Dust Bowl, w1: The Great Migration, w2: The Red Scare, w3: Black Tuesday, why: "Poor farming practices worsened the drought's effects."}
+- {q: "Shantytowns built by homeless people during the Depression were nicknamed:", right: Hoovervilles, w1: Levittowns, w2: Boomtowns, w3: Tenements, why: People blamed President Hoover for the crisis.}
+- {q: "Which New Deal program created old-age pensions and unemployment insurance?", right: Social Security, w1: The Civilian Conservation Corps, w2: The Tennessee Valley Authority, w3: The FDIC, why: The Social Security Act passed in 1935.}
+- {q: "Which agency insures bank deposits, created in 1933?", right: The FDIC, w1: The SEC, w2: The WPA, w3: The CCC, why: It restored trust after thousands of banks failed.}
+- {q: "FDR's radio addresses to the nation were called:", right: Fireside chats, w1: The Four Freedoms, w2: Town halls, w3: Hundred Days speeches, why: "He explained policies in plain, reassuring language."}
+- {q: "The movement of millions of African Americans from the rural South to Northern cities was:", right: The Great Migration, w1: The Harlem Renaissance, w2: The Exoduster movement, w3: The Dust Bowl migration, why: It took place mainly from about 1916 to 1970.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "1920s boom, 1929 crash, 1930s Depression and New Deal."
+solution:
+- "[[why]]"

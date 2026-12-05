@@ -1,0 +1,22 @@
+id: ush.revolution-causes
+version: 1
+skills: [ush.colonial-revolution]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "What did colonists mean by 'no taxation without representation'?", right: They objected to taxes passed by a Parliament in which they had no elected members, w1: They wanted no taxes at all, w2: They wanted to elect the king, w3: They refused to pay local colonial taxes, why: Colonists argued only their own assemblies could tax them.}
+- {q: "The Boston Tea Party (1773) was a protest against:", right: "The Tea Act and Britain's tax on tea", w1: The Stamp Act, w2: The Quartering Act, w3: The Proclamation of 1763, why: Colonists dumped East India Company tea into Boston Harbor.}
+- {q: "Britain passed the Intolerable (Coercive) Acts in 1774 mainly to:", right: Punish Massachusetts after the Boston Tea Party, w1: Reward loyal colonists, w2: End the French and Indian War, w3: Lower taxes on tea, why: The acts closed Boston Harbor and limited self-government in Massachusetts.}
+- {q: "The Proclamation of 1763 angered colonists because it:", right: Banned settlement west of the Appalachian Mountains, w1: Taxed sugar, w2: Closed Boston Harbor, w3: Required colonists to house soldiers, why: Britain wanted to avoid conflict with Native nations after the French and Indian War.}
+- {q: "Why did Britain begin taxing the colonies heavily after 1763?", right: To pay debts from the French and Indian War, w1: To fund the colonial militias, w2: To punish the Boston Tea Party, w3: To pay for the Louisiana Purchase, why: "The war left Britain deeply in debt, and it expected the colonies to help pay."}
+- {q: "Which 1770 event, in which British soldiers killed five colonists, became a symbol of British tyranny?", right: The Boston Massacre, w1: The Battle of Bunker Hill, w2: The Boston Tea Party, w3: "Shays' Rebellion", why: Patriots like Paul Revere spread an engraving of the event as propaganda.}
+- {q: "The first shots of the Revolutionary War were fired in 1775 at:", right: Lexington and Concord, w1: Yorktown, w2: Saratoga, w3: Trenton, why: British troops marched to seize colonial weapons and met militia there.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Follow the chain: war debt, new taxes, protest, punishment, war."
+solution:
+- "[[why]]"

@@ -1,0 +1,22 @@
+id: geo.continent-facts
+version: 1
+skills: [geo.continents-oceans]
+rating: 1250
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "On which continent is Brazil?", right: South America, w1: Africa, w2: North America, w3: Europe, why: Brazil is the largest country in South America.}
+- {q: "On which continent is Egypt?", right: Africa, w1: Asia, w2: Europe, w3: Australia, why: "Egypt is in northeast Africa, though the Sinai Peninsula is in Asia."}
+- {q: "Which continent is almost entirely covered by ice?", right: Antarctica, w1: Europe, w2: Australia, w3: Asia, why: "Antarctica holds about 70% of Earth's fresh water as ice."}
+- {q: "How many continents are there in the most common model?", right: Seven, w1: Five, w2: Six, w3: Eight, why: "Africa, Antarctica, Asia, Australia, Europe, North America, South America."}
+- {q: "On which continent is Mongolia?", right: Asia, w1: Europe, w2: Africa, w3: North America, why: Mongolia lies between Russia and China.}
+- {q: "Which continent lies entirely in the Southern Hemisphere and is also a single country?", right: Australia, w1: South America, w2: Africa, w3: Antarctica, why: Antarctica is not a country; Australia is both.}
+- {q: "Which continent has the largest population?", right: Asia, w1: Africa, w2: Europe, w3: North America, why: China and India alone have over 2.8 billion people.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Picture the world map and place each country.
+solution:
+- "[[why]]"

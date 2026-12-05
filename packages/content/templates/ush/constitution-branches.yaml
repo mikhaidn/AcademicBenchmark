@@ -1,0 +1,22 @@
+id: ush.constitution-branches
+version: 1
+skills: [ush.constitution]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which branch has the power to declare war?", right: Congress (legislative), w1: The president (executive), w2: The Supreme Court (judicial), w3: The states, why: Article I gives Congress this power.}
+- {q: "How long is a U.S. senator's term?", right: Six years, w1: Two years, w2: Four years, w3: Life, why: One third of the Senate is elected every two years.}
+- {q: "How long is a member of the House of Representatives' term?", right: Two years, w1: Four years, w2: Six years, w3: Eight years, why: The whole House is elected every two years.}
+- {q: "Who must approve treaties made by the president?", right: Two-thirds of the Senate, w1: A majority of the House, w2: The Supreme Court, w3: The governors, why: This is a check on the executive.}
+- {q: "Which body can impeach a federal official?", right: The House of Representatives, w1: The Senate, w2: The Supreme Court, w3: The Cabinet, why: The House impeaches; the Senate holds the trial.}
+- {q: "Federal judges, including Supreme Court justices, serve:", right: "During good behavior, effectively for life", w1: Four-year terms, w2: Ten-year terms, w3: Until the next election, why: Life tenure is meant to keep judges independent.}
+- {q: "Who is commander in chief of the armed forces?", right: The president, w1: The Secretary of Defense, w2: The Speaker of the House, w3: The Chief Justice, why: Article II gives the president this role.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Legislative makes laws, executive enforces them, judicial interprets them."
+solution:
+- "[[why]]"

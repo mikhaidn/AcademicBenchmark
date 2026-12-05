@@ -1,0 +1,21 @@
+id: geo.continent-borders
+version: 1
+skills: [geo.continents-oceans]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which narrow strip of land connects North and South America?", right: The Isthmus of Panama, w1: The Isthmus of Suez, w2: The Bering Strait, w3: The Strait of Gibraltar, why: The Panama Canal cuts through it.}
+- {q: "Which waterway separates Asia from North America?", right: The Bering Strait, w1: The Strait of Gibraltar, w2: The Bosporus, w3: The Strait of Malacca, why: It is about 82 km wide between Russia and Alaska.}
+- {q: "Which strait separates Europe from Africa?", right: The Strait of Gibraltar, w1: The Bosporus, w2: The Bering Strait, w3: The Strait of Hormuz, why: Spain and Morocco are about 14 km apart there.}
+- {q: "Which country spans both Europe and Asia and is the largest country by area?", right: Russia, w1: Turkey, w2: Kazakhstan, w3: China, why: The Ural Mountains mark the divide.}
+- {q: "The city of Istanbul sits on both sides of which strait, linking Europe and Asia?", right: The Bosporus, w1: The Dardanelles, w2: The Strait of Gibraltar, w3: The Suez Canal, why: It connects the Black Sea to the Sea of Marmara.}
+- {q: "Which canal connects the Mediterranean Sea and the Red Sea?", right: The Suez Canal, w1: The Panama Canal, w2: The Kiel Canal, w3: The Corinth Canal, why: "Opened in 1869, it crosses Egypt."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Continents meet at isthmuses, straits and mountain ranges."
+solution:
+- "[[why]]"

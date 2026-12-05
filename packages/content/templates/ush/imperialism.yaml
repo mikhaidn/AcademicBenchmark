@@ -1,0 +1,22 @@
+id: ush.imperialism
+version: 1
+skills: [ush.industrial-progressive]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The 1898 war in which the U.S. gained Puerto Rico, Guam and the Philippines was:", right: The Spanish-American War, w1: The Mexican-American War, w2: World War I, w3: The War of 1812, why: It began after the USS Maine exploded in Havana Harbor.}
+- {q: "Which territory did the U.S. buy from Russia in 1867?", right: Alaska, w1: Hawaii, w2: Oregon, w3: Puerto Rico, why: "Critics called it 'Seward's Folly.'"}
+- {q: "The U.S. annexed which island kingdom in 1898 after its queen was overthrown?", right: Hawaii, w1: Cuba, w2: Samoa, w3: Guam, why: Queen Liliuokalani was deposed in 1893.}
+- {q: "Theodore Roosevelt's foreign policy motto was:", right: "'Speak softly and carry a big stick'", w1: "'Make the world safe for democracy'", w2: "'Dollars for bullets'", w3: "'A return to normalcy'", why: He backed diplomacy with the threat of force.}
+- {q: "Which canal, completed in 1914, linked the Atlantic and Pacific Oceans?", right: The Panama Canal, w1: The Suez Canal, w2: The Erie Canal, w3: The Welland Canal, why: "The U.S. built it after supporting Panama's independence from Colombia."}
+- {q: "Sensational, exaggerated newspaper reporting that helped spark war with Spain was called:", right: Yellow journalism, w1: Muckraking, w2: Propaganda posters, w3: Fireside chats, why: Hearst and Pulitzer competed for readers.}
+- {q: "The Open Door Policy (1899) sought:", right: Equal trading rights for all nations in China, w1: Open immigration to the U.S., w2: Free trade with Latin America, w3: Open borders with Canada, why: Secretary of State John Hay proposed it.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Around 1900 the U.S. reached overseas for markets and territory.
+solution:
+- "[[why]]"

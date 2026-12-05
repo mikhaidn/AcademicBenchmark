@@ -1,0 +1,22 @@
+id: ush.civil-rights
+version: 1
+skills: [ush.cold-war-civil-rights]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which 1965 law banned literacy tests and protected African Americans' right to vote?", right: The Voting Rights Act, w1: The Civil Rights Act of 1964, w2: The Fair Housing Act, w3: The Twenty-fourth Amendment, why: It followed the Selma-to-Montgomery marches.}
+- {q: "Nine Black students integrated which Arkansas high school in 1957 under federal protection?", right: Little Rock Central High School, w1: Topeka High School, w2: Ole Miss, w3: Greensboro High School, why: Eisenhower sent troops to enforce desegregation.}
+- {q: "The 1960 Greensboro protests, where students refused to leave a segregated lunch counter, were:", right: Sit-ins, w1: Freedom Rides, w2: Boycotts, w3: Marches, why: The tactic spread across the South.}
+- {q: "Activists who rode interstate buses in 1961 to challenge segregation were called:", right: Freedom Riders, w1: Sit-in strikers, w2: Minutemen, w3: Black Panthers, why: They faced violent attacks in Alabama.}
+- {q: "Which leader of the Nation of Islam later broke away and promoted human rights before his 1965 death?", right: Malcolm X, w1: Stokely Carmichael, w2: John Lewis, w3: Medgar Evers, why: He shifted toward a broader view after his pilgrimage to Mecca.}
+- {q: "Which amendment abolished poll taxes in federal elections?", right: The Twenty-fourth Amendment, w1: The Fifteenth Amendment, w2: The Nineteenth Amendment, w3: The Twenty-sixth Amendment, why: Ratified in 1964.}
+- {q: "Who co-founded the United Farm Workers and led a grape boycott?", right: César Chávez, w1: Thurgood Marshall, w2: A. Philip Randolph, w3: Ralph Abernathy, why: "With Dolores Huerta, he organized farmworkers."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Nonviolent protest plus court rulings and federal laws.
+solution:
+- "[[why]]"

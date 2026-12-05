@@ -1,0 +1,22 @@
+id: geo.country-from-capital
+version: 1
+skills: [geo.world-capitals]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Lima is the capital of which country?", right: Peru, w1: Chile, w2: Colombia, w3: Ecuador, why: "Lima lies on Peru's Pacific coast."}
+- {q: "Oslo is the capital of which country?", right: Norway, w1: Sweden, w2: Denmark, w3: Finland, why: "Stockholm, Copenhagen and Helsinki are the others."}
+- {q: "Bangkok is the capital of which country?", right: Thailand, w1: Vietnam, w2: Cambodia, w3: Malaysia, why: Its Thai name is Krung Thep.}
+- {q: "Tehran is the capital of which country?", right: Iran, w1: Iraq, w2: Afghanistan, w3: Syria, why: "Baghdad is Iraq's capital."}
+- {q: "Lisbon is the capital of which country?", right: Portugal, w1: Spain, w2: Italy, w3: Greece, why: Lisbon lies at the mouth of the Tagus River.}
+- {q: "Addis Ababa is the capital of which country?", right: Ethiopia, w1: Kenya, w2: Somalia, w3: Sudan, why: "It hosts the African Union's headquarters."}
+- {q: "Bogotá is the capital of which country?", right: Colombia, w1: Venezuela, w2: Ecuador, w3: Peru, why: "It sits high in the Andes at about 2,640 m."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Reverse recall: from the capital to the country."
+solution:
+- "[[why]]"

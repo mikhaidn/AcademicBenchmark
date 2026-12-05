@@ -1,0 +1,22 @@
+id: ush.progressive-reforms
+version: 1
+skills: [ush.industrial-progressive]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Journalists who exposed corruption and abuses in the early 1900s were called:", right: Muckrakers, w1: Yellow journalists, w2: Carpetbaggers, w3: Scalawags, why: Theodore Roosevelt coined the term.}
+- {q: "Which 1906 law followed public outrage over The Jungle?", right: The Meat Inspection Act, w1: The Sherman Antitrust Act, w2: The Clayton Act, w3: The Interstate Commerce Act, why: The Pure Food and Drug Act passed the same year.}
+- {q: "Which amendment allowed a federal income tax?", right: The Sixteenth Amendment, w1: The Seventeenth Amendment, w2: The Eighteenth Amendment, w3: The Nineteenth Amendment, why: Ratified in 1913.}
+- {q: "Which amendment provided for direct election of U.S. senators?", right: The Seventeenth Amendment, w1: The Sixteenth Amendment, w2: The Fifteenth Amendment, w3: The Twentieth Amendment, why: "Before 1913, state legislatures chose senators."}
+- {q: "Which amendment began Prohibition?", right: The Eighteenth Amendment, w1: The Twenty-first Amendment, w2: The Nineteenth Amendment, w3: The Sixteenth Amendment, why: It banned alcohol from 1920 until the Twenty-first repealed it in 1933.}
+- {q: "Which 1911 New York factory fire led to new workplace safety laws?", right: The Triangle Shirtwaist Factory fire, w1: The Great Chicago Fire, w2: The Haymarket fire, w3: The Pullman fire, why: "146 garment workers died, many behind locked doors."}
+- {q: "Who led the movement for women's suffrage alongside Elizabeth Cady Stanton?", right: Susan B. Anthony, w1: Harriet Tubman, w2: Clara Barton, w3: Eleanor Roosevelt, why: Anthony was arrested for voting in 1872.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Progressives used government to fix problems caused by industrialization.
+solution:
+- "[[why]]"

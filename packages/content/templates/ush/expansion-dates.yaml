@@ -1,0 +1,21 @@
+id: ush.expansion-chronology
+version: 1
+skills: [ush.expansion-civil-war]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which happened first?", right: The Louisiana Purchase, w1: The Missouri Compromise, w2: The Mexican-American War, w3: The Kansas–Nebraska Act, why: Louisiana 1803; Missouri 1820; Mexican War 1846; Kansas–Nebraska 1854.}
+- {q: "Which happened last?", right: The Dred Scott decision, w1: The Indian Removal Act, w2: The War of 1812, w3: The Monroe Doctrine, why: War of 1812; Monroe Doctrine 1823; Indian Removal 1830; Dred Scott 1857.}
+- {q: "Which happened first?", right: The Missouri Compromise, w1: The California Gold Rush, w2: The Compromise of 1850, w3: The Battle of Gettysburg, why: 1820; 1849; 1850; 1863.}
+- {q: "Which happened last?", right: The Emancipation Proclamation took effect, w1: Texas joined the U.S., w2: The Fugitive Slave Act passed, w3: Lincoln was elected president, why: Texas 1845; Fugitive Slave Act 1850; Lincoln elected 1860; Emancipation 1863.}
+- {q: "Which happened first?", right: The Trail of Tears, w1: The Mexican-American War, w2: The Gold Rush, w3: The Compromise of 1850, why: 1838; 1846; 1849; 1850.}
+- {q: "Which happened last?", right: The Thirteenth Amendment was ratified, w1: Fort Sumter was attacked, w2: The Battle of Gettysburg, w3: The Emancipation Proclamation, why: Fort Sumter 1861; Emancipation and Gettysburg 1863; Thirteenth Amendment 1865.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Anchor dates: 1803, 1820, 1846, 1850, 1854, 1861, 1865."
+solution:
+- "[[why]]"

@@ -1,0 +1,22 @@
+id: geo.state-capitals-2
+version: 1
+skills: [geo.us-states]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "What is the capital of Georgia?", right: Atlanta, w1: Savannah, w2: Augusta, w3: Macon, why: "Atlanta is also Georgia's largest city."}
+- {q: "What is the capital of Michigan?", right: Lansing, w1: Detroit, w2: Grand Rapids, w3: Ann Arbor, why: Lansing became the capital in 1847.}
+- {q: "What is the capital of Ohio?", right: Columbus, w1: Cleveland, w2: Cincinnati, w3: Toledo, why: "Columbus is Ohio's largest city."}
+- {q: "What is the capital of Wisconsin?", right: Madison, w1: Milwaukee, w2: Green Bay, w3: Kenosha, why: It sits between two lakes.}
+- {q: "What is the capital of Arizona?", right: Phoenix, w1: Tucson, w2: Flagstaff, w3: Mesa, why: Phoenix is the most populous state capital.}
+- {q: "What is the capital of Missouri?", right: Jefferson City, w1: St. Louis, w2: Kansas City, w3: Springfield, why: It is named for Thomas Jefferson.}
+- {q: "What is the capital of Tennessee?", right: Nashville, w1: Memphis, w2: Knoxville, w3: Chattanooga, why: "Nashville is known as 'Music City.'"}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Recall each capital; watch for the biggest-city trap.
+solution:
+- "[[why]]"
