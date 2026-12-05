@@ -76,6 +76,7 @@ export function App() {
           <Skills
             subject={subject}
             progress={progress}
+            setProgress={setProgress}
             onPractise={practise}
             onReview={() => {
               setMode("review");

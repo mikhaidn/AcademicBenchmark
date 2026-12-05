@@ -76,6 +76,21 @@ answer:
 Subjects come from the `subject` field of each skills file, so adding one is a
 content change.
 
+## Sharing questions and progress
+
+The Skills page has an **Import & export** panel.
+
+- **Question packs** (`*.questions.json`, format `academic-benchmark/pack`)
+  carry templates, any new skill groups, and a per-template calibration
+  (`rating`, `attempts`). Each template is stored with its content hash, so an
+  edited file is rejected. A template already in the bank with the same hash is
+  skipped, and one with the same id but different content is refused (bump its
+  `version`). See `examples/packs/statistics-starter.questions.json`.
+- **Imported puzzles are provisional.** Until about 20 attempts (calibrated
+  attempts count half), they move your rating less and their own rating more.
+- **Progress files** (`academic-benchmark/progress`) hold the attempt log only.
+  Importing merges and dedupes attempts, then recomputes every rating with
+  `replay()`, so ratings never travel as trusted numbers.
 ## Labs
 
 Labs are hands-on sandboxes. The student shapes something (a graph today; a

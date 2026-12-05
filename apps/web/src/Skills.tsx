@@ -2,11 +2,14 @@ import { templateSkills } from "@academic-benchmark/content/browser";
 import { calibration, CALIBRATION_MIN, overall, type Confidence } from "@academic-benchmark/engine";
 import { dueFor, primaryOf, upcomingFor, inTime } from "./review.ts";
 import { content, groupsFor, skillById, type Subject } from "./content.ts";
+import { DataPanel } from "./DataPanel.tsx";
 import { fmt, type Progress } from "./store.ts";
+import type { Dispatch, SetStateAction } from "react";
 
 interface Props {
   subject: Subject;
   progress: Progress;
+  setProgress: Dispatch<SetStateAction<Progress>>;
   onPractise: (skillId: string) => void;
   onReview: () => void;
   onReset: () => void;
@@ -14,7 +17,7 @@ interface Props {
 
 const hasPuzzles = (id: string) => content.templates.some((t) => templateSkills(t).some((s) => s.id === id));
 
-export function Skills({ subject, progress, onPractise, onReview, onReset }: Props) {
+export function Skills({ subject, progress, setProgress, onPractise, onReview, onReset }: Props) {
   const groups = groupsFor(subject);
   const started = groups.flatMap((g) => g.skills).filter((s) => progress.skills[s.id]?.attempted);
   const sorted = [...started].sort((a, b) => progress.skills[a.id]!.rating - progress.skills[b.id]!.rating);
@@ -119,6 +122,8 @@ export function Skills({ subject, progress, onPractise, onReview, onReset }: Pro
           </section>
         );
       })}
+
+      <DataPanel subject={subject} progress={progress} setProgress={setProgress} />
 
       <div className="footer muted small">
         Progress is saved in this browser only.{" "}

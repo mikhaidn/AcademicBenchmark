@@ -1,0 +1,52 @@
+{
+  "format": "academic-benchmark/pack",
+  "version": 1,
+  "id": "statistics-starter",
+  "name": "Statistics starter",
+  "description": "Example pack: a new Statistics group with two templates. Import it from the Skills page.",
+  "groups": [
+    {
+      "group": "statistics",
+      "name": "Statistics",
+      "subject": "math",
+      "grade_band": "6-8",
+      "order": 20,
+      "skills": [
+        { "id": "stats.center", "name": "Mean, median & mode", "prereqs": ["quant.averages"] },
+        { "id": "stats.spread", "name": "Range & spread", "prereqs": ["stats.center"] }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "template": {
+        "id": "stats.median-five",
+        "version": 1,
+        "skills": ["stats.center"],
+        "rating": 1200,
+        "format": "text",
+        "instruction": "Find the median",
+        "params": { "a": { "int": [1, 20] }, "d1": { "int": [1, 9] }, "d2": { "int": [1, 9] }, "d3": { "int": [1, 9] }, "d4": { "int": [1, 9] } },
+        "derived": { "b": "a + d1", "c": "b + d2", "d": "c + d3", "e": "d + d4" },
+        "prompt": "{d}, {a}, {e}, {c}, {b}",
+        "answer": { "kind": "number", "latex": "{c}" },
+        "hints": ["Sort the numbers first; the median is the middle one."]
+      },
+      "calibration": { "rating": 1180, "attempts": 40 }
+    },
+    {
+      "template": {
+        "id": "stats.range",
+        "version": 1,
+        "skills": ["stats.spread"],
+        "rating": 1150,
+        "format": "text",
+        "instruction": "Find the range",
+        "params": { "a": { "int": [2, 40] }, "b": { "int": [2, 40] }, "c": { "int": [2, 40] }, "d": { "int": [2, 40] } },
+        "constraints": ["max(a, b, c, d) != min(a, b, c, d)"],
+        "prompt": "{a}, {b}, {c}, {d}",
+        "answer": { "kind": "number", "latex": "{max(a, b, c, d) - min(a, b, c, d)}" }
+      }
+    }
+  ]
+}

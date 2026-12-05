@@ -1,6 +1,6 @@
 import { generate, loadContent } from "@academic-benchmark/content";
 import { describe, expect, it } from "vitest";
-import { checkAnswer, expected, overall, plotFunction, rate, rateTags, selectNext, START_RATING, templatesOf } from "../src/index.ts";
+import { checkAnswer, expected, overall, plotFunction, puzzleConfidence, rate, rateTags, replay, selectNext, START_RATING, templatesOf } from "../src/index.ts";
 
 const pack = loadContent();
 const templates = templatesOf(pack);
@@ -129,6 +129,51 @@ describe("selectNext", () => {
   it("avoids immediate repeats", () => {
     const t = selectNext({ ...base, subject: "verbal", mode: "focus", focusSkill: "vocab.synonyms", recent: ["verbal.synonyms-core"] })!;
     expect(t.id).not.toBe("verbal.synonyms-core");
+  });
+});
+
+describe("provisional puzzles and replay", () => {
+  const t = byId("calc1.chain-rule-sin-poly");
+  it("a provisional puzzle moves the student less and itself more", () => {
+    const trusted = rate(t, 1500, {}, { correct: true, hintsUsed: 0 }, 1);
+    const fresh = rate(t, 1500, {}, { correct: true, hintsUsed: 0 }, 0);
+    const gain = (u: typeof trusted) => u.skills["calc1.chain-rule"]!.after - START_RATING;
+    expect(gain(fresh)).toBeCloseTo(gain(trusted) * 0.25);
+    expect(1500 - fresh.puzzleAfter).toBeCloseTo((1500 - trusted.puzzleAfter) * 3);
+  });
+  it("confidence grows with attempts and calibration", () => {
+    expect(puzzleConfidence({ provisional: false, attempts: 0 })).toBe(1);
+    expect(puzzleConfidence({ provisional: true, attempts: 0 })).toBe(0);
+    expect(puzzleConfidence({ provisional: true, attempts: 10 })).toBe(0.5);
+    expect(puzzleConfidence({ provisional: true, attempts: 0, calibratedAttempts: 20 })).toBe(0.5);
+    expect(puzzleConfidence({ provisional: true, attempts: 30 })).toBe(1);
+  });
+  it("replay recomputes ratings from the log, order-independent of input", () => {
+    const map = new Map(templates.map((x) => [x.id, x]));
+    const log = [
+      { templateId: t.id, correct: true, skipped: false, hintsUsed: 0, at: 2 },
+      { templateId: t.id, correct: false, skipped: false, hintsUsed: 0, at: 1 },
+      { templateId: "gone.template", correct: true, skipped: false, hintsUsed: 0, at: 3 },
+    ];
+    const a = replay(log, map);
+    const b = replay([...log].reverse(), map);
+    expect(a.skills).toEqual(b.skills);
+    expect(a.skipped).toBe(1);
+    expect(a.skills["calc1.chain-rule"]!.attempted).toBe(2);
+    expect(a.puzzleAttempts[t.id]).toBe(2);
+  });
+  it("replay leaves review replays unrated and re-rates lab activities", () => {
+    const map = new Map(templates.map((x) => [x.id, x]));
+    const log = [
+      { templateId: t.id, correct: false, skipped: false, hintsUsed: 0, at: 1 },
+      { templateId: t.id, correct: true, skipped: false, hintsUsed: 0, at: 2, review: true },
+      { templateId: "lab:motion/fair-test", correct: true, skipped: false, hintsUsed: 0, at: 3 },
+    ];
+    const r = replay(log, map, { activity: (id) => (id.startsWith("lab:") ? { tags: [{ id: "sci.variables", weight: 1 }], rating: 1200 } : undefined) });
+    expect(r.deltas[1]).toEqual({});
+    expect(r.skills["calc1.chain-rule"]!.attempted).toBe(1);
+    expect(r.skills["sci.variables"]!.rating).toBeGreaterThan(START_RATING);
+    expect(r.skipped).toBe(0);
   });
 });
 

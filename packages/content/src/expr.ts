@@ -104,7 +104,7 @@ export function evaluate(src: string, scope: Scope): number {
     if (t.t === "num") return t.v;
     if (t.t === "id") {
       if (isOp("(")) {
-        const fn = FUNCS[t.v];
+        const fn = Object.hasOwn(FUNCS, t.v) ? FUNCS[t.v] : undefined;
         if (!fn) throw new Error(`Unknown function '${t.v}' in expression: ${src}`);
         p++;
         const args: number[] = [];
@@ -115,7 +115,7 @@ export function evaluate(src: string, scope: Scope): number {
         expect(")");
         return fn(...args);
       }
-      if (!(t.v in scope)) throw new Error(`Unknown name '${t.v}' in expression: ${src}`);
+      if (!Object.hasOwn(scope, t.v)) throw new Error(`Unknown name '${t.v}' in expression: ${src}`);
       return scope[t.v]!;
     }
     if (t.v === "(") {
