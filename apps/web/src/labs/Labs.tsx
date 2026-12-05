@@ -1,6 +1,6 @@
 import { challengeKey, challengeTags, LABS, type Challenge, type Feedback, type Lab } from "@academic-benchmark/labs";
 import { rateTags, START_RATING, unlockedSkills } from "@academic-benchmark/engine";
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { Suspense, useState, type Dispatch, type SetStateAction } from "react";
 import { content, skillById, type Subject } from "../content.ts";
 import { fmt, type AttemptRecord, type Progress } from "../store.ts";
 import { benchFor } from "./workbench.ts";
@@ -67,6 +67,7 @@ function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progres
   const [feedback, setFeedback] = useState<Feedback>();
   const [warn, setWarn] = useState<string>();
   const [result, setResult] = useState<AttemptRecord>();
+  const [sandbox, setSandbox] = useState(false);
 
   const key = challengeKey(lab, cur.challenge);
   const rating = progress.puzzleRatings[key] ?? cur.challenge.rating;
@@ -118,6 +119,15 @@ function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progres
   const solvedCount = (c: Challenge) => progress.attempts.filter((a) => a.templateId === challengeKey(lab, c) && a.correct).length;
   const recommended = recommend(lab, progress, result ? cur.challenge.id : undefined);
   const View = bench.View;
+  const Sandbox = bench.Sandbox;
+  const loading = <div className="muted small">Loading…</div>;
+
+  if (sandbox && Sandbox)
+    return (
+      <Suspense fallback={loading}>
+        <Sandbox onClose={() => setSandbox(false)} />
+      </Suspense>
+    );
 
   return (
     <div className="practice">
@@ -140,7 +150,9 @@ function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progres
             <div className="muted">{(cur.instance as { goal: string }).goal}</div>
           </div>
 
-          <View instance={cur.instance} response={cur.response} feedback={feedback} preview={preview} onChange={(r) => { setWarn(undefined); setCur((c) => ({ ...c, response: r })); }} />
+          <Suspense fallback={loading}>
+            <View instance={cur.instance} response={cur.response} feedback={feedback} preview={preview} onChange={(r) => { setWarn(undefined); setCur((c) => ({ ...c, response: r })); }} />
+          </Suspense>
           {warn && <div className="warn">{warn}</div>}
 
           {!result && (
@@ -202,6 +214,11 @@ function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progres
         <div className="card">
           <div className="card-title">{lab.name}</div>
           <div className="muted small">{lab.summary} Pick any challenge; results move the same skill ratings as puzzles.</div>
+          {Sandbox && (
+            <button className="secondary" onClick={() => setSandbox(true)}>
+              Open the free workshop
+            </button>
+          )}
           <div className="challenge-list">
             {lab.challenges.map((c) => {
               const st = progress.skills[primary(c)];

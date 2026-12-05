@@ -5,6 +5,8 @@ const CREDITS: { name: string; what: string; license: string; url: string; by: s
   { name: "topojson-client 3", what: "Used once, at build time, to decode the map data (not shipped to the browser).", license: "ISC", url: "https://github.com/topojson/topojson-client", by: "Michael Bostock" },
   { name: "Compute Engine", what: "Checks typed math answers for equivalence and draws typed equations.", license: "MIT", url: "https://cortexjs.io/compute-engine/", by: "Arno Gourdol and CortexJS contributors" },
   { name: "KaTeX", what: "Renders math notation.", license: "MIT", url: "https://katex.org/", by: "Khan Academy and KaTeX contributors" },
+  { name: "Manifold 3.5", what: "Solid geometry for the CAD lab: extrude, revolve, boolean cuts, and watertight meshes for 3D printing.", license: "Apache-2.0", url: "https://github.com/elalish/manifold", by: "Emmett Lalish and Manifold contributors" },
+  { name: "three.js", what: "3D view of parts in the CAD lab.", license: "MIT", url: "https://threejs.org/", by: "three.js authors" },
   { name: "React", what: "User interface.", license: "MIT", url: "https://react.dev/", by: "Meta Platforms, Inc. and contributors" },
   { name: "Zod and yaml", what: "Validate and load the question bank at build time.", license: "MIT and ISC", url: "https://github.com/colinhacks/zod", by: "Colin McDonnell; Eemeli Aro" },
 ];

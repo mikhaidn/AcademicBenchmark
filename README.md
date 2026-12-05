@@ -10,7 +10,7 @@ soft readiness check.
 | --- | --- |
 | `packages/content` | The question bank as code: skill tree, checkpoints, puzzle templates (YAML), schema validation, seeded generator, version lockfile. |
 | `packages/engine` | Answer checking (numbers, sets, symbolic expressions via Compute Engine, multiple choice), per-skill Elo ratings, next-puzzle selection. Runs in browser and server. |
-| `packages/labs` | Self-guided labs: interactive challenges that feed the same skill ratings. First one: the graphing lab. |
+| `packages/labs` | Self-guided labs: interactive challenges that feed the same skill ratings, from the graphing lab to the CAD modeling lab (`src/cad`: feature-tree solids on Manifold, STL/3MF export). |
 | `apps/web` | Static practice app (Puzzles, Labs and Skills screens), deployed to GitHub Pages. Progress is stored in the browser. |
 | `packages/db` | Postgres schema (plain SQL migrations), migrate and seed scripts, for when accounts arrive. |
 | `docs/architecture.md` | The decisions that matter, and why. |
