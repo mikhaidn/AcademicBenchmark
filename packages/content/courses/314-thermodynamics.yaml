@@ -1,0 +1,18 @@
+id: thermodynamics
+name: Thermodynamics
+stage: college-y1
+equivalent: University Thermodynamics I
+summary: Heat, heat transfer, cycles, efficiency and entropy.
+order: 14
+prereqs: [physics-1, gen-chem-1]
+units:
+- name: Heat
+  skills: [thermo.heat-capacity, thermo.heat-transfer, thermo.conduction]
+  labs: [thermo]
+- name: Cycles
+  skills: [chem.gas-laws, thermo.cycles, thermo.efficiency]
+  labs: [thermo]
+  planned: [Property tables, First law for open systems]
+- name: Second law
+  skills: [thermo.entropy]
+  labs: [thermo]

@@ -5,7 +5,7 @@ import { sha256 } from "../src/sha256.ts";
 import { createHash } from "node:crypto";
 
 const pack = loadContent();
-const bank = { groups: pack.groups, checkpoints: pack.checkpoints, templates: pack.templates.map((t) => t.template) };
+const bank = { groups: pack.groups, checkpoints: pack.checkpoints, templates: pack.templates.map((t) => t.template), courses: pack.courses };
 const sample = JSON.parse(readFileSync(new URL("../../../examples/packs/statistics-starter.questions.json", import.meta.url), "utf8"));
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
 

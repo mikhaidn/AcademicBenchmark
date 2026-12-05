@@ -1,7 +1,7 @@
 import { namesIn } from "./expr.ts";
 import { generate } from "./generate.ts";
 import { sha256 } from "./sha256.ts";
-import { templateSkills, type Checkpoint, type SkillGroup, type Template } from "./schema.ts";
+import { templateSkills, type Checkpoint, type Course, type SkillGroup, type Template } from "./schema.ts";
 
 /**
  * Validation shared by the repo loader (CI) and the browser (pack import).
@@ -32,10 +32,12 @@ export interface ValidationInput {
   checkpoints: Checkpoint[];
   /** `file` labels problems: a path in the repo, or a pack entry in the browser. */
   templates: { template: Template; file: string }[];
+  /** Course equivalents: a view over the skill tree. */
+  courses?: Course[];
 }
 
 /** Cross-file checks: unique ids, references, DAG, expression names, generation. */
-export function validateContent({ groups, checkpoints, templates }: ValidationInput): string[] {
+export function validateContent({ groups, checkpoints, templates, courses = [] }: ValidationInput): string[] {
   const problems: string[] = [];
   // Unique ids.
   const skillIds = new Map<string, string>();
@@ -64,6 +66,16 @@ export function validateContent({ groups, checkpoints, templates }: ValidationIn
       }
   for (const c of checkpoints)
     for (const s of c.skills) if (!skillIds.has(s)) problems.push(`checkpoint ${c.id}: unknown skill ${s}`);
+
+  // Courses: unique ids, known skills and course prereqs, acyclic prereqs.
+  dupe(courses.map((c) => c.id), "course");
+  const courseIds = new Set(courses.map((c) => c.id));
+  for (const c of courses) {
+    for (const p of c.prereqs) if (!courseIds.has(p) || p === c.id) problems.push(`course ${c.id}: unknown prereq ${p}`);
+    for (const u of c.units) for (const s of u.skills) if (!skillIds.has(s)) problems.push(`course ${c.id}: ${u.name}: unknown skill ${s}`);
+  }
+  const courseCycle = findCycle([{ skills: courses.map((c) => ({ id: c.id, prereqs: c.prereqs })) }]);
+  if (courseCycle) problems.push(`course prereq cycle: ${courseCycle.join(" -> ")}`);
 
   // Prereqs form a DAG.
   const cycle = findCycle(groups);
@@ -115,7 +127,7 @@ export function validateContent({ groups, checkpoints, templates }: ValidationIn
   return problems;
 }
 
-function findCycle(groups: SkillGroup[]): string[] | undefined {
+function findCycle(groups: { skills: { id: string; prereqs: string[] }[] }[]): string[] | undefined {
   const prereqs = new Map<string, string[]>();
   for (const g of groups) for (const s of g.skills) prereqs.set(s.id, s.prereqs);
   const state = new Map<string, "visiting" | "done">();

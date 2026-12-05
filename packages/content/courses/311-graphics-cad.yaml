@@ -1,0 +1,15 @@
+id: graphics-cad
+name: Engineering graphics and CAD
+stage: college-y1
+equivalent: First-year engineering graphics / CAD
+summary: Orthographic views, mental rotation and constrained sketches.
+order: 11
+prereqs: []
+units:
+- name: Views
+  skills: [cad.ortho-views, cad.mental-rotation]
+  labs: [drafting]
+- name: Sketching
+  skills: [cad.sketching]
+  labs: [drafting]
+  planned: [Dimensioning and tolerances, Section views, Assemblies]

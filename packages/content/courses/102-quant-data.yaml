@@ -1,0 +1,15 @@
+id: quant-data
+name: Data and quantitative reasoning
+stage: middle
+equivalent: Math 6-8 statistics; GRE-style quant
+summary: Averages, comparing quantities, and reading data.
+order: 2
+prereqs: [pre-algebra]
+units:
+- name: Averages and comparison
+  skills: [quant.averages, quant.compare-quantities]
+- name: Word problems
+  skills: [quant.word-problems]
+- name: Describing data
+  skills: [stats.center-spread, stats.distributions]
+  labs: [stats]

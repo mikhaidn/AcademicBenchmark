@@ -39,6 +39,21 @@ export async function seed(sql: Sql, pack: ContentPack, lock = readLock()): Prom
       for (const s of c.skills) await tx`INSERT INTO checkpoint_skills (checkpoint_id, skill_id) VALUES (${c.id}, ${s})`;
     }
 
+    // Courses: replace wholesale, like prereqs. Nothing at runtime references them.
+    await tx`DELETE FROM courses`;
+    for (const [i, c] of pack.courses.entries()) {
+      await tx`INSERT INTO courses (id, name, stage, equivalent, summary, threshold, sort_order)
+        VALUES (${c.id}, ${c.name}, ${c.stage}, ${c.equivalent}, ${c.summary}, ${c.threshold}, ${i})`;
+      for (const [pos, u] of c.units.entries()) {
+        await tx`INSERT INTO course_units (course_id, position, name, labs, planned)
+          VALUES (${c.id}, ${pos}, ${u.name}, ${u.labs}, ${u.planned})`;
+        for (const s of new Set(u.skills))
+          await tx`INSERT INTO course_unit_skills (course_id, position, skill_id) VALUES (${c.id}, ${pos}, ${s})`;
+      }
+    }
+    for (const c of pack.courses)
+      for (const p of c.prereqs) await tx`INSERT INTO course_prereqs (course_id, prereq_id) VALUES (${c.id}, ${p})`;
+
     for (const { template: t, hash } of pack.templates) {
       const [existing] = await tx<{ content_hash: string }[]>`
         SELECT content_hash FROM template_versions WHERE template_id = ${t.id} AND version = ${t.version}`;

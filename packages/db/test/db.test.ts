@@ -63,6 +63,15 @@ describe.skipIf(!url)("schema + seed", () => {
       WHERE student_id = ${student!.id} AND checkpoint_id = 'calc3-ready'`;
     expect(p).toEqual({ total: 5, met: 2 });
 
+    // Courses read the same per-skill ratings. Calculus II covers calc2.series (1210, below the bar).
+    const calc2 = pack.courses.find((c) => c.id === "calculus-2")!;
+    const [cp] = await sql<{ total: number; met: number }[]>`
+      SELECT total::int, met::int FROM course_progress
+      WHERE student_id = ${student!.id} AND course_id = 'calculus-2'`;
+    expect(cp).toEqual({ total: new Set(calc2.units.flatMap((u) => u.skills)).size, met: 0 });
+    const [prereqs] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM course_prereqs WHERE course_id = 'circuits'`;
+    expect(prereqs!.n).toBeGreaterThan(0);
+
     await expect(
       sql`INSERT INTO attempts (student_id, template_id, template_version, seed)
           VALUES (${student!.id}, ${t.id}, 999, 1)`,

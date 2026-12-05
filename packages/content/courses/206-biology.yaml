@@ -1,0 +1,14 @@
+id: biology
+name: Biology
+stage: high
+equivalent: High school Biology
+summary: Cells, genetics, evolution and ecosystems.
+order: 6
+prereqs: []
+units:
+- name: Cells and energy
+  skills: [bio.cells, bio.energy-in-cells]
+- name: Genetics and evolution
+  skills: [bio.genetics, bio.evolution]
+- name: Ecology and the body
+  skills: [bio.ecology, bio.human-body]

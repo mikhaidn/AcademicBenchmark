@@ -1,0 +1,16 @@
+id: physics-2
+name: 'Physics II: electricity and magnetism'
+stage: college-y1
+equivalent: 'AP Physics C: E&M; university Physics II'
+summary: Charge, circuits, waves and fields.
+order: 6
+prereqs: [physics-1, calculus-2]
+units:
+- name: Circuits
+  skills: [phys.electricity, circ.series-parallel, circ.rc-transients]
+  labs: [circuits]
+- name: Waves
+  skills: [phys.waves]
+  labs: [waves]
+- name: Fields
+  planned: [Coulomb's law and electric fields, Gauss's law, Magnetic fields, Induction]

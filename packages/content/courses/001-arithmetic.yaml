@@ -1,0 +1,12 @@
+id: arithmetic
+name: Arithmetic foundations
+stage: elementary
+equivalent: Grades 3-5 math
+summary: 'Place value, the four operations and fractions: the floor everything else stands on.'
+order: 1
+prereqs: []
+units:
+- name: Whole numbers
+  planned: [Place value and rounding, Multi-digit multiplication, Long division]
+- name: Fractions and decimals
+  planned: [Equivalent fractions, Decimal place value, Measurement and unit conversion]

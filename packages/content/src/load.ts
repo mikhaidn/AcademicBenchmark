@@ -1,9 +1,9 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { z } from "zod";
-import { Checkpoint, SkillGroup, Template } from "./schema.ts";
+import { Checkpoint, Course, CourseStage, SkillGroup, Template } from "./schema.ts";
 import { ContentError, hashOf, validateContent } from "./validate.ts";
 
 export { canonical, ContentError, hashOf } from "./validate.ts";
@@ -21,10 +21,12 @@ export interface ContentPack {
   groups: SkillGroup[];
   checkpoints: Checkpoint[];
   templates: LoadedTemplate[];
+  courses: Course[];
 }
 
 function yamlFiles(dir: string): string[] {
   let out: string[] = [];
+  if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir).sort()) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) out = out.concat(yamlFiles(p));
@@ -58,13 +60,17 @@ export function loadContent(root = CONTENT_ROOT): ContentPack {
   const checkpoints = yamlFiles(join(root, "checkpoints"))
     .map((f) => parseFile(Checkpoint, f, root, problems))
     .filter((c): c is Checkpoint => !!c);
+  const courses = yamlFiles(join(root, "courses"))
+    .map((f) => parseFile(Course, f, root, problems))
+    .filter((c): c is Course => !!c)
+    .sort((a, b) => CourseStage.options.indexOf(a.stage) - CourseStage.options.indexOf(b.stage) || a.order - b.order);
   const templates: LoadedTemplate[] = [];
   for (const file of yamlFiles(join(root, "templates"))) {
     const t = parseFile(Template, file, root, problems);
     if (t) templates.push({ template: t, file: relative(root, file), hash: hashOf(t) });
   }
 
-  problems.push(...validateContent({ groups, checkpoints, templates }));
+  problems.push(...validateContent({ groups, checkpoints, templates, courses }));
   if (problems.length) throw new ContentError(problems);
-  return { groups, checkpoints, templates };
+  return { groups, checkpoints, templates, courses };
 }

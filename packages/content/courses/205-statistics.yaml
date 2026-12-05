@@ -1,0 +1,15 @@
+id: statistics
+name: Statistics
+stage: high
+equivalent: AP Statistics (first half); intro statistics
+summary: Distributions, spread and linear fits.
+order: 5
+prereqs: [algebra-1]
+units:
+- name: Describing data
+  skills: [stats.center-spread, stats.distributions]
+  labs: [stats]
+- name: Relationships
+  skills: [stats.scatter]
+  labs: [stats]
+  planned: [Probability rules, Normal distribution, Confidence intervals and tests]

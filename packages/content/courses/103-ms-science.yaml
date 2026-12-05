@@ -1,0 +1,14 @@
+id: ms-science
+name: Middle school science practices
+stage: middle
+equivalent: Science 6-8
+summary: Fair tests, variables and reading trends from data.
+order: 3
+prereqs: []
+units:
+- name: Investigations
+  skills: [sci.variables, sci.data]
+  labs: [motion]
+  planned:
+  - Earth and space science
+  - 'Physical science basics: matter and energy'

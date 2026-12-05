@@ -1,0 +1,18 @@
+id: gen-chem-1
+name: General Chemistry I
+stage: college-y1
+equivalent: AP Chemistry (first half); university General Chemistry I
+summary: Stoichiometry, gases and thermochemistry.
+order: 7
+prereqs: [chemistry, algebra-2]
+units:
+- name: Atoms and reactions
+  skills: [chem.atomic-structure, chem.periodic-table, chem.reactions]
+  planned: [Bonding and molecular shape]
+- name: Stoichiometry and gases
+  skills: [chem.moles, chem.gas-laws]
+  planned: [Limiting reagent]
+- name: Thermochemistry
+  skills: [thermo.heat-capacity]
+  labs: [thermo]
+  planned: [Enthalpy and Hess's law]

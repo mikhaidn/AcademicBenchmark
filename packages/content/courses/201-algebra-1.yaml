@@ -1,0 +1,19 @@
+id: algebra-1
+name: Algebra I
+stage: high
+equivalent: High school Algebra I
+summary: Linear equations, graphs of lines and an introduction to quadratics.
+order: 1
+prereqs: [pre-algebra]
+units:
+- name: Linear equations and graphs
+  skills: [alg.linear-equations]
+  labs: [graphing]
+  planned: [Inequalities, Systems of linear equations]
+- name: Functions
+  skills: [alg.functions]
+  labs: [graphing]
+- name: Quadratics
+  skills: [alg.quadratics]
+  labs: [graphing]
+  planned: [Polynomial arithmetic]

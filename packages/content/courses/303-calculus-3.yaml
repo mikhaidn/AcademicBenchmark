@@ -1,0 +1,15 @@
+id: calculus-3
+name: Calculus III
+stage: college-y1
+equivalent: University multivariable calculus
+summary: Vectors in 3D, partial derivatives, multiple integrals and vector fields.
+order: 3
+prereqs: [calculus-2]
+units:
+- name: Vectors and partials
+  skills: [calc3.vectors-3d, calc3.partial-derivatives, calc3.gradient]
+- name: Optimization and integrals
+  skills: [calc3.multivariable-optimization, calc3.multiple-integrals]
+- name: Vector calculus
+  skills: [calc3.vector-fields]
+  planned: [Line integrals, Green's and Stokes' theorems]

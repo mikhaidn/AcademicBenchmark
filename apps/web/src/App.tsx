@@ -1,14 +1,16 @@
 import { overall } from "@academic-benchmark/engine";
 import type { PracticeMode } from "./Practice.tsx";
 import { useState } from "react";
-import { skillIdsFor, SUBJECTS, type Subject } from "./content.ts";
+import { skillById, skillIdsFor, SUBJECTS, type Subject } from "./content.ts";
+import { Courses } from "./Courses.tsx";
 import { Credits } from "./Credits.tsx";
+import { LABS } from "@academic-benchmark/labs";
 import { Labs } from "./labs/Labs.tsx";
 import { Practice } from "./Practice.tsx";
 import { Skills } from "./Skills.tsx";
 import { fmt, useProgress } from "./store.ts";
 
-export type View = "practice" | "labs" | "skills" | "credits";
+export type View = "practice" | "labs" | "skills" | "courses" | "credits";
 
 export function App() {
   const { progress, setProgress, reset } = useProgress();
@@ -16,10 +18,26 @@ export function App() {
   const [subject, setSubject] = useState<Subject>(SUBJECTS[0]?.id ?? "math");
   const [mode, setMode] = useState<PracticeMode>("adaptive");
   const [focusSkill, setFocusSkill] = useState<string>();
+  const [courseId, setCourseId] = useState<string>();
+  const [labId, setLabId] = useState<string>();
 
   const practise = (skillId: string) => {
+    // Courses mix subjects, so jump to the skill's own subject.
+    const own = skillById.get(skillId)?.group.subject;
+    if (own) setSubject(own);
     setMode("focus");
     setFocusSkill(skillId);
+    setView("practice");
+  };
+
+  const openLab = (id: string) => {
+    const lab = LABS.find((l) => l.id === id);
+    if (lab) setSubject(lab.subject);
+    setLabId(id);
+    setView("labs");
+  };
+  const placement = () => {
+    setMode("placement");
     setView("practice");
   };
 
@@ -37,6 +55,15 @@ export function App() {
             </button>
             <button className={view === "skills" ? "tab active" : "tab"} onClick={() => setView("skills")}>
               Skills
+            </button>
+            <button
+              className={view === "courses" ? "tab active" : "tab"}
+              onClick={() => {
+                if (view === "courses") setCourseId(undefined);
+                setView("courses");
+              }}
+            >
+              Courses
             </button>
           </div>
           <div className="segmented" role="group" aria-label="Subject">
@@ -73,8 +100,10 @@ export function App() {
           />
         ) : view === "credits" ? (
           <Credits />
+        ) : view === "courses" ? (
+          <Courses progress={progress} courseId={courseId} setCourseId={setCourseId} onPractise={practise} onLab={openLab} onPlacement={placement} />
         ) : view === "labs" ? (
-          <Labs key={subject} subject={subject} progress={progress} setProgress={setProgress} />
+          <Labs key={`${subject}:${labId ?? ""}`} subject={subject} progress={progress} setProgress={setProgress} initialLab={labId} />
         ) : (
           <Skills
             subject={subject}
@@ -85,10 +114,7 @@ export function App() {
               setMode("review");
               setView("practice");
             }}
-            onPlacement={() => {
-              setMode("placement");
-              setView("practice");
-            }}
+            onPlacement={placement}
             onReset={reset}
           />
         )}
