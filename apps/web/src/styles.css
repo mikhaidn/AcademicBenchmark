@@ -152,3 +152,14 @@ fieldset:disabled .choice { cursor: default; }
 .runs .pill { margin-left: 8px; }
 .runs select { min-height: 36px; padding: 4px 8px; border-radius: 8px; border: 1px solid #c9c9c4; background: #fff; font: inherit; }
 .runs select.differs { border-color: #c77a1a; background: #fdf3e6; }
+
+/* Self-assessment */
+.confidence { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.confidence .mode { min-height: 32px; font-size: 14px; }
+.review-note { background: #eef3fb; color: #23497f; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+.selfcheck { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0 8px; }
+.selfcheck .card { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.cal-row { display: flex; align-items: center; gap: 10px; width: 100%; font-size: 14px; }
+.cal-bar { width: 90px; height: 8px; border-radius: 4px; background: #f0f0ed; overflow: hidden; }
+.cal-bar span { display: block; height: 100%; background: #2f5fb8; }
+.cal-num { width: 72px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
