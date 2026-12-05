@@ -5,6 +5,7 @@ import { graphingBench } from "./GraphingBench.tsx";
 import { mapBench } from "./MapBench.tsx";
 import { motionGraphsBench } from "./MotionGraphsBench.tsx";
 import { statsBench } from "./StatsBench.tsx";
+import { predictBench } from "./predict/PredictBench.tsx";
 import { wavesBench } from "./WavesBench.tsx";
 
 export interface BenchProps<I, R> {
@@ -39,6 +40,7 @@ export const WORKBENCHES: Record<string, Workbench<any, any> | undefined> = {
   waves: wavesBench,
   map: mapBench,
   stats: statsBench,
+  predict: predictBench,
 };
 
 export const benchFor = (lab: Pick<Lab, "bench" | "reasoning">) => WORKBENCHES[lab.bench ?? lab.reasoning];

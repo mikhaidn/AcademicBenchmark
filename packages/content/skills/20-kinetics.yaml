@@ -1,0 +1,18 @@
+group: kinetics
+name: Chemical kinetics
+subject: engineering
+grade_band: college
+order: 20
+skills:
+  - id: kin.half-life
+    name: Half-lives
+    prereqs: [chem.moles, alg.exponents-logs]
+  - id: kin.rate-laws
+    name: Rate laws & reaction order
+    prereqs: [kin.half-life]
+  - id: kin.arrhenius
+    name: Temperature & activation energy
+    prereqs: [kin.rate-laws]
+  - id: kin.equilibrium
+    name: Dynamic equilibrium
+    prereqs: [kin.rate-laws]

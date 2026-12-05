@@ -37,6 +37,7 @@ const SUBJECT_NAMES: Record<string, string> = {
   verbal: "Verbal",
   science: "Science",
   social: "History & geography",
+  engineering: "Engineering",
 };
 
 /** Subjects in content order, so adding a subject is a content change only. */

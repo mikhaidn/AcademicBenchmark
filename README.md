@@ -121,6 +121,16 @@ outcome moves the same per-skill Elo ratings as puzzles.
   finds displacement as the area under a velocity-time graph.
 - The **map lab** (History & geography) plots and reads latitude and longitude
   on a world map, and compares cities (farther north, south, east, west).
+- Four **engineering labs** (Engineering subject, `bench: "predict"`) share one
+  predict-then-run workbench: the student commits to a few predictions, then a
+  real solver's output is revealed. Circuits use modified nodal analysis (with
+  backward-Euler capacitors); trusses and cantilever beams use the direct
+  stiffness method; heat uses lumped exchange, Newton cooling and finite
+  differences; kinetics runs a seeded Gillespie stochastic simulation next to
+  RK4 rate-law curves. Shared pieces are in `packages/labs/src/sim/` and
+  `apps/web/src/labs/predict/`. Questions are choices, rankings (ties allowed)
+  and estimates with generous tolerances, so intuition rather than plugging
+  numbers into a formula is what's being rated.
 - A lab can name its workbench with `bench`; otherwise its `reasoning` kind
   picks one. Shared plot pieces live in `apps/web/src/labs/Plot.tsx`.
 - **Commit before feedback.** A rated challenge never shows the student's own

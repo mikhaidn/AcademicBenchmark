@@ -1,0 +1,18 @@
+group: circuits
+name: Circuits
+subject: engineering
+grade_band: college
+order: 17
+skills:
+  - id: circ.series-parallel
+    name: Series & parallel intuition
+    description: Predict how current splits and how bright identical bulbs glow.
+    prereqs: [phys.electricity]
+  - id: circ.switching
+    name: Switches, shorts & branches
+    description: Predict what changes when a path opens, closes or is bypassed.
+    prereqs: [circ.series-parallel]
+  - id: circ.rc-transients
+    name: Capacitors over time
+    description: An empty capacitor is a wire, a full one is a gap; filling takes about RC.
+    prereqs: [circ.switching, alg.exponents-logs]

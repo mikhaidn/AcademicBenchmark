@@ -1,0 +1,16 @@
+group: mechanics
+name: Mechanical systems
+subject: engineering
+grade_band: college
+order: 18
+skills:
+  - id: mech.gears
+    name: Gear trains, speed & torque
+    prereqs: [quant.ratios-rates]
+  - id: mech.statics-trusses
+    name: "Trusses: tension & compression"
+    prereqs: [phys.forces]
+  - id: mech.beams
+    name: Beam bending & stiffness
+    description: How length, depth, width and load change how much a beam sags.
+    prereqs: [mech.statics-trusses]
