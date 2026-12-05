@@ -10,15 +10,11 @@ soft readiness check.
 | --- | --- |
 | `packages/content` | The question bank as code: skill tree, checkpoints, course equivalents (`courses/`), puzzle templates (YAML), schema validation, seeded generator, version lockfile. |
 | `packages/engine` | Answer checking (numbers, sets, symbolic expressions via Compute Engine, multiple choice), per-skill Elo ratings, next-puzzle selection. Runs in browser and server. |
-<<<<<<< HEAD
 | `packages/labs` | Self-guided labs: interactive challenges that feed the same skill ratings, from the graphing lab to the CAD modeling lab (`src/cad`: feature-tree solids on Manifold, STL/3MF export). |
-| `apps/web` | Static practice app (Puzzles, Labs and Skills screens), deployed to GitHub Pages. Progress is stored in the browser. |
-=======
-| `packages/labs` | Self-guided labs: interactive challenges that feed the same skill ratings. First one: the graphing lab. |
 | `apps/web` | Static practice app (Puzzles, Labs, Skills and Courses screens), deployed to GitHub Pages. Progress is stored in the browser. |
->>>>>>> origin/main
 | `packages/db` | Postgres schema (plain SQL migrations), migrate and seed scripts, for when accounts arrive. |
 | `docs/architecture.md` | The decisions that matter, and why. |
+| `docs/privacy-and-security.md` | What the site stores and sends, and the gate for accounts. |
 
 ## Getting started
 
@@ -213,3 +209,15 @@ page (`apps/web/src/Credits.tsx`). The map outline comes from Natural Earth
 
 Pushing to `main` builds `apps/web` and deploys it with GitHub Pages
 (Settings → Pages → Source: **GitHub Actions**).
+
+## License
+
+- **Code** (everything outside the content folders below): [MIT](LICENSE).
+- **Content**: questions, skills, courses, primers and checkpoints in
+  `packages/content/` (`templates/`, `skills/`, `courses/`, `checkpoints/`):
+  [CC BY-SA 4.0](LICENSE-CONTENT). Credit "AcademicBenchmark contributors"
+  and share adaptations under the same licence.
+- Linked readings keep their own licences (listed on the Credits page and in
+  each primer); nothing from them is copied into this repository.
+- "GRE" is a registered trademark of ETS; this project is not affiliated with
+  or endorsed by ETS.

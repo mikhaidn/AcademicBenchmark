@@ -25,6 +25,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
+      - name: No merge-conflict markers
+        run: |
+          if git grep -nE '^(<{7}|>{7})( |$)' -- . ':!pnpm-lock.yaml'; then
+            echo "::error::Unresolved merge-conflict markers (above)"; exit 1
+          fi
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - name: Validate content and lockfile
@@ -32,3 +37,5 @@ jobs:
       - run: pnpm test
       - name: Build web app
         run: pnpm --filter @academic-benchmark/web build
+      - name: No third-party requests on page load
+        run: node scripts/check-third-parties.mjs apps/web/dist

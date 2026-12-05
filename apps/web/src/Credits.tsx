@@ -1,4 +1,5 @@
 import { content } from "./content.ts";
+import { ExternalLink } from "./ExternalLink.tsx";
 
 /** Open resources linked from course primers (Section 0), one row per book or course. */
 const READING = [...new Map(content.courses.flatMap((c) => (c.primer?.reading ?? []).map((r) => [r.url, { ...r, courses: [] as string[] }] as const))).values()].map((r) => ({
@@ -19,6 +20,7 @@ const CREDITS: { name: string; what: string; license: string; url: string; by: s
   { name: "CPython", what: "The Python interpreter and standard library inside Pyodide.", license: "PSF License 2.0", url: "https://www.python.org/", by: "Python Software Foundation" },
   { name: "NumPy and Matplotlib", what: "Loaded from the Pyodide CDN only when a Python playground program imports them.", license: "BSD-3-Clause; Matplotlib License (PSF-based)", url: "https://matplotlib.org/", by: "NumPy and Matplotlib developers" },
   { name: "IUPAC standard atomic weights", what: "Molar masses in the chemistry playground (abridged values).", license: "Public data", url: "https://iupac.qmul.ac.uk/AtWt/", by: "IUPAC Commission on Isotopic Abundances and Atomic Weights" },
+  { name: "Inter", what: "The site's typeface, bundled with the site (via Fontsource) so no font requests go to third parties.", license: "SIL OFL 1.1", url: "https://rsms.me/inter/", by: "Rasmus Andersson and the Inter Project Authors" },
   { name: "React", what: "User interface.", license: "MIT", url: "https://react.dev/", by: "Meta Platforms, Inc. and contributors" },
   { name: "Zod and yaml", what: "Validate and load the question bank at build time.", license: "MIT and ISC", url: "https://github.com/colinhacks/zod", by: "Colin McDonnell; Eemeli Aro" },
 ];
@@ -28,7 +30,8 @@ export function Credits() {
     <div className="card credits">
       <h1>Credits</h1>
       <p className="muted">
-        Questions, labs and graphics on this site are original unless listed here. These open-source projects and open data make it work. Thank you to their authors.
+        Questions, labs and graphics on this site are original unless listed here. The site's code is MIT-licensed, and its questions, courses and primers are
+        shared under CC BY-SA 4.0: reuse them with credit to "AcademicBenchmark contributors" and share adaptations alike. These open-source projects and open data make it work. Thank you to their authors.
       </p>
       <table className="runs credits-table">
         <thead>
@@ -42,9 +45,7 @@ export function Credits() {
           {CREDITS.map((c) => (
             <tr key={c.name}>
               <td>
-                <a href={c.url} target="_blank" rel="noreferrer">
-                  {c.name}
-                </a>
+                <ExternalLink href={c.url}>{c.name}</ExternalLink>
                 <div className="tiny muted">{c.by}</div>
               </td>
               <td>{c.what}</td>
@@ -69,9 +70,7 @@ export function Credits() {
           {READING.map((r) => (
             <tr key={r.url}>
               <td>
-                <a href={r.url} target="_blank" rel="noreferrer">
-                  {r.title}
-                </a>
+                <ExternalLink href={r.url}>{r.title}</ExternalLink>
                 <div className="tiny muted">{r.source}</div>
               </td>
               <td>{r.courses.join(", ")}</td>
@@ -80,6 +79,15 @@ export function Credits() {
           ))}
         </tbody>
       </table>
+      <h2>Trademarks</h2>
+      <ul className="muted">
+        {content.courses
+          .filter((c) => c.notice)
+          .map((c) => (
+            <li key={c.id}>{c.notice}</li>
+          ))}
+        <li>Other product and test names are trademarks of their owners and are used only to describe what a course prepares for.</li>
+      </ul>
     </div>
   );
 }

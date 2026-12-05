@@ -5,6 +5,7 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import { content, skillById } from "./content.ts";
 import { courseBuilt, courseMastered, finalCheck, passed, playable, unitCheck, unitMastered, unitPassed, type CheckSpec } from "./mastery.ts";
 import { inTime } from "./review.ts";
+import { ExternalLink } from "./ExternalLink.tsx";
 import { fmt, type Progress } from "./store.ts";
 import { TestOut, type LabSpec } from "./TestOut.tsx";
 import { PlaygroundLinks } from "./playground/Playground.tsx";
@@ -238,6 +239,7 @@ function CoursePage(props: Props & { course: Course }) {
       </div>
       <section className="card">
         <div>{c.summary}</div>
+        {c.notice && <div className="muted small">{c.notice}</div>}
         {s.total > 0 ? (
           <>
             <Progressbar met={s.met} total={s.total} />
@@ -463,9 +465,7 @@ function SectionZero({ primer, done, onDone }: { primer: Primer; done: boolean; 
         <ul className="primer-list">
           {primer.reading.map((r) => (
             <li key={r.url + r.title}>
-              <a href={r.url} target="_blank" rel="noreferrer">
-                {r.title}
-              </a>{" "}
+              <ExternalLink href={r.url}>{r.title}</ExternalLink>{" "}
               <span className="muted small">
                 ({r.source}, {r.license})
                 {r.sections ? `: ${r.sections}` : ""}

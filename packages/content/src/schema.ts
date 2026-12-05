@@ -117,6 +117,8 @@ export const Course = z
     threshold: z.number().int().positive().default(1500),
     units: z.array(CourseUnit).min(1),
     primer: Primer.optional(),
+    /** A notice shown on the course page, e.g. a trademark or non-affiliation statement. */
+    notice: z.string().min(1).optional(),
   })
   .strict();
 

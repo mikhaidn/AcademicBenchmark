@@ -3,6 +3,7 @@ import type { PracticeMode } from "./Practice.tsx";
 import { useState } from "react";
 import { skillById, skillIdsFor, SUBJECTS, type Subject } from "./content.ts";
 import { Courses } from "./Courses.tsx";
+import { Privacy, Terms } from "./Legal.tsx";
 import { Credits } from "./Credits.tsx";
 import { LABS } from "@academic-benchmark/labs";
 import { Labs } from "./labs/Labs.tsx";
@@ -11,7 +12,7 @@ import { Practice } from "./Practice.tsx";
 import { Skills } from "./Skills.tsx";
 import { fmt, useProgress } from "./store.ts";
 
-export type View = "practice" | "labs" | "playground" | "skills" | "courses" | "credits";
+export type View = "practice" | "labs" | "playground" | "skills" | "courses" | "credits" | "privacy" | "terms";
 
 export function App() {
   const { progress, setProgress, reset } = useProgress();
@@ -116,6 +117,10 @@ export function App() {
           />
         ) : view === "credits" ? (
           <Credits />
+        ) : view === "privacy" ? (
+          <Privacy />
+        ) : view === "terms" ? (
+          <Terms />
         ) : view === "courses" ? (
           <Courses progress={progress} setProgress={setProgress} courseId={courseId} setCourseId={setCourseId} onPractice={practice} onLab={openLab} onPlayground={openPlayground} onPlacement={placement} />
         ) : view === "labs" ? (
@@ -138,6 +143,14 @@ export function App() {
         )}
       </main>
       <footer className="site-footer small muted">
+        <button className="link" onClick={() => setView("privacy")}>
+          Privacy
+        </button>
+        {" · "}
+        <button className="link" onClick={() => setView("terms")}>
+          Terms
+        </button>
+        {" · "}
         <button className="link" onClick={() => setView("credits")}>
           Credits and open-source licenses
         </button>
