@@ -1,0 +1,21 @@
+id: cad.design-intent
+version: 1
+skills: [cad.sketching]
+rating: 1500
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "You want a hole to stay centered on a plate even if the plate width changes. The best approach is to:", right: "Constrain the hole to the plate's midpoint or symmetry line", w1: Dimension it from the left edge, w2: Leave it unconstrained, w3: Draw it by eye, why: Relations capture intent better than fixed numbers.}
+- {q: "Several bolt holes must always be the same size. The best constraint is:", right: Equal, w1: Parallel, w2: Horizontal, w3: Fix, why: Change one diameter and all update.}
+- {q: "A slot must stay horizontal. Add a:", right: Horizontal constraint to its centerline, w1: Tangent constraint, w2: Fix constraint on every point, w3: Vertical dimension, why: That captures the direction.}
+- {q: "Why sketch with the origin at a part's symmetry center?", right: Mirror and symmetric constraints become simple and robust, w1: It renders faster, w2: It saves material, w3: CAD requires it, why: Symmetric features reference one point.}
+- {q: "A dimension that drives the geometry is called a:", right: Driving dimension, w1: Reference dimension, w2: Hidden dimension, w3: Tolerance, why: Reference dimensions only report values.}
+- {q: "When a sketch turns red or shows errors after an edit, the most likely cause is:", right: Conflicting constraints, w1: Too few lines, w2: Wrong color settings, w3: A missing material, why: "The solver can't satisfy everything at once."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Constrain relationships, not just numbers."
+solution:
+- "[[why]]"

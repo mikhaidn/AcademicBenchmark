@@ -1,0 +1,17 @@
+id: cad.sketch-rectangle
+version: 1
+skills: [cad.sketching]
+rating: 1500
+format: text
+instruction: Find the remaining degrees of freedom
+params:
+  k: {int: [0, 3]}
+prompt: "A rectangle drawn with the rectangle tool is four connected corner points (8 degrees of freedom) with two horizontal and two vertical constraints. You then add {k} of these: a width, a height, a corner's x-position, a corner's y-position. How many degrees of freedom remain?"
+answer:
+  kind: number
+  latex: "{4 - k}"
+hints:
+- Each horizontal or vertical constraint removes one DOF.
+solution:
+- "8 − 4 = 4 DOF after the rectangle tool."
+- "4 − {k} = {4 - k}."

@@ -1,0 +1,21 @@
+id: cad.print-concepts
+version: 1
+skills: [cad.print-design]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "FDM printers can usually print overhangs without supports up to about:", right: 45° from vertical, w1: 90° from vertical, w2: 5° from vertical, w3: Any angle, why: Each layer needs enough of the layer below to rest on.}
+- {q: "Printed parts are usually weakest:", right: Between layers (along the build direction), w1: Within a layer, w2: At the top surface, w3: Equally in all directions, why: Layer bonds are the weak link.}
+- {q: "A bridge in 3D printing is:", right: A horizontal span printed between two supports, w1: A support structure, w2: A type of infill, w3: A filament join, why: Short bridges can print without supports.}
+- {q: "To make a printed hook stronger under a downward load, orient it so that:", right: "The load runs along the layers, not across them", w1: The layers are perpendicular to the load path, w2: It prints upside down always, w3: "It has 0% infill", why: Avoid loading layer bonds in tension.}
+- {q: "Holes printed vertically often come out slightly:", right: Undersized, w1: Oversized, w2: Square, w3: Exactly right, why: Plastic spreads inward; add clearance.}
+- {q: "A brim or raft is used mainly to:", right: Improve bed adhesion and prevent warping, w1: Add color, w2: Make the part lighter, w3: Support overhangs, why: More contact area with the bed.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Think in layers: what supports each one, and which way loads cross them."
+solution:
+- "[[why]]"

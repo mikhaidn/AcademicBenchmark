@@ -1,0 +1,21 @@
+id: cad.ortho-match
+version: 1
+skills: [cad.ortho-views]
+rating: 1500
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A cone with its point up has which top view?", right: A circle with a dot at the center, w1: A triangle, w2: A square, w3: An empty circle with a cross, why: The apex projects to the center.}
+- {q: "A cone with its point up has which front view?", right: A triangle, w1: A circle, w2: A rectangle, w3: A trapezoid, why: The side profile is triangular.}
+- {q: "A square block with a round hole drilled straight down through its center has which front view?", right: A rectangle with two vertical dashed lines, w1: A rectangle with a circle, w2: A plain rectangle, w3: A circle, why: "The hole is hidden, shown by dashed edges."}
+- {q: "The same drilled block has which top view?", right: A square with a circle in the middle, w1: A square with dashed lines, w2: A plain square, w3: A circle, why: Looking down the hole shows it as a visible circle.}
+- {q: "A sphere looks like what in all three standard views?", right: A circle, w1: A square, w2: An ellipse in the side view, w3: A triangle in the top view, why: Every projection of a sphere is a circle.}
+- {q: "A triangular prism lying on one rectangular face, with its triangular ends facing front and back, has which front view?", right: A triangle, w1: A rectangle, w2: A circle, w3: A trapezoid, why: You see the triangular end.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Imagine looking straight along each axis.
+solution:
+- "[[why]]"

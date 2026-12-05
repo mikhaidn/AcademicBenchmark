@@ -1,0 +1,19 @@
+id: mech.gear-torque
+version: 1
+skills: [mech.gears]
+rating: 1400
+format: text
+instruction: Find the torque in N·m
+params:
+  a: {choice: [10, 12, 15, 20]}
+  b: {choice: [30, 40, 45, 60]}
+  t: {choice: [2, 5, 10, 12]}
+constraints: ["(t * b) % a == 0"]
+prompt: "A {a}-tooth gear delivers {t} N·m to a {b}-tooth gear. Ignoring losses, what torque does the larger gear deliver?"
+answer:
+  kind: number
+  latex: "{t * b / a}"
+hints:
+- Torque scales with the tooth ratio (power is conserved).
+solution:
+- "τ₂ = {t}·{b}/{a} = {t * b / a} N·m."

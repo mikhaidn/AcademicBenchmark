@@ -1,0 +1,20 @@
+id: cad.rotate-point
+version: 1
+skills: [cad.mental-rotation]
+rating: 1400
+format: text
+instruction: Find the new x-coordinate
+params:
+  x: {int: [-6, 6]}
+  y: {int: [-6, 6]}
+  k: {choice: [1, 2, 3]}
+constraints: ["x != 0", "y != 0"]
+prompt: "The point ({x}, {y}) is rotated {90 * k}° counterclockwise about the origin. What is its new x-coordinate?"
+answer:
+  kind: number
+  latex: "{(k == 1) * (-y) + (k == 2) * (-x) + (k == 3) * y}"
+hints:
+- "90° CCW: (x, y) → (−y, x). Apply it the right number of times."
+solution:
+- "Apply (x, y) → (−y, x) {k} time(s)."
+- "New x = {(k == 1) * (-y) + (k == 2) * (-x) + (k == 3) * y}."

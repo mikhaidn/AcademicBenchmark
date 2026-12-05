@@ -1,0 +1,17 @@
+id: cad.drawing-scale
+version: 1
+skills: [cad.ortho-views, {id: quant.ratios-rates, weight: 0.3}]
+rating: 1350
+format: text
+instruction: Find the real length in mm
+params:
+  d: {int: [10, 80]}
+  s: {choice: [2, 5, 10]}
+prompt: "A part drawing at scale 1:{s} shows an edge {d} mm long. How long is the real edge?"
+answer:
+  kind: number
+  latex: "{d * s}"
+hints:
+- "At 1:n, real size is n times the drawing size."
+solution:
+- "{d}·{s} = {d * s} mm."

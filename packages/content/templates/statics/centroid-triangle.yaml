@@ -1,0 +1,16 @@
+id: mech.centroid-triangle
+version: 1
+skills: [mech.centroids]
+rating: 1400
+format: text
+instruction: Find ȳ in cm
+params:
+  h: {choice: [3, 6, 9, 12, 15]}
+prompt: "A right triangle has its base on the x-axis and height {h} cm. How high above the base is its centroid?"
+answer:
+  kind: number
+  latex: "{h / 3}"
+hints:
+- "A triangle's centroid is 1/3 of the height above its base."
+solution:
+- "ȳ = {h}/3 = {h / 3} cm."

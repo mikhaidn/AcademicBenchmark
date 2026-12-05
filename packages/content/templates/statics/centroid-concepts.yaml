@@ -1,0 +1,21 @@
+id: mech.centroid-concepts
+version: 1
+skills: [mech.centroids]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The centroid of a shape with an axis of symmetry lies:", right: On that axis, w1: At a corner, w2: Outside the shape always, w3: At the origin, why: Symmetry balances each side.}
+- {q: "The centroid of a uniform rectangle is at:", right: The intersection of its diagonals, w1: One corner, w2: The midpoint of the base, w3: One-third of the height, why: Its geometric center.}
+- {q: "For a homogeneous object in uniform gravity, the center of gravity is at:", right: The centroid, w1: The heaviest point, w2: The base, w3: The top, why: Uniform density and gravity make them coincide.}
+- {q: "The centroid of a ring (annulus) is located:", right: "At its center, in the hole", w1: On the material, w2: At the outer edge, w3: Nowhere, why: A centroid need not lie on the material.}
+- {q: "Cutting a hole on the right side of a plate shifts its centroid:", right: Left, w1: Right, w2: Up, w3: Nowhere, why: Removing area on one side moves the balance point away.}
+- {q: "A semicircle's centroid lies on its axis of symmetry at a distance from the flat edge of:", right: 4r/(3π), w1: r/2, w2: r/3, w3: r, why: About 0.42r.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Use symmetry first, then Σ(Ax)/ΣA."
+solution:
+- "[[why]]"

@@ -1,0 +1,16 @@
+id: mech.beam-length-scaling
+version: 1
+skills: [mech.beams]
+rating: 1450
+format: text
+instruction: Find the factor
+params:
+  k: {choice: [2, 3]}
+prompt: "A beam's deflection under a point load scales with length cubed (δ ∝ L³). If the span is multiplied by {k}, by what factor does the deflection grow?"
+answer:
+  kind: number
+  latex: "{k^3}"
+hints:
+- Cube the length factor.
+solution:
+- "{k}³ = {k^3}."

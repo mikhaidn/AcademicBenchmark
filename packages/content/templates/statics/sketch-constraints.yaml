@@ -1,0 +1,21 @@
+id: cad.sketch-constraints
+version: 1
+skills: [cad.sketching]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A sketch is 'fully defined' (fully constrained) when:", right: No geometry can move without breaking a constraint or dimension, w1: It has at least one dimension, w2: All lines are horizontal, w3: It is extruded, why: Zero remaining degrees of freedom.}
+- {q: "Making two lines perpendicular removes how many degrees of freedom?", right: '1', w1: '2', w2: '0', w3: '4', why: It fixes one angle.}
+- {q: "Over-constraining a sketch means:", right: Adding a constraint that conflicts with or duplicates existing ones, w1: Using too many lines, w2: Not dimensioning it, w3: Extruding it twice, why: CAD tools flag redundant or conflicting constraints.}
+- {q: "Which constraint makes a line touch a circle at exactly one point?", right: Tangent, w1: Coincident, w2: Concentric, w3: Parallel, why: Tangency.}
+- {q: "Designers prefer fully defined sketches because:", right: Edits to dimensions update the model predictably, w1: They render faster, w2: They print in color, w3: They need no features, why: Design intent is captured.}
+- {q: "Making two circles share a center uses which constraint?", right: Concentric, w1: Tangent, w2: Equal, w3: Collinear, why: Concentric locks centers together.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Count DOF: each constraint or dimension removes some."
+solution:
+- "[[why]]"

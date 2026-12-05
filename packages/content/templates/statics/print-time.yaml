@@ -1,0 +1,20 @@
+id: cad.print-time
+version: 1
+skills: [cad.print-design]
+rating: 1400
+format: text
+instruction: Find the time in minutes
+params:
+  h: {choice: [10, 20, 30]}
+  l: {choice: [0.2, 0.25]}
+  s: {choice: [20, 30, 45, 60]}
+prompt: "A {h} mm tall part uses {l} mm layers and each layer takes {s} seconds. About how many minutes will it print?"
+answer:
+  kind: number
+  latex: "{h / l * s / 60}"
+  tolerance: 0.01
+hints:
+- Layers × time per layer.
+solution:
+- "Layers: {h}/{l} = {round(h / l)}."
+- "Time: {round(h / l)}·{s} s = {h / l * s / 60} min."

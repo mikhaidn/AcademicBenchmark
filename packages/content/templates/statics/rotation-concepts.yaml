@@ -1,0 +1,21 @@
+id: cad.rotation-concepts
+version: 1
+skills: [cad.mental-rotation]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Rotating a flat shape 180° in its plane is the same as:", right: Two 90° rotations in the same direction, w1: A mirror reflection, w2: One 90° rotation, w3: No change, why: "90° + 90° = 180°."}
+- {q: "Can a left-hand glove be turned into a right-hand glove by rotation alone?", right: "No, that needs a reflection", w1: "Yes, rotate it 180°", w2: "Yes, rotate it 90°", w3: "Yes, turn it upside down", why: Rotations preserve handedness.}
+- {q: "Four quarter turns about the same axis return an object to:", right: Its original orientation, w1: Its mirror image, w2: Upside down, w3: A 90° offset, why: "4 × 90° = 360°."}
+- {q: "The capital letter 'L' rotated 90° clockwise looks like:", right: A horizontal stroke with a short stroke hanging down at its left end, w1: "A 'J'", w2: "An upside-down 'L' with the foot on the right", w3: "A '7' mirrored", why: "The vertical stroke becomes horizontal; the foot that pointed right now points down, at the left end."}
+- {q: "Which pair can always be matched by rotation in 3D?", right: Two identical right-handed screws, w1: A left-handed and a right-handed screw, w2: A shoe and its mirror image, w3: A word and its reflection, why: Same handedness can be rotated into alignment.}
+- {q: "Rotations about two different axes, done in the opposite order, generally give:", right: Different final orientations, w1: The same orientation, w2: A reflection, w3: No rotation, why: "3D rotations don't commute."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Rotations preserve handedness; reflections reverse it.
+solution:
+- "[[why]]"

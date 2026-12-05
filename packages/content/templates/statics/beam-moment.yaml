@@ -1,0 +1,17 @@
+id: mech.beam-max-moment
+version: 1
+skills: [mech.beams, {id: mech.moments, weight: 0.3}]
+rating: 1500
+format: text
+instruction: Find the moment in kN·m
+params:
+  p: {choice: [4, 8, 12, 20]}
+  l: {choice: [2, 4, 6, 8]}
+prompt: "A simply supported beam of span {l} m carries a {p} kN point load at midspan. What is the maximum bending moment? (M = PL/4)"
+answer:
+  kind: number
+  latex: "{p * l / 4}"
+hints:
+- The maximum moment is under the load.
+solution:
+- "M = {p}·{l}/4 = {p * l / 4} kN·m."

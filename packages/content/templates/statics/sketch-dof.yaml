@@ -1,0 +1,19 @@
+id: cad.sketch-dof
+version: 1
+skills: [cad.sketching]
+rating: 1450
+format: text
+instruction: Find the remaining degrees of freedom
+params:
+  l: {int: [2, 6]}
+  c: {int: [0, 3]}
+  k: {int: [2, 8]}
+prompt: "In a 2D CAD sketch, each free line segment has 4 degrees of freedom and each circle has 3. A sketch has {l} separate lines and {c} circles, and you add {k} constraints that each remove one degree of freedom. How many remain?"
+answer:
+  kind: number
+  latex: "{4 * l + 3 * c - k}"
+hints:
+- "Count DOF, then subtract one per constraint."
+solution:
+- "Start: 4·{l} + 3·{c} = {4 * l + 3 * c}."
+- "Remaining: {4 * l + 3 * c} − {k} = {4 * l + 3 * c - k}."
