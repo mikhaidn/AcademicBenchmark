@@ -185,10 +185,25 @@ export const Template = z
       correct_count: z.number().int().min(2).max(4).optional(),
       /** For `number` and `set`: accepted relative error, e.g. 0.01 for rounded measurements. */
       tolerance: z.number().positive().max(0.1).optional(),
-    }).refine((a) => (a.kind === "choice" || a.kind === "multi" ? !!a.choices : !!a.latex), {
-      message: "choice and multi answers need `choices`; other kinds need `latex`",
-    }),
+      /**
+       * For `choice`: feedback per choice, in the same order as `choices`. Use it to
+       * name the misconception behind each distractor ("You added the exponents...").
+       */
+      feedback: z.array(z.string().min(1)).optional(),
+    })
+      .refine((a) => (a.kind === "choice" || a.kind === "multi" ? !!a.choices : !!a.latex), {
+        message: "choice and multi answers need `choices`; other kinds need `latex`",
+      })
+      .refine((a) => !a.feedback || (a.kind === "choice" && a.feedback.length === a.choices?.length), {
+        message: "`feedback` is for choice answers and needs one entry per choice",
+      }),
     hints: z.array(z.string()).default([]),
+    /**
+     * Worked solution, one step per entry, shown after the item is answered.
+     * Placeholders fill like the prompt; `$...$` marks inline math.
+     * Optional with no default, so templates without it keep their locked hash.
+     */
+    solution: z.array(z.string().min(1)).min(1).optional(),
   })
   .strict();
 

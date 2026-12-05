@@ -12,6 +12,7 @@
     "test": "vitest run",
     "validate": "tsx src/cli.ts validate",
     "lock": "tsx src/cli.ts lock",
+    "depth": "tsx src/cli.ts depth",
     "bundle": "tsx src/cli.ts bundle"
   },
   "dependencies": {

@@ -338,3 +338,8 @@ fieldset:disabled .choice { cursor: default; }
 .mastered-chip { background: #efe7fb; color: #4b2a86; vertical-align: middle; font-size: 13px; }
 .testout { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .exam-row { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
+
+.solution { margin-top: 6px; }
+.solution summary { cursor: pointer; }
+.solution ol { margin: 4px 0 0; padding-left: 20px; }
+.solution li { margin: 2px 0; }

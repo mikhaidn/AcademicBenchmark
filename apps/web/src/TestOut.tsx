@@ -6,7 +6,7 @@ import { benchFor } from "./labs/workbench.ts";
 import { content, skillById } from "./content.ts";
 import { fmt, type AttemptRecord, type Progress } from "./store.ts";
 import { inTime } from "./review.ts";
-import { Tex } from "./Tex.tsx";
+import { MixedTex, Solution, Tex } from "./Tex.tsx";
 
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
 
@@ -232,6 +232,12 @@ export function TestOut({ examKey, title, plan, labs, bar, certifies, progress, 
                       </>
                     )}
                   </div>
+                  {!it.correct && it.shown !== undefined && it.instance.choiceFeedback && it.instance.choices && (
+                    <div className="small">
+                      <MixedTex text={it.instance.choiceFeedback[it.instance.choices.indexOf(it.shown)] ?? ""} />
+                    </div>
+                  )}
+                  {!it.correct && <Solution steps={it.instance.solution} />}
                 </div>
               </div>
             );

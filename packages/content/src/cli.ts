@@ -3,6 +3,7 @@ import { dirname } from "node:path";
 import type { ContentBundle } from "./schema.ts";
 import { ContentError, loadContent } from "./load.ts";
 import { checkLock, readLock, updateLock, writeLock } from "./lock.ts";
+import { bankDepth, depthReport } from "./depth.ts";
 
 const cmd = process.argv[2];
 
@@ -14,6 +15,15 @@ try {
     if (problems.length) throw new ContentError(problems);
     const skills = pack.groups.reduce((n, g) => n + g.skills.length, 0);
     console.log(`ok: ${pack.groups.length} groups, ${skills} skills, ${pack.checkpoints.length} checkpoints, ${pack.courses.length} courses, ${pack.templates.length} templates`);
+  } else if (cmd === "depth") {
+    // Item-bank depth per skill, as Markdown (to stdout, or to a file).
+    const rows = bankDepth(pack.templates.map((t) => t.template), pack.groups.flatMap((g) => g.skills.map((s) => s.id)));
+    const md = depthReport(rows);
+    const out = process.argv[3];
+    if (out) {
+      writeFileSync(out, md);
+      console.log(`${rows.filter((r) => r.deep).length} of ${rows.length} skills meet the depth target → ${out}`);
+    } else console.log(md);
   } else if (cmd === "lock") {
     const { lock: next, added, conflicts } = updateLock(pack, lock);
     if (conflicts.length) throw new ContentError(conflicts);
@@ -30,7 +40,7 @@ try {
     writeFileSync(out, JSON.stringify(bundle));
     console.log(`bundled ${bundle.templates.length} templates → ${out}`);
   } else {
-    console.error("usage: cli.ts validate|lock|bundle <out.json>");
+    console.error("usage: cli.ts validate|lock|depth [out.md]|bundle <out.json>");
     process.exit(2);
   }
 } catch (e) {
