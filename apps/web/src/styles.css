@@ -245,3 +245,4 @@ fieldset:disabled .choice { cursor: default; }
 .course-card { gap: 8px; }
 .course-card .chip { padding: 2px 8px; }
 .done-chip { background: #eaf5ee; color: var(--ok-dark); }
+.code-block { margin: 0; padding: 14px 16px; background: #1c1c1e; color: #f4f4f0; border-radius: 10px; font: 15px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; tab-size: 4; }

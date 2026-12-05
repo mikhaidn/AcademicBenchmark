@@ -28,6 +28,8 @@ export interface Instance {
   kind: Template["answer"]["kind"];
   instruction: string;
   passage?: string;
+  /** Code listing, whitespace preserved. */
+  code?: string;
   promptLatex: string;
   /** Canonical answer. For `choice`, the correct choice's text. */
   answerLatex: string;
@@ -142,6 +144,7 @@ export function generate(t: Template, seed: number): Instance {
     kind: t.answer.kind,
     instruction: render(t.instruction),
     ...(t.passage ? { passage: fillVariant(t.passage, variant).trim() } : {}),
+    ...(t.code ? { code: fillVariant(fill(t.code, values), variant).replace(/\s+$/, "") } : {}),
     promptLatex: render(t.prompt),
     answerLatex,
     ...(choices ? { choices } : {}),

@@ -1,0 +1,13 @@
+id: geom.sphere-volume
+version: 1
+skills: [geom.volume]
+rating: 1500
+instruction: Find the volume of the sphere, in terms of π
+params:
+  r: { int: [1, 9] }
+prompt: "r = {r}"
+answer:
+  kind: expression
+  latex: "\\frac{{{4 * r^3 / gcd(4 * r^3, 3)}}}{{{3 / gcd(4 * r^3, 3)}}}\\pi"
+hints:
+  - "V = (4/3)πr³"

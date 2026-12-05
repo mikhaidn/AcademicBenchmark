@@ -119,6 +119,11 @@ export const Template = z
     format: z.enum(["latex", "text"]).optional(),
     /** Optional passage or context shown above the prompt (text format). */
     passage: z.string().optional(),
+    /**
+     * Optional code listing shown in monospace above the prompt (programming items).
+     * `{expr}` placeholders and `[[field]]` are filled; whitespace is kept.
+     */
+    code: z.string().optional(),
     /** Shown to the student. `{expr}` placeholders are evaluated and inlined. */
     prompt: z.string().min(1),
     answer: z.object({

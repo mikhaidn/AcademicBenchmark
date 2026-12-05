@@ -1,0 +1,25 @@
+id: prog.for-range-sum
+version: 1
+skills: [prog.loops]
+rating: 1400
+format: text
+instruction: Trace the Python code
+params:
+  a: { int: [1, 5] }
+  b: { int: [4, 9] }
+  s: { choice: [1, 2] }
+constraints: ["b > a + 1"]
+derived:
+  last: "b - 1 - ((b - 1 - a) % s)"
+  n: "(last - a) / s + 1"
+code: |
+  total = 0
+  for i in range({a}, {b}, {s}):
+      total = total + i
+  print(total)
+prompt: What does it print?
+answer:
+  kind: number
+  latex: "{n * (a + last) / 2}"
+hints:
+  - range(start, stop, step) stops before reaching stop.

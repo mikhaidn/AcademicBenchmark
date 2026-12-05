@@ -1,0 +1,14 @@
+id: geom.cylinder-volume
+version: 1
+skills: [geom.volume, { id: geom.circles, weight: 0.3 }]
+rating: 1350
+instruction: Find the volume of the cylinder, in terms of π
+params:
+  r: { int: [1, 9] }
+  h: { int: [2, 15] }
+prompt: "r = {r},\\ h = {h}"
+answer:
+  kind: expression
+  latex: "{r * r * h}\\pi"
+hints:
+  - Volume of a prism or cylinder is the base area times the height.

@@ -2,11 +2,15 @@ id: geometry
 name: Geometry
 stage: high
 equivalent: High school Geometry
-summary: Shapes, measurement and proof. Not on the site yet.
+summary: Angles, triangles, similarity, circles, area and volume, and coordinates.
 order: 2
 prereqs: [algebra-1]
 units:
-- name: Triangles and proof
-  planned: [Congruence and similarity, Pythagorean theorem, Proof]
-- name: Measurement
-  planned: [Area and volume, Circles, Coordinate geometry]
+- name: Angles and triangles
+  skills: [geom.angles, geom.right-triangles, geom.similarity]
+  planned: [Congruence proofs]
+- name: Circles and measurement
+  skills: [geom.area, geom.circles, geom.volume]
+- name: Coordinate geometry
+  skills: [geom.coordinate]
+  planned: [Transformations]

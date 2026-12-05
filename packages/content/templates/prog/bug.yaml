@@ -1,0 +1,44 @@
+id: prog.find-the-bug
+version: 1
+skills: [prog.debugging]
+rating: 1500
+format: text
+instruction: Find the bug
+code: "[[code]]"
+prompt: "[[goal]] Which change fixes it?"
+variants:
+  - code: "total = 0\nfor i in range(1, n):\n    total = total + i\nprint(total)"
+    goal: "This should print 1 + 2 + ... + n, but the answer comes out too small."
+    right: "range(1, n + 1)"
+    w1: "range(0, n)"
+    w2: "total = 1"
+    w3: "total = total + i + 1"
+  - code: "biggest = 0\nfor v in readings:\n    if v > biggest:\n        biggest = v\nprint(biggest)"
+    goal: "This should print the largest reading, but prints 0 when every reading is negative."
+    right: "biggest = readings[0]"
+    w1: "if v >= biggest:"
+    w2: "biggest = -1"
+    w3: "for v in range(readings):"
+  - code: "product = 0\nfor v in values:\n    product = product * v\nprint(product)"
+    goal: "This should multiply all the values together, but always prints 0."
+    right: "product = 1"
+    w1: "product = product + v"
+    w2: "for v in range(values):"
+    w3: "print(product * v)"
+  - code: "i = 0\nwhile i < len(items):\n    print(items[i])"
+    goal: "This should print each item once, but it never stops."
+    right: "Add i = i + 1 inside the loop"
+    w1: "while i <= len(items):"
+    w2: "Start with i = 1"
+    w3: "print(items[i + 1])"
+  - code: "count = 0\nfor w in words:\n    count = 0\n    if len(w) > 5:\n        count = count + 1\nprint(count)"
+    goal: "This should count the long words, but prints 0 or 1."
+    right: "Delete the count = 0 inside the loop"
+    w1: "if len(w) >= 5:"
+    w2: "count = count + len(w)"
+    w3: "Start with count = 1"
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - Run the code by hand on a tiny input (two or three items) and compare with what it should do.

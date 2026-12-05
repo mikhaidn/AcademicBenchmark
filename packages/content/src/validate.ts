@@ -104,6 +104,7 @@ export function validateContent({ groups, checkpoints, templates, courses = [] }
       ...(t.answer.choices ?? []).map((c, i): [string, string] => [`answer.choices.${i}`, c]),
       ...t.hints.map((h, i): [string, string] => [`hints.${i}`, h]),
       ...(t.passage ? [["passage", t.passage] as [string, string]] : []),
+      ...(t.code ? [["code", t.code] as [string, string]] : []),
     ];
     const fields = t.variants ? Object.keys(t.variants[0]!) : [];
     t.variants?.forEach((row, i) => {

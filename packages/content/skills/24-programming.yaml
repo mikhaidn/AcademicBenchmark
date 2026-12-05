@@ -1,0 +1,26 @@
+group: programming
+name: Programming
+subject: engineering
+grade_band: college
+order: 24
+skills:
+  - id: prog.variables
+    name: Variables and arithmetic
+    description: Assignment, reassignment, integer division and remainder.
+    prereqs: [pre.expressions]
+  - id: prog.conditionals
+    name: Conditionals
+    prereqs: [prog.variables]
+  - id: prog.loops
+    name: Loops
+    prereqs: [prog.conditionals]
+  - id: prog.functions
+    name: Functions
+    prereqs: [prog.variables, alg.functions]
+  - id: prog.lists
+    name: Lists and indexing
+    prereqs: [prog.loops]
+  - id: prog.debugging
+    name: Debugging
+    description: Off-by-one errors, wrong initial values, and other classic bugs.
+    prereqs: [prog.loops, prog.lists]

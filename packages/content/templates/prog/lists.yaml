@@ -1,0 +1,21 @@
+id: prog.list-index
+version: 1
+skills: [prog.lists]
+rating: 1350
+format: text
+instruction: Trace the Python code
+params:
+  a: { int: [1, 9] }
+  b: { int: [1, 9] }
+  c: { int: [1, 9] }
+  d: { int: [1, 9] }
+  e: { int: [1, 9] }
+code: |
+  nums = [{a}, {b}, {c}, {d}, {e}]
+  print(nums[1] + nums[-1] + len(nums))
+prompt: What does it print?
+answer:
+  kind: number
+  latex: "{b + e + 5}"
+hints:
+  - Indexing starts at 0, and -1 means the last item.
