@@ -1,0 +1,21 @@
+id: cad.feature-concepts
+version: 1
+skills: [cad.solid-modeling]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which feature turns a 2D profile into a solid by sweeping it straight along its normal?", right: Extrude, w1: Revolve, w2: Fillet, w3: Shell, why: Extrusion pushes the sketch along a direction.}
+- {q: "Which feature makes a solid by spinning a profile around an axis?", right: Revolve, w1: Extrude, w2: Loft, w3: Chamfer, why: "Good for shafts, bowls and wheels."}
+- {q: "Rounding a sharp edge with a constant radius is a:", right: Fillet, w1: Chamfer, w2: Draft, w3: Shell, why: A chamfer bevels with a flat cut instead.}
+- {q: "Hollowing a solid to a uniform wall thickness is a:", right: Shell, w1: Fillet, w2: Loft, w3: Pattern, why: "It removes the inside, leaving walls."}
+- {q: "Making a solid that blends between two different cross-sections is a:", right: Loft, w1: Extrude, w2: Revolve, w3: Mirror, why: Lofts transition between profiles.}
+- {q: "Copying a feature in a row or circle is a:", right: Pattern, w1: Shell, w2: Sweep, w3: Draft, why: Linear or circular patterns repeat features.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Name the feature by what it does to the sketch or solid.
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: mech.truss-joints
+version: 1
+skills: [mech.statics-trusses]
+rating: 1500
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "At any joint of a truss in equilibrium:", right: "ΣFx = 0 and ΣFy = 0", w1: "ΣM = 0 only", w2: The forces add to the load, w3: All members are in tension, why: A joint is a particle in equilibrium.}
+- {q: "How many unknown member forces can you solve for at a single joint?", right: Two, w1: One, w2: Three, w3: Any number, why: Two equilibrium equations per joint in 2D.}
+- {q: "A member force arrow pointing away from the joint indicates:", right: Tension, w1: Compression, w2: Zero force, w3: A moment, why: The member pulls on the joint.}
+- {q: "A truss with m members and j joints is statically determinate (2D) when:", right: "m + 3 = 2j", w1: "m = j", w2: "m = 2j + 3", w3: "m = 3j", why: Counting unknowns (m + 3 reactions) against equations (2j).}
+- {q: "If a solved member force comes out negative after you assumed tension, the member is:", right: In compression, w1: In tension, w2: Broken, w3: Zero-force, why: The sign flips the assumed direction.}
+- {q: "Long compression members in trusses are most at risk of:", right: Buckling, w1: Stretching, w2: Melting, w3: Twisting, why: Slender members in compression can buckle.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Assume tension; a negative answer means compression.
+solution:
+- "[[why]]"

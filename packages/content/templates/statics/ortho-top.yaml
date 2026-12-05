@@ -1,0 +1,18 @@
+id: cad.ortho-top-area
+version: 1
+skills: [cad.ortho-views]
+rating: 1300
+format: text
+instruction: Find the area in cm²
+params:
+  w: {int: [2, 9]}
+  d: {int: [2, 9]}
+  h: {int: [2, 9]}
+prompt: "A rectangular block is {w} cm wide, {d} cm deep and {h} cm tall. What is the area of its outline in the top view?"
+answer:
+  kind: number
+  latex: "{w * d}"
+hints:
+- The top view shows width and depth.
+solution:
+- "Top view: {w} × {d} = {w * d} cm²."

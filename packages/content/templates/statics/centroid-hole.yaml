@@ -1,0 +1,18 @@
+id: mech.centroid-cutout
+version: 1
+skills: [mech.centroids]
+rating: 1600
+format: text
+instruction: Find x̄ in cm
+params:
+  w: {choice: [10, 12]}
+  c: {choice: [2, 4]}
+prompt: "A {w} × {w} cm square plate (corner at the origin) has a {c} × {c} cm square hole cut from its corner at the origin. Find x̄ of the remaining plate."
+answer:
+  kind: number
+  latex: "{(w * w * w / 2 - c * c * c / 2) / (w * w - c * c)}"
+  tolerance: 0.01
+hints:
+- Treat the hole as negative area.
+solution:
+- "x̄ = ({w * w}·{w / 2} − {c * c}·{c / 2})/({w * w} − {c * c}) = {(w * w * w / 2 - c * c * c / 2) / (w * w - c * c)} cm."

@@ -1,0 +1,18 @@
+id: cad.extrude-volume
+version: 1
+skills: [cad.solid-modeling, {id: geom.volume, weight: 0.3}]
+rating: 1350
+format: text
+instruction: Find the volume in cm³
+params:
+  w: {int: [2, 9]}
+  h: {int: [2, 9]}
+  d: {int: [2, 12]}
+prompt: "A {w} × {h} cm rectangle is extruded {d} cm. What is the solid's volume?"
+answer:
+  kind: number
+  latex: "{w * h * d}"
+hints:
+- "Extruded volume = profile area × depth."
+solution:
+- "V = {w}·{h}·{d} = {w * h * d} cm³."

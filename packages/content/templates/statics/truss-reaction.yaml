@@ -1,0 +1,20 @@
+id: mech.truss-reactions
+version: 1
+skills: [mech.statics-trusses, {id: mech.moments, weight: 0.3}]
+rating: 1450
+format: text
+instruction: Find the reaction in kN
+params:
+  l: {choice: [6, 8, 10, 12]}
+  x: {choice: [2, 3, 4]}
+  p: {choice: [12, 24, 30, 60]}
+constraints: ["(p * x) % l == 0"]
+prompt: "A truss spans {l} m between a pin at A and a roller at B. A {p} kN load acts {x} m from A. What is the vertical reaction at B?"
+answer:
+  kind: number
+  latex: "{p * x / l}"
+hints:
+- Take moments about A.
+solution:
+- "ΣM_A = 0: R_B·{l} = {p}·{x}."
+- "R_B = {p * x / l} kN."

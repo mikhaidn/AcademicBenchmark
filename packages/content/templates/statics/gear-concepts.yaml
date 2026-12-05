@@ -1,0 +1,21 @@
+id: mech.gear-concepts
+version: 1
+skills: [mech.gears]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Two meshed external gears turn in:", right: Opposite directions, w1: The same direction, w2: Random directions, w3: "Neither, they lock", why: Teeth push each other the opposite way.}
+- {q: "An idler gear placed between two gears changes:", right: The direction of the output only, w1: The speed ratio, w2: The torque ratio, w3: Nothing at all, why: "Idlers don't change the overall ratio."}
+- {q: "A small gear driving a large gear produces:", right: Lower speed and higher torque, w1: Higher speed and higher torque, w2: Higher speed and lower torque, w3: No change, why: Power is roughly conserved.}
+- {q: "On a bicycle, shifting to a larger rear sprocket makes pedaling:", right: Easier but slower, w1: Harder but faster, w2: Unchanged, w3: Impossible, why: More torque at the wheel for each pedal stroke.}
+- {q: "A worm gear drive is often used when you need:", right: A large speed reduction in a small space, w1: "A 1:1 ratio", w2: High speed increase, w3: No friction, why: One worm turn advances the wheel one tooth.}
+- {q: "Gears that mesh must have the same:", right: Tooth size (pitch), w1: Number of teeth, w2: Diameter, w3: Color, why: "Otherwise the teeth won't fit together."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Speed ratio = teeth ratio inverted; torque follows the teeth ratio."
+solution:
+- "[[why]]"

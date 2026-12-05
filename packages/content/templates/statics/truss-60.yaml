@@ -1,0 +1,19 @@
+id: mech.truss-angle
+version: 1
+skills: [mech.statics-trusses]
+rating: 1500
+format: text
+instruction: Find the member force in kN
+params:
+  p: {choice: [10, 20, 40, 50]}
+  q: {choice: [0]}
+prompt: "A symmetric A-frame has two legs at 90° to each other (each 45° from vertical). A {p} kN load sits on top. What is the compression in each leg? (cos 45° ≈ 0.707; give the answer to 3 significant figures.)"
+answer:
+  kind: number
+  latex: "{p / (2 * 0.7071)}"
+  tolerance: 0.01
+hints:
+- Each leg carries half the load along its vertical component.
+solution:
+- "2F cos 45° = {p}."
+- "F = {p}/(2·0.707) ≈ {p / (2 * 0.7071)} kN."

@@ -1,0 +1,21 @@
+id: mech.beam-concepts
+version: 1
+skills: [mech.beams]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A wooden plank is much stiffer standing on edge than lying flat because:", right: Stiffness grows with depth cubed, w1: Wood is stronger vertically, w2: Gravity acts differently, w3: It has more mass on edge, why: "I = bh³/12 favors depth."}
+- {q: "In a simply supported beam with a downward load, the top surface is in:", right: Compression, w1: Tension, w2: Zero stress, w3: Torsion, why: The top shortens as the beam sags.}
+- {q: "I-beams are shaped the way they are because:", right: Material far from the center resists bending best, w1: They are easier to weld, w2: They are cheapest to paint, w3: The middle carries most load, why: Flanges add second moment of area efficiently.}
+- {q: "Doubling a beam's span (same load at midspan) increases its deflection by:", right: 8 times, w1: 2 times, w2: 4 times, w3: 16 times, why: δ ∝ L³.}
+- {q: "A cantilever beam's maximum bending moment occurs:", right: At the fixed support, w1: At the free end, w2: At midspan, w3: Everywhere equally, why: The lever arm is longest there.}
+- {q: "Swapping a steel beam for an aluminum one of the same shape (E about 1/3) makes it sag:", right: About 3 times as much, w1: About 1/3 as much, w2: The same, w3: 9 times as much, why: δ ∝ 1/E.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Deflection ∝ load·L³ / (E·width·depth³).
+solution:
+- "[[why]]"

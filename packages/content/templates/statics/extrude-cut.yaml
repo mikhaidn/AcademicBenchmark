@@ -1,0 +1,19 @@
+id: cad.extrude-cut-volume
+version: 1
+skills: [cad.solid-modeling]
+rating: 1450
+format: text
+instruction: Find the volume in cm³
+params:
+  w: {int: [6, 10]}
+  d: {int: [6, 10]}
+  h: {int: [3, 6]}
+  s: {int: [1, 4]}
+prompt: "A {w} × {d} × {h} cm block has a {s} × {s} cm square pocket cut all the way through its height. What volume remains?"
+answer:
+  kind: number
+  latex: "{(w * d - s * s) * h}"
+hints:
+- "Subtract the cut's volume."
+solution:
+- "({w}·{d} − {s}·{s})·{h} = {(w * d - s * s) * h} cm³."

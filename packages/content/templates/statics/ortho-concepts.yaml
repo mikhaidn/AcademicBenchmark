@@ -1,0 +1,21 @@
+id: cad.ortho-concepts
+version: 1
+skills: [cad.ortho-views]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "In a standard three-view drawing (third-angle, as in the US), the top view is placed:", right: Directly above the front view, w1: Below the front view, w2: To the left of the front view, w3: Anywhere, why: "Third-angle projection places each view on the side it's seen from."}
+- {q: "Hidden edges in orthographic drawings are shown with:", right: Dashed lines, w1: Thick solid lines, w2: Dotted circles, w3: Colored lines, why: Dashes mark edges behind visible surfaces.}
+- {q: "Center lines (long-short dashes) mark:", right: Axes of symmetry and centers of holes, w1: Hidden edges, w2: Cutting planes only, w3: Dimensions, why: They locate round features.}
+- {q: "Which two dimensions does the front view show?", right: Width and height, w1: Width and depth, w2: Depth and height, w3: All three, why: Depth is along the viewing direction.}
+- {q: "A cylinder standing upright appears in the top view as a:", right: Circle, w1: Rectangle, w2: Triangle, w3: Ellipse, why: You look straight down its axis.}
+- {q: "The same cylinder appears in the front view as a:", right: Rectangle, w1: Circle, w2: Ellipse, w3: Square always, why: Its side profile.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Each view drops one dimension: the one you're looking along."
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: cad.feature-tree
+version: 1
+skills: [cad.solid-modeling]
+rating: 1500
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "In parametric CAD, if you change an early feature in the history tree:", right: Later features rebuild based on the change, w1: Nothing else changes, w2: The file is deleted, w3: Only the drawing updates, why: Features are replayed in order.}
+- {q: "Why add fillets near the end of the feature tree?", right: Edges they reference are less likely to change or vanish, w1: They render faster, w2: They must be first, w3: "They can't be edited later", why: Late fillets avoid broken references.}
+- {q: "A boolean 'subtract' between two bodies:", right: Removes the overlapping volume of one from the other, w1: Joins them, w2: Keeps only the overlap, w3: Mirrors them, why: Also called cut or difference.}
+- {q: "A boolean 'intersect' keeps:", right: Only the volume common to both bodies, w1: Everything, w2: Neither body, w3: The first body only, why: The overlap region.}
+- {q: "Mirroring a feature across a plane is useful when a part is:", right: Symmetric, w1: Hollow, w2: Made of plastic, w3: Very large, why: "Model half, mirror the rest."}
+- {q: "A 'rebuild error' after an edit usually means:", right: A feature lost a face or edge it referenced, w1: The computer is slow, w2: The material is wrong, w3: The units changed, why: Topology changed underneath it.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- History-based CAD replays features in order.
+solution:
+- "[[why]]"

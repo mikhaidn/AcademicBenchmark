@@ -1,0 +1,18 @@
+id: cad.print-layers
+version: 1
+skills: [cad.print-design]
+rating: 1300
+format: text
+instruction: Find the number of layers
+params:
+  h: {choice: [10, 20, 30, 40, 60]}
+  l: {choice: [0.1, 0.2, 0.25]}
+prompt: "A {h} mm tall part is printed with {l} mm layers. How many layers does it take?"
+answer:
+  kind: number
+  latex: "{h / l}"
+  tolerance: 0.01
+hints:
+- "Layers = height ÷ layer height."
+solution:
+- "{h}/{l} = {round(h / l)} layers."

@@ -1,0 +1,22 @@
+id: mech.compound-train
+version: 1
+skills: [mech.gears]
+rating: 1550
+format: text
+instruction: Find the overall gear ratio (input speed ÷ output speed)
+params:
+  a: {choice: [10, 12, 15]}
+  b: {choice: [30, 36, 45]}
+  c: {choice: [10, 12, 20]}
+  d: {choice: [40, 48, 60]}
+constraints: ["b % a == 0", "d % c == 0"]
+prompt: "A compound gear train: a {a}-tooth gear drives a {b}-tooth gear; on the same shaft, a {c}-tooth gear drives a {d}-tooth output gear. What is the overall reduction ratio?"
+answer:
+  kind: number
+  latex: "{(b / a) * (d / c)}"
+hints:
+- Multiply the stage ratios.
+solution:
+- "Stage 1: {b}/{a} = {b / a}."
+- "Stage 2: {d}/{c} = {d / c}."
+- "Overall: {(b / a) * (d / c)}."

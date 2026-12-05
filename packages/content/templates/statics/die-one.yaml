@@ -1,0 +1,22 @@
+id: cad.die-one-move
+version: 1
+skills: [cad.mental-rotation]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A standard die (opposite faces add to 7) shows 2 on top, 1 facing you and 4 on the right. It is tipped forward, away from you, a quarter turn. What number is now on top?", right: '1', w1: '5', w2: '6', w3: '3', why: "Start: top 2, front 1, right 4; after tipping away: top 1, front 5, right 4."}
+- {q: "A standard die (opposite faces add to 7) shows 4 on top, 6 facing you and 2 on the right. It is spun a quarter turn clockwise as seen from above. What number is now on top?", right: '4', w1: '3', w2: '5', w3: '6', why: "Start: top 4, front 6, right 2; after spinning: top 4, front 2, right 1."}
+- {q: "A standard die (opposite faces add to 7) shows 4 on top, 1 facing you and 5 on the right. It is spun a quarter turn clockwise as seen from above. What number is now on top?", right: '4', w1: '5', w2: '2', w3: '3', why: "Start: top 4, front 1, right 5; after spinning: top 4, front 5, right 6."}
+- {q: "A standard die (opposite faces add to 7) shows 3 on top, 1 facing you and 2 on the right. It is tipped toward you a quarter turn. What number is now on top?", right: '6', w1: '3', w2: '4', w3: '2', why: "Start: top 3, front 1, right 2; after tipping toward you: top 6, front 3, right 2."}
+- {q: "A standard die (opposite faces add to 7) shows 1 on top, 2 facing you and 3 on the right. It is tipped forward, away from you, a quarter turn. What number is now on top?", right: '2', w1: '4', w2: '5', w3: '3', why: "Start: top 1, front 2, right 3; after tipping away: top 2, front 6, right 3."}
+- {q: "A standard die (opposite faces add to 7) shows 4 on top, 2 facing you and 1 on the right. It is tipped forward, away from you, a quarter turn. What number is now on top?", right: '2', w1: '1', w2: '4', w3: '5', why: "Start: top 4, front 2, right 1; after tipping away: top 2, front 3, right 1."}
+- {q: "A standard die (opposite faces add to 7) shows 5 on top, 3 facing you and 6 on the right. It is tipped toward you a quarter turn. What number is now on top?", right: '4', w1: '5', w2: '1', w3: '6', why: "Start: top 5, front 3, right 6; after tipping toward you: top 4, front 5, right 6."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Track top, front and right; opposite faces add to 7."
+solution:
+- "[[why]]"

@@ -1,0 +1,19 @@
+id: cad.ortho-l-front
+version: 1
+skills: [cad.ortho-views]
+rating: 1450
+format: text
+instruction: Find the area in cm²
+params:
+  w: {int: [6, 10]}
+  h: {int: [6, 10]}
+  a: {int: [2, 4]}
+  b: {int: [2, 4]}
+prompt: "An L-shaped bracket seen from the front is a {w} × {h} cm rectangle with a {w - a} × {h - b} cm rectangle removed from its top-right corner. What area does the front view show?"
+answer:
+  kind: number
+  latex: "{w * h - (w - a) * (h - b)}"
+hints:
+- Subtract the notch from the bounding rectangle.
+solution:
+- "{w}·{h} − {w - a}·{h - b} = {w * h - (w - a) * (h - b)} cm²."

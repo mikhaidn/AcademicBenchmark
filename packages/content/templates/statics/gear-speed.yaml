@@ -1,0 +1,19 @@
+id: mech.gear-speed
+version: 1
+skills: [mech.gears]
+rating: 1300
+format: text
+instruction: Find the speed in rpm
+params:
+  a: {choice: [10, 12, 15, 20, 24]}
+  b: {choice: [30, 36, 40, 48, 60]}
+  w: {choice: [600, 1200, 1800]}
+constraints: ["(w * a) % b == 0"]
+prompt: "A {a}-tooth driver gear turns at {w} rpm and meshes with a {b}-tooth gear. How fast does the driven gear turn?"
+answer:
+  kind: number
+  latex: "{w * a / b}"
+hints:
+- Speed ratio is the inverse of the tooth ratio.
+solution:
+- "ω₂ = {w}·{a}/{b} = {w * a / b} rpm."

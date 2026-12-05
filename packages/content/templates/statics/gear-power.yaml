@@ -1,0 +1,18 @@
+id: mech.gear-power
+version: 1
+skills: [mech.gears]
+rating: 1450
+format: text
+instruction: Find the output speed in rpm
+params:
+  p: {choice: [1000, 2000, 3000]}
+  t1: {choice: [10, 20]}
+  k: {choice: [2, 3, 4]}
+prompt: "A motor turns a gearbox that multiplies torque by {k}. If the input turns at {600 * k} rpm, what is the output speed (no losses)?"
+answer:
+  kind: number
+  latex: "{600}"
+hints:
+- Torque up by k means speed down by k.
+solution:
+- "Output = {600 * k}/{k} = 600 rpm."

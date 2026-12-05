@@ -1,0 +1,21 @@
+id: mech.truss-concepts
+version: 1
+skills: [mech.statics-trusses]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "In an ideal truss, members carry only:", right: Axial tension or compression, w1: Bending moments, w2: Torsion, w3: Shear only, why: Pinned joints and loads at joints mean two-force members.}
+- {q: "A zero-force member at an unloaded joint with two non-collinear members means:", right: Both members carry zero force, w1: Both members carry equal force, w2: One carries the whole load, w3: The joint fails, why: Neither can balance the other alone.}
+- {q: "Triangles are used in trusses because they:", right: "Can't change shape without changing a member's length", w1: Are lightest, w2: Look good, w3: Need no joints, why: A triangle is inherently rigid.}
+- {q: "In a simple bridge truss loaded from above, the top chord is usually in:", right: Compression, w1: Tension, w2: Zero force, w3: Torsion, why: "The top chord is squeezed, like the top of a bent beam."}
+- {q: "In the same bridge truss, the bottom chord is usually in:", right: Tension, w1: Compression, w2: Zero force, w3: Shear, why: The bottom chord is stretched.}
+- {q: "The method of sections is especially useful when you want:", right: The force in a few specific members, w1: The color of the truss, w2: "Every joint's displacement", w3: Thermal expansion, why: Cut through the members of interest and use equilibrium.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Each member is either pulled (tension) or pushed (compression).
+solution:
+- "[[why]]"

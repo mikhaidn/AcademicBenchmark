@@ -1,0 +1,21 @@
+id: cad.print-tolerances
+version: 1
+skills: [cad.print-design]
+rating: 1500
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Two printed parts must slide together. A typical clearance to design in is about:", right: 0.2–0.5 mm, w1: 0 mm, w2: 5 mm, w3: 2 cm, why: "Printers aren't perfectly accurate."}
+- {q: "Elephant's foot is:", right: A first layer that bulges outward, w1: A support pattern, w2: An infill type, w3: A broken nozzle, why: The first layer is squished wider.}
+- {q: "Warping at a part's corners is usually caused by:", right: Uneven cooling and shrinkage, w1: Too much infill, w2: Slow printing, w3: Thin walls, why: Plastic contracts as it cools.}
+- {q: "Which is the best way to print a tall thin pin strongly?", right: Lay it horizontally so layers run along its length, w1: Print it standing up, w2: "Use 0% infill", w3: Print it at 0.4 mm layers only, why: Standing pins snap between layers.}
+- {q: "Adding fillets where a wall meets a base helps because it:", right: Reduces stress concentration, w1: Uses less filament, w2: Hides layer lines, w3: Speeds printing, why: Sharp inside corners concentrate stress.}
+- {q: "Chamfers are often used on bottom edges of printed parts instead of fillets because:", right: "They print without supports and reduce elephant's foot", w1: They look rounder, w2: They are stronger in all cases, w3: "Fillets can't be printed", why: A 45° chamfer self-supports.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Design for clearance, shrinkage and layer direction."
+solution:
+- "[[why]]"

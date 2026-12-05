@@ -1,0 +1,18 @@
+id: mech.beam-width-scaling
+version: 1
+skills: [mech.beams]
+rating: 1450
+format: text
+instruction: Find the deflection in mm
+params:
+  d: {choice: [6, 12, 18, 24]}
+  k: {choice: [2, 3]}
+constraints: ["d % k == 0"]
+prompt: "A beam sags {d} mm. Its width is multiplied by {k} (depth, span and load unchanged). Since stiffness ∝ width, what is the new sag?"
+answer:
+  kind: number
+  latex: "{d / k}"
+hints:
+- Deflection ∝ 1/width.
+solution:
+- "New sag = {d}/{k} = {d / k} mm."

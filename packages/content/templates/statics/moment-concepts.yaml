@@ -1,0 +1,21 @@
+id: mech.moment-concepts
+version: 1
+skills: [mech.moments]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A door is easiest to open by pushing:", right: "Far from the hinges, perpendicular to the door", w1: Near the hinges, w2: Along the door toward the hinges, w3: "Anywhere, it's the same", why: "Moment = force × perpendicular distance."}
+- {q: "A force whose line of action passes through the pivot produces:", right: Zero moment, w1: Maximum moment, w2: A moment equal to F, w3: Infinite moment, why: Its lever arm is zero.}
+- {q: "For a rigid body in equilibrium in 2D:", right: "ΣFx = 0, ΣFy = 0 and ΣM = 0", w1: "Only ΣF = 0", w2: "Only ΣM = 0", w3: "ΣF = ma", why: Both translation and rotation must balance.}
+- {q: "A couple consists of:", right: "Two equal, opposite, parallel forces not on the same line", w1: Two forces at the same point, w2: One force and one moment, w3: Two forces in the same direction, why: It produces pure rotation.}
+- {q: "You can take moments about any point when solving equilibrium, but it's smartest to choose:", right: A point where unknown forces act, w1: The center of the page, w2: The heaviest point, w3: A point far away, why: Unknowns through that point drop out.}
+- {q: "A longer wrench makes a stuck bolt easier to turn because it:", right: Increases the lever arm, w1: Increases the force of your hand, w2: Reduces friction, w3: "Changes the bolt's thread", why: "Same force, bigger moment."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Moment = F × perpendicular distance; pick a pivot that eliminates unknowns."
+solution:
+- "[[why]]"

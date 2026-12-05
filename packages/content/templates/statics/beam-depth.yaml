@@ -1,0 +1,17 @@
+id: mech.beam-depth-scaling
+version: 1
+skills: [mech.beams]
+rating: 1500
+format: text
+instruction: Find the deflection in mm
+params:
+  d: {choice: [8, 16, 24, 54]}
+  k: {choice: [2, 3]}
+prompt: "A rectangular beam sags {d * k * k * k} mm. Its depth is multiplied by {k} (width, span and load unchanged). Since stiffness ∝ depth³, what is the new sag?"
+answer:
+  kind: number
+  latex: "{d}"
+hints:
+- Deflection ∝ 1/depth³.
+solution:
+- "New sag = {d * k * k * k}/{k}³ = {d} mm."

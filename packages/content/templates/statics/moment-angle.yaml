@@ -1,0 +1,18 @@
+id: mech.moment-angle
+version: 1
+skills: [mech.moments, {id: trig.vectors-2d, weight: 0.2}]
+rating: 1450
+format: text
+instruction: Find the moment in N·m
+params:
+  f: {choice: [40, 60, 100, 200]}
+  d: {choice: [0.5, 1, 2]}
+prompt: "A {f} N force acts at the end of a {d} m lever, at 30° to the lever. What moment does it produce about the pivot? (sin 30° = 0.5)"
+answer:
+  kind: number
+  latex: "{f * d * 0.5}"
+  tolerance: 0.01
+hints:
+- Only the perpendicular component produces a moment.
+solution:
+- "M = F·d·sin 30° = {f}·{d}·0.5 = {f * d * 0.5} N·m."

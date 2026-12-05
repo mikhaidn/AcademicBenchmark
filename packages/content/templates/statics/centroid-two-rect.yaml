@@ -1,0 +1,20 @@
+id: mech.centroid-side-by-side
+version: 1
+skills: [mech.centroids]
+rating: 1500
+format: text
+instruction: Find x̄ in cm
+params:
+  a: {choice: [2, 4, 6]}
+  b: {choice: [2, 4, 6]}
+  h: {choice: [2, 4]}
+prompt: "Two rectangles of equal height {h} cm sit side by side along the x-axis: the first spans x = 0 to {a}, the second x = {a} to {a + b}. Find the x-coordinate of the combined centroid."
+answer:
+  kind: number
+  latex: "{(a * a / 2 + b * (a + b / 2)) / (a + b)}"
+  tolerance: 0.01
+hints:
+- "x̄ = Σ(Aᵢxᵢ)/ΣAᵢ; the common height cancels."
+solution:
+- "Areas ∝ {a} and {b}; centroids at {a / 2} and {a + b / 2}."
+- "x̄ = ({a}·{a / 2} + {b}·{a + b / 2})/{a + b} = {(a * a / 2 + b * (a + b / 2)) / (a + b)} cm."

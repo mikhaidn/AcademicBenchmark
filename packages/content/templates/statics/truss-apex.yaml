@@ -1,0 +1,18 @@
+id: mech.truss-apex
+version: 1
+skills: [mech.statics-trusses]
+rating: 1450
+format: text
+instruction: Find the member force in kN
+params:
+  p: {choice: [10, 20, 30, 40]}
+  s: {choice: [0]}
+prompt: "A load of {p} kN hangs from the apex of a symmetric two-member truss. Each member makes a 30° angle with the horizontal. What is the force in each member? (sin 30° = 0.5)"
+answer:
+  kind: number
+  latex: "{p}"
+hints:
+- "At the apex, the vertical components of the two member forces carry the load."
+solution:
+- "2F sin 30° = {p}, so F·1 = {p}."
+- "F = {p} kN (compression)."
