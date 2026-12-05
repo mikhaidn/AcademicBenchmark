@@ -4,6 +4,7 @@ import { Suspense, useState, type Dispatch, type SetStateAction } from "react";
 import { content, skillById, type Subject } from "../content.ts";
 import { fmt, type AttemptRecord, type Progress } from "../store.ts";
 import { benchFor } from "./workbench.ts";
+import { playgroundForLab } from "../playground/registry.ts";
 
 interface Props {
   subject: Subject;
@@ -11,6 +12,8 @@ interface Props {
   setProgress: Dispatch<SetStateAction<Progress>>;
   /** Lab to open first, e.g. when coming from a course page. */
   initialLab?: string;
+  /** Open a playground (free play for a lab). */
+  onPlayground?: (id: string) => void;
 }
 
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
@@ -26,7 +29,7 @@ function recommend(lab: Lab, progress: Progress, avoid?: string): Challenge {
   return [...lab.challenges].sort((a, b) => score(a) - score(b))[0]!;
 }
 
-export function Labs({ subject, progress, setProgress, initialLab }: Props) {
+export function Labs({ subject, progress, setProgress, initialLab, onPlayground }: Props) {
   const labs = LABS.filter((l) => l.subject === subject && benchFor(l));
   if (!labs.length)
     return (
@@ -35,10 +38,10 @@ export function Labs({ subject, progress, setProgress, initialLab }: Props) {
         <p className="muted">Labs are hands-on sandboxes that feed your skill ratings. Math &amp; quant, Science and History &amp; geography each have labs.</p>
       </div>
     );
-  return <LabPicker labs={labs} progress={progress} setProgress={setProgress} initialLab={initialLab} />;
+  return <LabPicker labs={labs} progress={progress} setProgress={setProgress} initialLab={initialLab} onPlayground={onPlayground} />;
 }
 
-function LabPicker({ labs, progress, setProgress, initialLab }: { labs: Lab[]; progress: Progress; setProgress: Dispatch<SetStateAction<Progress>>; initialLab?: string }) {
+function LabPicker({ labs, progress, setProgress, initialLab, onPlayground }: { labs: Lab[]; progress: Progress; setProgress: Dispatch<SetStateAction<Progress>>; initialLab?: string; onPlayground?: (id: string) => void }) {
   const [id, setId] = useState(labs.find((l) => l.id === initialLab)?.id ?? labs[0]!.id);
   const lab = labs.find((l) => l.id === id) ?? labs[0]!;
   return (
@@ -52,12 +55,13 @@ function LabPicker({ labs, progress, setProgress, initialLab }: { labs: Lab[]; p
           ))}
         </div>
       )}
-      <LabRunner key={lab.id} lab={lab} progress={progress} setProgress={setProgress} />
+      <LabRunner key={lab.id} lab={lab} progress={progress} setProgress={setProgress} onPlayground={onPlayground} />
     </>
   );
 }
 
-function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progress; setProgress: Dispatch<SetStateAction<Progress>> }) {
+function LabRunner({ lab, progress, setProgress, onPlayground }: { lab: Lab; progress: Progress; setProgress: Dispatch<SetStateAction<Progress>>; onPlayground?: (id: string) => void }) {
+  const free = playgroundForLab(lab.id);
   const bench = benchFor(lab)!;
   const start = (c: Challenge) => {
     const instance = c.generate(newSeed());
@@ -216,10 +220,17 @@ function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progres
         <div className="card">
           <div className="card-title">{lab.name}</div>
           <div className="muted small">{lab.summary} Pick any challenge; results move the same skill ratings as puzzles.</div>
-          {Sandbox && (
+          {Sandbox ? (
             <button className="secondary" onClick={() => setSandbox(true)}>
               Open the free workshop
             </button>
+          ) : (
+            free &&
+            onPlayground && (
+              <button className="secondary" onClick={() => onPlayground(free.id)}>
+                Free play: {free.name} playground
+              </button>
+            )
           )}
           <div className="challenge-list">
             {lab.challenges.map((c) => {

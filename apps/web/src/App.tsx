@@ -6,11 +6,12 @@ import { Courses } from "./Courses.tsx";
 import { Credits } from "./Credits.tsx";
 import { LABS } from "@academic-benchmark/labs";
 import { Labs } from "./labs/Labs.tsx";
+import { Playground } from "./playground/Playground.tsx";
 import { Practice } from "./Practice.tsx";
 import { Skills } from "./Skills.tsx";
 import { fmt, useProgress } from "./store.ts";
 
-export type View = "practice" | "labs" | "skills" | "courses" | "credits";
+export type View = "practice" | "labs" | "playground" | "skills" | "courses" | "credits";
 
 export function App() {
   const { progress, setProgress, reset } = useProgress();
@@ -20,6 +21,7 @@ export function App() {
   const [focusSkill, setFocusSkill] = useState<string>();
   const [courseId, setCourseId] = useState<string>();
   const [labId, setLabId] = useState<string>();
+  const [playgroundId, setPlaygroundId] = useState<string>();
 
   const practice = (skillId: string) => {
     // Courses mix subjects, so jump to the skill's own subject.
@@ -35,6 +37,11 @@ export function App() {
     if (lab) setSubject(lab.subject);
     setLabId(id);
     setView("labs");
+  };
+  const openPlayground = (id?: string) => {
+    setPlaygroundId(id);
+    setView("playground");
+    window.scrollTo(0, 0);
   };
   const placement = () => {
     setMode("placement");
@@ -52,6 +59,15 @@ export function App() {
             </button>
             <button className={view === "labs" ? "tab active" : "tab"} onClick={() => setView("labs")}>
               Labs
+            </button>
+            <button
+              className={view === "playground" ? "tab active" : "tab"}
+              onClick={() => {
+                if (view === "playground") setPlaygroundId(undefined);
+                setView("playground");
+              }}
+            >
+              Playground
             </button>
             <button className={view === "skills" ? "tab active" : "tab"} onClick={() => setView("skills")}>
               Skills
@@ -101,9 +117,11 @@ export function App() {
         ) : view === "credits" ? (
           <Credits />
         ) : view === "courses" ? (
-          <Courses progress={progress} setProgress={setProgress} courseId={courseId} setCourseId={setCourseId} onPractice={practice} onLab={openLab} onPlacement={placement} />
+          <Courses progress={progress} setProgress={setProgress} courseId={courseId} setCourseId={setCourseId} onPractice={practice} onLab={openLab} onPlayground={openPlayground} onPlacement={placement} />
         ) : view === "labs" ? (
-          <Labs key={`${subject}:${labId ?? ""}`} subject={subject} progress={progress} setProgress={setProgress} initialLab={labId} />
+          <Labs key={`${subject}:${labId ?? ""}`} subject={subject} progress={progress} setProgress={setProgress} initialLab={labId} onPlayground={openPlayground} />
+        ) : view === "playground" ? (
+          <Playground id={playgroundId} setId={setPlaygroundId} />
         ) : (
           <Skills
             subject={subject}

@@ -7,6 +7,8 @@ import { courseBuilt, courseMastered, finalCheck, passed, playable, unitCheck, u
 import { inTime } from "./review.ts";
 import { fmt, type Progress } from "./store.ts";
 import { TestOut, type LabSpec } from "./TestOut.tsx";
+import { PlaygroundLinks } from "./playground/Playground.tsx";
+import { playgroundsForCourse } from "./playground/registry.ts";
 
 const STAGES: { id: CourseStage; name: string; note: string }[] = [
   { id: "elementary", name: "Elementary", note: "Grades 3-5" },
@@ -54,6 +56,7 @@ interface Props {
   setCourseId: (id?: string) => void;
   onPractice: (skillId: string) => void;
   onLab: (labId: string) => void;
+  onPlayground?: (id: string) => void;
   onPlacement: () => void;
 }
 
@@ -260,6 +263,7 @@ function CoursePage(props: Props & { course: Course }) {
         )}
         <CourseLinks label="Builds on" ids={c.prereqs} progress={progress} setCourseId={setCourseId} />
         <CourseLinks label="Leads to" ids={leadsTo(c.id).map((x) => x.id)} progress={progress} setCourseId={setCourseId} />
+        {props.onPlayground && <PlaygroundLinks label="Free play" ids={playgroundsForCourse(c.id).map((p) => p.id)} onOpen={props.onPlayground} />}
       </section>
 
       {c.primer && <SectionZero key={c.id} primer={c.primer} done={!primerLocked} onDone={unlock} />}
