@@ -1,0 +1,19 @@
+id: stats.distribution-concepts
+version: 1
+skills: [stats.distributions]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "In a box plot, the box spans:", right: "The middle half of the data, from Q1 to Q3", w1: "Every value from the minimum to the maximum", w2: "One standard deviation either side of the mean", w3: "The most common values" }
+  - { q: "A histogram has a long tail stretching to the right. The mean is most likely:", right: "Greater than the median", w1: "Less than the median", w2: "Equal to the median", w3: "Equal to the mode" }
+  - { q: "Which measure of center is least affected by one extreme outlier?", right: "The median", w1: "The mean", w2: "The range", w3: "The maximum" }
+  - { q: "The interquartile range (IQR) is:", right: "Q3 − Q1", w1: "Maximum − minimum", w2: "Median − Q1", w3: "Mean − median" }
+  - { q: "In a histogram, the height of each bar shows:", right: "How many values fall in that interval", w1: "The size of the largest value in that interval", w2: "The mean of the interval", w3: "The order the data were collected" }
+  - { q: "Two box plots have the same median, but one box is much wider. That data set has:", right: "More spread in its middle half", w1: "A larger mean", w2: "More data points", w3: "No outliers" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - "Box plot: min, Q1, median, Q3, max. Histogram: counts per interval."
