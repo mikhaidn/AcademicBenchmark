@@ -1,0 +1,22 @@
+id: calc1.limit-infinity-cubic
+version: 1
+skills: [calc1.limits-at-infinity]
+rating: 1300
+instruction: Evaluate the limit
+params:
+  a: {int: [-9, 9]}
+  b: {int: [-9, 9]}
+  c: {int: [1, 9]}
+  d: {int: [-9, 9]}
+derived:
+  g: "gcd(a, c)"
+constraints: ["a != 0", "b != 0", "d != 0"]
+prompt: "\\lim_{{x \\to \\infty}} \\frac{{{a}x^{{3}} + {b}x}}{{{c}x^{{3}} + {d}x^{{2}}}}"
+answer:
+  kind: number
+  latex: "\\frac{{{a / g}}}{{{c / g}}}"
+hints:
+- Divide every term by x³.
+solution:
+- "Divide top and bottom by $ x^3 $: $ \\frac{{{a} + {b}/x^2}}{{{c} + {d}/x}} $."
+- "As $ x \\to \\infty $ the small terms vanish, leaving $ \\frac{{{a}}}{{{c}}} = \\frac{{{a / g}}}{{{c / g}}} $."

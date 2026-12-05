@@ -1,0 +1,17 @@
+id: calc1.chain-rule-ln
+version: 1
+skills: [calc1.chain-rule]
+rating: 1450
+instruction: Find the derivative
+params:
+  a: {int: [1, 6]}
+  b: {int: [1, 9]}
+prompt: "y = \\ln({a}x^{{2}} + {b})"
+answer:
+  kind: expression
+  latex: "\\frac{{{2*a}x}}{{{a}x^{{2}} + {b}}}"
+hints:
+- "The derivative of ln u is u'/u."
+solution:
+- "$ u = {a}x^2 + {b} $, $ u' = {2*a}x $."
+- "$ y' = \\frac{{u'}}{{u}} = \\frac{{{2*a}x}}{{{a}x^2 + {b}}} $."

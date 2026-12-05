@@ -1,0 +1,22 @@
+id: calc1.power-rule-poly
+version: 1
+skills: [calc1.power-rule]
+rating: 1100
+instruction: Find the derivative
+params:
+  a: {int: [-6, 6]}
+  b: {int: [-9, 9]}
+  c: {int: [-9, 9]}
+  d: {int: [-9, 9]}
+  n: {int: [3, 6]}
+constraints: ["a != 0", "b != 0", "c != 0"]
+prompt: "y = {a}x^{{{n}}} + {b}x^{{2}} + {c}x + {d}"
+answer:
+  kind: expression
+  latex: "{a*n}x^{{{n-1}}} + {2*b}x + {c}"
+hints:
+- Differentiate term by term; the constant disappears.
+solution:
+- "$ \\frac{{d}}{{dx}}\\,{a}x^{{{n}}} = {a*n}x^{{{n-1}}} $."
+- "$ \\frac{{d}}{{dx}}\\,{b}x^2 = {2*b}x $, $ \\frac{{d}}{{dx}}\\,{c}x = {c} $, and the constant's derivative is 0."
+- "$ y' = {a*n}x^{{{n-1}}} + {2*b}x + {c} $."

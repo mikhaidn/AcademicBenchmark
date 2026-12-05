@@ -1,0 +1,21 @@
+id: calc1.limit-concepts
+version: 1
+skills: [calc1.limits]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "f(x) = |x|/x. What is the limit as x → 0?", right: It does not exist, w1: '0', w2: '1', w3: −1, why: From the right the value is 1; from the left it is −1. The one-sided limits differ.}
+- {q: "lim x→0 of sin(x)/x equals:", right: '1', w1: '0', w2: It does not exist, w3: ∞, why: "A standard limit, shown with the squeeze theorem: sin x / x → 1."}
+- {q: "lim x→2⁺ of 1/(x − 2) is:", right: +∞ (unbounded), w1: '0', w2: −∞, w3: 1/2, why: "Just right of 2, the denominator is a tiny positive number."}
+- {q: "If lim x→3 f(x) = 5 but f(3) = 7, then f is:", right: "Discontinuous at 3, with a removable discontinuity", w1: Continuous at 3, w2: Undefined at 3, w3: Discontinuous with a jump, why: "The limit exists but doesn't match the function value; redefining f(3) = 5 would fix it."}
+- {q: "lim x→0 of (1 − cos x)/x equals:", right: '0', w1: '1', w2: It does not exist, w3: 1/2, why: "A standard limit; (1 − cos x) shrinks like x²/2, faster than x."}
+- {q: "A limit as x → a exists exactly when:", right: Both one-sided limits exist and are equal, w1: f(a) is defined, w2: f is a polynomial, w3: The left-hand limit exists, why: "That's the definition of a two-sided limit."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Check both sides of the point.
+solution:
+- "[[why]]"

@@ -1,0 +1,22 @@
+id: calc1.implicit-product
+version: 1
+skills: [calc1.implicit-differentiation, {id: calc1.product-rule, weight: 0.4}]
+rating: 1550
+instruction: Find dy/dx at the point
+params:
+  x0: {int: [1, 5]}
+  y0: {int: [1, 5]}
+  a: {int: [1, 4]}
+derived:
+  c: "x0*y0 + a*x0*x0"
+  num: "-(y0 + 2*a*x0)"
+  g: "gcd(num, x0)"
+prompt: "xy + {a}x^{{2}} = {c} \\text{{ at }} ({x0}, {y0})"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{x0 / g}}}"
+hints:
+- "d/dx(xy) = y + x y'."
+solution:
+- "Differentiate: $ y + x\\,y' + {2*a}x = 0 $."
+- "$ y' = -\\frac{{y + {2*a}x}}{{x}} $. At $ ({x0}, {y0}) $: $ -\\frac{{{y0} + {2*a*x0}}}{{{x0}}} = \\frac{{{num / g}}}{{{x0 / g}}} $."

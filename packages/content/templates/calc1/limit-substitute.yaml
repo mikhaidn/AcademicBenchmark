@@ -1,0 +1,20 @@
+id: calc1.limit-substitute
+version: 1
+skills: [calc1.limits]
+rating: 1150
+instruction: Evaluate the limit
+params:
+  a: {int: [-4, 4]}
+  b: {int: [-6, 6]}
+  c: {int: [-9, 9]}
+  k: {int: [-5, 5]}
+constraints: ["a != 0", "k != 0"]
+prompt: "\\lim_{{x \\to {k}}} \\left({a}x^{{2}} + {b}x + {c}\\right)"
+answer:
+  kind: number
+  latex: "{a*k*k + b*k + c}"
+hints:
+- "Polynomials are continuous, so substitute directly."
+solution:
+- "A polynomial is continuous everywhere, so the limit is its value at $ x = {k} $."
+- "$ {a}({k})^2 + {b}({k}) + {c} = {a*k*k + b*k + c} $."

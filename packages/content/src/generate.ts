@@ -158,9 +158,14 @@ export function generate(t: Template, seed: number): Instance {
     ...(correctIndices ? { correctIndices } : {}),
     ...(t.answer.tolerance ? { tolerance: t.answer.tolerance } : {}),
     hints: t.hints.map(render),
-    ...(t.solution ? { solution: t.solution.map((step) => fillVariant(fill(step, values), variant).trim()) } : {}),
+    ...(t.solution ? { solution: t.solution.map((step) => tidyMath(fillVariant(fill(step, values), variant).trim())) } : {}),
     ...(choiceFeedback ? { choiceFeedback } : {}),
   };
+}
+
+/** Tidy each `$...$` math segment of prose (a `$` before a digit is money, left alone). */
+export function tidyMath(text: string): string {
+  return text.replace(/\$(?![\d.])([^$]+)\$/g, (_, m: string) => `$ ${tidy(m)} $`);
 }
 
 /** Cosmetic clean-up of generated LaTeX: `+ -3` → `- 3`, `1x` → `x`, `x^{1}` → `x`. */

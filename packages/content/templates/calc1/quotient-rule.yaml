@@ -1,0 +1,24 @@
+id: calc1.quotient-rule
+version: 1
+skills: [calc1.product-rule]
+rating: 1500
+instruction: Find the derivative at the given point
+params:
+  a: {int: [1, 6]}
+  b: {int: [-6, 6]}
+  c: {int: [1, 5]}
+  k: {int: [0, 4]}
+derived:
+  num: "a*(k*k + c) - (a*k + b)*2*k"
+  den: "(k*k + c)^2"
+  g: "gcd(num, den)"
+constraints: ["b != 0", "num != 0"]
+prompt: "f(x) = \\frac{{{a}x + {b}}}{{x^{{2}} + {c}}},\\quad f'({k}) = \\,?"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{den / g}}}"
+hints:
+- "(f/g)' = (f'g − fg') / g²."
+solution:
+- "$ f'(x) = \\frac{{{a}(x^2 + {c}) - ({a}x + {b})(2x)}}{{(x^2 + {c})^2}} $."
+- "At $ x = {k} $: $ \\frac{{{a}({k*k + c}) - ({a*k + b})({2*k})}}{{{k*k + c}^2}} = \\frac{{{num}}}{{{den}}} = \\frac{{{num / g}}}{{{den / g}}} $."

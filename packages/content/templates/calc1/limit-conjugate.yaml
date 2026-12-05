@@ -1,0 +1,18 @@
+id: calc1.limit-conjugate
+version: 1
+skills: [calc1.limits]
+rating: 1500
+instruction: Evaluate the limit
+params:
+  r: {int: [1, 9]}
+derived:
+  s: "r*r"
+prompt: "\\lim_{{x \\to {s}}} \\frac{{\\sqrt{{x}} - {r}}}{{x - {s}}}"
+answer:
+  kind: number
+  latex: "\\frac{{1}}{{{2*r}}}"
+hints:
+- "Multiply top and bottom by the conjugate √x + {r}, or factor x − {s} as (√x − {r})(√x + {r})."
+solution:
+- "$ x - {s} = (\\sqrt{{x}} - {r})(\\sqrt{{x}} + {r}) $."
+- "Cancel: $ \\frac{{1}}{{\\sqrt{{x}} + {r}}} $, which at $ x = {s} $ is $ \\frac{{1}}{{{2*r}}} $."

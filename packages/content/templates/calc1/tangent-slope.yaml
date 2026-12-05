@@ -1,0 +1,20 @@
+id: calc1.tangent-slope
+version: 1
+skills: [calc1.power-rule]
+rating: 1250
+instruction: Find the slope of the tangent line
+params:
+  a: {int: [-4, 4]}
+  b: {int: [-6, 6]}
+  c: {int: [-9, 9]}
+  k: {int: [-4, 4]}
+constraints: ["a != 0"]
+prompt: "y = {a}x^{{3}} + {b}x + {c} \\text{{ at }} x = {k}"
+answer:
+  kind: number
+  latex: "{3*a*k*k + b}"
+hints:
+- The slope of the tangent is the derivative at that point.
+solution:
+- "$ y' = {3*a}x^2 + {b} $."
+- "At $ x = {k} $: $ {3*a}({k})^2 + {b} = {3*a*k*k + b} $."

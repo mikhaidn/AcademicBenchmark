@@ -1,0 +1,18 @@
+id: calc1.power-rule-root
+version: 1
+skills: [calc1.power-rule]
+rating: 1350
+instruction: Find the derivative
+params:
+  a: {int: [2, 12]}
+  q: {choice: [2, 3, 4]}
+constraints: ["a % q == 0"]
+prompt: "y = {a}\\sqrt[{q}]{{x}}"
+answer:
+  kind: expression
+  latex: "\\frac{{{a/q}}}{{x^{{\\frac{{{q-1}}}{{{q}}}}}}}"
+hints:
+- "Write the root as a fractional power, x^(1/{q})."
+solution:
+- "$ y = {a}x^{{1/{q}}} $."
+- "$ y' = {a} \\cdot \\frac{{1}}{{{q}}} x^{{1/{q} - 1}} = {a/q}x^{{-\\frac{{{q-1}}}{{{q}}}}} $."

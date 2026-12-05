@@ -1,0 +1,22 @@
+id: calc1.chain-rule-sqrt
+version: 1
+skills: [calc1.chain-rule]
+rating: 1450
+instruction: Find the derivative at the given point
+params:
+  m: {int: [2, 6]}
+  n: {int: [1, 5]}
+derived:
+  a: "m*m - n*n"
+  c: "m*m + n*n"
+  x0: "2*m*n"
+constraints: ["m > n", "gcd(m, n) == 1", "(m - n) % 2 == 1"]
+prompt: "f(x) = \\sqrt{{x^{{2}} + {a*a}}},\\quad f'({x0})"
+answer:
+  kind: number
+  latex: "\\frac{{{x0}}}{{{c}}}"
+hints:
+- "f'(x) = x / √(x² + {a*a})."
+solution:
+- "$ f'(x) = \\frac{{1}}{{2\\sqrt{{x^2 + {a*a}}}}} \\cdot 2x = \\frac{{x}}{{\\sqrt{{x^2 + {a*a}}}}} $."
+- "At $ x = {x0} $: $ \\sqrt{{{x0*x0} + {a*a}}} = {c} $, so $ f'({x0}) = \\frac{{{x0}}}{{{c}}} $."

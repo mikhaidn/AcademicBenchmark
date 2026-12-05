@@ -1,0 +1,18 @@
+id: calc1.limit-infinity-exponential
+version: 1
+skills: [calc1.limits-at-infinity]
+rating: 1400
+instruction: Evaluate the limit
+params:
+  a: {int: [1, 9]}
+  b: {int: [1, 9]}
+  k: {int: [1, 5]}
+prompt: "\\lim_{{x \\to \\infty}} \\left({a} - {b}e^{{-{k}x}}\\right)"
+answer:
+  kind: number
+  latex: "{a}"
+hints:
+- "What happens to e^(−kx) as x grows?"
+solution:
+- "$ e^{{-{k}x}} \\to 0 $ as $ x \\to \\infty $."
+- "So the limit is $ {a} - {b} \\cdot 0 = {a} $. (This is the shape of charging and cooling curves.)"

@@ -1,0 +1,18 @@
+id: calc1.second-derivative-trig
+version: 1
+skills: [calc1.trig-derivatives]
+rating: 1350
+instruction: Find the second derivative
+params:
+  a: {int: [-9, 9]}
+  b: {int: [-9, 9]}
+constraints: ["a != 0", "b != 0"]
+prompt: "y = {a}\\sin x + {b}\\cos x"
+answer:
+  kind: expression
+  latex: "-{a}\\sin x - {b}\\cos x"
+hints:
+- Differentiate twice. Sine and cosine come back with a sign change.
+solution:
+- "$ y' = {a}\\cos x - {b}\\sin x $."
+- "$ y'' = -{a}\\sin x - {b}\\cos x $, which is $ -y $."

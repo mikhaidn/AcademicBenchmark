@@ -1,0 +1,29 @@
+id: calc1.optimization-revenue
+version: 1
+skills: [calc1.optimization]
+rating: 1550
+format: text
+instruction: Calculate (dollars)
+params:
+  p0: {int: [10, 40]}
+  q0: {int: [100, 400]}
+  d: {int: [2, 10]}
+derived:
+  x: (q0/d - p0)/2
+  best: p0 + x
+constraints: ["(q0 - d*p0) % (2*d) == 0", "x > 0"]
+prompt: "A [[thing]] sells {q0 - d*p0} units at ${p0}. Each $1 price increase loses {d} sales (each $1 cut gains {d}). What price maximizes revenue?"
+variants:
+- {thing: café selling sandwiches}
+- {thing: theater}
+- {thing: bike shop selling helmets}
+- {thing: band selling T-shirts}
+answer:
+  kind: number
+  latex: "{best}"
+hints:
+- "Let the price be p; sales are {q0} − {d}p. Maximize R(p) = p({q0} − {d}p)."
+solution:
+- "Sales at price $ p $: $ {q0 - d*p0} - {d}(p - {p0}) = {q0} - {d}p $."
+- "$ R(p) = p({q0} - {d}p) $, so $ R'(p) = {q0} - {2*d}p $."
+- "$ R' = 0 $ at $ p = \\frac{{{q0}}}{{{2*d}}} = {best} $ dollars."

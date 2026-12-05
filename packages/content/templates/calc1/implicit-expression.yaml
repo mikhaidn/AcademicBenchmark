@@ -1,0 +1,18 @@
+id: calc1.implicit-cubic
+version: 1
+skills: [calc1.implicit-differentiation]
+rating: 1500
+instruction: Find dy/dx
+params:
+  a: {int: [1, 6]}
+  b: {int: [1, 6]}
+  c: {int: [1, 20]}
+prompt: "{a}x^{{3}} + {b}y^{{2}} = {c}"
+answer:
+  kind: expression
+  latex: "-\\frac{{{3*a}x^{{2}}}}{{{2*b}y}}"
+hints:
+- "d/dx(y²) = 2y · y'."
+solution:
+- "$ {3*a}x^2 + {2*b}y\\,y' = 0 $."
+- "$ y' = -\\frac{{{3*a}x^2}}{{{2*b}y}} $."

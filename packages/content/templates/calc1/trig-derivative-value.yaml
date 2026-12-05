@@ -1,0 +1,22 @@
+id: calc1.trig-derivative-value
+version: 1
+skills: [calc1.trig-derivatives]
+rating: 1300
+instruction: Evaluate the derivative at the point
+params:
+  a: {int: [-8, 8]}
+  b: {int: [-8, 8]}
+  t: {choice: [1, 3]}
+derived:
+  sn: 2 - t
+constraints: ["a != 0", "b != 0"]
+prompt: "f(x) = {a}\\sin x + {b}\\cos x,\\quad f'\\left(\\frac{{{t}\\pi}}{{2}}\\right)"
+answer:
+  kind: number
+  latex: "{-b*sn}"
+hints:
+- "f'(x) = {a} cos x − {b} sin x."
+solution:
+- "$ f'(x) = {a}\\cos x - {b}\\sin x $."
+- "At $ x = \\frac{{{t}\\pi}}{{2}} $: $ \\cos x = 0 $ and $ \\sin x = {sn} $."
+- "$ f' = {a}(0) - {b}({sn}) = {-b*sn} $."

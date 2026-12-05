@@ -1,0 +1,20 @@
+id: calc1.optimization-min-sum
+version: 1
+skills: [calc1.optimization]
+rating: 1500
+format: text
+instruction: Calculate
+params:
+  k: {int: [2, 15]}
+derived:
+  p: "k*k"
+prompt: "Two positive numbers have a product of {p}. What is the smallest possible value of their sum?"
+answer:
+  kind: number
+  latex: "{2*k}"
+hints:
+- "Write the sum as S(x) = x + {p}/x and minimize."
+solution:
+- "$ S(x) = x + \\frac{{{p}}}{{x}} $, $ S'(x) = 1 - \\frac{{{p}}}{{x^2}} $."
+- "$ S' = 0 $ at $ x = {k} $; $ S'' > 0 $ there, so it's a minimum."
+- "Minimum sum: $ {k} + {k} = {2*k} $."

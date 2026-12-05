@@ -1,0 +1,17 @@
+id: calc1.product-rule-exp
+version: 1
+skills: [calc1.product-rule]
+rating: 1400
+instruction: Find the derivative
+params:
+  a: {int: [1, 6]}
+  n: {int: [1, 4]}
+prompt: "y = {a}x^{{{n}}}e^{{x}}"
+answer:
+  kind: expression
+  latex: "{a*n}x^{{{n-1}}}e^{{x}} + {a}x^{{{n}}}e^{{x}}"
+hints:
+- The derivative of eˣ is eˣ.
+solution:
+- "$ f = {a}x^{{{n}}} $, $ f' = {a*n}x^{{{n-1}}} $; $ g = e^x $, $ g' = e^x $."
+- "$ y' = {a*n}x^{{{n-1}}}e^x + {a}x^{{{n}}}e^x = {a}x^{{{n-1}}}e^x(x + {n}) $."
