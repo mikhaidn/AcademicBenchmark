@@ -7,13 +7,13 @@ import type { BenchProps, Workbench } from "./workbench.ts";
 
 const { FAMILIES, snap, num, targetFn, targetLatex } = graphing;
 
-function GraphingView({ instance, response, onChange, feedback }: BenchProps<GraphInstance, GraphResponse>) {
+function GraphingView({ instance, response, onChange, feedback, preview }: BenchProps<GraphInstance, GraphResponse>) {
   const done = !!feedback;
   const fam = instance.mode === "tangent" ? FAMILIES.linear : FAMILIES[instance.family];
   const params = "params" in response ? response.params : undefined;
   const text = "text" in response ? response.text : "";
   const typed = useMemo(() => (text ? plotFunction(text) : undefined), [text]);
-  const preview = text ? previewInput(text.replace(/^\s*(y|f\(x\))\s*=\s*/i, "")) : undefined;
+  const typedLatex = text ? previewInput(text.replace(/^\s*(y|f\(x\))\s*=\s*/i, "")) : undefined;
 
   const curves: Curve[] = [];
   if (instance.base) {
@@ -22,8 +22,10 @@ function GraphingView({ instance, response, onChange, feedback }: BenchProps<Gra
   }
   if (instance.mode === "match" || instance.mode === "rule") curves.push({ kind: "target", fn: targetFn(instance) });
   else if (done) curves.push({ kind: "answer", fn: targetFn(instance) });
-  if (params) curves.push({ kind: "student", fn: (x) => fam.f(params, x) });
-  if (typed) curves.push({ kind: "student", fn: typed });
+  // Your curve stays hidden until you check (or pay to preview it): read the graph, don't line it up by eye.
+  const showMine = done || preview;
+  if (params && showMine) curves.push({ kind: "student", fn: (x) => fam.f(params, x) });
+  if (typed && showMine) curves.push({ kind: "student", fn: typed });
 
   const set = (name: string, v: number) => {
     if (!params || done) return;
@@ -55,7 +57,7 @@ function GraphingView({ instance, response, onChange, feedback }: BenchProps<Gra
         }
       />
       <div className="legend small muted">
-        <span><i className="sw student" /> Yours</span>
+        <span><i className="sw student" /> Yours{showMine ? "" : " (shown when you check)"}</span>
         {(instance.mode === "match" || instance.mode === "rule") && <span><i className="sw target" /> Target</span>}
         {instance.points.length > 0 && <span><i className="sw point" /> {instance.mode === "tangent" ? "Point of tangency" : "Points to hit"}</span>}
         {instance.base && <span><i className="sw base" /> Curve</span>}
@@ -93,9 +95,9 @@ function GraphingView({ instance, response, onChange, feedback }: BenchProps<Gra
             placeholder="e.g. y = 2(x - 1)^2 + 3 or |x + 2| - 1"
             onChange={(e) => onChange({ text: e.target.value })}
           />
-          {preview && !done && (
+          {typedLatex && !done && (
             <div className="preview muted">
-              Reads as <Tex latex={preview} />
+              Reads as <Tex latex={typedLatex} />
             </div>
           )}
         </div>
@@ -111,5 +113,6 @@ function GraphingView({ instance, response, onChange, feedback }: BenchProps<Gra
 
 export const graphingBench: Workbench<GraphInstance, GraphResponse> = {
   initial: (i) => (i.mode === "rule" ? { text: "" } : { params: { ...i.start } }),
+  previewable: () => true,
   View: GraphingView,
 };

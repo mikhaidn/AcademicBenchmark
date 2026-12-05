@@ -30,10 +30,29 @@ export function Labs({ subject, progress, setProgress }: Props) {
     return (
       <div className="card">
         <h2>No labs for this subject yet</h2>
-        <p className="muted">Labs are hands-on sandboxes that feed your skill ratings. The first one, the graphing lab, is under Math &amp; quant.</p>
+        <p className="muted">Labs are hands-on sandboxes that feed your skill ratings. There's a graphing lab under Math &amp; quant and a motion lab under Science.</p>
       </div>
     );
-  return <LabRunner key={labs[0]!.id} lab={labs[0]!} progress={progress} setProgress={setProgress} />;
+  return <LabPicker labs={labs} progress={progress} setProgress={setProgress} />;
+}
+
+function LabPicker({ labs, progress, setProgress }: { labs: Lab[]; progress: Progress; setProgress: Dispatch<SetStateAction<Progress>> }) {
+  const [id, setId] = useState(labs[0]!.id);
+  const lab = labs.find((l) => l.id === id) ?? labs[0]!;
+  return (
+    <>
+      {labs.length > 1 && (
+        <div className="segmented lab-picker" role="group" aria-label="Lab">
+          {labs.map((l) => (
+            <button key={l.id} aria-pressed={l.id === lab.id} className={l.id === lab.id ? "seg on" : "seg"} onClick={() => setId(l.id)}>
+              {l.name}
+            </button>
+          ))}
+        </div>
+      )}
+      <LabRunner key={lab.id} lab={lab} progress={progress} setProgress={setProgress} />
+    </>
+  );
 }
 
 function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progress; setProgress: Dispatch<SetStateAction<Progress>> }) {
@@ -44,6 +63,7 @@ function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progres
   };
   const [cur, setCur] = useState(() => start(recommend(lab, progress)));
   const [hints, setHints] = useState(0);
+  const [preview, setPreview] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>();
   const [warn, setWarn] = useState<string>();
   const [result, setResult] = useState<AttemptRecord>();
@@ -55,6 +75,7 @@ function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progres
   const go = (c: Challenge) => {
     setCur(start(c));
     setHints(0);
+    setPreview(false);
     setFeedback(undefined);
     setWarn(undefined);
     setResult(undefined);
@@ -62,14 +83,16 @@ function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progres
 
   const finish = (fb: Feedback, skipped: boolean) => {
     const correct = fb.correct && !skipped;
-    const update = rateTags(challengeTags(cur.challenge), rating, progress.skills, { correct, hintsUsed: hints, skipped });
+    // Previewing your own result before committing costs the same as a hint.
+    const hintsUsed = hints + (preview ? 1 : 0);
+    const update = rateTags(challengeTags(cur.challenge), rating, progress.skills, { correct, hintsUsed, skipped });
     const record: AttemptRecord = {
       templateId: key,
       templateVersion: cur.challenge.version,
       seed: (cur.instance as { seed: number }).seed,
       correct,
       skipped,
-      hintsUsed: hints,
+      hintsUsed,
       at: Date.now(),
       deltas: update.skills,
     };
@@ -117,14 +140,19 @@ function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progres
             <div className="muted">{(cur.instance as { goal: string }).goal}</div>
           </div>
 
-          <View instance={cur.instance} response={cur.response} feedback={feedback} onChange={(r) => { setWarn(undefined); setCur((c) => ({ ...c, response: r })); }} />
+          <View instance={cur.instance} response={cur.response} feedback={feedback} preview={preview} onChange={(r) => { setWarn(undefined); setCur((c) => ({ ...c, response: r })); }} />
           {warn && <div className="warn">{warn}</div>}
 
           {!result && (
             <div className="row">
               <button className="primary" onClick={submit}>
-                Check
+                {bench.checkLabel?.(cur.instance) ?? "Check"}
               </button>
+              {bench.previewable?.(cur.instance) && !preview && (
+                <button className="link" onClick={() => setPreview(true)}>
+                  Show my curve (costs like a hint)
+                </button>
+              )}
               <button className="link" disabled={hints >= allHints.length} onClick={() => setHints((h) => h + 1)}>
                 Hint (costs rating)
               </button>

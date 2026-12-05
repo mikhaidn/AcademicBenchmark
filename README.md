@@ -91,6 +91,14 @@ outcome moves the same per-skill Elo ratings as puzzles.
 - The **graphing lab** has 9 challenges: matching lines, |x|, parabolas and
   sine waves; passing through points; growth and decay; typing the equation of
   a graph; and finding a tangent line. Students drag handles or use sliders.
+- The **motion lab** (Science) is predict-then-run: make a classmate's
+  experiment a fair test, predict a spring's stretch from noisy data, predict
+  where a ball rolling off a ledge lands, predict a projectile's range, time or
+  height, and set the speed or angle that hits a target in one shot.
+- **Commit before feedback.** A rated challenge never shows the student's own
+  result before they check, so a rating can't be earned by nudging a slider
+  until two curves line up. In the graphing lab, "Show my curve" is allowed but
+  costs the same as a hint. Keep new labs to this rule.
 
 To add a lab: write its challenges in `packages/labs/src/<lab>/`, add it to
 `LABS`, and register a workbench for its reasoning kind (or reuse one).

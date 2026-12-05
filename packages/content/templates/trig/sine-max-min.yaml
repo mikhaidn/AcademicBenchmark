@@ -1,0 +1,17 @@
+id: trig.sine-max-value
+version: 1
+skills: [trig.graphs]
+rating: 1400
+instruction: Give the maximum value of the function
+params:
+  A: { int: [2, 6] }
+  B: { int: [2, 5] }
+  D: { int: [-6, 6] }
+constraints: ["D != 0"]
+prompt: "y = {A}\\sin({B}x) + {D}"
+answer:
+  kind: number
+  latex: "{A + D}"
+hints:
+  - "The midline is the constant term; the amplitude is how far the wave goes above and below it."
+  - "Maximum = midline + amplitude."

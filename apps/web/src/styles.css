@@ -140,3 +140,15 @@ fieldset:disabled .choice { cursor: default; }
 .challenge.on { background: var(--accent-soft); cursor: default; }
 .block { display: block; }
 .pill { padding: 2px 8px; border-radius: 999px; background: #eaf5ee; color: var(--ok-dark); font-size: 12px; font-weight: 600; }
+
+/* Motion lab */
+.lab-picker { margin-bottom: 14px; align-self: flex-start; }
+.sw.dot { width: 10px; height: 10px; border: 0; border-radius: 50%; background: #c77a1a; }
+.slider.wide { grid-template-columns: 64px 1fr 76px; }
+.runs { border-collapse: collapse; width: 100%; max-width: 520px; }
+.runs th, .runs td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line, #e2e2de); }
+.runs th[scope="row"] { font-weight: 500; }
+.runs tr.tested th[scope="row"] { font-weight: 700; }
+.runs .pill { margin-left: 8px; }
+.runs select { min-height: 36px; padding: 4px 8px; border-radius: 8px; border: 1px solid #c9c9c4; background: #fff; font: inherit; }
+.runs select.differs { border-color: #c77a1a; background: #fdf3e6; }
