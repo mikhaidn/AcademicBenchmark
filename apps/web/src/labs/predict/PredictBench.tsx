@@ -1,12 +1,14 @@
 import { predict, type ChartScene, type PredictInstance, type PredictResponse, type Question } from "@academic-benchmark/labs";
 import type { circuits, mechanics, views } from "@academic-benchmark/labs";
+import type { ReactNode } from "react";
 import type { BenchProps, Workbench } from "../workbench.ts";
 import { Chart } from "./Chart.tsx";
 import { CircuitView } from "./CircuitView.tsx";
 import { BeamView, GearView, TrussView } from "./MechViews.tsx";
+import { SketchView } from "./SketchView.tsx";
 import { ViewsView } from "./ViewsView.tsx";
 
-type Scene = circuits.CircuitScene | mechanics.MechScene | ChartScene | views.ViewsScene;
+type Scene = circuits.CircuitScene | mechanics.MechScene | ChartScene | views.ViewsScene | views.SketchScene;
 
 function SceneView({ scene, revealed, goal }: { scene: Scene; revealed: boolean; goal: string }) {
   switch (scene.kind) {
@@ -18,6 +20,8 @@ function SceneView({ scene, revealed, goal }: { scene: Scene; revealed: boolean;
       return <TrussView scene={scene} revealed={revealed} />;
     case "beams":
       return <BeamView scene={scene} revealed={revealed} />;
+    case "sketch":
+      return <SketchView scene={scene} revealed={revealed} />;
     case "views":
       return <ViewsView scene={scene} revealed={revealed} />;
     case "chart":
@@ -114,6 +118,7 @@ function QuestionInput({ q, answers, set, locked, graded }: { q: Question; answe
         </div>
       </div>
     );
+  if (q.kind === "grid") return <GridInput q={q} value={answers[q.id] ?? ""} set={(v) => set(q.id, v)} locked={locked} mark={mark} />;
   const n = q.items.length;
   return (
     <fieldset className="q">
@@ -135,6 +140,31 @@ function QuestionInput({ q, answers, set, locked, graded }: { q: Question; answe
           </label>
         ))}
       </div>
+    </fieldset>
+  );
+}
+
+function GridInput({ q, value, set, locked, mark }: { q: Extract<Question, { kind: "grid" }>; value: string; set: (v: string) => void; locked: boolean; mark: ReactNode }) {
+  const cells = value.length === q.cols * q.rows ? value : "0".repeat(q.cols * q.rows);
+  const at = (c: number, r: number) => c * q.rows + r;
+  const toggle = (k: number) => set(cells.slice(0, k) + (cells[k] === "1" ? "0" : "1") + cells.slice(k + 1));
+  return (
+    <fieldset className="q">
+      <legend className="label">
+        {q.prompt} {mark}
+      </legend>
+      <div className="sketch-grid" style={{ gridTemplateColumns: `repeat(${q.cols}, 40px)` }} role="group" aria-label={q.prompt}>
+        {Array.from({ length: q.rows }, (_, i) => q.rows - 1 - i).flatMap((r) =>
+          Array.from({ length: q.cols }, (_, c) => {
+            const k = at(c, r);
+            const on = cells[k] === "1";
+            const want = q.answer[k] === "1";
+            const cls = ["cell", !locked ? (on ? "on" : "") : on && want ? "on" : want ? "miss" : on ? "extra" : ""].join(" ");
+            return <button key={k} type="button" className={cls} aria-pressed={on} aria-label={`Column ${c + 1}, row ${r + 1}`} disabled={locked} onClick={() => toggle(k)} />;
+          }),
+        )}
+      </div>
+      {locked && <div className="tiny muted">Blue: right. Green: squares you missed. Red: squares that shouldn't be shaded.</div>}
     </fieldset>
   );
 }

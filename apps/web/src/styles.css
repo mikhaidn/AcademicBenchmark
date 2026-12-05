@@ -233,3 +233,10 @@ fieldset:disabled .choice { cursor: default; }
 .third-angle { display: grid; grid-template-columns: auto auto; grid-template-areas: "top ." "front right"; gap: 10px 18px; justify-content: start; align-items: end; }
 .third-angle figure { margin: 0; display: flex; flex-direction: column; gap: 4px; }
 .ta-top { grid-area: top; } .ta-front { grid-area: front; } .ta-right { grid-area: right; }
+.sketch-grid { display: grid; gap: 3px; }
+.sketch-grid .cell { width: 40px; height: 40px; border: 1px solid #c9c9c4; border-radius: 4px; background: #fff; cursor: pointer; padding: 0; }
+.sketch-grid .cell.on { background: #2f5fb8; border-color: #1f4690; }
+.sketch-grid .cell.miss { background: #eaf5ee; border: 2px dashed var(--ok); }
+.sketch-grid .cell.extra { background: #fbeceb; border: 2px solid var(--bad); }
+.sketch-grid .cell:disabled { cursor: default; }
+.tiny-label { font-size: 12px; fill: var(--muted); font-family: Inter, system-ui, sans-serif; }

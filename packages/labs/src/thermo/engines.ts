@@ -350,3 +350,193 @@ export const engineChallenges: C[] = [
     ],
   }),
 ];
+
+// ---------------------------------------------------------------------------
+// Refrigerators, heat pumps and entropy
+
+/** A Carnot cycle between two temperatures (n·R = 1, so P·V = T), run forward or backward. */
+export function carnotCycle(Th: number, Tc: number, reverse = false) {
+  const a = { V: 2, P: Th / 2 };
+  const b = { V: 4, P: Th / 4 };
+  const cV = b.V * (Th / Tc) ** (1 / (GAMMA - 1));
+  const dV = a.V * (Th / Tc) ** (1 / (GAMMA - 1));
+  const c = { V: cV, P: Tc / cV };
+  const d = { V: dV, P: Tc / dV };
+  const fwd: Leg[] = [
+    { kind: "isothermal", from: a, to: b },
+    { kind: "adiabatic", from: b, to: c },
+    { kind: "isothermal", from: c, to: d },
+    { kind: "adiabatic", from: d, to: a },
+  ];
+  const legs = reverse ? fwd.reverse().map((l) => ({ ...l, from: l.to, to: l.from })) : fwd;
+  return runCycle(legs);
+}
+
+/** Entropy change of a body along a temperature trace, by summing dQ/T. */
+export function entropyTrace(mass: number, c: number, temps: [number, number][]) {
+  let S = 0;
+  const out: [number, number][] = [[temps[0]![0], 0]];
+  for (let i = 1; i < temps.length; i++) {
+    const T0 = temps[i - 1]![1] + 273.15;
+    const T1 = temps[i]![1] + 273.15;
+    S += (mass * c * (T1 - T0)) / ((T0 + T1) / 2);
+    out.push([temps[i]![0], S]);
+  }
+  return out;
+}
+
+const CAN = [
+  { id: "can", label: "Can happen on its own" },
+  { id: "cannot", label: "Cannot happen on its own" },
+];
+
+export const entropyChallenges: C[] = [
+  predictChallenge<ChartScene>({
+    id: "heat-pump",
+    version: 1,
+    title: "How good can a heat pump be?",
+    skills: ["thermo.efficiency", { id: "thermo.cycles", weight: 0.5 }],
+    rating: 1550,
+    make: (r, seed) => {
+      const inside = pick(r, [20, 22]);
+      const outside = pick(r, [-10, -5, 0, 5, 10]);
+      const Th = inside + 273.15;
+      const Tc = outside + 273.15;
+      const cyc = carnotCycle(Th, Tc, true);
+      const Qh = -cyc.legs.filter((l) => l.Q < 0).reduce((s, l) => s + l.Q, 0);
+      const W = -cyc.W;
+      const cop = Qh / W;
+      const colder = carnotCycle(Th, Tc - 10, true);
+      const copCold = -colder.legs.filter((l) => l.Q < 0).reduce((s, l) => s + l.Q, 0) / -colder.W;
+      const questions: Question[] = [
+        { id: "cop", kind: "number", label: "Best heat out", prompt: "With 1 kW of electricity, at most how much heat could it deliver indoors?", unit: "kW", answer: cop, tolerance: Math.max(0.15 * cop, 0.5) },
+        {
+          id: "colder",
+          kind: "choice",
+          label: "Colder day",
+          prompt: "On a day 10 °C colder, that best possible heat per kW of electricity…",
+          options: [
+            { id: "up", label: "Rises" },
+            { id: "same", label: "Stays the same" },
+            { id: "down", label: "Falls" },
+          ],
+          answer: copCold < cop ? "down" : copCold > cop ? "up" : "same",
+        },
+        {
+          id: "fridge",
+          kind: "choice",
+          label: "Fridge in the kitchen",
+          prompt: "A fridge works the same way. Into the kitchen it releases…",
+          options: [
+            { id: "more", label: "More heat than it removes from the food" },
+            { id: "same", label: "Exactly the heat it removes" },
+            { id: "less", label: "Less heat than it removes" },
+          ],
+          answer: "more",
+        },
+      ];
+      return {
+        seed,
+        goal: `A heat pump keeps a house at ${inside} °C by pumping heat in from ${outside} °C outside air. Assume the best possible (Carnot) machine.`,
+        scene: {
+          kind: "chart",
+          setup: [{ title: "Temperatures", rows: [["Inside", `${inside} °C (${Math.round(Th)} K)`], ["Outside", `${outside} °C (${Math.round(Tc)} K)`]] }],
+          chart: { ...cycleChart(cyc.legs, false), x: "volume (arb.)", y: "pressure (arb.)" },
+          notes: [
+            `Simulated reversed Carnot cycle: ${n1(cop)} units of heat delivered per unit of work, ${n1(cop - 1)} of them pulled from outside.`,
+            `10 °C colder outside: ${n1(copCold)} per unit of work.`,
+          ],
+        },
+        questions,
+        takeaway: `A heat pump moves heat rather than making it, so it beats a 1:1 electric heater: up to T_hot ÷ (T_hot − T_cold) ≈ ${n1(cop)} here (real machines reach roughly a third to a half of that). The bigger the temperature gap, the harder the pumping. Fridges dump the food's heat plus the work into the room.`,
+      };
+    },
+    hints: () => [
+      "The best possible heat pump delivers T_hot ÷ (T_hot − T_cold) units of heat per unit of work, with temperatures in kelvin.",
+      "Energy is conserved: heat out = heat pulled from the cold side + work put in.",
+    ],
+  }),
+  predictChallenge<ChartScene>({
+    id: "entropy",
+    version: 1,
+    title: "Could it happen by itself?",
+    skills: ["thermo.entropy", { id: "thermo.heat-transfer", weight: 0.25 }],
+    rating: 1600,
+    make: (r, seed) => {
+      // Scenario 1, always: a hot and a cold copper block touching.
+      const mHot = pick(r, [0.5, 1]);
+      const mCold = pick(r, [0.5, 1]);
+      const tHot = pick(r, [80, 90]);
+      const tCold = pick(r, [10, 20]);
+      const c = 385;
+      const Ca = mHot * c;
+      const Cb = mCold * c;
+      // Lumped exchange over 30 minutes (same exact update as the thermal-mass challenge).
+      const steps = 600;
+      const dt = 3;
+      const k = 0.5;
+      let Ta = tHot;
+      let Tb = tCold;
+      const ta: [number, number][] = [[0, Ta]];
+      const tb: [number, number][] = [[0, Tb]];
+      for (let i = 1; i <= steps; i++) {
+        const mean = (Ca * Ta + Cb * Tb) / (Ca + Cb);
+        const decay = Math.exp(-k * (1 / Ca + 1 / Cb) * dt);
+        Ta = mean + (Ta - mean) * decay;
+        Tb = mean + (Tb - mean) * decay;
+        ta.push([(i * dt) / 60, Ta]);
+        tb.push([(i * dt) / 60, Tb]);
+      }
+      const sA = entropyTrace(mHot, c, ta);
+      const sB = entropyTrace(mCold, c, tb);
+      const total = sA.map(([t, s], i) => [t, s + sB[i]![1]] as [number, number]);
+      const dS1 = total[total.length - 1]![1];
+      type Scenario = { text: string; dS: number };
+      const pool: Scenario[] = [];
+      pool.push({ text: `The two blocks, once they've evened out, separate back into ${tHot} °C and ${tCold} °C on their own`, dS: -dS1 });
+      const gas = runLeg({ kind: "isothermal", from: { P: 300, V: 1 }, to: { P: 150, V: 2 } });
+      const T = 300;
+      const dSgas = gas.Q / T;
+      pool.push({ text: "A gas in one half of a sealed box spreads into the empty half when a divider is pulled", dS: dSgas });
+      pool.push({ text: "A gas filling a box gathers itself into one half, leaving the other half empty", dS: -dSgas });
+      const Tcold = 263;
+      const Troom = 293;
+      const Q = 1000;
+      const Wmin = Q * (Troom / Tcold - 1);
+      const W = Math.round(r() < 0.5 ? Wmin * 0.5 : Wmin * 2);
+      pool.push({ text: `A freezer at −10 °C pulls 1000 J out of food and dumps heat into a 20 °C kitchen using ${W} J of electricity`, dS: (Q + W) / Troom - Q / Tcold });
+      const picked = [{ text: `Heat flows from a ${tHot} °C copper block into a touching ${tCold} °C block until they match`, dS: dS1 }, ...shuffle(r, pool).slice(0, 2)];
+      const questions: ChoiceQuestion[] = picked.map((p, i) => ({ id: `s${i}`, kind: "choice", label: `Scenario ${i + 1}`, prompt: `${i + 1}. ${p.text}.`, options: CAN, answer: p.dS > 1e-9 ? "can" : "cannot" }));
+      return {
+        seed,
+        goal: "Energy is conserved in every one of these. Which could happen without outside help? The simulation adds up the entropy change, ΔS = Σ dQ/T, for everything involved.",
+        scene: {
+          kind: "chart",
+          setup: [{ title: "Scenario 1", rows: [["Hot block", `${mHot} kg copper at ${tHot} °C`], ["Cold block", `${mCold} kg copper at ${tCold} °C`]] }],
+          chart: {
+            x: "time (min)",
+            y: "entropy change (J/K)",
+            xMax: 30,
+            yMin: Math.floor(Math.min(...sA.map((p) => p[1]))),
+            yMax: Math.ceil(Math.max(...sB.map((p) => p[1]))),
+            series: [
+              { label: "Hot block", color: 1, pts: thinPts(sA) },
+              { label: "Cold block", color: 0, pts: thinPts(sB) },
+              { label: "Total", color: 2, pts: thinPts(total) },
+            ],
+          },
+          notes: picked.map((p, i) => `Scenario ${i + 1}: total entropy change ${p.dS >= 0 ? "+" : "−"}${n1(Math.abs(p.dS))} J/K.`),
+        },
+        questions,
+        takeaway: "The second law: on its own, total entropy never goes down. The hot block loses entropy, but the cold one gains more because the same heat counts for more at a lower temperature. A freezer can push heat uphill only by paying enough work to make up the difference.",
+      };
+    },
+    hints: () => [
+      "Each process obeys energy conservation, so that can't be the test. Ask whether total entropy goes up.",
+      "Heat Q leaving something at temperature T removes Q/T of entropy; arriving at a colder T adds more than that.",
+      "A gas spreading into more room has more ways to arrange itself: entropy rises even with no heat flow.",
+    ],
+  }),
+];
+
+const thinPts = (pts: [number, number][]) => (pts.length > 200 ? pts.filter((_, i) => i % Math.ceil(pts.length / 200) === 0 || i === pts.length - 1) : pts);
