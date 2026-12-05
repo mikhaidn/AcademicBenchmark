@@ -1,0 +1,18 @@
+id: geom.area-from-perimeter
+version: 1
+skills: [geom.area, {id: alg.linear-equations, weight: 0.3}]
+rating: 1350
+format: text
+instruction: Calculate
+params:
+  w: {int: [2, 20]}
+  k: {int: [1, 15]}
+prompt: "A rectangle is {k} m longer than it is wide, and its perimeter is {4*w + 2*k} m. What is its area, in m²?"
+answer:
+  kind: number
+  latex: "{w*(w + k)}"
+hints:
+- "Let the width be w; the length is w + {k}. Use the perimeter to find w."
+solution:
+- "2w + 2(w + {k}) = {4*w + 2*k}, so 4w = {4*w} and w = {w}."
+- "The length is {w + k}, so the area is {w} × {w + k} = {w*(w + k)} m²."

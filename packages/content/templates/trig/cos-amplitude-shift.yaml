@@ -1,0 +1,18 @@
+id: trig.cosine-min
+version: 1
+skills: [trig.graphs]
+rating: 1300
+instruction: Find the minimum value
+params:
+  A: {int: [1, 9]}
+  B: {int: [1, 6]}
+  D: {int: [-8, 8]}
+prompt: "y = {A}\\cos({B}x) + {D}"
+answer:
+  kind: number
+  latex: "{D - A}"
+hints:
+- "cos swings between −1 and 1, so the graph swings {A} either side of its midline."
+solution:
+- "The midline is $ y = {D} $ and the amplitude is $ {A} $."
+- "Minimum $ = {D} - {A} = {D - A} $."

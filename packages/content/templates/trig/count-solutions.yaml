@@ -1,0 +1,20 @@
+id: trig.count-solutions
+version: 1
+skills: [trig.equations]
+rating: 1500
+instruction: "How many solutions are there in [0, 2\\pi)?"
+params:
+  n: {int: [1, 4]}
+prompt: "\\sin({n}x) = [[rhs]]"
+variants:
+- {rhs: "\\frac{1}{2}", per: '2', why: "sin u = 1/2 has 2 solutions per turn"}
+- {rhs: "-\\frac{\\sqrt{2}}{2}", per: '2', why: "sin u = −√2/2 has 2 solutions per turn"}
+- {rhs: '0.3', per: '2', why: "sin u = 0.3 has 2 solutions per turn"}
+answer:
+  kind: number
+  latex: "{2*n}"
+hints:
+- "Let u = {n}x. As x runs over [0, 2π), u runs over [0, {2*n}π): {n} full turns."
+solution:
+- "Let u = {n}x; then u covers [0, {2*n}π), which is {n} full turns of the unit circle."
+- "[[why]], so there are 2 × {n} = {2*n} solutions."

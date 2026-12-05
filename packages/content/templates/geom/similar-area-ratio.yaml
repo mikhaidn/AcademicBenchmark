@@ -1,0 +1,29 @@
+id: geom.similar-area-ratio
+version: 1
+skills: [geom.similarity, {id: geom.area, weight: 0.4}]
+rating: 1450
+format: text
+instruction: Calculate
+params:
+  p: {int: [1, 4]}
+  q: {int: [2, 6]}
+  u: {int: [2, 12]}
+derived:
+  A: "u*p^2"
+  B: "u*q^2"
+constraints: ["p < q", "gcd(p, q) == 1"]
+prompt: "Two similar [[shape]] have corresponding sides in the ratio {p} : {q}. The smaller one has an area of {A} cm². What is the area of the larger one, in cm²?"
+variants:
+- {shape: triangles}
+- {shape: pentagons}
+- {shape: garden plots}
+- {shape: photos}
+answer:
+  kind: number
+  latex: "{B}"
+hints:
+- Areas scale by the square of the length ratio.
+solution:
+- "The length scale factor is {q}/{p}, so the area scale factor is ({q}/{p})² = {q*q}/{p*p}."
+- "{A} × {q*q}/{p*p} = {B} cm²."
+- "A common slip is scaling the area by {q}/{p} instead of its square."

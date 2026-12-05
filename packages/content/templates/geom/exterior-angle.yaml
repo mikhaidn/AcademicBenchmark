@@ -1,0 +1,19 @@
+id: geom.exterior-angle
+version: 1
+skills: [geom.angles]
+rating: 1250
+format: text
+instruction: Calculate (degrees)
+params:
+  p: {int: [20, 80]}
+  q: {int: [20, 80]}
+constraints: ["p + q < 170"]
+prompt: "In a triangle, two interior angles measure {p}° and {q}°. What is the exterior angle at the third vertex?"
+answer:
+  kind: number
+  latex: "{p + q}"
+hints:
+- An exterior angle equals the sum of the two remote interior angles.
+solution:
+- "The third interior angle is 180 − {p} − {q} = {180 - p - q}°."
+- "The exterior angle is its supplement: 180 − {180 - p - q} = {p + q}°, which is the sum of the other two angles."

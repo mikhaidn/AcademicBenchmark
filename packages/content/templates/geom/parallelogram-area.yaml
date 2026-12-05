@@ -1,0 +1,20 @@
+id: geom.parallelogram-area
+version: 1
+skills: [geom.area]
+rating: 1150
+format: text
+instruction: Calculate
+params:
+  b: {int: [4, 25]}
+  h: {int: [3, 15]}
+  s: {int: [4, 30]}
+constraints: ["s > h"]
+prompt: "A parallelogram has a base of {b} m, slanted sides of {s} m, and a perpendicular height of {h} m. What is its area, in m²?"
+answer:
+  kind: number
+  latex: "{b*h}"
+hints:
+- "Use the perpendicular height, not the slanted side."
+solution:
+- "Area = base × perpendicular height = {b} × {h} = {b*h} m²."
+- "The slanted side ({s} m) matters for the perimeter, not the area."

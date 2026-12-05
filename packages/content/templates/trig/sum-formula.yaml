@@ -1,0 +1,21 @@
+id: trig.sum-formula
+version: 1
+skills: [trig.identities, {id: trig.unit-circle, weight: 0.4}]
+rating: 1600
+instruction: Give the exact value
+prompt: "[[expr]]"
+variants:
+- {expr: "\\cos 15^\\circ", val: "\\frac{\\sqrt{6} + \\sqrt{2}}{4}", how: "\\cos(45^\\circ - 30^\\circ) = \\cos 45^\\circ\\cos 30^\\circ + \\sin 45^\\circ\\sin 30^\\circ"}
+- {expr: "\\sin 15^\\circ", val: "\\frac{\\sqrt{6} - \\sqrt{2}}{4}", how: "\\sin(45^\\circ - 30^\\circ) = \\sin 45^\\circ\\cos 30^\\circ - \\cos 45^\\circ\\sin 30^\\circ"}
+- {expr: "\\sin 75^\\circ", val: "\\frac{\\sqrt{6} + \\sqrt{2}}{4}", how: "\\sin(45^\\circ + 30^\\circ) = \\sin 45^\\circ\\cos 30^\\circ + \\cos 45^\\circ\\sin 30^\\circ"}
+- {expr: "\\cos 75^\\circ", val: "\\frac{\\sqrt{6} - \\sqrt{2}}{4}", how: "\\cos(45^\\circ + 30^\\circ) = \\cos 45^\\circ\\cos 30^\\circ - \\sin 45^\\circ\\sin 30^\\circ"}
+- {expr: "\\cos 105^\\circ", val: "\\frac{\\sqrt{2} - \\sqrt{6}}{4}", how: "\\cos(60^\\circ + 45^\\circ) = \\cos 60^\\circ\\cos 45^\\circ - \\sin 60^\\circ\\sin 45^\\circ"}
+- {expr: "\\sin 105^\\circ", val: "\\frac{\\sqrt{6} + \\sqrt{2}}{4}", how: "\\sin(60^\\circ + 45^\\circ) = \\sin 60^\\circ\\cos 45^\\circ + \\cos 60^\\circ\\sin 45^\\circ"}
+answer:
+  kind: number
+  latex: "[[val]]"
+hints:
+- "Write the angle as a sum or difference of 30°, 45° and 60°."
+solution:
+- "$ [[how]] $."
+- "Substitute the exact values and simplify: $ [[val]] $."

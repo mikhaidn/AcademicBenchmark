@@ -1,0 +1,19 @@
+id: geom.pyramid-volume
+version: 1
+skills: [geom.volume]
+rating: 1300
+format: text
+instruction: Calculate
+params:
+  s: {int: [2, 15]}
+  h: {int: [3, 24]}
+constraints: ["(s*s*h) % 3 == 0"]
+prompt: "A pyramid has a square base {s} cm on a side and a height of {h} cm. What is its volume, in cm³?"
+answer:
+  kind: number
+  latex: "{s*s*h/3}"
+hints:
+- A pyramid holds one third of the prism with the same base and height.
+solution:
+- "Base area: {s} × {s} = {s*s} cm²."
+- "Volume = ⅓ × base × height = ⅓ × {s*s} × {h} = {s*s*h/3} cm³."

@@ -1,0 +1,21 @@
+id: stats.residual
+version: 1
+skills: [stats.scatter]
+rating: 1450
+format: text
+instruction: Calculate the residual
+params:
+  m: {int: [2, 9]}
+  b: {int: [5, 40]}
+  x: {int: [2, 12]}
+  e: {int: [-12, 12]}
+constraints: ["e != 0"]
+prompt: "The line of best fit is ŷ = {m}x + {b}. One data point is ({x}, {m*x + b + e}). What is its residual (actual − predicted)?"
+answer:
+  kind: number
+  latex: "{e}"
+hints:
+- "Find the predicted value at x = {x}, then subtract it from the actual y."
+solution:
+- "Predicted: ŷ = {m}({x}) + {b} = {m*x + b}."
+- "Residual = {m*x + b + e} − {m*x + b} = {e}. A positive residual means the point is above the line."

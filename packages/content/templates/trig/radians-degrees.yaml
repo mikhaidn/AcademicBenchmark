@@ -1,0 +1,17 @@
+id: trig.radians-to-degrees
+version: 1
+skills: [trig.unit-circle]
+rating: 1150
+instruction: Convert to degrees
+params:
+  p: {int: [1, 11]}
+  q: {choice: [2, 3, 4, 6, 12]}
+constraints: ["gcd(p, q) == 1", "p < 2*q"]
+prompt: "\\frac{{{p}\\pi}}{{{q}}}"
+answer:
+  kind: number
+  latex: "{180*p/q}"
+hints:
+- π radians is 180°.
+solution:
+- "Multiply by $ \\frac{{180^\\circ}}{{\\pi}} $: $ \\frac{{{p}\\pi}}{{{q}}} \\cdot \\frac{{180}}{{\\pi}} = \\frac{{{180*p}}}{{{q}}} = {180*p/q}^\\circ $."

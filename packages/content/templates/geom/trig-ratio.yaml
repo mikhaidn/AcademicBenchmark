@@ -1,0 +1,24 @@
+id: geom.trig-ratio
+version: 1
+skills: [geom.right-triangles, {id: trig.unit-circle, weight: 0.3}]
+rating: 1350
+instruction: Give the exact value
+params:
+  m: {int: [2, 6]}
+  n: {int: [1, 5]}
+  k: {int: [1, 3]}
+derived:
+  a: "k*(m^2 - n^2)"
+  b: "k*2*m*n"
+  c: "k*(m^2 + n^2)"
+  g: "gcd(a, c)"
+constraints: ["m > n", "gcd(m, n) == 1", "(m - n) % 2 == 1", "c < 120"]
+prompt: "\\text{{Right triangle with legs }} BC = {a},\\ AC = {b} \\text{{ and hypotenuse }} AB = {c}. \\quad \\sin A = \\,?"
+answer:
+  kind: number
+  latex: "\\frac{{{a / g}}}{{{c / g}}}"
+hints:
+- "Sine is opposite over hypotenuse. Which side is opposite angle A?"
+solution:
+- "Side $ BC $ is opposite angle $ A $, and $ AB $ is the hypotenuse."
+- "$ \\sin A = \\frac{{BC}}{{AB}} = \\frac{{{a}}}{{{c}}} = \\frac{{{a / g}}}{{{c / g}}} $."

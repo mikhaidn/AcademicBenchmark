@@ -1,0 +1,17 @@
+id: trig.law-of-cosines
+version: 1
+skills: [trig.equations, {id: geom.right-triangles, weight: 0.3}]
+rating: 1550
+instruction: Find c
+params:
+  a: {int: [2, 12]}
+  b: {int: [2, 12]}
+prompt: "\\text{{Triangle with }} a = {a},\\ b = {b},\\ C = 60^\\circ"
+answer:
+  kind: number
+  latex: "\\sqrt{{{a*a + b*b - a*b}}}"
+hints:
+- "Law of cosines: c² = a² + b² − 2ab cos C, and cos 60° = 1/2."
+solution:
+- "$ c^2 = {a}^2 + {b}^2 - 2({a})({b})\\cos 60^\\circ = {a*a} + {b*b} - {a*b} = {a*a + b*b - a*b} $."
+- "$ c = \\sqrt{{{a*a + b*b - a*b}}} $."

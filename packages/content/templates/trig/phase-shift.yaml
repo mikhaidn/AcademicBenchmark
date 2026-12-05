@@ -1,0 +1,21 @@
+id: trig.phase-shift
+version: 1
+skills: [trig.graphs]
+rating: 1500
+instruction: Find the horizontal shift (positive means right)
+params:
+  B: {int: [1, 4]}
+  c: {int: [-9, 9]}
+  A: {int: [1, 5]}
+derived:
+  g: "gcd(c, B)"
+constraints: ["c != 0"]
+prompt: "y = {A}\\sin({B}x - {c})"
+answer:
+  kind: number
+  latex: "\\frac{{{c / g}}}{{{B / g}}}"
+hints:
+- "Factor out the coefficient of x: sin(B(x − c/B))."
+solution:
+- "$ {B}x - {c} = {B}\\left(x - \\frac{{{c}}}{{{B}}}\\right) $."
+- "So the graph shifts $ \\frac{{{c}}}{{{B}}} $ units (right if positive, left if negative)."

@@ -1,0 +1,22 @@
+id: trig.pythagorean-value
+version: 1
+skills: [trig.identities, {id: trig.unit-circle, weight: 0.3}]
+rating: 1450
+instruction: "Find \\cos\\theta"
+params:
+  m: {int: [2, 6]}
+  n: {int: [1, 5]}
+derived:
+  a: m^2 - n^2
+  b: "2*m*n"
+  c: m^2 + n^2
+constraints: ["m > n", "gcd(m, n) == 1", "(m - n) % 2 == 1"]
+prompt: "\\sin\\theta = \\frac{{{a}}}{{{c}}},\\ \\text{{with }} \\theta \\text{{ in quadrant II}}"
+answer:
+  kind: number
+  latex: "-\\frac{{{b}}}{{{c}}}"
+hints:
+- "Use sin²θ + cos²θ = 1, then pick the sign for quadrant II."
+solution:
+- "$ \\cos^2\\theta = 1 - \\left(\\frac{{{a}}}{{{c}}}\\right)^2 = \\frac{{{c*c - a*a}}}{{{c*c}}} $, so $ |\\cos\\theta| = \\frac{{{b}}}{{{c}}} $."
+- "Cosine is negative in quadrant II: $ \\cos\\theta = -\\frac{{{b}}}{{{c}}} $."

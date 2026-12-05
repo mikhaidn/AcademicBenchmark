@@ -1,0 +1,27 @@
+id: stats.value-from-z
+version: 1
+skills: [stats.distributions]
+rating: 1350
+format: text
+instruction: Calculate
+params:
+  mu: {int: [20, 200]}
+  s: {int: [2, 20]}
+  z2: {int: [-6, 6]}
+derived:
+  z: z2/2
+  x: "mu + z*s"
+constraints: ["z2 != 0", "x == floor(x)", "x > 0"]
+prompt: "[[what]] have mean {mu} and standard deviation {s}. What value has a z-score of {z}?"
+variants:
+- {what: Daily step counts (hundreds)}
+- {what: Wait times (seconds)}
+- {what: Apple weights (g)}
+- {what: Song lengths (seconds)}
+answer:
+  kind: number
+  latex: "{x}"
+hints:
+- "value = mean + z × standard deviation."
+solution:
+- "value = {mu} + ({z})({s}) = {mu} + {z*s} = {x}."

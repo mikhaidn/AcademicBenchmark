@@ -1,0 +1,19 @@
+id: trig.perpendicular-vectors
+version: 1
+skills: [trig.vectors-2d]
+rating: 1450
+instruction: Find k so the vectors are perpendicular
+params:
+  a: {int: [-6, 6]}
+  b: {int: [-6, 6]}
+  c: {int: [1, 6]}
+constraints: ["a != 0", "b != 0", "(a*c) % b == 0"]
+prompt: "\\langle {a}, {b} \\rangle \\text{{ and }} \\langle {c}, k \\rangle"
+answer:
+  kind: number
+  latex: "{-a*c/b}"
+hints:
+- Perpendicular vectors have a dot product of zero.
+solution:
+- "Dot product: $ {a}({c}) + {b}k = 0 $."
+- "$ {b}k = {-a*c} $, so $ k = {-a*c/b} $."

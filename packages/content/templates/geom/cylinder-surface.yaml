@@ -1,0 +1,18 @@
+id: geom.cylinder-surface
+version: 1
+skills: [geom.volume, {id: geom.circles, weight: 0.3}]
+rating: 1450
+instruction: "Give the exact surface area (in terms of \\pi)"
+params:
+  r: {int: [1, 9]}
+  h: {int: [1, 15]}
+prompt: "\\text{{Closed cylinder: }} r = {r},\\ h = {h}"
+answer:
+  kind: number
+  latex: "{2*r*r + 2*r*h}\\pi"
+hints:
+- "Two circles plus the curved side, which unrolls to a rectangle 2πr by h."
+solution:
+- "Two ends: $ 2\\pi r^2 = {2*r*r}\\pi $."
+- "Curved side: $ 2\\pi r h = {2*r*h}\\pi $."
+- "Total: $ {2*r*r + 2*r*h}\\pi $."

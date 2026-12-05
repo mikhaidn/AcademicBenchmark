@@ -1,0 +1,20 @@
+id: trig.quadratic-in-sine
+version: 1
+skills: [trig.equations, {id: alg.quadratics, weight: 0.4}]
+rating: 1600
+format: text
+instruction: "Choose the solution set in [0, 2π)"
+prompt: "[[eq]]"
+variants:
+- {eq: "2sin²x − sin x − 1 = 0", right: "π/2, 7π/6, 11π/6", w1: "π/2, π/6, 5π/6", w2: π/2 only, w3: "7π/6, 11π/6 only", why: "Factor: (2 sin x + 1)(sin x − 1) = 0, so sin x = 1 (x = π/2) or sin x = −1/2 (x = 7π/6, 11π/6)."}
+- {eq: "2cos²x − 3cos x + 1 = 0", right: "0, π/3, 5π/3", w1: "π/3, 5π/3 only", w2: "0, 2π/3, 4π/3", w3: 0 only, why: "Factor: (2 cos x − 1)(cos x − 1) = 0, so cos x = 1/2 (π/3, 5π/3) or cos x = 1 (x = 0)."}
+- {eq: "sin²x − sin x = 0", right: "0, π/2, π", w1: π/2 only, w2: "0, π only", w3: "0, π/2, π, 3π/2", why: "Factor: sin x (sin x − 1) = 0, so sin x = 0 (0, π) or sin x = 1 (π/2)."}
+- {eq: "2sin²x = 1", right: "π/4, 3π/4, 5π/4, 7π/4", w1: "π/4, 3π/4 only", w2: π/4 only, w3: "π/6, 5π/6, 7π/6, 11π/6", why: "sin x = ±√2/2, which happens at all four odd multiples of π/4."}
+- {eq: "cos²x + cos x = 0", right: "π/2, π, 3π/2", w1: π only, w2: "0, π/2, 3π/2", w3: "π/2, 3π/2 only", why: "Factor: cos x (cos x + 1) = 0, so cos x = 0 (π/2, 3π/2) or cos x = −1 (π)."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Treat it as a quadratic in sin x or cos x and factor.
+solution:
+- "[[why]]"

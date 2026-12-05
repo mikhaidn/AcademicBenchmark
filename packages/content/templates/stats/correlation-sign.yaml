@@ -1,0 +1,21 @@
+id: stats.correlation-read
+version: 1
+skills: [stats.scatter]
+rating: 1300
+format: text
+instruction: Choose the best description
+prompt: "[[q]]"
+variants:
+- {q: "Hours of practice vs. number of mistakes in a piano piece: the points fall steadily from upper left to lower right, tightly packed.", right: Strong negative, w1: Strong positive, w2: Weak positive, w3: No correlation, why: "Mistakes go down as practice goes up, and the points hug a line."}
+- {q: "Shoe size vs. reading level for children aged 5 to 12: points rise from lower left to upper right with moderate scatter.", right: "Positive, but likely explained by age", w1: Big feet cause better reading, w2: Negative, w3: No correlation, why: Older children have bigger feet and read better; age is a lurking variable.}
+- {q: "Height vs. birthday month for 200 adults: points form a shapeless cloud.", right: No correlation, w1: Strong positive, w2: Strong negative, w3: Perfect correlation, why: "There's no pattern linking birthday month to height."}
+- {q: "Car age vs. resale value: values drop fast at first, then level off.", right: Negative and nonlinear, w1: Positive and linear, w2: No correlation, w3: Negative and perfectly linear, why: "Value falls as age rises, but along a curve, not a line."}
+- {q: "Study hours vs. test score: r = 0.82.", right: Strong positive, w1: Weak positive, w2: Strong negative, w3: "82% of scores are explained exactly", why: r near +1 means a strong positive linear relationship.}
+- {q: "Altitude vs. air temperature on a mountain: r = −0.95.", right: Strong negative, w1: Weak negative, w2: Strong positive, w3: No correlation, why: "r near −1: temperature falls steadily as altitude rises."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Direction: up or down from left to right. Strength: how tightly the points follow a line."
+solution:
+- "[[why]]"

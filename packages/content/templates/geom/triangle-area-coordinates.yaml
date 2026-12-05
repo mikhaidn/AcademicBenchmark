@@ -1,0 +1,22 @@
+id: geom.triangle-area-coordinates
+version: 1
+skills: [geom.coordinate, {id: geom.area, weight: 0.4}]
+rating: 1400
+instruction: Find the area of the triangle
+params:
+  x: {int: [-6, 4]}
+  y: {int: [-6, 4]}
+  b: {int: [2, 10]}
+  h: {int: [2, 10]}
+  t: {int: [0, 8]}
+constraints: ["(b*h) % 2 == 0", "t <= b"]
+prompt: "({x}, {y}),\\ ({x + b}, {y}),\\ ({x + t}, {y + h})"
+answer:
+  kind: number
+  latex: "{b*h/2}"
+hints:
+- "Two vertices share a y-coordinate, so that side is a horizontal base."
+solution:
+- "The base from $ ({x}, {y}) $ to $ ({x + b}, {y}) $ is horizontal, length $ {b} $."
+- "The third vertex is $ {h} $ units above it, so the height is $ {h} $."
+- "Area $ = \\frac{{1}}{{2}} \\cdot {b} \\cdot {h} = {b*h/2} $."

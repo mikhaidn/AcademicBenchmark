@@ -1,0 +1,23 @@
+id: trig.double-angle-value
+version: 1
+skills: [trig.identities]
+rating: 1550
+instruction: "Find \\sin 2\\theta"
+params:
+  m: {int: [2, 6]}
+  n: {int: [1, 5]}
+derived:
+  a: m^2 - n^2
+  b: "2*m*n"
+  c: m^2 + n^2
+  g: "gcd(2*a*b, c*c)"
+constraints: ["m > n", "gcd(m, n) == 1", "(m - n) % 2 == 1"]
+prompt: "\\sin\\theta = \\frac{{{a}}}{{{c}}},\\ \\cos\\theta = \\frac{{{b}}}{{{c}}}"
+answer:
+  kind: number
+  latex: "\\frac{{{2*a*b / g}}}{{{c*c / g}}}"
+hints:
+- "sin 2θ = 2 sin θ cos θ."
+solution:
+- "$ \\sin 2\\theta = 2 \\cdot \\frac{{{a}}}{{{c}}} \\cdot \\frac{{{b}}}{{{c}}} = \\frac{{{2*a*b}}}{{{c*c}}} $."
+- "In lowest terms: $ \\frac{{{2*a*b / g}}}{{{c*c / g}}} $."

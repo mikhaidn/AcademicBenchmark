@@ -1,0 +1,31 @@
+id: trig.unit-circle-quadrants
+version: 1
+skills: [trig.unit-circle]
+rating: 1450
+instruction: Give the exact value
+prompt: "\\[[fn]]\\left([[angle]]\\right)"
+variants:
+- {fn: sin, angle: "\\frac{\\pi}{3}", val: "\\frac{\\sqrt{3}}{2}", why: "Q1, reference π/3: sine is √3/2."}
+- {fn: cos, angle: "\\frac{\\pi}{4}", val: "\\frac{\\sqrt{2}}{2}", why: "Q1, reference π/4: cosine is √2/2."}
+- {fn: sin, angle: "\\frac{5\\pi}{6}", val: "\\frac{1}{2}", why: "Q2 (sine positive), reference π/6: 1/2."}
+- {fn: cos, angle: "\\frac{2\\pi}{3}", val: "-\\frac{1}{2}", why: "Q2 (cosine negative), reference π/3: −1/2."}
+- {fn: tan, angle: "\\frac{3\\pi}{4}", val: "-1", why: "Q2 (tangent negative), reference π/4: −1."}
+- {fn: sin, angle: "\\frac{4\\pi}{3}", val: "-\\frac{\\sqrt{3}}{2}", why: "Q3 (sine negative), reference π/3: −√3/2."}
+- {fn: cos, angle: "\\frac{7\\pi}{6}", val: "-\\frac{\\sqrt{3}}{2}", why: "Q3 (cosine negative), reference π/6: −√3/2."}
+- {fn: tan, angle: "\\frac{7\\pi}{6}", val: "\\frac{\\sqrt{3}}{3}", why: "Q3 (tangent positive), reference π/6: √3/3."}
+- {fn: sin, angle: "\\frac{7\\pi}{4}", val: "-\\frac{\\sqrt{2}}{2}", why: "Q4 (sine negative), reference π/4: −√2/2."}
+- {fn: cos, angle: "\\frac{5\\pi}{3}", val: "\\frac{1}{2}", why: "Q4 (cosine positive), reference π/3: 1/2."}
+- {fn: tan, angle: "\\frac{11\\pi}{6}", val: "-\\frac{\\sqrt{3}}{3}", why: "Q4 (tangent negative), reference π/6: −√3/3."}
+- {fn: sin, angle: "\\frac{\\pi}{2}", val: '1', why: "The top of the unit circle, (0, 1)."}
+- {fn: cos, angle: '0', val: '1', why: "The point (1, 0)."}
+- {fn: sin, angle: "\\pi", val: '0', why: "The point (−1, 0)."}
+- {fn: sin, angle: "-\\frac{\\pi}{6}", val: "-\\frac{1}{2}", why: "Clockwise into Q4, reference π/6: −1/2."}
+- {fn: cos, angle: "-\\frac{3\\pi}{4}", val: "-\\frac{\\sqrt{2}}{2}", why: "Clockwise into Q3, reference π/4: −√2/2."}
+answer:
+  kind: number
+  latex: "[[val]]"
+hints:
+- "Find the quadrant and the reference angle, then attach the sign."
+solution:
+- "[[why]]"
+- "Signs by quadrant: all positive in Q1, sine in Q2, tangent in Q3, cosine in Q4."
