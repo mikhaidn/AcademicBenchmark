@@ -22,12 +22,14 @@ function ticks(lo: number, hi: number, target = 6): number[] {
 }
 
 /** A line chart for simulation traces. `sweep` draws it left to right, like the run playing out. */
-export function Chart({ chart, label, sweep = true }: { chart: Spec; label: string; sweep?: boolean }) {
+export function Chart({ chart, label, sweep = true, revealed = true }: { chart: Spec; label: string; sweep?: boolean; revealed?: boolean }) {
   const clip = useId();
-  const sx = (x: number) => L + (x / chart.xMax) * (W - L - R);
+  const x0 = chart.xMin ?? 0;
+  const sx = (x: number) => L + ((x - x0) / (chart.xMax - x0)) * (W - L - R);
   const sy = (y: number) => H - B - ((y - chart.yMin) / (chart.yMax - chart.yMin)) * (H - T - B);
   const seen = new Set<string>();
-  const legend = chart.series.filter((s) => !seen.has(s.label) && seen.add(s.label));
+  const shown = chart.series.filter((s) => revealed || !s.afterOnly);
+  const legend = shown.filter((s) => !seen.has(s.label) && seen.add(s.label));
   return (
     <figure className="chart">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="plot">
@@ -37,7 +39,7 @@ export function Chart({ chart, label, sweep = true }: { chart: Spec; label: stri
           </clipPath>
         </defs>
         <rect width={W} height={H} fill="#fff" />
-        {ticks(0, chart.xMax).map((x) => (
+        {ticks(x0, chart.xMax).map((x) => (
           <g key={`x${x}`}>
             <line x1={sx(x)} x2={sx(x)} y1={T} y2={H - B} stroke="#F0F0ED" />
             <text x={sx(x)} y={H - B + 16} className="tick" textAnchor="middle">
@@ -55,6 +57,11 @@ export function Chart({ chart, label, sweep = true }: { chart: Spec; label: stri
         ))}
         <line x1={L} x2={W - R} y1={sy(chart.yMin)} y2={sy(chart.yMin)} stroke="#8A8C91" />
         <line x1={L} x2={L} y1={T} y2={H - B} stroke="#8A8C91" />
+        <defs>
+          <marker id={`${clip}-a`} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#1C1C1E" />
+          </marker>
+        </defs>
         <text x={(L + W - R) / 2} y={H - 8} className="tick" textAnchor="middle">
           {chart.x}
         </text>
@@ -70,7 +77,7 @@ export function Chart({ chart, label, sweep = true }: { chart: Spec; label: stri
           </g>
         ))}
         <g clipPath={`url(#${clip})`}>
-          {chart.series.map((s, i) => (
+          {shown.map((s, i) => (
             <polyline
               key={i}
               fill="none"
@@ -79,12 +86,25 @@ export function Chart({ chart, label, sweep = true }: { chart: Spec; label: stri
               strokeDasharray={s.dashed ? "6 6" : undefined}
               strokeLinejoin="round"
               points={s.pts
-                .filter(([x]) => x <= chart.xMax)
+                .filter(([x]) => x <= chart.xMax && x >= x0)
                 .map(([x, y]) => `${sx(x).toFixed(1)},${sy(Math.max(chart.yMin, Math.min(chart.yMax, y))).toFixed(1)}`)
                 .join(" ")}
             />
           ))}
         </g>
+        {chart.arrows?.map((a, i) => {
+          const px = sx(a.x);
+          const py = sy(a.y);
+          const dx = sx(a.x + a.dx) - px;
+          const dy = sy(a.y + a.dy) - py;
+          const n = Math.hypot(dx, dy) || 1;
+          return <line key={`a${i}`} x1={px - (dx / n) * 6} y1={py - (dy / n) * 6} x2={px + (dx / n) * 6} y2={py + (dy / n) * 6} stroke="#1C1C1E" strokeWidth="2" markerEnd={`url(#${clip}-a)`} />;
+        })}
+        {chart.labels?.map((t) => (
+          <text key={t.text} x={sx(t.x)} y={sy(t.y)} className="part-label halo" textAnchor="middle">
+            {t.text}
+          </text>
+        ))}
       </svg>
       <figcaption className="legend small muted">
         {legend.map((s) => (

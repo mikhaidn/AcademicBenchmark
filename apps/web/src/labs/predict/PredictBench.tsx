@@ -1,11 +1,12 @@
 import { predict, type ChartScene, type PredictInstance, type PredictResponse, type Question } from "@academic-benchmark/labs";
-import type { circuits, mechanics } from "@academic-benchmark/labs";
+import type { circuits, mechanics, views } from "@academic-benchmark/labs";
 import type { BenchProps, Workbench } from "../workbench.ts";
 import { Chart } from "./Chart.tsx";
 import { CircuitView } from "./CircuitView.tsx";
 import { BeamView, GearView, TrussView } from "./MechViews.tsx";
+import { ViewsView } from "./ViewsView.tsx";
 
-type Scene = circuits.CircuitScene | mechanics.MechScene | ChartScene;
+type Scene = circuits.CircuitScene | mechanics.MechScene | ChartScene | views.ViewsScene;
 
 function SceneView({ scene, revealed, goal }: { scene: Scene; revealed: boolean; goal: string }) {
   switch (scene.kind) {
@@ -17,6 +18,8 @@ function SceneView({ scene, revealed, goal }: { scene: Scene; revealed: boolean;
       return <TrussView scene={scene} revealed={revealed} />;
     case "beams":
       return <BeamView scene={scene} revealed={revealed} />;
+    case "views":
+      return <ViewsView scene={scene} revealed={revealed} />;
     case "chart":
       return <ChartView scene={scene} revealed={revealed} goal={goal} />;
   }
@@ -40,16 +43,17 @@ function ChartView({ scene, revealed, goal }: { scene: ChartScene; revealed: boo
           </div>
         ))}
       </div>
+      {scene.show === "always" && !revealed && <Chart chart={scene.chart} label={goal} sweep={false} revealed={false} />}
       {revealed ? (
         <>
-          <Chart chart={scene.chart} label={`What happened. ${goal}`} />
+          <Chart chart={scene.chart} label={`What happened. ${goal}`} sweep={scene.show !== "always"} />
           <ul className="notes small">
             {scene.notes.map((n) => (
               <li key={n}>{n}</li>
             ))}
           </ul>
         </>
-      ) : (
+      ) : scene.show === "always" ? null : (
         <div className="chart-placeholder muted small">Commit to your prediction. The simulation runs when you check.</div>
       )}
     </>

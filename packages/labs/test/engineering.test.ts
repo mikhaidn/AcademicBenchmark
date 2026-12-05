@@ -1,11 +1,11 @@
 import { rng } from "@academic-benchmark/content/browser";
 import { describe, expect, it } from "vitest";
-import { circuits, kinetics, mechanics, predict, thermo } from "../src/index.ts";
+import { circuits, kinetics, mechanics, predict, thermo, views } from "../src/index.ts";
 import type { PredictInstance, PredictResponse } from "../src/sim/predict.ts";
 import type { Lab } from "../src/types.ts";
 
 const SEEDS = Array.from({ length: 60 }, (_, i) => i * 7919 + 3);
-const LABS: Lab<PredictInstance<any>, PredictResponse>[] = [circuits.circuitsLab, mechanics.mechanicsLab, thermo.thermoLab, kinetics.kineticsLab];
+const LABS: Lab<PredictInstance<any>, PredictResponse>[] = [circuits.circuitsLab, mechanics.mechanicsLab, thermo.thermoLab, kinetics.kineticsLab, views.viewsLab];
 
 /** The response a perfect student would give. */
 function perfect(inst: PredictInstance): PredictResponse {
@@ -146,5 +146,85 @@ describe("heat and kinetics solvers", () => {
     const a = kinetics.ode({ A: 1 }, rx, 200);
     const b = kinetics.ode({ A: 2 }, rx, 200);
     expect(kinetics.halfLife(b.t, b.A) / kinetics.halfLife(a.t, a.A)).toBeCloseTo(0.5, 2);
+  });
+});
+
+describe("drafting lab projection", () => {
+  // An L-shaped step: tall column front-left.
+  const part: views.Part = [
+    [2, 1],
+    [1, 1],
+  ];
+  it("projects views with depth edges", () => {
+    expect(views.project(part, "front")).toEqual([
+      [0, 0],
+      [0, null],
+    ]);
+    expect(views.project(part, "top")).toEqual([
+      [0, 1],
+      [1, 1],
+    ]);
+    // From the right, the tall column is hidden behind? No: right view sees x = 1 first, the tall one is farther.
+    expect(views.project(part, "right")).toEqual([
+      [0, 1],
+      [0, null],
+    ]);
+  });
+  it("four quarter turns are the identity", () => {
+    const p: views.Part = [
+      [1, 2, 0],
+      [3, 1, 1],
+      [1, 0, 2],
+    ];
+    const r4 = views.rotateCW(views.rotateCW(views.rotateCW(views.rotateCW(p))));
+    expect(r4).toEqual(p);
+    expect(views.partSig(views.rotateCW(p))).not.toBe(views.partSig(p));
+  });
+});
+
+describe("heat engine and AC solvers", () => {
+  it("a rectangle cycle's net work is its area, and a Carnot cycle hits 1 - Tc/Th", () => {
+    const a = { P: 100, V: 2 };
+    const b = { P: 300, V: 2 };
+    const c = { P: 300, V: 6 };
+    const d = { P: 100, V: 6 };
+    const cyc = thermo.runCycle([
+      { kind: "isochoric", from: a, to: b },
+      { kind: "isobaric", from: b, to: c },
+      { kind: "isochoric", from: c, to: d },
+      { kind: "isobaric", from: d, to: a },
+    ]);
+    expect(cyc.W).toBeCloseTo(800, 6);
+    const g = thermo.GAMMA;
+    const Th = 600;
+    const Tc = 300;
+    const A = { V: 2, P: Th / 2 };
+    const B = { V: 4, P: Th / 4 };
+    const Cv = B.V * (Th / Tc) ** (1 / (g - 1));
+    const Dv = A.V * (Th / Tc) ** (1 / (g - 1));
+    const carnot = thermo.runCycle([
+      { kind: "isothermal", from: A, to: B },
+      { kind: "adiabatic", from: B, to: { V: Cv, P: Tc / Cv } },
+      { kind: "isothermal", from: { V: Cv, P: Tc / Cv }, to: { V: Dv, P: Tc / Dv } },
+      { kind: "adiabatic", from: { V: Dv, P: Tc / Dv }, to: A },
+    ]);
+    expect(carnot.efficiency).toBeCloseTo(0.5, 3);
+  });
+  it("capacitor current leads, inductor current lags, by about 90 degrees", () => {
+    const f = 50;
+    const w = 2 * Math.PI * f;
+    const cap = circuits.drive({ R: 1, C: 1 / (w * 100) }, f);
+    const ind = circuits.drive({ R: 1, L: 100 / w }, f);
+    expect(cap.phase).toBeGreaterThan(85);
+    expect(ind.phase).toBeLessThan(-85);
+    expect(cap.I).toBeCloseTo(0.01, 3);
+  });
+  it("RLC current peaks at 1/(2 pi sqrt(LC)) with amplitude V/R", () => {
+    const L = 0.05;
+    const C = 4.7e-6;
+    const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
+    const at = circuits.drive({ R: 10, L, C }, f0);
+    expect(at.I).toBeCloseTo(0.1, 2);
+    expect(circuits.drive({ R: 10, L, C }, f0 * 1.2).I).toBeLessThan(at.I);
   });
 });

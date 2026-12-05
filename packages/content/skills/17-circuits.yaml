@@ -16,3 +16,13 @@ skills:
     name: Capacitors over time
     description: An empty capacitor is a wire, a full one is a gap; filling takes about RC.
     prereqs: [circ.switching, alg.exponents-logs]
+  - id: circ.ac-phase
+    name: AC phase & reactance
+    description: Capacitor current leads, inductor current lags, and how each responds to frequency.
+    prereqs: [circ.rc-transients, trig.unit-circle]
+  - id: circ.filters
+    name: Filters (what frequencies pass)
+    prereqs: [circ.ac-phase]
+  - id: circ.resonance
+    name: Resonance
+    prereqs: [circ.ac-phase]

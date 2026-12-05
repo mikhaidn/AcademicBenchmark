@@ -1,0 +1,13 @@
+group: cad
+name: Drafting & CAD
+subject: engineering
+grade_band: college
+order: 22
+skills:
+  - id: cad.ortho-views
+    name: Orthographic views
+    description: Read and match front, top and side views of a solid.
+    prereqs: []
+  - id: cad.mental-rotation
+    name: Mental rotation
+    prereqs: [cad.ortho-views]

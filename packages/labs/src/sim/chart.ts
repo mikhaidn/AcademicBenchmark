@@ -9,13 +9,22 @@ export interface Series {
   color: 0 | 1 | 2 | 3;
   pts: [number, number][];
   dashed?: boolean;
+  /** Hidden until the run, when the chart itself is visible beforehand. */
+  afterOnly?: boolean;
 }
 
 export interface ChartScene {
   kind: "chart";
   setup: { title: string; rows: [string, string][] }[];
   chart: { x: string; y: string; xMax: number; yMin: number; yMax: number; series: Series[]; /** Horizontal reference lines, e.g. a target temperature. */
-    marks?: { y: number; label: string }[] };
+    marks?: { y: number; label: string }[];
+    /** Direction arrows (unit-free dx, dy in data units) and text labels drawn on the plot. */
+    arrows?: { x: number; y: number; dx: number; dy: number }[];
+    labels?: { x: number; y: number; text: string }[];
+    xMin?: number;
+  };
+  /** "always" shows the chart before the run too (e.g. a given PV cycle); default is after only. */
+  show?: "always" | "after";
   /** Measurements shown after the run, e.g. "Forward reactions in the last 10 s: 212". */
   notes: string[];
 }
