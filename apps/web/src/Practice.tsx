@@ -217,10 +217,10 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
             </li>
           ))}
         </ul>
-        <p className="muted small">Placed ratings are estimates. They're replaced by real ones as soon as you practise those topics.</p>
+        <p className="muted small">Placed ratings are estimates. They're replaced by real ones as soon as you practice those topics.</p>
         <div className="row">
           <button className="primary" onClick={() => changeMode("adaptive")}>
-            Start practising
+            Start practicing
           </button>
           <button className="link" onClick={() => changeMode("placement")}>
             Retake placement
@@ -236,7 +236,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
       <div className="card">
         <h2>Nothing due for review</h2>
         <p className="muted">
-          Puzzles you miss, skip, need hints on or guess come back here later, spaced further apart each time you get them right. Topics you haven't practised for a week show up too.
+          Puzzles you miss, skip, need hints on or guess come back here later, spaced further apart each time you get them right. Topics you haven't practiced for a week show up too.
           {next ? ` Next one is due ${inTime(next.dueAt - Date.now())}.` : ""}
         </p>
         <button className="primary" onClick={() => changeMode("adaptive")}>
@@ -277,7 +277,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
             <div className="review-note small">
               {current.review.kind === "replay"
                 ? `Review: ${REASON[current.review.reason]} Not rated; get it right cleanly and it comes back later, then retires.`
-                : `Review: you haven't practised ${skillById.get(current.review.skill)?.name} for a while. This one is rated as usual.`}
+                : `Review: you haven't practiced ${skillById.get(current.review.skill)?.name} for a while. This one is rated as usual.`}
             </div>
           )}
           <div className="chips">

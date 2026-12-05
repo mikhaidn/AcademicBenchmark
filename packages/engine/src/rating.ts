@@ -98,7 +98,7 @@ export function rateTags(
   return out;
 }
 
-/** Headline rating: mean of started skills, weighted by how much each has been practised. */
+/** Headline rating: mean of started skills, weighted by how much each has been practiced. */
 export function overall(skills: Record<string, SkillState>, ids?: string[]): number | undefined {
   let num = 0;
   let den = 0;

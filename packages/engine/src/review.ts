@@ -5,7 +5,7 @@
  * - A puzzle you missed, skipped, needed hints on, or got right while
  *   guessing comes back later as the exact same instance (template + seed).
  *   Each clean replay pushes it further out; three clean replays retire it.
- * - Skills you haven't practised in a while come back as fresh puzzles.
+ * - Skills you haven't practiced in a while come back as fresh puzzles.
  * - Replays are not rated: you've seen the answer, so a replay measures
  *   memory of that item, not the skill.
  */
@@ -30,7 +30,7 @@ const MIN = 60_000;
 const DAY = 24 * 60 * MIN;
 /** Wait before the next replay, by how many clean replays the item has had. */
 export const INTERVALS = [10 * MIN, 1 * DAY, 4 * DAY];
-/** A skill unpractised for this long is due for a fresh puzzle. */
+/** A skill unpracticed for this long is due for a fresh puzzle. */
 export const STALE_AFTER = 7 * DAY;
 
 export type DueReason = "missed" | "skipped" | "hinted" | "guessed" | "sure-wrong";

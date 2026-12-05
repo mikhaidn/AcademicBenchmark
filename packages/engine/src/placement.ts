@@ -9,7 +9,7 @@ import type { SkillState } from "./rating.ts";
  * Each step serves one puzzle from the middle skill of the remaining range.
  * A clean solve moves the search later in the curriculum; a miss (or a hint)
  * moves it earlier. When the range closes, skills before the frontier that
- * haven't been practised are seeded at PLACED_RATING and marked `placed`.
+ * haven't been practiced are seeded at PLACED_RATING and marked `placed`.
  * Placement puzzles are rated like any other attempt.
  */
 
@@ -59,7 +59,7 @@ export const placementFrontier = (s: PlacementState) => Math.min(s.lo, s.order.l
 
 /**
  * Seed skills before the frontier that have no practice yet. Skills already
- * practised keep their real rating; nothing at or after the frontier changes.
+ * practiced keep their real rating; nothing at or after the frontier changes.
  */
 export function placementSeeds(s: PlacementState, skills: Record<string, SkillState>): Record<string, SkillState> {
   const out: Record<string, SkillState> = {};

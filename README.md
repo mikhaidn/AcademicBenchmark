@@ -164,7 +164,7 @@ Built from the attempt log the app already keeps (`packages/engine/src/review.ts
   marked "guessing" come back as the exact same instance (template + seed):
   10 minutes later, then 1 day, then 4 days, then they retire. Missing a replay
   starts the item over. Confidently wrong items go first, and the queue
-  interleaves topics. Topics you haven't practised for 7 days come back as
+  interleaves topics. Topics you haven't practiced for 7 days come back as
   fresh puzzles. Replays are recorded but **not rated**, because you've already
   seen the answer.
 - **Confidence calibration.** An optional "How sure are you?" tap (Sure, Think
@@ -172,12 +172,27 @@ Built from the attempt log the app already keeps (`packages/engine/src/review.ts
   how often each confidence level is right, and the skills with the most
   confident misses, once there are 20 tagged answers.
 
+## Test out (mastery checks)
+
+For someone who already knows a unit or a whole course
+(`packages/engine/src/mastery.ts`, `apps/web/src/TestOut.tsx`). Each course
+unit with puzzle-playable topics has an "Already know this? Test out" check: two
+fresh items per topic (4 to 12 items), interleaved, with no hints and no
+feedback until the end. A course final asks one item per topic across all
+units (up to 24). Pass at 80%. A pass marks the unit (or every unit, for the
+final) **Mastered**, unlocks it without Section 0, and lifts each topic you
+answered correctly to at least the course bar; topics you missed every time
+keep their earned rating. Every answer is rated like a normal attempt and goes
+into the attempt log, so misses join the review queue and mastered topics still
+come back as they go stale. A failed check can be retaken after 24 hours.
+Lab-only topics aren't covered by checks yet.
+
 ## Quick placement
 
 For someone coming back to brush up (`packages/engine/src/placement.ts`). A
 binary search along the subject's skills in curriculum order (grade band, then
 group order): at most 8 puzzles, a clean solve moves later, anything else
-earlier. Unpractised skills before the frontier are seeded at 1,400 and
+earlier. Unpracticed skills before the frontier are seeded at 1,400 and
 marked `placed`, which also unlocks what follows them. Placement puzzles are
 rated normally; placed estimates are replaced by real ratings on first
 practice. Offered on the Skills page when a subject has no practice yet, and

@@ -17,7 +17,7 @@ export interface SelectInput {
   random?: () => number;
 }
 
-/** Practised, or placed by quick placement. */
+/** Practiced, or placed by quick placement. */
 const started = (s: SkillState | undefined) => !!s && (s.attempted > 0 || !!s.placed);
 
 /**

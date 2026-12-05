@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Confidence, SkillState } from "@academic-benchmark/engine";
+import type { Confidence, MasteryRecord, SkillState } from "@academic-benchmark/engine";
 
 /** One served puzzle. template@version + seed regenerates it exactly. */
 export interface AttemptRecord {
@@ -17,6 +17,8 @@ export interface AttemptRecord {
   confidence?: Confidence;
   /** A replay from the review queue: recorded, but not rated. */
   review?: boolean;
+  /** Answered in a test-out check (no hints, no feedback until the end): the check's key. */
+  exam?: string;
 }
 
 export interface Progress {
@@ -28,6 +30,8 @@ export interface Progress {
   attempts: AttemptRecord[];
   /** Section 0 primers read (and their check passed): course id → time. */
   primers?: Record<string, number>;
+  /** Test-out checks: "course/u0" for a unit, "course/final" for the course. */
+  mastery?: Record<string, MasteryRecord>;
 }
 
 const KEY = "academic-benchmark:progress";
