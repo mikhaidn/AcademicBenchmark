@@ -1,0 +1,21 @@
+id: bio.evolution-evidence
+version: 1
+skills: [bio.evolution]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Fossils in lower rock layers are generally:", right: Older than those in higher layers, w1: Younger, w2: The same age, w3: Unrelated to age, why: Sedimentary layers stack over time (superposition).}
+- {q: "Humans and chimpanzees share about 98% of their DNA. This suggests:", right: A recent common ancestor, w1: Humans evolved from modern chimps, w2: DNA is the same in all animals, w3: Nothing about ancestry, why: More shared DNA means more recent shared ancestry.}
+- {q: "The human appendix and whales' hip bones are examples of:", right: Vestigial structures, w1: Analogous structures, w2: New adaptations, w3: Fossils, why: Reduced remnants of structures that were useful in ancestors.}
+- {q: "Radiometric dating estimates a fossil's age using:", right: The steady decay of radioactive isotopes, w1: "The fossil's color", w2: The depth of the ocean, w3: Its size, why: Half-lives give a clock.}
+- {q: "Darwin's finches have different beak shapes on different islands because:", right: Each population adapted to the food available, w1: They wanted different foods, w2: They were created separately, w3: Of random paint, why: Selection favored beaks suited to local seeds or insects.}
+- {q: "Early embryos of fish, chickens and humans all have gill-like pouches. This is evidence from:", right: Comparative embryology, w1: The fossil record, w2: Biogeography, w3: Radiometric dating, why: Shared developmental stages suggest common ancestry.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Fossils, anatomy, embryos, DNA and geography all point to common descent."
+solution:
+- "[[why]]"

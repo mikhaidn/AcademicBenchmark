@@ -1,0 +1,21 @@
+id: sci.graph-interpretation
+version: 1
+skills: [sci.data]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A distance-time graph is a flat horizontal line. The object is:", right: Not moving, w1: Moving at constant speed, w2: Speeding up, w3: Moving backward, why: "Distance isn't changing."}
+- {q: "On a graph of enzyme activity vs. temperature, activity rises, peaks at 37 °C, then falls sharply. The best conclusion is:", right: The enzyme works best near 37 °C and is damaged at higher temperatures, w1: Higher temperature always increases activity, w2: Temperature has no effect, w3: The enzyme only works at 37 °C exactly, why: "Activity peaks at the optimum, then the enzyme denatures."}
+- {q: "A graph shows plant growth leveling off as light increases. This suggests:", right: Something other than light becomes limiting, w1: Light stops working, w2: The plant died, w3: More light always helps, why: "When a curve plateaus, another factor limits the rate."}
+- {q: "Which graph type best shows how one quantity changes continuously with another?", right: A line graph, w1: A pie chart, w2: A pictogram, w3: A table of names, why: Line graphs show continuous trends.}
+- {q: "A best-fit line through data points is used to:", right: Show the overall trend and make predictions, w1: Connect every point exactly, w2: Hide outliers, w3: Make the graph colorful, why: "It summarizes the relationship, not each point."}
+- {q: "Data show reaction time rising from 10 s to 40 s as concentration falls from 2.0 M to 0.5 M. The relationship is:", right: "As concentration decreases, reaction time increases", w1: "As concentration decreases, reaction time decreases", w2: There is no relationship, w3: Reaction time causes concentration, why: An inverse relationship between the two variables.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Describe the trend first, then explain what it means."
+solution:
+- "[[why]]"

@@ -1,0 +1,20 @@
+id: bio.population-estimate
+version: 1
+skills: [bio.ecology, {id: quant.ratios-rates, weight: 0.4}]
+rating: 1400
+format: text
+instruction: Calculate
+params:
+  m: {int: [20, 80]}
+  c: {int: [20, 80]}
+  r: {int: [2, 20]}
+constraints: ["r < c", "r < m", "(m*c) % r == 0"]
+prompt: "Ecologists tag {m} fish in a lake and release them. Later they catch {c} fish, and {r} of them are tagged. Estimate the lake's fish population (mark-recapture)."
+answer:
+  kind: number
+  latex: "{m*c/r}"
+hints:
+- Assume the tagged fraction in the second catch matches the tagged fraction in the lake.
+solution:
+- "Tagged fraction in the catch: {r}/{c}. Set {m}/N = {r}/{c}."
+- "N = {m} × {c} ÷ {r} = {m*c/r} fish."

@@ -1,0 +1,21 @@
+id: bio.photosynthesis-stages
+version: 1
+skills: [bio.energy-in-cells]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The oxygen released in photosynthesis comes from:", right: Water, w1: Carbon dioxide, w2: Glucose, w3: Chlorophyll, why: "Water is split in the light-dependent reactions, releasing O₂."}
+- {q: "The Calvin cycle uses ATP and NADPH to:", right: Fix carbon dioxide into sugar, w1: Split water, w2: Absorb light, w3: Release oxygen, why: It builds G3P (and then glucose) from CO₂.}
+- {q: "Chlorophyll looks green because it:", right: Reflects green light and absorbs red and blue, w1: Absorbs green light, w2: Makes green pigment from glucose, w3: Emits green light, why: We see the wavelengths that are reflected.}
+- {q: "The light-dependent reactions occur in the:", right: Thylakoid membranes, w1: Stroma, w2: Mitochondria, w3: Cytoplasm, why: Pigments and electron carriers sit in the thylakoid membranes.}
+- {q: "If a plant is kept in the dark, which stops first?", right: The light-dependent reactions, w1: Cellular respiration, w2: Water uptake, w3: Cell division, why: They need light directly; the Calvin cycle stops soon after as ATP and NADPH run out.}
+- {q: "Photosynthesis and respiration are linked because:", right: The products of one are the reactants of the other, w1: They both happen only at night, w2: They both release oxygen, w3: They both use light, why: "6CO₂ + 6H₂O ⇄ C₆H₁₂O₆ + 6O₂, in opposite directions."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Light reactions: thylakoids, split water, make ATP and NADPH. Calvin cycle: stroma, fix CO₂."
+solution:
+- "[[why]]"

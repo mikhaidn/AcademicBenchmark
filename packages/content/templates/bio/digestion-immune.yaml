@@ -1,0 +1,21 @@
+id: bio.digestive-immune
+version: 1
+skills: [bio.human-body]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Most nutrients are absorbed into the blood in the:", right: Small intestine, w1: Stomach, w2: Large intestine, w3: Esophagus, why: Villi give it a huge surface area.}
+- {q: "The large intestine mainly:", right: Absorbs water, w1: Digests protein, w2: Makes bile, w3: Absorbs most nutrients, why: It reclaims water and houses gut bacteria.}
+- {q: "Bile from the liver helps digest:", right: Fats, w1: Proteins, w2: Starch, w3: Vitamins, why: Bile emulsifies fats into small droplets.}
+- {q: "A vaccine works by:", right: Training the immune system to recognize a pathogen, w1: Killing bacteria directly, w2: Replacing white blood cells, w3: Curing viral infections, why: It creates memory cells without causing the disease.}
+- {q: "Antibiotics treat infections caused by:", right: Bacteria, w1: Viruses, w2: All germs equally, w3: Allergies, why: "Antibiotics target bacterial structures; they don't work on viruses."}
+- {q: "Antibodies are made by:", right: B cells (a type of white blood cell), w1: Red blood cells, w2: Platelets, w3: Neurons, why: B cells produce antibodies that tag specific antigens.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Track where food goes, and how the body defends itself."
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: bio.cell-types
+version: 1
+skills: [bio.cells]
+rating: 1250
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which structure is found in plant cells but not animal cells?", right: Chloroplast, w1: Mitochondrion, w2: Ribosome, w3: Cell membrane, why: "Chloroplasts carry out photosynthesis; animals don't photosynthesize."}
+- {q: "Bacteria are prokaryotes. Which do they have?", right: Ribosomes, w1: A nucleus, w2: Mitochondria, w3: Golgi apparatus, why: All cells make proteins on ribosomes; prokaryotes lack membrane-bound organelles.}
+- {q: "Which organism is made of eukaryotic cells?", right: Yeast, w1: E. coli, w2: Streptococcus, w3: Cyanobacteria, why: "Fungi, including yeast, are eukaryotes."}
+- {q: "Which statement is part of cell theory?", right: All living things are made of one or more cells, w1: Cells arise from nonliving matter, w2: Only animals have cells, w3: Viruses are cells, why: "Cell theory: cells are the basic unit of life and come from existing cells."}
+- {q: "Viruses are not considered cells because they:", right: Cannot reproduce or carry out metabolism on their own, w1: Are too large, w2: Have a nucleus, w3: Contain no genetic material, why: "Viruses need a host cell's machinery."}
+- {q: "Which is the best way to tell a plant cell from an animal cell under a microscope?", right: Look for a cell wall and large central vacuole, w1: Look for a nucleus, w2: Look for a cell membrane, w3: Count the ribosomes, why: Plant cells have a rigid wall and usually a big central vacuole.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Prokaryotes: no nucleus or membrane-bound organelles. Plants add walls, chloroplasts and a big vacuole."
+solution:
+- "[[why]]"

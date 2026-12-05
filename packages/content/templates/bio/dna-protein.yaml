@@ -1,0 +1,22 @@
+id: bio.dna-to-protein
+version: 1
+skills: [bio.genetics]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The DNA strand A-T-G-C pairs with:", right: T-A-C-G, w1: A-T-G-C, w2: U-A-C-G, w3: G-C-A-T, why: A pairs with T and G pairs with C.}
+- {q: "mRNA transcribed from the DNA template T-A-C is:", right: A-U-G, w1: A-T-G, w2: T-A-C, w3: U-A-C, why: RNA uses U instead of T; A pairs with U.}
+- {q: "Translation happens at the:", right: Ribosome, w1: Nucleus, w2: Mitochondrion, w3: Cell membrane, why: Ribosomes read mRNA codons and link amino acids.}
+- {q: "A codon is:", right: Three mRNA bases that code for one amino acid, w1: One base, w2: A whole gene, w3: A type of protein, why: The genetic code is read in triplets.}
+- {q: "A mutation that changes one base but not the amino acid is called:", right: A silent mutation, w1: A frameshift, w2: A nonsense mutation, w3: A deletion, why: Several codons code for the same amino acid.}
+- {q: "Inserting one extra base into a gene usually causes:", right: A frameshift that changes every codon after it, w1: No change, w2: A silent mutation, w3: A doubled protein, why: The reading frame shifts by one.}
+- {q: "The order of the flow of genetic information is:", right: DNA → RNA → protein, w1: Protein → RNA → DNA, w2: RNA → DNA → protein, w3: DNA → protein → RNA, why: "The central dogma: transcription, then translation."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Base pairing: A-T (A-U in RNA) and G-C. Codons are read in threes."
+solution:
+- "[[why]]"

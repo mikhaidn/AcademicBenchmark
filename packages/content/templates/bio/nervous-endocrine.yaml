@@ -1,0 +1,21 @@
+id: bio.nervous-endocrine
+version: 1
+skills: [bio.human-body]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Insulin lowers blood sugar by:", right: Helping cells take up glucose, w1: Breaking down muscle, w2: Releasing glucose from the liver, w3: Speeding up the heart, why: Insulin from the pancreas signals cells to absorb glucose.}
+- {q: "Pulling your hand from a hot stove before you feel pain is a:", right: Reflex arc through the spinal cord, w1: Decision made in the cerebrum, w2: Hormone response, w3: Learned behavior, why: Reflexes bypass the brain for speed.}
+- {q: "The part of the brain that coordinates balance and movement is the:", right: Cerebellum, w1: Cerebrum, w2: Medulla, w3: Hypothalamus, why: The cerebellum fine-tunes motor control.}
+- {q: "Hormones travel through the body in the:", right: Bloodstream, w1: Nerves, w2: Lymph only, w3: Digestive tract, why: Endocrine glands release hormones into the blood.}
+- {q: "A neuron passes a signal to the next neuron by releasing:", right: Neurotransmitters across a synapse, w1: Blood, w2: Hormones into the gut, w3: Electrons into the air, why: Chemical messengers cross the synaptic gap.}
+- {q: "Sweating when hot is an example of:", right: Homeostasis through negative feedback, w1: Positive feedback, w2: A voluntary action, w3: Digestion, why: The response counteracts the change and restores normal temperature.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Nerves are fast and local; hormones are slower and travel in the blood.
+solution:
+- "[[why]]"

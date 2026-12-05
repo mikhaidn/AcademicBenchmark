@@ -1,0 +1,25 @@
+id: sci.percent-error
+version: 1
+skills: [sci.variables, {id: quant.percents, weight: 0.4}]
+rating: 1300
+format: text
+instruction: Calculate (percent)
+params:
+  t: {choice: [9.8, 20, 25, 50, 100, 340]}
+  p: {choice: [1, 2, 4, 5, 10]}
+  s: {choice: [-1, 1]}
+derived:
+  m: "t*(1 + s*p/100)"
+prompt: "A student measures [[what]] as {m}. The accepted value is {t}. What is the percent error?"
+variants:
+- {what: a quantity}
+- {what: a value in a lab}
+answer:
+  kind: number
+  latex: "{p}"
+  tolerance: 0.001
+hints:
+- "Percent error = |measured − accepted| ÷ accepted × 100."
+solution:
+- "|{m} − {t}| = {abs(m - t)}."
+- "{abs(m - t)} ÷ {t} × 100 = {p}%."

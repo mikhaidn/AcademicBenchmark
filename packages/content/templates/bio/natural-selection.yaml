@@ -1,0 +1,22 @@
+id: bio.natural-selection
+version: 1
+skills: [bio.evolution]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Bacteria exposed to an antibiotic become mostly resistant over time because:", right: Resistant bacteria survive and reproduce more, w1: The antibiotic teaches them resistance, w2: Each bacterium decides to change, w3: The antibiotic creates resistance genes, why: "Selection acts on existing variation; it doesn't create it on demand."}
+- {q: "Which is required for natural selection?", right: Heritable variation in traits that affect survival or reproduction, w1: Organisms trying to change, w2: A changing climate, w3: Large population size only, why: "Without heritable variation there's nothing to select."}
+- {q: "A bird's wing and a bat's wing evolved separately for flight. They are:", right: Analogous structures, w1: Homologous structures, w2: Vestigial structures, w3: Identical genes, why: "Similar function, different evolutionary origin."}
+- {q: "A human arm, a whale flipper and a cat leg share the same bone pattern. They are:", right: "Homologous structures, evidence of common ancestry", w1: Analogous structures, w2: Unrelated coincidences, w3: Vestigial, why: "Same underlying structure, different uses."}
+- {q: "'Fitness' in evolution means:", right: "Reproductive success: passing on genes", w1: Physical strength, w2: Speed, w3: Living the longest, why: The fittest individuals leave the most offspring.}
+- {q: "Peppered moths became darker during the Industrial Revolution because:", right: Dark moths were better camouflaged on sooty trees and eaten less, w1: Soot dyed their wings, w2: They chose to be dark, w3: Light moths migrated away, why: "Birds removed more light moths, shifting the population."}
+- {q: "A new species usually forms when:", right: Populations become reproductively isolated and diverge, w1: One individual mutates, w2: Organisms learn new behaviors, w3: A population grows larger, why: "Isolation lets different changes accumulate until they can't interbreed."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Selection needs variation, inheritance and differences in survival or reproduction."
+solution:
+- "[[why]]"

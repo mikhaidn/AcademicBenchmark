@@ -1,0 +1,22 @@
+id: bio.cellular-respiration
+version: 1
+skills: [bio.energy-in-cells]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Most of the ATP from cellular respiration is made in:", right: "The mitochondria, by the electron transport chain", w1: "The cytoplasm, by glycolysis", w2: The chloroplast, w3: The nucleus, why: Oxidative phosphorylation in the inner mitochondrial membrane makes most ATP.}
+- {q: "Glycolysis takes place in the:", right: Cytoplasm, w1: Mitochondrial matrix, w2: Chloroplast, w3: Nucleus, why: "Glycolysis splits glucose in the cytoplasm and doesn't need oxygen."}
+- {q: "Without oxygen, muscle cells make ATP by:", right: "Fermentation, producing lactic acid", w1: The Calvin cycle, w2: Photosynthesis, w3: The Krebs cycle alone, why: Fermentation regenerates NAD⁺ so glycolysis can continue.}
+- {q: "Yeast fermentation produces:", right: Ethanol and carbon dioxide, w1: Lactic acid only, w2: Oxygen and glucose, w3: Water only, why: "That's why yeast makes bread rise and is used in brewing."}
+- {q: "The final electron acceptor in aerobic respiration is:", right: Oxygen, w1: Glucose, w2: Carbon dioxide, w3: ATP, why: O₂ accepts electrons and hydrogen ions to form water.}
+- {q: "ATP stores energy in:", right: The bonds between its phosphate groups, w1: Its sugar ring, w2: Its nitrogen base, w3: Its hydrogen atoms only, why: Breaking off the last phosphate releases usable energy.}
+- {q: "Aerobic respiration yields far more ATP per glucose than fermentation because:", right: It fully oxidizes glucose to CO₂ and water, w1: It happens faster, w2: It uses more glucose, w3: "It doesn't need enzymes", why: Fermentation stops after glycolysis; aerobic respiration extracts much more energy.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Glycolysis in the cytoplasm, then the Krebs cycle and electron transport in the mitochondria."
+solution:
+- "[[why]]"

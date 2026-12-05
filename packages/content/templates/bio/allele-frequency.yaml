@@ -1,0 +1,17 @@
+id: bio.allele-frequency
+version: 1
+skills: [bio.evolution, {id: quant.percents, weight: 0.3}]
+rating: 1500
+format: text
+instruction: Calculate (percent)
+params:
+  q10: {int: [1, 9]}
+prompt: "In a population in Hardy-Weinberg equilibrium, the recessive allele frequency is q = {q10/10}. What percent of individuals are expected to be homozygous recessive?"
+answer:
+  kind: number
+  latex: "{q10*q10}"
+hints:
+- The homozygous recessive frequency is q².
+solution:
+- "q² = ({q10/10})² = {q10*q10/100}."
+- "That's {q10*q10}% of the population."

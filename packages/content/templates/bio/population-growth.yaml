@@ -1,0 +1,18 @@
+id: bio.population-doubling
+version: 1
+skills: [bio.evolution, {id: bio.ecology, weight: 0.5}]
+rating: 1300
+format: text
+instruction: Calculate
+params:
+  p0: {int: [10, 500]}
+  g: {int: [2, 8]}
+prompt: "A population of {p0} bacteria doubles every generation, with no limits on food or space. How many are there after {g} generations?"
+answer:
+  kind: number
+  latex: "{p0*2^g}"
+hints:
+- Multiply by 2 once per generation.
+solution:
+- "{p0} × 2^{g} = {p0} × {2^g} = {p0*2^g}."
+- "Darwin noted that unchecked growth like this can't last, which is why there's competition."
