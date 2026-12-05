@@ -14,3 +14,35 @@ units:
   labs: [waves]
 - name: Fields
   planned: [Coulomb's law and electric fields, Gauss's law, Magnetic fields, Induction]
+primer:
+  ideas:
+  - Charges create electric fields, and fields push on other charges. Voltage is energy per unit charge, the 'height'
+    charges fall through.
+  - Current is the flow rate of charge. Resistors turn electrical energy into heat; Ohm's law V = IR links the three
+    quantities.
+  - 'Capacitors store charge and energy, and they don''t charge instantly: with a resistor they follow an exponential
+    curve.'
+  - Moving charges make magnetic fields, and changing magnetic fields make voltages (induction). That's how generators
+    and transformers work.
+  terms:
+  - term: Electric field
+    meaning: Force per unit charge at a point.
+  - term: Potential difference
+    meaning: 'Voltage: work per unit charge between two points.'
+  - term: Time constant
+    meaning: τ = RC, the time to get about 63% of the way to the final value.
+  - term: Induction
+    meaning: A changing magnetic flux creates a voltage.
+  intuition: 'The water analogy goes a long way. Voltage is pressure, current is flow and a resistor is a narrow
+    pipe. A capacitor is a tank with a rubber membrane: flow is fast at first, then slows as pressure builds behind
+    the membrane.'
+  reading:
+  - title: University Physics Volume 2
+    source: OpenStax
+    url: https://openstax.org/details/books/university-physics-volume-2
+    license: CC BY 4.0
+    sections: Chapters 5-7 (fields, potential), 9-10 (current, DC circuits), 13 (induction)
+  check:
+  - q: 'Doubling the resistance in an RC circuit makes the capacitor charge:'
+    choices: [Twice as slowly, Twice as fast, To twice the voltage, Instantly]
+    why: The time constant RC doubles, so every stage of charging takes twice as long.

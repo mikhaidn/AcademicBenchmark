@@ -17,3 +17,37 @@ units:
   skills: [prog.variables, prog.loops]
 - name: Design process
   planned: [Requirements and trade-offs, Spreadsheet modeling]
+primer:
+  ideas:
+  - Engineering problems start with requirements and constraints, then trade-offs. There's rarely one right answer,
+    just better and worse ones for a purpose.
+  - Units are part of the answer. Dimensional analysis catches most algebra mistakes before you plug in numbers.
+  - Measurements carry uncertainty. Fitting a line to data turns scattered points into a model you can predict with.
+  - Mechanisms like gears trade speed for force. Power in equals power out minus losses.
+  terms:
+  - term: Gear ratio
+    meaning: Driven teeth over driver teeth; it scales speed down and torque up.
+  - term: Significant figures
+    meaning: The digits a measurement actually supports.
+  - term: Line of best fit
+    meaning: The line that minimizes the total squared vertical misses.
+  - term: Constraint
+    meaning: 'A limit the design must respect: cost, mass, size, safety.'
+  intuition: Before calculating, estimate. If a bike gear calculation says the rider pedals at 4,000 rpm, something's
+    wrong, and a 10-second sanity check would have caught it. Estimation and units are the cheapest error checks
+    you have.
+  reading:
+  - title: University Physics Volume 1
+    source: OpenStax
+    url: https://openstax.org/details/books/university-physics-volume-1
+    license: CC BY 4.0
+    sections: 'Chapter 1: units, estimation, significant figures'
+  - title: Introductory Statistics 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/introductory-statistics-2e
+    license: CC BY 4.0
+    sections: 'Chapter 12: linear regression'
+  check:
+  - q: 'A gear train turns the output slower than the input. Ignoring losses, the output torque is:'
+    choices: [Larger than the input torque, Smaller than the input torque, The same as the input torque, Zero]
+    why: Power is torque times speed. If speed drops and power is conserved, torque rises.

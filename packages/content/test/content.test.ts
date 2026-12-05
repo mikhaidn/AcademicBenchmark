@@ -40,6 +40,11 @@ describe("courses", () => {
     expect(missing).toEqual([]);
   });
 
+  it("give every first-year engineering course a Section 0 primer with a cited reading", () => {
+    const missing = pack.courses.filter((c) => c.stage === "college-y1" && !c.primer?.reading.length).map((c) => c.id);
+    expect(missing).toEqual([]);
+  });
+
   it("span middle school to a first year of engineering", () => {
     const stages = new Set(pack.courses.map((c) => c.stage));
     for (const s of ["middle", "high", "college-y1"]) expect(stages.has(s as never)).toBe(true);

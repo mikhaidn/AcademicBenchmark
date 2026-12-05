@@ -13,3 +13,43 @@ units:
 - name: Vector calculus
   skills: [calc3.vector-fields]
   planned: [Line integrals, Green's and Stokes' theorems]
+primer:
+  ideas:
+  - Vectors in 3D have direction and length. The dot product measures how aligned two vectors are; the cross product
+    gives a vector perpendicular to both.
+  - Partial derivatives treat all but one variable as constants. The gradient collects them into a vector pointing
+    uphill, fastest.
+  - Optimization in several variables looks for points where the gradient is zero, then checks what kind of point
+    it is.
+  - Double and triple integrals add up a quantity over an area or volume. Order and coordinate system (rectangular,
+    polar, cylindrical) are choices you make for convenience.
+  terms:
+  - term: Partial derivative
+    meaning: Rate of change in one variable with the others held fixed.
+  - term: Gradient
+    meaning: The vector of partial derivatives; it points in the direction of steepest increase.
+  - term: Vector field
+    meaning: An arrow attached to every point, like wind velocity on a map.
+  - term: Jacobian
+    meaning: The scale factor for area or volume when you change coordinates.
+  intuition: Stand on a hillside described by height h(x, y). Walk east and the slope you feel is the x-partial.
+    Walk north and it's the y-partial. The gradient is the direction a ball would start to roll, reversed. A summit
+    is where every direction is flat.
+  reading:
+  - title: Calculus Volume 3
+    source: OpenStax
+    url: https://openstax.org/details/books/calculus-volume-3
+    license: CC BY-NC-SA 4.0
+    sections: Chapters 2, 4, 5 and 6
+  check:
+  - q: 'At a point where the gradient of f is the zero vector:'
+    choices:
+    - f is flat in every direction (a candidate max, min or saddle)
+    - f must be at a maximum
+    - f is undefined
+    - f is increasing fastest
+    why: A zero gradient only says the function is locally flat. The second-derivative test tells which kind of
+      point it is.
+  - q: 'The dot product of two perpendicular vectors is:'
+    choices: ['0', '1', The product of their lengths, A vector perpendicular to both]
+    why: The dot product is |a||b|cos θ, and cos 90° = 0.

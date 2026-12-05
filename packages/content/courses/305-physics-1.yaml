@@ -15,3 +15,36 @@ units:
 - name: Energy and momentum
   skills: [phys.energy, phys.momentum]
   planned: [Rotation and torque, Oscillations, Gravitation]
+primer:
+  ideas:
+  - Kinematics describes motion with position, velocity and acceleration. Each is the derivative of the one before.
+  - Newton's second law, ΣF = ma, is about net force. Draw a free-body diagram before writing any equation.
+  - 'Energy is a bookkeeping shortcut: if you only care about speeds at two positions, conservation of energy skips
+    the details in between.'
+  - Momentum is conserved whenever there's no net external force. That's why collisions are solved with momentum
+    first.
+  terms:
+  - term: Free-body diagram
+    meaning: A sketch of one object with every force on it drawn as an arrow.
+  - term: Net force
+    meaning: The vector sum of all forces; it sets the acceleration.
+  - term: Work
+    meaning: Force times displacement along the force; it changes kinetic energy.
+  - term: Impulse
+    meaning: Force times time; it changes momentum.
+  intuition: 'A ball thrown straight up has zero velocity at the top but not zero acceleration: gravity never switches
+    off. Most first-year mistakes come from confusing ''not moving'' with ''no force.'' Ask what''s pushing or pulling
+    on the object, not what it''s doing.'
+  reading:
+  - title: University Physics Volume 1
+    source: OpenStax
+    url: https://openstax.org/details/books/university-physics-volume-1
+    license: CC BY 4.0
+    sections: Chapters 2-9
+  check:
+  - q: 'A hockey puck slides at constant velocity on frictionless ice. The net force on it is:'
+    choices: [Zero, In the direction of motion, Equal to its weight, Opposite its motion]
+    why: Constant velocity means zero acceleration, so the net force is zero (Newton's first law).
+  - q: Which quantity is conserved in every collision with no external forces?
+    choices: [Total momentum, Total kinetic energy, Each object's speed, Total force]
+    why: Kinetic energy is lost in inelastic collisions; momentum is always conserved when no external force acts.

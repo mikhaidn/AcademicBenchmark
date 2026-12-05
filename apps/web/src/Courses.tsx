@@ -1,5 +1,6 @@
-import { courseSkills, templateSkills, type Course, type CourseStage } from "@academic-benchmark/content/browser";
+import { courseSkills, templateSkills, type Course, type CourseStage, type Primer } from "@academic-benchmark/content/browser";
 import { LABS } from "@academic-benchmark/labs";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import { content, skillById } from "./content.ts";
 import { fmt, type Progress } from "./store.ts";
 
@@ -45,6 +46,7 @@ function nextUp(progress: Progress): Course[] {
 
 interface Props {
   progress: Progress;
+  setProgress: Dispatch<SetStateAction<Progress>>;
   courseId?: string;
   setCourseId: (id?: string) => void;
   onPractise: (skillId: string) => void;
@@ -178,8 +180,10 @@ function CourseLinks({ label, ids, progress, setCourseId }: { label: string; ids
   );
 }
 
-function CoursePage({ course: c, progress, setCourseId, onPractise, onLab }: Props & { course: Course }) {
+function CoursePage({ course: c, progress, setProgress, setCourseId, onPractise, onLab }: Props & { course: Course }) {
   const s = courseStatus(c, progress);
+  const locked = !!c.primer && !progress.primers?.[c.id];
+  const unlock = () => setProgress((p) => ({ ...p, primers: { ...p.primers, [c.id]: Date.now() } }));
   return (
     <div className="skills">
       <div>
@@ -208,6 +212,8 @@ function CoursePage({ course: c, progress, setCourseId, onPractise, onLab }: Pro
         <CourseLinks label="Leads to" ids={leadsTo(c.id).map((x) => x.id)} progress={progress} setCourseId={setCourseId} />
       </section>
 
+      {c.primer && <SectionZero key={c.id} primer={c.primer} done={!locked} onDone={unlock} />}
+
       {c.units.map((u, i) => (
         <section key={u.name} className="card checkpoint">
           <div className="between wrap baseline">
@@ -231,7 +237,9 @@ function CoursePage({ course: c, progress, setCourseId, onPractise, onLab }: Pro
                     <Check ok={ok} />
                     <span className="grow strong">{skillById.get(id)?.name ?? id}</span>
                     <span className="muted cp-rating">{r === undefined ? "Not started" : `${fmt(r)} / ${fmt(c.threshold)}`}</span>
-                    {playable.has(id) ? (
+                    {locked ? (
+                      <span className="muted small cp-action">Read Section 0</span>
+                    ) : playable.has(id) ? (
                       <button className="link strong cp-action" onClick={() => onPractise(id)}>
                         {ok ? "Keep sharp" : "Practise"}
                       </button>
@@ -251,7 +259,7 @@ function CoursePage({ course: c, progress, setCourseId, onPractise, onLab }: Pro
             <div className="chips">
               <span className="muted small">Labs</span>
               {u.labs.map((l) => (
-                <button key={l} className="mode" onClick={() => onLab(l)}>
+                <button key={l} className="mode" disabled={locked} title={locked ? "Read Section 0 first" : undefined} onClick={() => onLab(l)}>
                   {labById.get(l)?.name ?? l}
                 </button>
               ))}
@@ -265,5 +273,129 @@ function CoursePage({ course: c, progress, setCourseId, onPractise, onLab }: Pro
         </section>
       ))}
     </div>
+  );
+}
+
+/** Stable per-question shuffle, so the right answer isn't always first. */
+const order = (n: number, salt: number) => Array.from({ length: n }, (_, i) => i).sort((a, b) => ((a * 7 + (salt + 1) * 3) % n) - ((b * 7 + (salt + 1) * 3) % n) || a - b);
+
+/** Section 0: required reading, then an optional concept check, before practice unlocks. */
+function SectionZero({ primer, done, onDone }: { primer: Primer; done: boolean; onDone: () => void }) {
+  const [open, setOpen] = useState(!done);
+  const [picks, setPicks] = useState<Record<number, number>>({});
+  const [checked, setChecked] = useState(false);
+  const allRight = primer.check.every((_, i) => picks[i] === 0);
+  const answered = primer.check.every((_, i) => picks[i] !== undefined);
+
+  if (!open)
+    return (
+      <section className="card primer primer-done">
+        <div className="between wrap baseline">
+          <h2 className="cp-title">
+            <span className="muted">Section 0.</span> Before you start
+          </h2>
+          <button className="link" onClick={() => setOpen(true)}>
+            Reread
+          </button>
+        </div>
+      </section>
+    );
+
+  return (
+    <section className="card primer">
+      <div className="between wrap baseline">
+        <h2 className="cp-title">
+          <span className="muted">Section 0.</span> Before you start
+        </h2>
+        {done ? (
+          <button className="link" onClick={() => setOpen(false)}>
+            Collapse
+          </button>
+        ) : (
+          <span className="muted small">Required reading: practice unlocks after this</span>
+        )}
+      </div>
+      <div>
+        <div className="card-title">Core ideas</div>
+        <ul className="primer-list">
+          {primer.ideas.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+      {primer.terms.length > 0 && (
+        <div>
+          <div className="card-title">Key terms</div>
+          <dl className="terms">
+            {primer.terms.map((t) => (
+              <div key={t.term}>
+                <dt>{t.term}</dt>
+                <dd>{t.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+      <div>
+        <div className="card-title">How to think about it</div>
+        <p className="primer-text">{primer.intuition}</p>
+      </div>
+      <div>
+        <div className="card-title">Read</div>
+        <ul className="primer-list">
+          {primer.reading.map((r) => (
+            <li key={r.url + r.title}>
+              <a href={r.url} target="_blank" rel="noreferrer">
+                {r.title}
+              </a>{" "}
+              <span className="muted small">
+                ({r.source}, {r.license})
+                {r.sections ? `: ${r.sections}` : ""}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {primer.check.length > 0 ? (
+        <div className="primer-check">
+          <div className="card-title">Check your understanding</div>
+          {primer.check.map((q, qi) => (
+            <fieldset key={q.q} className="concept">
+              <legend className="strong">{q.q}</legend>
+              {order(q.choices.length, qi).map((ci) => (
+                <label key={ci} className={`concept-choice${checked && picks[qi] === ci ? (ci === 0 ? " right" : " wrong") : ""}`}>
+                  <input
+                    type="radio"
+                    name={`q${qi}`}
+                    checked={picks[qi] === ci}
+                    onChange={() => {
+                      setPicks((p) => ({ ...p, [qi]: ci }));
+                      setChecked(false);
+                    }}
+                  />
+                  {q.choices[ci]}
+                </label>
+              ))}
+              {checked && picks[qi] !== undefined && <div className={`small ${picks[qi] === 0 ? "up" : "muted"}`}>{picks[qi] === 0 ? `Right. ${q.why}` : "Not quite. Reread the core ideas and try again."}</div>}
+            </fieldset>
+          ))}
+          {done ? null : checked && allRight ? (
+            <button className="primary" onClick={onDone}>
+              Unlock the course
+            </button>
+          ) : (
+            <button className="secondary" disabled={!answered} onClick={() => setChecked(true)}>
+              Check answers
+            </button>
+          )}
+        </div>
+      ) : (
+        !done && (
+          <button className="primary" onClick={onDone}>
+            I've read it: unlock the course
+          </button>
+        )
+      )}
+    </section>
   );
 }

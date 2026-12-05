@@ -17,3 +17,39 @@ units:
   skills: [circ.ac-phase, circ.filters, circ.resonance]
   labs: [circuits]
   planned: [Op-amps]
+primer:
+  ideas:
+  - 'Kirchhoff''s laws are conservation: current in equals current out at a node (charge), and voltages around a
+    loop sum to zero (energy).'
+  - Series parts share current; parallel parts share voltage. Most circuits are a mix you simplify step by step.
+  - Capacitors and inductors make circuits time-dependent. Switching events produce exponential transients with
+    time constant τ.
+  - 'AC circuits use phasors: sinusoids become rotating arrows. Capacitors and inductors shift phase, which is how
+    filters pick frequencies.'
+  terms:
+  - term: Node
+    meaning: A junction where components connect.
+  - term: Equivalent resistance
+    meaning: One resistor that draws the same current as a network.
+  - term: Impedance
+    meaning: AC resistance including phase, Z = R + jX.
+  - term: Resonance
+    meaning: The frequency where inductive and capacitive reactance cancel.
+  intuition: Before calculating, ask what happens at the extremes. At DC a capacitor is an open circuit; at very
+    high frequency it's a short. Those two facts alone tell you whether a filter passes lows or highs. The math
+    fills in the in-between.
+  reading:
+  - title: 'DC Electrical Circuit Analysis: A Practical Approach'
+    source: Fiore (Open Textbook Library)
+    url: https://open.umn.edu/opentextbooks/textbooks/dc-electrical-circuit-analysis-a-practical-approach-fiore
+    license: CC BY-NC-SA 4.0
+    sections: Chapters on series, parallel and network analysis
+  - title: University Physics Volume 2
+    source: OpenStax
+    url: https://openstax.org/details/books/university-physics-volume-2
+    license: CC BY 4.0
+    sections: 'Chapters 10 and 15: DC and AC circuits'
+  check:
+  - q: 'Two equal resistors in parallel have an equivalent resistance that is:'
+    choices: [Half of one resistor, Twice one resistor, Equal to one resistor, Zero]
+    why: Parallel paths give current more ways through, so the total resistance drops. For equal resistors it halves.

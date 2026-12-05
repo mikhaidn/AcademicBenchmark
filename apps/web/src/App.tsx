@@ -101,7 +101,7 @@ export function App() {
         ) : view === "credits" ? (
           <Credits />
         ) : view === "courses" ? (
-          <Courses progress={progress} courseId={courseId} setCourseId={setCourseId} onPractise={practise} onLab={openLab} onPlacement={placement} />
+          <Courses progress={progress} setProgress={setProgress} courseId={courseId} setCourseId={setCourseId} onPractise={practise} onLab={openLab} onPlacement={placement} />
         ) : view === "labs" ? (
           <Labs key={`${subject}:${labId ?? ""}`} subject={subject} progress={progress} setProgress={setProgress} initialLab={labId} />
         ) : (

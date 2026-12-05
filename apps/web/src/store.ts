@@ -26,6 +26,8 @@ export interface Progress {
   /** Attempts per puzzle, for provisional (imported) puzzles. */
   puzzleAttempts?: Record<string, number>;
   attempts: AttemptRecord[];
+  /** Section 0 primers read (and their check passed): course id → time. */
+  primers?: Record<string, number>;
 }
 
 const KEY = "academic-benchmark:progress";

@@ -246,3 +246,18 @@ fieldset:disabled .choice { cursor: default; }
 .course-card .chip { padding: 2px 8px; }
 .done-chip { background: #eaf5ee; color: var(--ok-dark); }
 .code-block { margin: 0; padding: 14px 16px; background: #1c1c1e; color: #f4f4f0; border-radius: 10px; font: 15px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; tab-size: 4; }
+.primer { padding: 28px; gap: 18px; border-color: #c9d6ef; }
+.primer-done { padding: 18px 28px; border-color: var(--line); }
+.primer-list { margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }
+.primer-text { margin: 6px 0 0; line-height: 1.6; }
+.terms { margin: 6px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 20px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; }
+.primer-check { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.concept { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.concept legend { margin-bottom: 6px; }
+.concept-choice { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: #fff; }
+.concept-choice.right { border-color: var(--ok); background: #eaf5ee; }
+.concept-choice.wrong { border-color: var(--bad); background: #fbeceb; }
+.secondary:disabled { opacity: 0.5; cursor: default; }
+.mode:disabled { opacity: 0.5; cursor: default; }
