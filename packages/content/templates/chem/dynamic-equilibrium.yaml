@@ -1,0 +1,21 @@
+id: kin.dynamic-equilibrium
+version: 1
+skills: [kin.equilibrium]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "At chemical equilibrium:", right: Forward and reverse rates are equal, w1: All reactions stop, w2: Reactant and product concentrations are equal, w3: Only products remain, why: "It's dynamic: both reactions continue."}
+- {q: "A very large K (like 10¹⁰) means at equilibrium:", right: Products are strongly favored, w1: Reactants are strongly favored, w2: The reaction is fast, w3: Equal amounts of each, why: "K measures position, not speed."}
+- {q: "Which changes the value of K?", right: Temperature, w1: Adding reactant, w2: Adding catalyst, w3: Changing pressure, why: K depends only on temperature for a given reaction.}
+- {q: "A sealed bottle of soda has CO₂ in solution and in the gas above it. When unopened, the CO₂:", right: Moves both ways at equal rates, w1: Stops moving, w2: Only dissolves, w3: Only escapes, why: Dynamic equilibrium between phases.}
+- {q: "If you start with only products, the system will:", right: Form reactants until equilibrium is reached, w1: Stay as products, w2: Explode, w3: Need a catalyst to change, why: Equilibrium can be approached from either side.}
+- {q: "Pure solids and liquids are left out of equilibrium expressions because:", right: Their concentrations are effectively constant, w1: "They don't react", w2: They are always products, w3: They have no mass, why: Their activity is 1.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Equilibrium means equal rates, not equal amounts."
+solution:
+- "[[why]]"

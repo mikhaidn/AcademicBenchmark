@@ -1,0 +1,19 @@
+id: circ.switch-branch
+version: 1
+skills: [circ.switching]
+rating: 1400
+format: text
+instruction: Find the current in amps
+params:
+  v: {choice: [12, 24]}
+  a: {choice: [2, 3, 4, 6]}
+  b: {choice: [3, 4, 6, 12]}
+constraints: ["v % a == 0", "v % b == 0", "a != b"]
+prompt: "A {v} V battery feeds two parallel branches: {a} Ω and {b} Ω. A switch in the {b} Ω branch is opened. What current does the battery now supply?"
+answer:
+  kind: number
+  latex: "{v / a}"
+hints:
+- An open branch carries no current.
+solution:
+- "Only the {a} Ω branch conducts: I = {v}/{a} = {v / a} A."

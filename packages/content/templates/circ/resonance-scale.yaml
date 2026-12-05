@@ -1,0 +1,18 @@
+id: circ.resonance-scaling
+version: 1
+skills: [circ.resonance]
+rating: 1500
+format: text
+instruction: Find the new frequency in hertz
+params:
+  f: {choice: [400, 1000, 2000, 5000]}
+  k: {choice: [4, 9, 16]}
+prompt: "An LC circuit resonates at {f} Hz. If the capacitance is multiplied by {k}, what is the new resonant frequency?"
+answer:
+  kind: number
+  latex: "{f / sqrt(k)}"
+hints:
+- f₀ ∝ 1/√C.
+solution:
+- "f₀ scales by 1/√{k} = 1/{sqrt(k)}."
+- "New f₀ = {f}/{sqrt(k)} = {f / sqrt(k)} Hz."

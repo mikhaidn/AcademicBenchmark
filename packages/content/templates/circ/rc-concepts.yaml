@@ -1,0 +1,21 @@
+id: circ.rc-concepts
+version: 1
+skills: [circ.rc-transients]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Right after a switch connects an uncharged capacitor to a battery through a resistor, the capacitor acts like:", right: A short (wire), w1: An open circuit, w2: A battery, w3: A resistor, why: "Its voltage starts at 0, so it doesn't oppose current yet."}
+- {q: "Long after charging, a capacitor in a DC circuit acts like:", right: An open circuit, w1: A short, w2: A light bulb, w3: A switch closing, why: "No current flows once it's fully charged."}
+- {q: "Doubling R in an RC circuit makes charging:", right: Twice as slow, w1: Twice as fast, w2: Four times faster, w3: Unchanged, why: "τ = RC doubles."}
+- {q: "During charging, the current in an RC circuit:", right: Starts high and decays toward zero, w1: Starts at zero and grows, w2: Stays constant, w3: Oscillates, why: "As the capacitor fills, less voltage drives the resistor."}
+- {q: "A camera flash charges a capacitor slowly and then discharges it quickly because:", right: Discharge goes through a much smaller resistance, w1: The battery reverses, w2: Capacitance increases, w3: Light speeds it up, why: Small R means small τ and a fast burst.}
+- {q: "What fraction of its initial voltage remains on a discharging capacitor after one time constant?", right: "About 37%", w1: "About 63%", w2: "About 50%", w3: "About 5%", why: e⁻¹ ≈ 0.37.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Capacitor: short at first, open at the end; τ = RC sets the pace."
+solution:
+- "[[why]]"

@@ -1,0 +1,18 @@
+id: circ.capacitive-reactance
+version: 1
+skills: [circ.ac-phase]
+rating: 1500
+format: text
+instruction: Find the reactance in ohms
+params:
+  f: {choice: [50, 100, 500, 1000]}
+  c: {choice: [1, 2, 5, 10]}
+prompt: "Find the reactance of a {c} μF capacitor at {f} Hz. Use X_C = 1/(2πfC) with π ≈ 3.14."
+answer:
+  kind: number
+  latex: "{1000000 / (2 * 3.14 * f * c)}"
+  tolerance: 0.02
+hints:
+- Convert μF to F (×10⁻⁶).
+solution:
+- "X_C = 1/(2·3.14·{f}·{c}×10⁻⁶) ≈ {round(1000000 / (2 * 3.14 * f * c))} Ω."

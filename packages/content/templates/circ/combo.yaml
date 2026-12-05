@@ -1,0 +1,18 @@
+id: circ.series-parallel-combo
+version: 1
+skills: [circ.series-parallel]
+rating: 1450
+format: text
+instruction: Find the resistance in Ω
+params:
+  r: {choice: [2, 3, 4, 5, 6, 10, 15, 20]}
+  s: {choice: [1, 2, 5, 10, 22]}
+prompt: "Two identical {r * 2} Ω resistors are in parallel, and that pair is in series with a {s} Ω resistor. What is the total resistance?"
+answer:
+  kind: number
+  latex: "{r + s}"
+hints:
+- Two equal resistors in parallel give half of one.
+solution:
+- "The parallel pair: {r * 2}/2 = {r} Ω."
+- "Add the series resistor: {r} + {s} = {r + s} Ω."

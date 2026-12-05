@@ -1,0 +1,19 @@
+id: circ.thevenin-load
+version: 1
+skills: [circ.thevenin]
+rating: 1600
+format: text
+instruction: Find the load current in mA
+params:
+  v: {choice: [6, 9, 12, 18]}
+  r: {choice: [1, 2, 3]}
+  l: {choice: [1, 2, 3, 6]}
+constraints: ["v % (r + l) == 0"]
+prompt: "A circuit has Thevenin equivalent V_th = {v} V and R_th = {r} kΩ. What current flows through a {l} kΩ load?"
+answer:
+  kind: number
+  latex: "{v / (r + l)}"
+hints:
+- The load sees V_th in series with R_th.
+solution:
+- "I = {v}/({r} + {l}) = {v / (r + l)} mA."

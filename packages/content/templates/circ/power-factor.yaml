@@ -1,0 +1,21 @@
+id: circ.power-factor
+version: 1
+skills: [circ.ac-phase]
+rating: 1550
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The power factor of a purely resistive load is:", right: '1', w1: '0', w2: '0.5', w3: −1, why: "Current and voltage are in phase, cos 0° = 1."}
+- {q: "The average power absorbed by an ideal capacitor in an AC circuit is:", right: Zero, w1: V·I, w2: V²/R, w3: Half of V·I, why: It stores and returns energy each cycle.}
+- {q: "Real power in an AC circuit is P = V_rms · I_rms · cos φ. If φ = 60°, the power factor is:", right: '0.5', w1: '0.87', w2: '1', w3: '0', why: "cos 60° = 0.5."}
+- {q: "Utilities prefer loads with power factor near 1 because:", right: Less current is needed for the same real power, w1: Voltage goes up, w2: Frequency is stable, w3: Motors run faster, why: Low power factor means extra current and losses.}
+- {q: "Large motors (inductive loads) often have capacitors added in parallel to:", right: Correct the power factor, w1: Increase the voltage, w2: Store energy for blackouts, w3: Raise the frequency, why: Capacitive current offsets inductive lag.}
+- {q: "The rms value of a sine wave with peak 170 V is about:", right: 120 V, w1: 170 V, w2: 85 V, w3: 240 V, why: "V_rms = V_peak/√2."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Phase angle φ between V and I sets the power factor cos φ.
+solution:
+- "[[why]]"

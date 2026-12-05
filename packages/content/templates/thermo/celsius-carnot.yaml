@@ -1,0 +1,19 @@
+id: thermo.carnot-celsius
+version: 1
+skills: [thermo.efficiency]
+rating: 1550
+format: text
+instruction: Find the efficiency as a percentage
+params:
+  th: {choice: [227, 327, 527]}
+  tc: {choice: [27, 77, 127]}
+prompt: "A power plant's steam is at {th} °C and its cooling water at {tc} °C. What is the Carnot efficiency limit?"
+answer:
+  kind: number
+  latex: "{100 * (1 - (tc + 273) / (th + 273))}"
+  tolerance: 0.01
+hints:
+- Convert to kelvin first (add 273).
+solution:
+- "T_h = {th + 273} K, T_c = {tc + 273} K."
+- "η = 1 − {tc + 273}/{th + 273} = {100 * (1 - (tc + 273) / (th + 273))}%."

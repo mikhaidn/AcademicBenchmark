@@ -1,0 +1,19 @@
+id: circ.rc-charge-percent
+version: 1
+skills: [circ.rc-transients]
+rating: 1500
+format: text
+instruction: Find the voltage in volts (use the table)
+params:
+  v: {choice: [5, 10, 12, 20]}
+  n: {choice: [1, 2, 3]}
+prompt: "A capacitor charges toward {v} V through a resistor. After 1τ it reaches 63%, after 2τ 86%, after 3τ 95% of the final voltage. What is its voltage after {n}τ?"
+answer:
+  kind: number
+  latex: "{v * ((n == 1) * 0.63 + (n == 2) * 0.86 + (n == 3) * 0.95)}"
+  tolerance: 0.01
+hints:
+- Charge fraction is 1 − e^(−t/τ).
+solution:
+- "After {n}τ the fraction is {(n == 1) * 63 + (n == 2) * 86 + (n == 3) * 95}%."
+- "V = {v} × that = {v * ((n == 1) * 0.63 + (n == 2) * 0.86 + (n == 3) * 0.95)} V."

@@ -1,0 +1,17 @@
+id: kin.order-from-data
+version: 1
+skills: [kin.rate-laws]
+rating: 1550
+format: text
+instruction: Find the reaction order in A
+params:
+  o: {choice: [0, 1, 2]}
+  k: {choice: [2, 3]}
+prompt: "In rate experiments, when [A] is multiplied by {k} (other concentrations fixed), the rate is multiplied by {k^o}. What is the order in A?"
+answer:
+  kind: number
+  latex: "{o}"
+hints:
+- "Solve k^order = rate factor."
+solution:
+- "{k}^n = {k^o}, so n = {o}."

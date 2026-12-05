@@ -1,0 +1,18 @@
+id: circ.inductive-reactance
+version: 1
+skills: [circ.ac-phase]
+rating: 1450
+format: text
+instruction: Find the reactance in ohms
+params:
+  f: {choice: [50, 60, 100, 1000]}
+  l: {choice: [10, 20, 50, 100]}
+prompt: "Find the reactance of a {l} mH inductor at {f} Hz. Use X_L = 2πfL with π ≈ 3.14."
+answer:
+  kind: number
+  latex: "{2 * 3.14 * f * l / 1000}"
+  tolerance: 0.02
+hints:
+- Convert mH to H (÷1000).
+solution:
+- "X_L = 2·3.14·{f}·{l / 1000} ≈ {round(2 * 3.14 * f * l / 1000 * 10) / 10} Ω."

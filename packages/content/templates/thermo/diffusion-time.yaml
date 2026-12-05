@@ -1,0 +1,17 @@
+id: thermo.diffusion-time
+version: 1
+skills: [thermo.conduction]
+rating: 1550
+format: text
+instruction: Find the time in minutes
+params:
+  t: {choice: [4, 5, 10, 20]}
+  k: {choice: [2, 3]}
+prompt: "Heat takes {t} minutes to soak into the center of a slab. Diffusion time scales with thickness squared. How long for a slab {k}× as thick?"
+answer:
+  kind: number
+  latex: "{t * k * k}"
+hints:
+- t ∝ L².
+solution:
+- "Time × {k}² = {t}·{k * k} = {t * k * k} minutes."

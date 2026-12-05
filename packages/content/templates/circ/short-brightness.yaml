@@ -1,0 +1,19 @@
+id: circ.short-current
+version: 1
+skills: [circ.switching]
+rating: 1450
+format: text
+instruction: Find the current in amps
+params:
+  v: {choice: [6, 12, 18, 24]}
+  r: {choice: [2, 3, 4, 6]}
+constraints: ["v % (2 * r) == 0"]
+prompt: "Two {r} Ω bulbs are in series across a {v} V battery. One bulb is then shorted with a wire. What is the new current?"
+answer:
+  kind: number
+  latex: "{v / r}"
+hints:
+- A shorted bulb contributes no resistance.
+solution:
+- "Before: I = {v}/{2 * r} = {v / (2 * r)} A."
+- "After the short only one bulb remains: I = {v}/{r} = {v / r} A (doubled)."

@@ -1,0 +1,19 @@
+id: kin.ice-table
+version: 1
+skills: [kin.equilibrium]
+rating: 1600
+format: text
+instruction: Find the equilibrium concentration in M
+params:
+  a: {choice: [1, 2]}
+  x: {choice: [0.2, 0.4, 0.5]}
+prompt: "For A ⇌ B, [A] starts at {a} M with no B. At equilibrium [B] = {x * a} M. What is [A] at equilibrium?"
+answer:
+  kind: number
+  latex: "{a - x * a}"
+  tolerance: 0.01
+hints:
+- Each mole of B formed uses one mole of A.
+solution:
+- "[A] = {a} − {x * a} = {a - x * a} M."
+- "(So K = {x * a}/{a - x * a} = {x / (1 - x)}.)"

@@ -1,0 +1,21 @@
+id: circ.opamp-concepts
+version: 1
+skills: [circ.opamps]
+rating: 1500
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "An ideal op-amp with negative feedback keeps its two inputs at:", right: The same voltage, w1: Opposite voltages, w2: Zero current and opposite polarity, w3: Supply voltage, why: "The 'virtual short' rule."}
+- {q: "An ideal op-amp's inputs draw:", right: No current, w1: Large current, w2: Current equal to the output, w3: Half the supply current, why: Infinite input impedance.}
+- {q: "A voltage follower (buffer) has a gain of:", right: '1', w1: '0', w2: −1, w3: Infinite, why: "Output tracks input, isolating loads."}
+- {q: "If an amplifier's ideal output exceeds the supply rails, the output:", right: Clips at about the supply voltage, w1: Keeps increasing, w2: Becomes zero, w3: Reverses, why: "Op-amps can't exceed their supplies."}
+- {q: "A comparator (op-amp without feedback) outputs:", right: Near one rail or the other depending on which input is higher, w1: The average of the inputs, w2: Zero always, w3: The sum of the inputs, why: Open-loop gain is huge.}
+- {q: "A non-inverting amplifier with R_f = 9 kΩ and R_g = 1 kΩ has a gain of:", right: '10', w1: '9', w2: −9, w3: '0.1', why: "Gain = 1 + R_f/R_g."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Golden rules: no input current; inputs equal with negative feedback."
+solution:
+- "[[why]]"

@@ -1,0 +1,20 @@
+id: thermo.mixing-water
+version: 1
+skills: [thermo.heat-capacity]
+rating: 1450
+format: text
+instruction: Find the final temperature in °C
+params:
+  m1: {choice: [1, 2, 3]}
+  t1: {choice: [10, 20, 30]}
+  m2: {choice: [1, 2, 3]}
+  t2: {choice: [50, 70, 90]}
+constraints: ["(m1 * t1 + m2 * t2) % (m1 + m2) == 0"]
+prompt: "{m1} kg of water at {t1} °C is mixed with {m2} kg of water at {t2} °C. Ignoring losses, what is the final temperature?"
+answer:
+  kind: number
+  latex: "{(m1 * t1 + m2 * t2) / (m1 + m2)}"
+hints:
+- "Heat lost by hot water = heat gained by cold water."
+solution:
+- "T = ({m1}·{t1} + {m2}·{t2})/({m1} + {m2}) = {(m1 * t1 + m2 * t2) / (m1 + m2)} °C."

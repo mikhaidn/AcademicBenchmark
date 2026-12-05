@@ -1,0 +1,21 @@
+id: thermo.efficiency-concepts
+version: 1
+skills: [thermo.efficiency]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "No heat engine can be 100% efficient because:", right: Some heat must be rejected to a colder reservoir, w1: "Friction can never be eliminated, and that's the only reason", w2: Energy is destroyed, w3: Fuel is impure, why: The second law requires a cold reservoir.}
+- {q: "To raise a Carnot engine's efficiency, you could:", right: Raise the hot temperature or lower the cold one, w1: Raise both temperatures equally, w2: Use a bigger engine, w3: Run it faster, why: "η = 1 − T_c/T_h."}
+- {q: "A real engine's efficiency compared with the Carnot limit for the same temperatures is:", right: Always lower, w1: Always higher, w2: Equal, w3: Unrelated, why: Real engines have irreversibilities.}
+- {q: "Car engines waste most of their fuel energy as:", right: Heat in exhaust and coolant, w1: Sound, w2: Light, w3: Kinetic energy of the car, why: "Typical efficiency is about 25–35%."}
+- {q: "A refrigerator moves heat from cold to hot by:", right: Using work input, w1: Breaking the second law, w2: Creating cold, w3: Using no energy, why: Heat pumps need work to move heat uphill.}
+- {q: "A Carnot engine between 300 K and 300 K would have efficiency:", right: "0%", w1: "100%", w2: "50%", w3: Undefined, why: "No temperature difference, no work."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Efficiency limit: 1 − T_c/T_h in kelvin."
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: thermo.entropy-direction
+version: 1
+skills: [thermo.entropy]
+rating: 1500
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A drop of dye spreads through a glass of water and never un-mixes on its own because:", right: The mixed state has vastly more arrangements, w1: Dye is heavier than water, w2: Energy is destroyed, w3: Water repels dye, why: Spontaneous processes move toward higher entropy.}
+- {q: "A reversible process has total entropy change:", right: Zero, w1: Positive, w2: Negative, w3: Infinite, why: Only idealized processes reach zero.}
+- {q: "A gas expanding freely into a vacuum:", right: Increases entropy without heat flow, w1: Decreases entropy, w2: Does work on the vacuum, w3: Cools sharply always, why: More volume means more microstates.}
+- {q: "The entropy of a perfect crystal at absolute zero is:", right: Zero, w1: Infinite, w2: Maximum, w3: Negative, why: The third law of thermodynamics.}
+- {q: "Which is the best sign a process is irreversible?", right: Total entropy increases, w1: Energy is conserved, w2: Temperature changes, w3: Work is done, why: Irreversibility generates entropy.}
+- {q: "Living things build ordered structures. This is consistent with the second law because they:", right: Release heat and waste that raise surrounding entropy, w1: Are isolated systems, w2: "Don't use energy", w3: Reverse time, why: Organisms are open systems.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Ask whether the total (system + surroundings) entropy goes up.
+solution:
+- "[[why]]"

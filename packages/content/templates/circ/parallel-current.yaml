@@ -1,0 +1,20 @@
+id: circ.parallel-current
+version: 1
+skills: [circ.series-parallel, {id: circ.nodal, weight: 0.3}]
+rating: 1400
+format: text
+instruction: Find the current in amps
+params:
+  v: {choice: [6, 12, 24]}
+  a: {choice: [2, 3, 4, 6, 12]}
+  b: {choice: [2, 3, 4, 6, 12]}
+constraints: ["v % a == 0", "v % b == 0"]
+prompt: "A {v} V battery is connected across a {a} Ω resistor and a {b} Ω resistor in parallel. What total current does the battery supply?"
+answer:
+  kind: number
+  latex: "{v / a + v / b}"
+hints:
+- Each branch gets the full battery voltage; branch currents add.
+solution:
+- "I₁ = {v}/{a} = {v / a} A and I₂ = {v}/{b} = {v / b} A."
+- "Total: {v / a + v / b} A."

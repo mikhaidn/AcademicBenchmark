@@ -1,0 +1,21 @@
+id: circ.phase-concepts
+version: 1
+skills: [circ.ac-phase]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "In a purely capacitive AC circuit, the current:", right: Leads the voltage by 90°, w1: Lags the voltage by 90°, w2: Is in phase with the voltage, w3: Is zero, why: "Remember ICE: current before voltage in a capacitor."}
+- {q: "In a purely inductive AC circuit, the current:", right: Lags the voltage by 90°, w1: Leads the voltage by 90°, w2: Is in phase, w3: Doubles, why: "ELI: voltage before current in an inductor."}
+- {q: "In a resistor, current and voltage are:", right: In phase, w1: 90° apart, w2: 180° apart, w3: Unrelated, why: "Ohm's law holds at every instant."}
+- {q: "As frequency increases, a capacitor's reactance:", right: Decreases, w1: Increases, w2: Stays the same, w3: Becomes negative, why: "X_C = 1/(2πfC)."}
+- {q: "As frequency increases, an inductor's reactance:", right: Increases, w1: Decreases, w2: Stays the same, w3: Drops to zero, why: "X_L = 2πfL."}
+- {q: "At very high frequency, a capacitor behaves almost like:", right: A short circuit, w1: An open circuit, w2: A large resistor, w3: A battery, why: Its reactance approaches zero.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "ELI the ICE man: inductor voltage leads, capacitor current leads."
+solution:
+- "[[why]]"

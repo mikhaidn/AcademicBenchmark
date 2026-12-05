@@ -1,0 +1,19 @@
+id: kin.rate-calc
+version: 1
+skills: [kin.rate-laws]
+rating: 1450
+format: text
+instruction: Find the rate in M/s
+params:
+  k: {choice: [0.1, 0.2, 0.5]}
+  a: {choice: [0.1, 0.2, 0.4]}
+  b: {choice: [0.1, 0.2, 0.5]}
+prompt: "For rate = k[A][B] with k = {k} M⁻¹s⁻¹, [A] = {a} M and [B] = {b} M, what is the rate?"
+answer:
+  kind: number
+  latex: "{k * a * b}"
+  tolerance: 0.01
+hints:
+- Substitute into the rate law.
+solution:
+- "Rate = {k}·{a}·{b} = {k * a * b} M/s."

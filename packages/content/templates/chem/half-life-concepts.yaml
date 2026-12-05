@@ -1,0 +1,21 @@
+id: kin.half-life-concepts
+version: 1
+skills: [kin.half-life]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "After 3 half-lives, what fraction of a radioactive sample remains?", right: 1/8, w1: 1/3, w2: 1/6, w3: 1/9, why: "(1/2)³ = 1/8."}
+- {q: "The half-life of a first-order reaction:", right: Does not depend on the starting amount, w1: Doubles as the amount halves, w2: Depends on the container size, w3: Increases over time, why: First-order decay has a constant half-life.}
+- {q: "Carbon-14 dating works for once-living things because:", right: They stop taking in carbon-14 when they die, w1: Carbon-14 is created after death, w2: Bones absorb carbon-14 from soil, w3: All rocks contain carbon-14, why: The clock starts at death.}
+- {q: "A sample's activity falls from 800 to 100 counts per minute in 30 minutes. Its half-life is:", right: 10 minutes, w1: 15 minutes, w2: 30 minutes, w3: 7.5 minutes, why: 800 → 400 → 200 → 100 is three half-lives.}
+- {q: "Which graph shape shows radioactive decay of the amount over time?", right: "Curving down, flattening toward zero", w1: A straight line down to zero, w2: Rising curve, w3: Flat line, why: Exponential decay.}
+- {q: "Two isotopes start with equal amounts. Isotope A has a shorter half-life. After some time, A has:", right: Less remaining than B, w1: More remaining than B, w2: The same as B, w3: None left immediately, why: Shorter half-life means faster decay.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Each half-life cuts what's left in half."
+solution:
+- "[[why]]"

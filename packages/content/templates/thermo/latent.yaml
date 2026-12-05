@@ -1,0 +1,17 @@
+id: thermo.latent-heat
+version: 1
+skills: [thermo.heat-capacity]
+rating: 1450
+format: text
+instruction: Find the heat in kilojoules
+params:
+  m: {choice: [0.2, 0.5, 1, 2]}
+prompt: "How much heat is needed to melt {m} kg of ice at 0 °C? (L_f = 334 kJ/kg)"
+answer:
+  kind: number
+  latex: "{m * 334}"
+  tolerance: 0.01
+hints:
+- "Q = mL during a phase change."
+solution:
+- "Q = {m}·334 = {m * 334} kJ."

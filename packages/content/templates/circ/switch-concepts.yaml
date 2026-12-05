@@ -1,0 +1,21 @@
+id: circ.switch-concepts
+version: 1
+skills: [circ.switching]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A wire is connected directly across one of two series bulbs. What happens?", right: The shorted bulb goes out and the other gets brighter, w1: Both bulbs go out, w2: Both get brighter, w3: Nothing changes, why: "The short removes that bulb's resistance; current rises through the other."}
+- {q: "A switch in the main line of a parallel circuit is opened. What happens?", right: All branches turn off, w1: Only one branch turns off, w2: Bulbs get brighter, w3: Nothing changes, why: The main line carries all the current.}
+- {q: "A switch in one branch of a parallel circuit is opened. The other branches:", right: Keep working the same, w1: Turn off, w2: Get dimmer, w3: Get brighter, why: Each branch has its own path to the battery.}
+- {q: "A short circuit across a battery is dangerous because:", right: "Very large current flows, heating the wires", w1: The voltage becomes very high, w2: No current flows, w3: The resistance becomes infinite, why: "With almost no resistance, I = V/R is huge."}
+- {q: "An open circuit has:", right: No current, w1: Maximum current, w2: Zero voltage across the gap, w3: Zero resistance, why: "There's no complete path, so no current flows; the full voltage appears across the gap."}
+- {q: "A fuse protects a circuit by:", right: Melting and opening the circuit when current is too high, w1: Increasing the voltage, w2: Storing charge, w3: Reducing resistance, why: It breaks the path before wires overheat.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Ask what paths exist for current after the change.
+solution:
+- "[[why]]"

@@ -1,0 +1,18 @@
+id: circ.rc-settle
+version: 1
+skills: [circ.rc-transients]
+rating: 1400
+format: text
+instruction: Find the time in milliseconds
+params:
+  r: {choice: [1, 2, 5, 10]}
+  c: {choice: [10, 20, 50, 100]}
+prompt: "A capacitor is considered fully charged after about 5 time constants. With R = {r} kΩ and C = {c} μF, how long does that take?"
+answer:
+  kind: number
+  latex: "{5 * r * c}"
+hints:
+- "Find τ = RC, then multiply by 5."
+solution:
+- "τ = {r}·{c} = {r * c} ms."
+- "5τ = {5 * r * c} ms."

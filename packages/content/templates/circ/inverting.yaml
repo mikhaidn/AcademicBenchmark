@@ -1,0 +1,21 @@
+id: circ.inverting-amp
+version: 1
+skills: [circ.opamps]
+rating: 1500
+format: text
+instruction: Find the output voltage in volts
+params:
+  vi: {choice: [0.1, 0.2, 0.5, 1]}
+  rf: {choice: [10, 20, 47, 100]}
+  ri: {choice: [1, 2, 5, 10]}
+constraints: ["rf * vi / ri <= 12"]
+prompt: "An inverting op-amp amplifier has R_in = {ri} kΩ and R_f = {rf} kΩ. The input is {vi} V. What is the output (assume no clipping)?"
+answer:
+  kind: number
+  latex: "{-vi * rf / ri}"
+  tolerance: 0.01
+hints:
+- "Inverting gain = −R_f/R_in."
+solution:
+- "Gain = −{rf}/{ri} = {-rf / ri}."
+- "V_out = {vi}·({-rf / ri}) = {-vi * rf / ri} V."

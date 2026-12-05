@@ -1,0 +1,17 @@
+id: thermo.conduction-material
+version: 1
+skills: [thermo.conduction]
+rating: 1500
+format: text
+instruction: Find the heat flow in watts
+params:
+  p: {choice: [20, 40, 50, 80]}
+  k: {choice: [5, 10, 20, 50]}
+prompt: "A glass pane conducts {p} W. A pane of identical size and thickness made of a material {k}× more conductive is used instead. What heat flow results?"
+answer:
+  kind: number
+  latex: "{p * k}"
+hints:
+- "P ∝ k when area, thickness and ΔT are fixed."
+solution:
+- "New P = {p}·{k} = {p * k} W."

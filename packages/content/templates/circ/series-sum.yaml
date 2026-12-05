@@ -1,0 +1,18 @@
+id: circ.series-total
+version: 1
+skills: [circ.series-parallel]
+rating: 1200
+format: text
+instruction: Find the resistance in Ω
+params:
+  a: {choice: [10, 20, 33, 47, 100, 220]}
+  b: {choice: [10, 22, 47, 68, 150]}
+  c: {choice: [5, 10, 15, 100]}
+prompt: "Resistors of {a} Ω, {b} Ω and {c} Ω are connected in series. What is the total resistance?"
+answer:
+  kind: number
+  latex: "{a + b + c}"
+hints:
+- Series resistances add.
+solution:
+- "R = {a} + {b} + {c} = {a + b + c} Ω."

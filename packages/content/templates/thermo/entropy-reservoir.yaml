@@ -1,0 +1,18 @@
+id: thermo.entropy-reservoir
+version: 1
+skills: [thermo.entropy]
+rating: 1500
+format: text
+instruction: Find the entropy change in J/K
+params:
+  q: {choice: [600, 1200, 3000, 6000]}
+  t: {choice: [300, 400, 600]}
+prompt: "A reservoir at {t} K absorbs {q} J of heat. What is its entropy change?"
+answer:
+  kind: number
+  latex: "{q / t}"
+  tolerance: 0.01
+hints:
+- "ΔS = Q/T for a reservoir at constant temperature."
+solution:
+- "ΔS = {q}/{t} = {q / t} J/K."

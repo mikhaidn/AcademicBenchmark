@@ -1,0 +1,18 @@
+id: thermo.r-value
+version: 1
+skills: [thermo.heat-transfer]
+rating: 1450
+format: text
+instruction: Find the heat loss in watts
+params:
+  a: {choice: [10, 20, 50]}
+  dt: {choice: [10, 20, 25]}
+  r: {choice: [1, 2, 5]}
+prompt: "A wall of area {a} m² has thermal resistance R = {r} m²·K/W. The temperature difference is {dt} K. What is the heat loss rate?"
+answer:
+  kind: number
+  latex: "{a * dt / r}"
+hints:
+- "P = AΔT/R."
+solution:
+- "P = {a}·{dt}/{r} = {a * dt / r} W."

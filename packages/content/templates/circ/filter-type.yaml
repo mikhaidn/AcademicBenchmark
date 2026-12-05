@@ -1,0 +1,21 @@
+id: circ.filter-type
+version: 1
+skills: [circ.filters]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A series resistor with a capacitor to ground, output taken across the capacitor, is a:", right: Low-pass filter, w1: High-pass filter, w2: Band-pass filter, w3: Amplifier, why: At high frequency the capacitor shorts the output.}
+- {q: "A series capacitor with a resistor to ground, output across the resistor, is a:", right: High-pass filter, w1: Low-pass filter, w2: Band-stop filter, w3: Rectifier, why: The capacitor blocks low frequencies.}
+- {q: "A bass control that cuts high-pitched hiss would use a:", right: Low-pass filter, w1: High-pass filter, w2: Notch at low frequency, w3: Voltage divider only, why: It passes low frequencies.}
+- {q: "A filter that removes 60 Hz hum but passes nearby frequencies is a:", right: Notch (band-stop) filter, w1: Low-pass filter, w2: High-pass filter, w3: Band-pass filter, why: It rejects a narrow band.}
+- {q: "A radio tuner selecting one station uses a:", right: Band-pass filter, w1: Low-pass filter, w2: High-pass filter, w3: Short circuit, why: "It passes a narrow band around the station's frequency."}
+- {q: "At the cutoff frequency of a first-order RC filter, the output amplitude is about:", right: "70.7% of the input", w1: "50% of the input", w2: "100% of the input", w3: '0', why: "That's the −3 dB point, 1/√2."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Capacitors pass high frequencies; inductors pass low ones.
+solution:
+- "[[why]]"

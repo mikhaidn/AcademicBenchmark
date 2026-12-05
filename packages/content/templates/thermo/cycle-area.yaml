@@ -1,0 +1,19 @@
+id: thermo.cycle-area
+version: 1
+skills: [thermo.cycles]
+rating: 1550
+format: text
+instruction: Find the net work in joules
+params:
+  p1: {choice: [100, 200]}
+  dp: {choice: [100, 200, 300]}
+  v1: {choice: [1, 2]}
+  dv: {choice: [1, 2, 3]}
+prompt: "A gas runs a rectangular cycle on a P–V diagram: pressures {p1} and {p1 + dp} kPa, volumes {v1} and {v1 + dv} L, traversed clockwise. What net work does it do per cycle?"
+answer:
+  kind: number
+  latex: "{dp * dv}"
+hints:
+- "Net work = area enclosed by the cycle."
+solution:
+- "Area = ΔP × ΔV = {dp} kPa × {dv} L = {dp * dv} J."

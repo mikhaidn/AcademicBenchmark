@@ -1,0 +1,17 @@
+id: thermo.engine-work
+version: 1
+skills: [thermo.efficiency, {id: thermo.cycles, weight: 0.3}]
+rating: 1450
+format: text
+instruction: Find the work in joules
+params:
+  q: {choice: [1000, 2000, 5000]}
+  e: {choice: [20, 25, 30, 40]}
+prompt: "An engine with {e}% efficiency absorbs {q} J of heat. How much work does it do?"
+answer:
+  kind: number
+  latex: "{q * e / 100}"
+hints:
+- "W = ηQ_h."
+solution:
+- "W = {e / 100}·{q} = {q * e / 100} J."

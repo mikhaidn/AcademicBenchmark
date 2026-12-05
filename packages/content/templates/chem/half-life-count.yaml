@@ -1,0 +1,18 @@
+id: kin.half-life-count
+version: 1
+skills: [kin.half-life]
+rating: 1450
+format: text
+instruction: Find the time in years
+params:
+  h: {choice: [5, 30, 5730]}
+  n: {choice: [2, 3, 4, 5]}
+prompt: "A radioactive isotope has a half-life of {h} years. How long until only {100 / 2^n}% of it remains?"
+answer:
+  kind: number
+  latex: "{n * h}"
+hints:
+- Each half-life halves the remaining percentage.
+solution:
+- "100% → {100 / 2^n}% takes {n} halvings."
+- "Time = {n}·{h} = {n * h} years."

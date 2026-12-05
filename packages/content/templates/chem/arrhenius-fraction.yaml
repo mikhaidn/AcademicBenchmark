@@ -1,0 +1,17 @@
+id: kin.catalyst-factor
+version: 1
+skills: [kin.arrhenius]
+rating: 1550
+format: text
+instruction: Find the factor
+params:
+  n: {choice: [1, 2, 3, 4]}
+prompt: "At room temperature, each 5.7 kJ/mol drop in activation energy speeds a reaction about 10×. A catalyst lowers Ea by {n * 5.7} kJ/mol. By about what factor does the rate rise?"
+answer:
+  kind: number
+  latex: "{10^n}"
+hints:
+- Each 5.7 kJ/mol is one factor of 10 at about 298 K.
+solution:
+- "{n * 5.7}/5.7 = {n} steps."
+- "Factor = 10^{n} = {10^n}."

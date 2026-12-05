@@ -1,0 +1,18 @@
+id: kin.q-value
+version: 1
+skills: [kin.equilibrium]
+rating: 1500
+format: text
+instruction: Find Q
+params:
+  a: {choice: [0.5, 1, 2]}
+  c: {choice: [0.5, 1, 2, 4]}
+prompt: "For A ⇌ 2C, a mixture has [A] = {a} M and [C] = {c} M. What is the reaction quotient Q?"
+answer:
+  kind: number
+  latex: "{c * c / a}"
+  tolerance: 0.01
+hints:
+- "Q has the same form as K: [C]²/[A]."
+solution:
+- "Q = {c}²/{a} = {c * c / a}."

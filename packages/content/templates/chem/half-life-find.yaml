@@ -1,0 +1,18 @@
+id: kin.half-life-find
+version: 1
+skills: [kin.half-life]
+rating: 1400
+format: text
+instruction: Find the half-life in hours
+params:
+  h: {choice: [2, 3, 5, 6]}
+  n: {choice: [2, 3, 4]}
+prompt: "A drug's concentration falls to 1/{2^n} of its starting value in {n * h} hours. What is its half-life?"
+answer:
+  kind: number
+  latex: "{h}"
+hints:
+- "1/{2^n} = (1/2)^{n}, so {n} half-lives have passed."
+solution:
+- "{n} half-lives took {n * h} h."
+- "Half-life = {n * h}/{n} = {h} h."

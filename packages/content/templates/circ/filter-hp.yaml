@@ -1,0 +1,18 @@
+id: circ.hp-cutoff-design
+version: 1
+skills: [circ.filters]
+rating: 1600
+format: text
+instruction: Find the capacitance in nF
+params:
+  r: {choice: [1, 2, 5, 10]}
+  f: {choice: [100, 1000]}
+prompt: "You want an RC high-pass filter with cutoff {f} Hz using R = {r} kΩ. What C is needed? Use C = 1/(2πRf) with π ≈ 3.14."
+answer:
+  kind: number
+  latex: "{1000000 / (2 * 3.14 * r * f)}"
+  tolerance: 0.02
+hints:
+- "Rearrange f = 1/(2πRC) for C; kΩ·Hz → answer in μF·1000 = nF."
+solution:
+- "C = 1/(2·3.14·{r * 1000}·{f}) F ≈ {round(1000000 / (2 * 3.14 * r * f))} nF."

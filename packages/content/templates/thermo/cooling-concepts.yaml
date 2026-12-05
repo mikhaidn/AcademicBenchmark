@@ -1,0 +1,21 @@
+id: thermo.cooling-concepts
+version: 1
+skills: [thermo.heat-transfer]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "By Newton's law of cooling, a hot object cools fastest when:", right: It is much hotter than its surroundings, w1: It is close to room temperature, w2: It is in a vacuum, w3: It is very small and cold, why: Rate is proportional to the temperature difference.}
+- {q: "A cup of coffee cools from 90 °C to 60 °C in a 20 °C room. The next 30 °C drop will take:", right: Longer, w1: The same time, w2: Less time, w3: No time, why: "The difference shrinks, so cooling slows."}
+- {q: "Doubling the surface area exposed to air (same everything else) makes cooling:", right: Faster, w1: Slower, w2: Unchanged, w3: Stop, why: Heat loss scales with area.}
+- {q: "A larger pot of soup cools more slowly than a small cup mainly because:", right: It has less surface area per unit volume, w1: It is a different color, w2: It has more heat capacity per gram, w3: It conducts less, why: Surface area to volume ratio drops with size.}
+- {q: "Wind chill feels colder because wind:", right: Increases convective heat loss from skin, w1: Lowers the air temperature, w2: Blocks radiation, w3: Adds humidity, why: "The air isn't colder, but you lose heat faster."}
+- {q: "A temperature-versus-time graph for a cooling object is:", right: "Steep at first, then leveling toward room temperature", w1: A straight line down, w2: Flat, w3: Rising, why: Exponential decay of the excess temperature.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Cooling rate ∝ temperature difference.
+solution:
+- "[[why]]"
