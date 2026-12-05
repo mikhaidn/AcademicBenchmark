@@ -3,7 +3,7 @@ import { rateTags, START_RATING, unlockedSkills } from "@academic-benchmark/engi
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { content, skillById, type Subject } from "../content.ts";
 import { fmt, type AttemptRecord, type Progress } from "../store.ts";
-import { WORKBENCHES } from "./workbench.ts";
+import { benchFor } from "./workbench.ts";
 
 interface Props {
   subject: Subject;
@@ -25,12 +25,12 @@ function recommend(lab: Lab, progress: Progress, avoid?: string): Challenge {
 }
 
 export function Labs({ subject, progress, setProgress }: Props) {
-  const labs = LABS.filter((l) => l.subject === subject && WORKBENCHES[l.reasoning]);
+  const labs = LABS.filter((l) => l.subject === subject && benchFor(l));
   if (!labs.length)
     return (
       <div className="card">
         <h2>No labs for this subject yet</h2>
-        <p className="muted">Labs are hands-on sandboxes that feed your skill ratings. There's a graphing lab under Math &amp; quant and a motion lab under Science.</p>
+        <p className="muted">Labs are hands-on sandboxes that feed your skill ratings. Math &amp; quant, Science and History &amp; geography each have labs.</p>
       </div>
     );
   return <LabPicker labs={labs} progress={progress} setProgress={setProgress} />;
@@ -56,7 +56,7 @@ function LabPicker({ labs, progress, setProgress }: { labs: Lab[]; progress: Pro
 }
 
 function LabRunner({ lab, progress, setProgress }: { lab: Lab; progress: Progress; setProgress: Dispatch<SetStateAction<Progress>> }) {
-  const bench = WORKBENCHES[lab.reasoning]!;
+  const bench = benchFor(lab)!;
   const start = (c: Challenge) => {
     const instance = c.generate(newSeed());
     return { challenge: c, instance, response: bench.initial(instance) };

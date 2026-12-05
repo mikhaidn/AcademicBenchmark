@@ -169,3 +169,18 @@ fieldset:disabled .choice { cursor: default; }
 .cal-bar { width: 90px; height: 8px; border-radius: 4px; background: #f0f0ed; overflow: hidden; }
 .cal-bar span { display: block; height: 100%; background: #2f5fb8; }
 .cal-num { width: 72px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Waves and map labs */
+.wave-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.unit-circle { width: 180px; flex: none; }
+.unit-circle .tick { font-size: 12px; fill: var(--muted); }
+.world-map { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; background: #fff; touch-action: none; user-select: none; }
+.world-map.pickable { cursor: crosshair; }
+.map-tick { font-size: 6px; fill: #5f6166; font-family: Inter, system-ui, sans-serif; }
+.map-label { font-size: 7px; fill: #1b1c1f; font-weight: 600; font-family: Inter, system-ui, sans-serif; paint-order: stroke; stroke: #fff; stroke-width: 2px; }
+.coord-inputs { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 10px; align-items: center; max-width: 420px; }
+.coord-inputs select { min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; background: #fff; font: inherit; }
+.site-footer { max-width: 1200px; margin: 0 auto; padding: 8px 24px 32px; }
+.credits h1 { margin-top: 0; }
+.credits-table td { vertical-align: top; font-size: 14px; }
+.credits-table { max-width: none; }

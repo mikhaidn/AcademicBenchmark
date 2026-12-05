@@ -38,6 +38,8 @@ export interface Lab<I = unknown, R = unknown> {
   name: string;
   subject: string;
   reasoning: Reasoning;
+  /** Workbench to render with, when it isn't the default one for `reasoning`. */
+  bench?: string;
   summary: string;
   challenges: Challenge<I, R>[];
 }

@@ -1,7 +1,10 @@
-import type { Feedback, Reasoning } from "@academic-benchmark/labs";
+import type { Feedback, Lab } from "@academic-benchmark/labs";
 import type { ComponentType } from "react";
 import { experimentBench } from "./ExperimentBench.tsx";
 import { graphingBench } from "./GraphingBench.tsx";
+import { mapBench } from "./MapBench.tsx";
+import { motionGraphsBench } from "./MotionGraphsBench.tsx";
+import { wavesBench } from "./WavesBench.tsx";
 
 export interface BenchProps<I, R> {
   instance: I;
@@ -27,7 +30,13 @@ export interface Workbench<I, R> {
   previewable?: (instance: I) => boolean;
 }
 
-export const WORKBENCHES: Partial<Record<Reasoning, Workbench<any, any>>> = {
+/** Keyed by a lab's `bench`, or else its reasoning kind. */
+export const WORKBENCHES: Record<string, Workbench<any, any> | undefined> = {
   graphical: graphingBench,
   experimental: experimentBench,
+  "motion-graphs": motionGraphsBench,
+  waves: wavesBench,
+  map: mapBench,
 };
+
+export const benchFor = (lab: Pick<Lab, "bench" | "reasoning">) => WORKBENCHES[lab.bench ?? lab.reasoning];

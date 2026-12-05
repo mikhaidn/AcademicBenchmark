@@ -1,6 +1,6 @@
 import { loadContent } from "@academic-benchmark/content";
 import { describe, expect, it } from "vitest";
-import { challengeKey, challengeTags, graphing, LABS, motion } from "../src/index.ts";
+import { challengeKey, challengeTags, graphing, LABS, map, motion, motionGraphs, waves } from "../src/index.ts";
 
 const { FAMILIES, graphingLab, snap } = graphing;
 const skillIds = new Set(loadContent().groups.flatMap((g) => g.skills.map((s) => s.id)));
@@ -167,4 +167,103 @@ describe("motion lab", () => {
       expect(c.check(inst, { runs: [a, bad] }).message).toMatch(/Not fair/);
     }
   });
+});
+
+describe("motion graphs lab", () => {
+  const { motionGraphsLab, corners, positionAt, velocityAt, story, initialMGResponse } = motionGraphs;
+  const walk = { start: 2, legs: [{ dt: 3, v: 2 }, { dt: 2, v: 0 }, { dt: 4, v: -1 }] };
+
+  it("computes corners, position, velocity and the story", () => {
+    expect(corners(walk)).toEqual([[0, 2], [3, 8], [5, 8], [9, 4]]);
+    expect(positionAt(walk)(4)).toBe(8);
+    expect(positionAt(walk)(7)).toBe(6);
+    expect(velocityAt(walk)(1)).toBe(2);
+    expect(story(walk)).toBe("Starts 2 m from the sensor, walks away from the sensor at 2 m/s for 3 s, stands still for 2 s, then walks back toward the sensor at 1 m/s for 4 s.");
+  });
+
+  for (const c of motionGraphsLab.challenges)
+    it(`${c.id}: deterministic, in range, accepts the answer and rejects the start`, () => {
+      for (const s of SEEDS) {
+        const inst = c.generate(s);
+        expect(c.generate(s)).toEqual(inst);
+        expect(c.hints(inst).length).toBeGreaterThan(0);
+        for (const [t, x] of corners(inst.walk)) {
+          expect(t).toBeLessThanOrEqual(10);
+          expect(x).toBeGreaterThanOrEqual(0);
+          expect(x).toBeLessThanOrEqual(10);
+        }
+        const start = initialMGResponse(inst);
+        if (inst.mode === "build") {
+          expect(c.check(inst, { points: corners(inst.walk).slice(1) }).correct).toBe(true);
+          const same = JSON.stringify((start as { points: unknown }).points) === JSON.stringify(corners(inst.walk).slice(1));
+          if (!same) expect(c.check(inst, start).correct).toBe(false);
+        } else if (inst.mode === "story") {
+          expect(new Set(inst.choices).size).toBe(4);
+          expect(c.check(inst, { choice: inst.answer }).correct).toBe(true);
+          expect(c.check(inst, { choice: (inst.answer + 1) % 4 }).correct).toBe(false);
+          expect(c.check(inst, {}).unreadable).toBe(true);
+        } else {
+          const want = inst.mode === "speed" ? Math.abs(inst.walk.legs[inst.leg]!.v) : corners(inst.walk).at(-1)![1] - inst.walk.start;
+          expect(c.check(inst, { value: String(want) }).correct).toBe(true);
+          expect(c.check(inst, { value: String(want + 1) }).correct).toBe(false);
+          expect(c.check(inst, start).unreadable).toBe(true);
+        }
+      }
+    });
+});
+
+describe("trig waves lab", () => {
+  const { wavesLab, keyPoints, value, initialWaveResponse, Y_STEP } = waves;
+  it("key points of sin and cos", () => {
+    expect(keyPoints("sin", 2, 1)).toEqual([[0, 0], [90, 2], [180, 0], [270, -2], [360, 0]]);
+    expect(keyPoints("cos", 1, 2)).toEqual([[0, 1], [45, 0], [90, -1], [135, 0], [180, 1]]);
+  });
+  for (const c of wavesLab.challenges)
+    it(`${c.id}: the snapped answer passes, the start fails`, () => {
+      for (const s of SEEDS) {
+        const inst = c.generate(s);
+        expect(c.generate(s)).toEqual(inst);
+        const snap = (y: number) => Math.round(y / Y_STEP) * Y_STEP;
+        if (inst.mode === "unwrap") {
+          expect(c.check(inst, { points: [[inst.angle, snap(value(inst.fn, inst.angle))]] }).correct, `${c.id} ${inst.angle}`).toBe(true);
+          expect(c.check(inst, { points: [[inst.angle + 15, snap(value(inst.fn, inst.angle))]] }).correct).toBe(false);
+        } else {
+          const pts = inst.keys.map(([x, y]) => [x, snap(y)] as [number, number]);
+          expect(c.check(inst, { points: [...pts].reverse() }).correct).toBe(true);
+          expect(c.check(inst, { points: pts.map(([x, y]) => [x, -y + (y === 0 ? 0.5 : 0)] as [number, number]) }).correct).toBe(false);
+        }
+        expect(c.check(inst, initialWaveResponse(inst)).correct).toBe(false);
+      }
+    });
+});
+
+describe("map lab", () => {
+  const { mapLab, CITIES, lonGap, initialMapResponse, LAND_PATH } = map;
+  it("has sane city data and a land outline", () => {
+    for (const c of CITIES) {
+      expect(Math.abs(c.lat)).toBeLessThanOrEqual(90);
+      expect(Math.abs(c.lon)).toBeLessThanOrEqual(180);
+    }
+    expect(LAND_PATH.length).toBeGreaterThan(10_000);
+    expect(lonGap(170, -170)).toBe(20);
+  });
+  for (const c of mapLab.challenges)
+    it(`${c.id}: grades plots, readings and comparisons`, () => {
+      for (const s of SEEDS) {
+        const inst = c.generate(s);
+        expect(c.generate(s)).toEqual(inst);
+        expect(c.check(inst, initialMapResponse(inst)).unreadable).toBe(true);
+        if (inst.mode === "plot") {
+          expect(c.check(inst, { point: [inst.lon + 2, inst.lat - 2] }).correct).toBe(true);
+          expect(c.check(inst, { point: [inst.lon, inst.lat + 6] }).correct).toBe(false);
+        } else if (inst.mode === "read") {
+          const r = { lat: String(Math.abs(inst.lat)), ns: inst.lat < 0 ? "S" : "N", lon: String(Math.abs(inst.lon)), ew: inst.lon < 0 ? "W" : "E" } as const;
+          expect(c.check(inst, r).correct).toBe(true);
+          if (Math.abs(inst.lat) > 3) expect(c.check(inst, { ...r, ns: r.ns === "N" ? "S" : "N" }).correct).toBe(false);
+        } else {
+          expect(c.check(inst, { choice: inst.answer }).correct).toBe(true);
+          expect(c.check(inst, { choice: inst.answer === 0 ? 1 : 0 }).correct).toBe(false);
+        }
+      }
+    });
 });
