@@ -7,6 +7,7 @@ import { motionGraphsBench } from "./MotionGraphsBench.tsx";
 import { statsBench } from "./StatsBench.tsx";
 import { predictBench } from "./predict/PredictBench.tsx";
 import { wavesBench } from "./WavesBench.tsx";
+import { cadBench } from "./cad/index.ts";
 
 export interface BenchProps<I, R> {
   instance: I;
@@ -30,6 +31,8 @@ export interface Workbench<I, R> {
    * true the shell offers "show mine", charged like a hint.
    */
   previewable?: (instance: I) => boolean;
+  /** An unrated free-play space for the lab, e.g. the CAD workshop. */
+  Sandbox?: ComponentType<{ onClose: () => void }>;
 }
 
 /** Keyed by a lab's `bench`, or else its reasoning kind. */
@@ -41,6 +44,7 @@ export const WORKBENCHES: Record<string, Workbench<any, any> | undefined> = {
   map: mapBench,
   stats: statsBench,
   predict: predictBench,
+  cad: cadBench,
 };
 
 export const benchFor = (lab: Pick<Lab, "bench" | "reasoning">) => WORKBENCHES[lab.bench ?? lab.reasoning];

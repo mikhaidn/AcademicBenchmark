@@ -15,3 +15,11 @@ skills:
     name: Sketching & constraints
     description: Sketch views, and count what a CAD sketch still needs to be fully defined.
     prereqs: [cad.ortho-views]
+  - id: cad.solid-modeling
+    name: Solid modeling
+    description: Build 3D parts from features (extrude, revolve, cut, pattern) to match a drawing.
+    prereqs: [cad.sketching]
+  - id: cad.print-design
+    name: Design for 3D printing
+    description: Clearances, wall thickness, overhangs and print orientation.
+    prereqs: [cad.solid-modeling]

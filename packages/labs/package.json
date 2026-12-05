@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@academic-benchmark/content": "workspace:*",
-    "@academic-benchmark/engine": "workspace:*"
+    "@academic-benchmark/engine": "workspace:*",
+    "manifold-3d": "3.5.5"
   }
 }

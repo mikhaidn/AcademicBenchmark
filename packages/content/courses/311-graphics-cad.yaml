@@ -2,7 +2,7 @@ id: graphics-cad
 name: Engineering graphics and CAD
 stage: college-y1
 equivalent: First-year engineering graphics / CAD
-summary: Orthographic views, mental rotation and constrained sketches.
+summary: Orthographic views, mental rotation, constrained sketches, solid modeling and design for 3D printing.
 order: 11
 prereqs: []
 units:
@@ -13,6 +13,9 @@ units:
   skills: [cad.sketching]
   labs: [drafting]
   planned: [Dimensioning and tolerances, Section views, Assemblies]
+- name: Solid modeling and 3D printing
+  skills: [cad.solid-modeling, cad.print-design]
+  labs: [cad]
 primer:
   ideas:
   - Orthographic projection shows an object as separate flat views (front, top, right), each looking straight on.
