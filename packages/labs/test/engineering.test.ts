@@ -13,6 +13,7 @@ function perfect(inst: PredictInstance): PredictResponse {
   for (const q of inst.questions) {
     if (q.kind === "choice") answers[q.id] = q.answer;
     else if (q.kind === "number") answers[q.id] = String(q.answer);
+    else if (q.kind === "grid") answers[q.id] = q.answer;
     else predict.expectedRanks(q).forEach((r, i) => (answers[`${q.id}.${q.items[i]!.id}`] = String(r)));
   }
   return { answers };
@@ -24,6 +25,7 @@ function spoil(inst: PredictInstance, res: PredictResponse): PredictResponse {
   const answers = { ...res.answers };
   if (q.kind === "choice") answers[q.id] = q.options.find((o) => o.id !== q.answer)!.id;
   else if (q.kind === "number") answers[q.id] = String(q.answer + 3 * q.tolerance + 1);
+  else if (q.kind === "grid") answers[q.id] = q.answer.replace(/0/, "1") === q.answer ? q.answer.replace(/1(?=[^1]*$)/, "0") || "1" : q.answer.replace(/0/, "1");
   else {
     const ranks = predict.expectedRanks(q);
     // Reverse the order: wrong unless every item ties.
@@ -226,5 +228,34 @@ describe("heat engine and AC solvers", () => {
     const at = circuits.drive({ R: 10, L, C }, f0);
     expect(at.I).toBeCloseTo(0.1, 2);
     expect(circuits.drive({ R: 10, L, C }, f0 * 1.2).I).toBeLessThan(at.I);
+  });
+});
+
+describe("sketch constraint solver and second law", () => {
+  const rect: views.Sketch = {
+    points: [[0, 0], [50, 0], [50, 30], [0, 30]],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 0]],
+    constraints: [],
+  };
+  it("counts degrees of freedom like a CAD solver", () => {
+    expect(views.dof(rect)).toBe(8);
+    const hv: views.Constraint[] = [
+      { type: "horizontal", line: 0 },
+      { type: "vertical", line: 1 },
+      { type: "horizontal", line: 2 },
+    ];
+    expect(views.dof(rect, hv)).toBe(5);
+    // The fourth side can still lean (its corner is free), so making it vertical counts...
+    expect(views.dof(rect, [...hv, { type: "vertical", line: 3 }])).toBe(4);
+    // ...but once both sides are vertical, "parallel" adds nothing.
+    expect(views.dof(rect, [...hv, { type: "vertical", line: 3 }, { type: "parallel", a: 1, b: 3 }])).toBe(4);
+    const full: views.Constraint[] = [...hv, { type: "fix", p: 0 }, { type: "length", line: 0, value: 50 }, { type: "length", line: 1, value: 30 }];
+    expect(views.dof(rect, full)).toBe(1); // one free: the left side is not yet vertical, so it can lean
+    expect(views.dof(rect, [...full, { type: "vertical", line: 3 }])).toBe(0);
+  });
+  it("a reversed Carnot cycle pumps heat at T_hot / (T_hot - T_cold) per unit work", () => {
+    const cyc = thermo.carnotCycle(300, 270, true);
+    const Qh = -cyc.legs.filter((l) => l.Q < 0).reduce((s, l) => s + l.Q, 0);
+    expect(Qh / -cyc.W).toBeCloseTo(10, 2);
   });
 });

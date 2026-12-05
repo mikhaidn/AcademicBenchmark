@@ -11,3 +11,7 @@ skills:
   - id: cad.mental-rotation
     name: Mental rotation
     prereqs: [cad.ortho-views]
+  - id: cad.sketching
+    name: Sketching & constraints
+    description: Sketch views, and count what a CAD sketch still needs to be fully defined.
+    prereqs: [cad.ortho-views]

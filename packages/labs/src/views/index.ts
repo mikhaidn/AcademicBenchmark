@@ -1,5 +1,7 @@
 import type { Lab } from "../types.ts";
-import { pick, predictChallenge, shuffle, type PredictChallenge, type PredictInstance, type PredictResponse } from "../sim/predict.ts";
+import { sketchChallenges, type SketchScene } from "./sketch.ts";
+export * from "./sketch.ts";
+import { gridKey, pick, predictChallenge, shuffle, type PredictChallenge, type PredictInstance, type PredictResponse } from "../sim/predict.ts";
 
 /**
  * The drafting lab, a first step toward CAD: reading and making orthographic
@@ -121,7 +123,8 @@ function mutate(r: () => number, p: Part): Part {
 export type ViewsScene =
   | { kind: "views"; mode: "pick-view"; part: Part; asked: ViewName; options: { id: string; view: ViewImage }[]; answer: string }
   | { kind: "views"; mode: "pick-part"; views: Record<ViewName, ViewImage>; part: Part; options: { id: string; part: Part }[]; answer: string }
-  | { kind: "views"; mode: "rotate"; part: Part; options: { id: string; part: Part }[]; answer: string };
+  | { kind: "views"; mode: "rotate"; part: Part; options: { id: string; part: Part }[]; answer: string }
+  | { kind: "views"; mode: "sketch"; part: Part; asked: ViewName; view: ViewImage };
 
 export type ViewsInstance = PredictInstance<ViewsScene>;
 type C = PredictChallenge<ViewsScene>;
@@ -254,14 +257,44 @@ export const viewsChallenges: C[] = [
       "Front-right goes to front-left, front-left to back-left. Check a second feature to rule out the mirror image.",
     ],
   }),
+  predictChallenge<ViewsScene>({
+    id: "sketch-view",
+    version: 1,
+    title: "Sketch the view",
+    skills: ["cad.ortho-views", { id: "cad.sketching", weight: 0.5 }],
+    rating: 1350,
+    make: (r, seed) => {
+      for (;;) {
+        const part = randomPart(r, pick(r, [3, 4]), 3);
+        const asked = pick(r, ["front", "right"] as const);
+        const view = project(part, asked);
+        const cols = view.length;
+        const rows = 3;
+        const answer = gridKey(cols, rows, (c, rr) => (view[c]![rr] ?? null) !== null);
+        // Skip views that are just a full rectangle: nothing to sketch.
+        if (!answer.includes("0")) continue;
+        return {
+          seed,
+          goal: `Sketch the ${NAMES[asked]} of this part: shade every square where you'd see material looking straight at it from the ${asked === "front" ? "front (the arrow)" : "right-hand side"}.`,
+          scene: { kind: "views", mode: "sketch", part, asked, view },
+          questions: [{ id: "grid", kind: "grid", label: "Your sketch", prompt: `${NAMES[asked][0]!.toUpperCase() + NAMES[asked].slice(1)}, ${cols} squares wide and 3 tall`, cols, rows, answer }],
+          takeaway: "A view's outline is the tallest material in each line of sight, wherever it sits along the depth. Short columns hidden behind tall ones vanish from the outline.",
+        };
+      }
+    },
+    hints: (i) => [
+      i.scene.mode === "sketch" && i.scene.asked === "right" ? "From the right, the front of the part is on your left. Each column of the sketch is one front-to-back row of the part." : "Each column of the sketch is one left-to-right position on the part. How tall is the tallest stack anywhere along it?",
+      "Depth doesn't show in the outline: a tall stack at the back still fills its column to the top.",
+    ],
+  }),
 ];
 
-export const viewsLab: Lab<ViewsInstance, PredictResponse> = {
+export const viewsLab: Lab<PredictInstance<ViewsScene | SketchScene>, PredictResponse> = {
   id: "drafting",
   name: "Drafting lab",
   subject: "engineering",
   reasoning: "experimental",
   bench: "predict",
-  summary: "A first step toward CAD: read and match orthographic views of block parts, and turn parts in your head.",
-  challenges: viewsChallenges,
+  summary: "A first step toward CAD: read, match and sketch orthographic views, turn parts in your head, and fully define a constrained sketch.",
+  challenges: [...viewsChallenges, ...sketchChallenges] as PredictChallenge<ViewsScene | SketchScene>[],
 };

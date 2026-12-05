@@ -19,3 +19,6 @@ skills:
   - id: thermo.efficiency
     name: Efficiency limits (Carnot)
     prereqs: [thermo.cycles]
+  - id: thermo.entropy
+    name: Entropy & the second law
+    prereqs: [thermo.efficiency]

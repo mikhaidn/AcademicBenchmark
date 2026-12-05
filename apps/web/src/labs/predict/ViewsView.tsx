@@ -112,6 +112,16 @@ export function ViewsView({ scene, revealed }: { scene: views.ViewsScene; reveal
             <figcaption className="tiny muted">Right side</figcaption>
           </figure>
         </div>
+      ) : scene.mode === "sketch" ? (
+        <div className="row">
+          <Iso part={scene.part} size={220} label="The part, drawn in 3D" />
+          {revealed && (
+            <figure className="view-opt right">
+              <ViewDrawing img={scene.view} label={`True ${NAME[scene.asked]} view`} />
+              <figcaption className="tiny muted">True {NAME[scene.asked].toLowerCase()} view</figcaption>
+            </figure>
+          )}
+        </div>
       ) : (
         <div className="row">
           <Iso part={scene.part} size={220} label="The part, drawn in 3D" />
@@ -128,7 +138,9 @@ export function ViewsView({ scene, revealed }: { scene: views.ViewsScene; reveal
         </div>
       )}
       <div className="view-options">
-        {scene.mode === "pick-view"
+        {scene.mode === "sketch"
+          ? null
+          : scene.mode === "pick-view"
           ? scene.options.map((o) => (
               <Option key={o.id} id={o.id} answer={scene.answer} revealed={revealed}>
                 <ViewDrawing img={o.view} label={`Option ${o.id}`} />
@@ -141,7 +153,9 @@ export function ViewsView({ scene, revealed }: { scene: views.ViewsScene; reveal
             ))}
       </div>
       <div className="small muted">
-        {scene.mode === "pick-part"
+        {scene.mode === "sketch"
+          ? "Shade squares below; the bottom row is the ground. Click again to clear a square."
+          : scene.mode === "pick-part"
           ? "Third-angle layout: the top view sits above the front view, the right side view to its right."
           : scene.mode === "rotate"
             ? "Every picture is drawn from the same viewpoint, and the blue arrow marks the same side of the table in each."

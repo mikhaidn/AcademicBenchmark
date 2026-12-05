@@ -42,7 +42,19 @@ export interface RankQuestion extends QuestionBase {
   more: string;
 }
 
-export type Question = ChoiceQuestion | NumberQuestion | RankQuestion;
+/** Fill cells on a grid (a sketch). Cells are column-major, row 0 at the bottom. */
+export interface GridQuestion extends QuestionBase {
+  kind: "grid";
+  cols: number;
+  rows: number;
+  /** "1"/"0" per cell, column by column, bottom to top. */
+  answer: string;
+}
+
+export type Question = ChoiceQuestion | NumberQuestion | RankQuestion | GridQuestion;
+
+export const gridKey = (cols: number, rows: number, filled: (c: number, r: number) => boolean) =>
+  Array.from({ length: cols * rows }, (_, k) => (filled(Math.floor(k / rows), k % rows) ? "1" : "0")).join("");
 
 export interface PredictInstance<S = unknown> {
   seed: number;
@@ -100,6 +112,12 @@ export function gradeQuestion(q: Question, answers: Record<string, string>): Gra
     const got = readNumber(text);
     if (got === undefined) return { id: q.id, correct: false, actual, missing: `“${q.label}” needs a number, like 12.5.` };
     return { id: q.id, correct: Math.abs(got - q.answer) <= q.tolerance, actual };
+  }
+  if (q.kind === "grid") {
+    const got = answers[q.id] ?? "";
+    const actual = "the highlighted cells";
+    if (!got.includes("1")) return { id: q.id, correct: false, actual, missing: `Shade your sketch for “${q.label}” first.` };
+    return { id: q.id, correct: got === q.answer, actual };
   }
   const want = expectedRanks(q);
   const actual = q.items
