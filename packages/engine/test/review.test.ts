@@ -53,7 +53,7 @@ describe("review queue", () => {
     expect(q.map((i) => (i.kind === "replay" ? i.seed : 0))).toEqual([4, 1, 3, 2]);
   });
 
-  it("flags skills not practised for a week, limited to the subject", () => {
+  it("flags skills not practiced for a week, limited to the subject", () => {
     const attempts = [att({ templateId: "t1", at: 0 }), att({ templateId: "t3", at: 5 * DAY })];
     const q = reviewQueue({ ...base, attempts, now: STALE_AFTER + DAY });
     expect(q).toEqual([{ kind: "stale", skill: "a.one", lastAt: 0, dueAt: STALE_AFTER }]);

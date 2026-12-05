@@ -49,7 +49,7 @@ export const CourseUnit = z
     name: z.string().min(1),
     /** Skill-tree nodes this unit covers. Progress is read from their ratings. */
     skills: z.array(Id).default([]),
-    /** Lab ids (packages/labs) whose challenges practise this unit. */
+    /** Lab ids (packages/labs) whose challenges practice this unit. */
     labs: z.array(Id).default([]),
     /** Topics a real course covers here that the site has no skills for yet. */
     planned: z.array(z.string().min(1)).default([]),

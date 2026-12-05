@@ -21,7 +21,7 @@ export function App() {
   const [courseId, setCourseId] = useState<string>();
   const [labId, setLabId] = useState<string>();
 
-  const practise = (skillId: string) => {
+  const practice = (skillId: string) => {
     // Courses mix subjects, so jump to the skill's own subject.
     const own = skillById.get(skillId)?.group.subject;
     if (own) setSubject(own);
@@ -101,7 +101,7 @@ export function App() {
         ) : view === "credits" ? (
           <Credits />
         ) : view === "courses" ? (
-          <Courses progress={progress} setProgress={setProgress} courseId={courseId} setCourseId={setCourseId} onPractise={practise} onLab={openLab} onPlacement={placement} />
+          <Courses progress={progress} setProgress={setProgress} courseId={courseId} setCourseId={setCourseId} onPractice={practice} onLab={openLab} onPlacement={placement} />
         ) : view === "labs" ? (
           <Labs key={`${subject}:${labId ?? ""}`} subject={subject} progress={progress} setProgress={setProgress} initialLab={labId} />
         ) : (
@@ -109,7 +109,7 @@ export function App() {
             subject={subject}
             progress={progress}
             setProgress={setProgress}
-            onPractise={practise}
+            onPractice={practice}
             onReview={() => {
               setMode("review");
               setView("practice");

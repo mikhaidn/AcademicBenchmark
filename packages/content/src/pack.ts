@@ -5,7 +5,7 @@ import { canonical, hashOf, validateContent } from "./validate.ts";
 /**
  * A question pack: templates (and any new skills they need) in a portable
  * JSON file. Packs carry no student data. Calibration is optional metadata,
- * kept outside the content hash because it changes as people practise.
+ * kept outside the content hash because it changes as people practice.
  */
 export const PACK_FORMAT = "academic-benchmark/pack";
 

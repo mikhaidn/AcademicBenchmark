@@ -32,15 +32,15 @@ describe("quick placement", () => {
     }
   });
 
-  it("seeds only unpractised skills before the frontier, and they unlock what follows", () => {
+  it("seeds only unpracticed skills before the frontier, and they unlock what follows", () => {
     const s = run(10);
-    const practised = { [order[2]!]: { rating: 1250, attempted: 4, solved: 2 } };
-    const seeds = placementSeeds(s, practised);
+    const practiced = { [order[2]!]: { rating: 1250, attempted: 4, solved: 2 } };
+    const seeds = placementSeeds(s, practiced);
     expect(Object.keys(seeds)).toHaveLength(9);
     expect(seeds[order[2]!]).toBeUndefined();
     expect(seeds[order[0]!]).toEqual({ rating: PLACED_RATING, attempted: 0, solved: 0, placed: true });
     expect(seeds[order[10]!]).toBeUndefined();
-    const unlocked = unlockedSkills(pack.groups, { ...practised, ...seeds }, "math");
+    const unlocked = unlockedSkills(pack.groups, { ...practiced, ...seeds }, "math");
     for (const id of order.slice(0, 10)) expect(unlocked.has(id)).toBe(true);
   });
 });

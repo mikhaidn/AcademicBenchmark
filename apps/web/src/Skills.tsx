@@ -10,7 +10,7 @@ interface Props {
   subject: Subject;
   progress: Progress;
   setProgress: Dispatch<SetStateAction<Progress>>;
-  onPractise: (skillId: string) => void;
+  onPractice: (skillId: string) => void;
   onReview: () => void;
   onPlacement: () => void;
   onReset: () => void;
@@ -18,7 +18,7 @@ interface Props {
 
 const hasPuzzles = (id: string) => content.templates.some((t) => templateSkills(t).some((s) => s.id === id));
 
-export function Skills({ subject, progress, setProgress, onPractise, onReview, onPlacement, onReset }: Props) {
+export function Skills({ subject, progress, setProgress, onPractice, onReview, onPlacement, onReset }: Props) {
   const groups = groupsFor(subject);
   const started = groups.flatMap((g) => g.skills).filter((s) => progress.skills[s.id]?.attempted);
   const sorted = [...started].sort((a, b) => progress.skills[a.id]!.rating - progress.skills[b.id]!.rating);
@@ -72,7 +72,7 @@ export function Skills({ subject, progress, setProgress, onPractise, onReview, o
                 const pct = r ? Math.max(4, Math.min(100, (r - 1000) / 10)) : 0;
                 const playable = hasPuzzles(s.id);
                 return (
-                  <button key={s.id} className="skill-card" disabled={!playable} onClick={() => onPractise(s.id)} title={playable ? "Practise this topic" : "No puzzles yet"}>
+                  <button key={s.id} className="skill-card" disabled={!playable} onClick={() => onPractice(s.id)} title={playable ? "Practice this topic" : "No puzzles yet"}>
                     <div className="skill-name">{s.name}</div>
                     <div className="between baseline">
                       <span className="rating">{fmt(r)}</span>
@@ -121,8 +121,8 @@ export function Skills({ subject, progress, setProgress, onPractise, onReview, o
                     <span className="grow strong">{skillById.get(id)?.name}</span>
                     <span className="muted cp-rating">{st?.attempted ? `${fmt(st.rating)} / ${fmt(c.threshold)}` : "Not started"}</span>
                     {hasPuzzles(id) ? (
-                      <button className="link strong" onClick={() => onPractise(id)}>
-                        {ok ? "Keep sharp" : "Practise"}
+                      <button className="link strong" onClick={() => onPractice(id)}>
+                        {ok ? "Keep sharp" : "Practice"}
                       </button>
                     ) : (
                       <span className="muted small cp-action">Coming soon</span>
@@ -177,7 +177,7 @@ function SelfCheck({ subject, progress, onReview }: { subject: Subject; progress
           <>
             <div className="big">{due.length}</div>
             <div className="muted small">
-              {[replays && `${replays} puzzle${replays === 1 ? "" : "s"} to retry`, stale && `${stale} topic${stale === 1 ? "" : "s"} not practised for a week`].filter(Boolean).join(", ")}. Mixed across topics; retries aren't rated.
+              {[replays && `${replays} puzzle${replays === 1 ? "" : "s"} to retry`, stale && `${stale} topic${stale === 1 ? "" : "s"} not practiced for a week`].filter(Boolean).join(", ")}. Mixed across topics; retries aren't rated.
             </div>
             <button className="primary" onClick={onReview}>
               Start review
