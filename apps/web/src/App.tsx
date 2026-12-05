@@ -1,5 +1,5 @@
 import { overall } from "@academic-benchmark/engine";
-import type { Mode } from "@academic-benchmark/engine";
+import type { PracticeMode } from "./Practice.tsx";
 import { useState } from "react";
 import { skillIdsFor, SUBJECTS, type Subject } from "./content.ts";
 import { Labs } from "./labs/Labs.tsx";
@@ -13,7 +13,7 @@ export function App() {
   const { progress, setProgress, reset } = useProgress();
   const [view, setView] = useState<View>("practice");
   const [subject, setSubject] = useState<Subject>(SUBJECTS[0]?.id ?? "math");
-  const [mode, setMode] = useState<Mode>("adaptive");
+  const [mode, setMode] = useState<PracticeMode>("adaptive");
   const [focusSkill, setFocusSkill] = useState<string>();
 
   const practise = (skillId: string) => {
@@ -73,7 +73,16 @@ export function App() {
         ) : view === "labs" ? (
           <Labs key={subject} subject={subject} progress={progress} setProgress={setProgress} />
         ) : (
-          <Skills subject={subject} progress={progress} onPractise={practise} onReset={reset} />
+          <Skills
+            subject={subject}
+            progress={progress}
+            onPractise={practise}
+            onReview={() => {
+              setMode("review");
+              setView("practice");
+            }}
+            onReset={reset}
+          />
         )}
       </main>
     </div>

@@ -103,6 +103,22 @@ outcome moves the same per-skill Elo ratings as puzzles.
 To add a lab: write its challenges in `packages/labs/src/<lab>/`, add it to
 `LABS`, and register a workbench for its reasoning kind (or reuse one).
 
+## Self-assessment
+
+Built from the attempt log the app already keeps (`packages/engine/src/review.ts`).
+
+- **Due for review.** Puzzles you miss, skip, need a hint on, or get right while
+  marked "guessing" come back as the exact same instance (template + seed):
+  10 minutes later, then 1 day, then 4 days, then they retire. Missing a replay
+  starts the item over. Confidently wrong items go first, and the queue
+  interleaves topics. Topics you haven't practised for 7 days come back as
+  fresh puzzles. Replays are recorded but **not rated**, because you've already
+  seen the answer.
+- **Confidence calibration.** An optional "How sure are you?" tap (Sure, Think
+  so, Guessing) before Check. It never changes a rating. The Skills page shows
+  how often each confidence level is right, and the skills with the most
+  confident misses, once there are 20 tagged answers.
+
 ## Deploy
 
 Pushing to `main` builds `apps/web` and deploys it with GitHub Pages
