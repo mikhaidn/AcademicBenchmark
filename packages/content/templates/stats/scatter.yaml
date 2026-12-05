@@ -1,0 +1,18 @@
+id: stats.scatter-concepts
+version: 1
+skills: [stats.scatter]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "As outdoor temperature rises, heating bills fall, and the points lie close to a line. This is:", right: "A strong negative correlation", w1: "A strong positive correlation", w2: "No correlation", w3: "A weak positive correlation" }
+  - { q: "A trend line through a scatter plot has slope 2.5 (dollars per hour worked). This means:", right: "Each extra hour goes with about $2.50 more, on average", w1: "Every person earns exactly $2.50", w2: "The y-intercept is 2.5", w3: "Hours cause dollars to fall" }
+  - { q: "Ice cream sales and drownings rise together in summer. The best explanation is:", right: "A third factor (hot weather) affects both", w1: "Ice cream causes drowning", w2: "Drowning causes ice cream sales", w3: "The data must be wrong" }
+  - { q: "Using a trend line to predict far outside the range of the data is called:", right: "Extrapolation, and it can be unreliable", w1: "Interpolation, and it is always accurate", w2: "Correlation", w3: "Finding the median" }
+  - { q: "A correlation coefficient of r = 0.05 means:", right: "Almost no linear relationship", w1: "A strong positive relationship", w2: "A strong negative relationship", w3: "Exactly 5% of points lie on the line" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - "Positive: both rise together. Negative: one rises as the other falls. Strong: points hug a line."

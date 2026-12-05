@@ -1,6 +1,6 @@
 import { loadContent } from "@academic-benchmark/content";
 import { describe, expect, it } from "vitest";
-import { challengeKey, challengeTags, graphing, LABS, map, motion, motionGraphs, waves } from "../src/index.ts";
+import { challengeKey, challengeTags, graphing, LABS, map, motion, motionGraphs, stats, waves } from "../src/index.ts";
 
 const { FAMILIES, graphingLab, snap } = graphing;
 const skillIds = new Set(loadContent().groups.flatMap((g) => g.skills.map((s) => s.id)));
@@ -263,6 +263,50 @@ describe("map lab", () => {
         } else {
           expect(c.check(inst, { choice: inst.answer }).correct).toBe(true);
           expect(c.check(inst, { choice: inst.answer === 0 ? 1 : 0 }).correct).toBe(false);
+        }
+      }
+    });
+});
+
+describe("statistics lab", () => {
+  const { statsLab, fiveNumber, binCounts, leastSquares, correlation, fitGap, FIT_TOL, initialStatsResponse, labelFor } = stats;
+  it("computes summaries", () => {
+    expect(fiveNumber([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])).toEqual([1, 3, 6, 9, 11]);
+    expect(fiveNumber([1, 2, 3, 4])).toEqual([1, 1.5, 2.5, 3.5, 4]);
+    expect(binCounts([40, 49, 50, 99], 40, 10, 6)).toEqual([2, 1, 0, 0, 0, 1]);
+    const ls = leastSquares([[0, 1], [1, 3], [2, 5]]);
+    expect(ls.m).toBeCloseTo(2);
+    expect(ls.b).toBeCloseTo(1);
+    expect(correlation([[0, 0], [1, 1], [2, 2]])).toBeCloseTo(1);
+    expect(labelFor(-0.9)).toBe("Strong negative");
+  });
+  for (const c of statsLab.challenges)
+    it(`${c.id}: deterministic; answer passes, start fails`, () => {
+      for (const s of SEEDS) {
+        const inst = c.generate(s);
+        expect(c.generate(s)).toEqual(inst);
+        const start = initialStatsResponse(inst);
+        if (inst.mode === "histogram") {
+          const want = binCounts(inst.data, inst.lo, inst.width, inst.bins);
+          expect(want.reduce((a, b) => a + b, 0)).toBe(inst.data.length);
+          expect(c.check(inst, { heights: want }).correct).toBe(true);
+          expect(c.check(inst, start).correct).toBe(false);
+        } else if (inst.mode === "boxplot") {
+          const want = fiveNumber(inst.data);
+          for (const v of want) expect(Number.isInteger(v)).toBe(true);
+          expect(c.check(inst, { summary: [...want].reverse() }).correct).toBe(true);
+          if (JSON.stringify((start as { summary: number[] }).summary) !== JSON.stringify(want)) expect(c.check(inst, start).correct).toBe(false);
+        } else if (inst.mode === "correlation") {
+          expect(c.check(inst, { choice: inst.answer }).correct).toBe(true);
+          expect(c.check(inst, start).unreadable).toBe(true);
+        } else {
+          const ls = leastSquares(inst.points);
+          const line: [[number, number], [number, number]] = [[1, ls.m + ls.b], [9, 9 * ls.m + ls.b]];
+          expect(fitGap(inst.points, line)).toBeLessThan(1e-9);
+          expect(c.check(inst, { line }).correct).toBe(true);
+          expect(c.check(inst, { line: [[1, line[0][1] + 2], [9, line[1][1] - 2]] }).correct).toBe(false);
+          expect(c.check(inst, start).correct).toBe(false);
+          expect(FIT_TOL).toBeGreaterThan(0);
         }
       }
     });

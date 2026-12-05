@@ -65,7 +65,7 @@ answer:
 
 ## Subjects
 
-- **Math & quant**: pre-algebra through Calculus 3, plus quantitative reasoning
+- **Math & quant**: pre-algebra through Calculus 3, statistics, plus quantitative reasoning
   (percents, ratios and rates, averages, comparing quantities, word problems).
 - **Verbal**: vocabulary and usage, verbal reasoning, and GRE Verbal (text
   completion, sentence equivalence, reading comprehension, argument analysis).
@@ -113,6 +113,9 @@ outcome moves the same per-skill Elo ratings as puzzles.
 - The **trig waves lab** (Math) unwraps the unit circle: place the point for
   an angle on the sine or cosine graph, and sketch one cycle of A·sin(Bθ) from
   its five key points. The wave stays hidden until Check.
+- The **statistics lab** (Math) builds a histogram or a box plot from a raw
+  list, describes correlation in a scatter plot, and fits a trend line by eye
+  (graded against the least-squares line).
 - The **motion graphs lab** (Science) builds a position-time graph from a walk
   described in words, reads speed from slope, matches a graph to its story, and
   finds displacement as the area under a velocity-time graph.

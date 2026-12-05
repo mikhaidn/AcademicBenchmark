@@ -104,6 +104,9 @@ export function Plot({ view, curves, points = [], dots = [], axes, handle, handl
   const ys = [];
   for (let y = Math.ceil(view.yMin / stepY - 1e-9) * stepY; y <= view.yMax + 1e-9; y += stepY) ys.push(Math.round(y * 1e6) / 1e6);
   const major = (v: number) => (v / step) % 5 === 0;
+  // Axes sit at 0 when it's in view, else along the left or bottom edge.
+  const ax = view.xMin <= 0 && view.xMax >= 0 ? 0 : view.xMin;
+  const ay = view.yMin <= 0 && view.yMax >= 0 ? 0 : view.yMin;
   const majorY = (v: number) => Math.abs(v / stepY) % 5 < 1e-6;
 
   return (
@@ -142,28 +145,28 @@ export function Plot({ view, curves, points = [], dots = [], axes, handle, handl
       {ys.map((y) => (
         <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={0} x2={W} stroke={majorY(y) ? "#E2E2DE" : "#F0F0ED"} />
       ))}
-      <line x1={sx(0)} x2={sx(0)} y1={0} y2={H} stroke="#8A8C91" strokeWidth="1.5" />
-      <line y1={sy(0)} y2={sy(0)} x1={0} x2={W} stroke="#8A8C91" strokeWidth="1.5" />
+      <line x1={sx(ax)} x2={sx(ax)} y1={0} y2={H} stroke="#8A8C91" strokeWidth="1.5" />
+      <line y1={sy(ay)} y2={sy(ay)} x1={0} x2={W} stroke="#8A8C91" strokeWidth="1.5" />
       {xs
-        .filter((x) => x !== 0 && Math.round(x / labelStep) * labelStep === x && x > view.xMin && x < view.xMax)
+        .filter((x) => x !== ax && Math.round(x / labelStep) * labelStep === x && x > view.xMin && x < view.xMax)
         .map((x) => (
-          <text key={`lx${x}`} x={sx(x)} y={sy(0) + 16} className="tick" textAnchor="middle">
+          <text key={`lx${x}`} x={sx(x)} y={sy(ay) + 16} className="tick" textAnchor="middle">
             {xLabel(x)}
           </text>
         ))}
       {ys
-        .filter((y) => y !== 0 && Math.abs(Math.round(y / labelStepY) * labelStepY - y) < 1e-6 && y > view.yMin && y < view.yMax)
+        .filter((y) => y !== ay && Math.abs(Math.round(y / labelStepY) * labelStepY - y) < 1e-6 && y > view.yMin && y < view.yMax)
         .map((y) => (
-          <text key={`ly${y}`} x={sx(0) - 6} y={sy(y) + 4} className="tick" textAnchor="end">
+          <text key={`ly${y}`} x={ax === 0 ? sx(ax) - 6 : sx(ax) + 6} y={sy(y) + 4} className="tick" textAnchor={ax === 0 ? "end" : "start"}>
             {yLabel(y)}
           </text>
         ))}
       {axes && (
         <>
-          <text x={W - 8} y={sy(0) - 8} className="tick" textAnchor="end">
+          <text x={W - 8} y={sy(ay) - 8} className="tick" textAnchor="end">
             {axes.x}
           </text>
-          <text x={sx(0) + 8} y={16} className="tick">
+          <text x={sx(ax) + 8} y={16} className="tick">
             {axes.y}
           </text>
         </>

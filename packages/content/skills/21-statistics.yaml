@@ -1,0 +1,15 @@
+group: statistics
+name: Statistics & data
+subject: math
+grade_band: "6-8"
+order: 21
+skills:
+  - id: stats.center-spread
+    name: Mean, median & range
+    prereqs: [pre.fractions]
+  - id: stats.distributions
+    name: Histograms & box plots
+    prereqs: [stats.center-spread]
+  - id: stats.scatter
+    name: Scatter plots & trend lines
+    prereqs: [stats.distributions, alg.linear-equations]

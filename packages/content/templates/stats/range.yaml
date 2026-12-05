@@ -1,0 +1,19 @@
+id: stats.range-six
+version: 1
+skills: [stats.center-spread]
+rating: 1150
+format: text
+instruction: Find the range
+params:
+  a: { int: [-10, 30] }
+  b: { int: [-10, 30] }
+  c: { int: [-10, 30] }
+  d: { int: [-10, 30] }
+  e: { int: [-10, 30] }
+  f: { int: [-10, 30] }
+prompt: "Daily low temperatures (°C): {a}, {b}, {c}, {d}, {e}, {f}. What is the range?"
+answer:
+  kind: number
+  latex: "{max(a, b, c, d, e, f) - min(a, b, c, d, e, f)}"
+hints:
+  - "Range = largest value − smallest value. Watch the negative numbers."

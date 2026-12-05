@@ -1,0 +1,20 @@
+id: stats.median-seven
+version: 1
+skills: [stats.center-spread]
+rating: 1250
+format: text
+instruction: Find the median
+params:
+  a: { int: [1, 12] }
+  b: { int: [13, 20] }
+  c: { int: [21, 28] }
+  d: { int: [29, 35] }
+  e: { int: [36, 44] }
+  f: { int: [45, 52] }
+  g: { int: [53, 60] }
+prompt: "Minutes of reading each day this week: {d}, {a}, {f}, {c}, {g}, {b}, {e}. What is the median?"
+answer:
+  kind: number
+  latex: "{d}"
+hints:
+  - "Sort the values first. The median is the middle one."
