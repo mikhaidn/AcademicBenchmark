@@ -70,6 +70,16 @@ answer:
 - `variants` is a word bank for non-numeric items: the seed picks a row and
   `[[field]]` is replaced with its value. See `templates/verbal/`.
 - `format: text` renders prose instead of LaTeX.
+- `solution` is a worked solution, one step per entry, shown after the item
+  is answered (open by default on a miss). Placeholders fill like the prompt;
+  wrap inline math in `$...$`. Every new template should have one.
+- `answer.feedback` (choice items) gives feedback per choice, in the same
+  order as `choices`. Name the misconception behind each distractor ("You
+  multiplied the bases instead of adding the exponents") rather than just
+  saying it's wrong.
+- **Bank depth.** Aim for 5+ templates and 30+ distinct instances per skill,
+  so ratings measure the skill, not memory of a few items. `pnpm
+  content:depth` regenerates `docs/item-bank.md`; CI fails if it is stale.
 - **Versions are immutable.** After `pnpm content:lock`, a `template@version`
   is pinned to its content hash in `content.lock.json`. To change a template,
   bump `version` and lock again. CI fails if a locked version changes.
@@ -171,20 +181,25 @@ Built from the attempt log the app already keeps (`packages/engine/src/review.ts
 ## Test out (mastery checks)
 
 For someone who already knows a unit or a whole course
-(`packages/engine/src/mastery.ts`, `apps/web/src/TestOut.tsx`). Each course
-unit with puzzle-playable topics has an "Already know this? Test out" check: two
-fresh items per topic (4 to 12 items), interleaved, with no hints and no
-feedback until the end. A course final asks one item per topic across all
-units (up to 24). Pass at 80%. A pass marks the unit (or every unit, for the
-final) **Mastered**, unlocks it without Section 0, and lifts each topic you
-answered correctly to at least the course bar; topics you missed every time
-keep their earned rating. Every answer is rated like a normal attempt and goes
-into the attempt log, so misses join the review queue and mastered topics still
-come back as they go stale. A failed check can be retaken after 24 hours.
-Checks end with lab challenges from the unit's labs, graded by the lab with
-no preview or hints: one challenge alongside the puzzles, up to three when a
-unit's topics are labs-only, and up to three in a course final, favoring topics
-no puzzle can test.
+(`packages/engine/src/mastery.ts`, `coverage.ts`, `apps/web/src/mastery.ts`,
+`TestOut.tsx`). A unit check asks two fresh items per puzzle topic (4 to 12)
+plus a lab challenge for each labs-only topic; a course final asks two items
+per puzzle topic (up to 32) plus a lab challenge per labs-only topic (up to
+8). Items are interleaved, with no hints and no feedback until the end; lab
+challenges are graded by the lab with no preview. Pass at 80%; a failed check
+can be retaken after 24 hours.
+
+**A check only awards Mastered for what it tested.** It certifies a unit or
+course only if the topics it asked cover at least 80% of the blueprint
+(topics plus `planned` ones not on the site yet) and, for a final, every
+unit. Otherwise it is offered as a *partial check*: a pass still counts toward
+ratings and skips Section 0, but no badge. Passes store the topics they
+tested and are re-judged against the course as it is now. A pass lifts a
+topic to the course bar only if it was answered right at least twice with no
+misses; other topics keep their earned rating. Every answer is rated like a
+normal attempt and logged with the check's key, so records travel with
+exported progress and misses join the review queue. Each course shows "x%
+built": the share of its topics that have puzzles or lab challenges.
 
 ## Quick placement
 

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateActio
 import { calibrationOf, content, groupsFor, importedFrom, skillById, templateById, type Subject } from "./content.ts";
 import { fmt, type AttemptRecord, type Progress } from "./store.ts";
 import { dueFor, inTime, upcomingFor } from "./review.ts";
-import { Tex } from "./Tex.tsx";
+import { MixedTex, Solution, Tex } from "./Tex.tsx";
 
 /** Puzzle modes, plus the review queue and quick placement. */
 export type PracticeMode = Mode | "review" | "placement";
@@ -437,6 +437,12 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
                   </>
                 )}
               </div>
+              {instance.choiceFeedback && choice !== undefined && !result.skipped && (
+                <div className="small">
+                  <MixedTex text={instance.choiceFeedback[choice]!} />
+                </div>
+              )}
+              <Solution steps={instance.solution} open={!result.correct} />
               {result.confidence === "sure" && !result.correct && !result.skipped && (
                 <div className="small strong">You were sure, so this is worth a second look. It's in your review queue, near the top.</div>
               )}

@@ -41,6 +41,10 @@ export interface Instance {
   /** Accepted relative error for numeric answers. */
   tolerance?: number;
   hints: string[];
+  /** Worked solution steps, filled; `$...$` marks inline math. */
+  solution?: string[];
+  /** For `choice`: feedback for each shown choice (same order as `choices`). */
+  choiceFeedback?: string[];
 }
 
 const MAX_TRIES = 1000;
@@ -110,6 +114,7 @@ export function generate(t: Template, seed: number): Instance {
   let choices: string[] | undefined;
   let correctIndex: number | undefined;
   let correctIndices: number[] | undefined;
+  let choiceFeedback: string[] | undefined;
   let answerLatex: string;
   if (t.answer.kind === "choice" || t.answer.kind === "multi") {
     const rendered = t.answer.choices!.map(render);
@@ -121,6 +126,7 @@ export function generate(t: Template, seed: number): Instance {
       [order[i], order[j]] = [order[j]!, order[i]!];
     }
     choices = order.map((i) => rendered[i]!);
+    if (t.answer.feedback) choiceFeedback = order.map((i) => fillVariant(fill(t.answer.feedback![i]!, values), variant).trim());
     if (t.answer.kind === "multi") {
       const n = t.answer.correct_count ?? 2;
       if (n >= rendered.length) throw new Error("multi needs more choices than correct answers");
@@ -152,6 +158,8 @@ export function generate(t: Template, seed: number): Instance {
     ...(correctIndices ? { correctIndices } : {}),
     ...(t.answer.tolerance ? { tolerance: t.answer.tolerance } : {}),
     hints: t.hints.map(render),
+    ...(t.solution ? { solution: t.solution.map((step) => fillVariant(fill(step, values), variant).trim()) } : {}),
+    ...(choiceFeedback ? { choiceFeedback } : {}),
   };
 }
 

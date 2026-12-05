@@ -6,3 +6,30 @@ export function Tex({ latex, display = false, text = false }: { latex: string; d
   const html = katex.renderToString(latex, { displayMode: display, throwOnError: false });
   return <span dangerouslySetInnerHTML={{ __html: html }} />;
 }
+
+/** Prose with `$...$` inline math, for worked solutions and feedback. */
+export function MixedTex({ text }: { text: string }) {
+  const parts = text.split(/(\$[^$]+\$)/g);
+  return (
+    <span>
+      {parts.map((p, i) => (p.length > 2 && p.startsWith("$") && p.endsWith("$") ? <Tex key={i} latex={p.slice(1, -1)} /> : <span key={i}>{p}</span>))}
+    </span>
+  );
+}
+
+/** A worked solution, shown after an item is answered. */
+export function Solution({ steps, open = false }: { steps?: string[]; open?: boolean }) {
+  if (!steps?.length) return null;
+  return (
+    <details className="solution" open={open}>
+      <summary className="small strong">Worked solution</summary>
+      <ol className="small">
+        {steps.map((s, i) => (
+          <li key={i}>
+            <MixedTex text={s} />
+          </li>
+        ))}
+      </ol>
+    </details>
+  );
+}

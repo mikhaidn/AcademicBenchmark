@@ -9,6 +9,7 @@
     "test": "pnpm -r test",
     "content:validate": "pnpm --filter @academic-benchmark/content validate",
     "content:lock": "pnpm --filter @academic-benchmark/content lock",
+    "content:depth": "pnpm --filter @academic-benchmark/content depth $PWD/docs/item-bank.md",
     "db:migrate": "pnpm --filter @academic-benchmark/db migrate",
     "db:seed": "pnpm --filter @academic-benchmark/db seed",
     "dev": "pnpm --filter @academic-benchmark/web dev",

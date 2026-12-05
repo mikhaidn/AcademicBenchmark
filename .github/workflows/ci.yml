@@ -34,6 +34,10 @@ jobs:
       - run: pnpm typecheck
       - name: Validate content and lockfile
         run: pnpm content:validate
+      - name: Item-bank depth report is current
+        run: |
+          pnpm content:depth
+          git diff --exit-code docs/item-bank.md || { echo "::error::Run pnpm content:depth and commit docs/item-bank.md"; exit 1; }
       - run: pnpm test
       - name: Build web app
         run: pnpm --filter @academic-benchmark/web build
