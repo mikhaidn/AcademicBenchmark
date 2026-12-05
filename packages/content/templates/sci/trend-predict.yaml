@@ -1,0 +1,16 @@
+id: sci.trend-predict
+version: 1
+skills: [sci.data]
+rating: 1300
+format: text
+instruction: Predict the value from the trend
+params:
+  k: { int: [2, 9] }
+  b: { int: [5, 30] }
+  n: { int: [8, 12] }
+prompt: "A plant was measured each week. Week 1: {b + k} cm. Week 2: {b + 2*k} cm. Week 3: {b + 3*k} cm. Week 4: {b + 4*k} cm. If it keeps growing at the same rate, how tall will it be in week {n}?"
+answer:
+  kind: number
+  latex: "{b + n*k}"
+hints:
+  - "Find how much it grows each week, then count forward to the week asked."

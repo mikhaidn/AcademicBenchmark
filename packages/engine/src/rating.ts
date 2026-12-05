@@ -33,6 +33,12 @@ export interface RatingUpdate {
   puzzleAfter: number;
 }
 
+/** A skill tag with its weight; the first tag in a list is primary. */
+export interface SkillTag {
+  id: string;
+  weight: number;
+}
+
 /**
  * Elo update across every skill a puzzle tags, scaled by each skill's weight.
  * The puzzle moves the opposite way, judged against its primary skill.
@@ -59,13 +65,27 @@ export function rate(
   /** 0..1 trust in the puzzle's rating; see puzzleConfidence. Default 1. */
   confidence = 1,
 ): RatingUpdate {
+  return rateTags(templateSkills(template), puzzleRating, skills, outcome, confidence);
+}
+
+/**
+ * The same update for anything that tags skills: template puzzles, lab
+ * challenges, or any future activity type.
+ */
+export function rateTags(
+  tags: SkillTag[],
+  puzzleRating: number,
+  skills: Record<string, SkillState | undefined>,
+  outcome: Outcome,
+  /** 0..1 trust in the activity's rating; see puzzleConfidence. Default 1. */
+  confidence = 1,
+): RatingUpdate {
   const s = score(outcome);
   // A provisional puzzle barely moves the student (25% at zero confidence)
   // and itself moves up to 3x faster until it settles.
   const studentScale = 0.25 + 0.75 * confidence;
   const puzzleScale = 1 + 2 * (1 - confidence);
   const out: RatingUpdate = { skills: {}, puzzleBefore: puzzleRating, puzzleAfter: puzzleRating };
-  const tags = templateSkills(template);
   for (const { id, weight } of tags) {
     const st = skills[id] ?? { rating: START_RATING, attempted: 0, solved: 0 };
     const delta = studentK(st.attempted) * weight * studentScale * (s - expected(st.rating, puzzleRating));
@@ -96,6 +116,8 @@ export interface ReplayAttempt {
   skipped: boolean;
   hintsUsed: number;
   at: number;
+  /** A review-queue replay: kept in the log, never rated. */
+  review?: boolean;
 }
 
 export interface ReplayState {
@@ -116,11 +138,34 @@ export interface ReplayState {
 export function replay(
   attempts: ReplayAttempt[],
   templates: Map<string, Template>,
-  opts: { provisional?: (id: string) => boolean; calibratedAttempts?: (id: string) => number } = {},
+  opts: {
+    provisional?: (id: string) => boolean;
+    calibratedAttempts?: (id: string) => number;
+    /** Non-template activities (lab challenges): their skill tags and starting rating. */
+    activity?: (id: string) => { tags: SkillTag[]; rating: number } | undefined;
+  } = {},
 ): ReplayState {
   const st: ReplayState = { skills: {}, puzzleRatings: {}, puzzleAttempts: {}, deltas: [], skipped: 0 };
+  const apply = (id: string, u: RatingUpdate, correct: boolean) => {
+    for (const [sid, d] of Object.entries(u.skills)) {
+      const prev = st.skills[sid] ?? { rating: START_RATING, attempted: 0, solved: 0 };
+      st.skills[sid] = { rating: d.after, attempted: prev.attempted + 1, solved: prev.solved + (correct ? 1 : 0) };
+    }
+    st.puzzleRatings[id] = u.puzzleAfter;
+    st.puzzleAttempts[id] = (st.puzzleAttempts[id] ?? 0) + 1;
+    st.deltas.push(u.skills);
+  };
   for (const a of [...attempts].sort((x, y) => x.at - y.at)) {
+    if (a.review) {
+      st.deltas.push({});
+      continue;
+    }
     const t = templates.get(a.templateId);
+    const act = t ? undefined : opts.activity?.(a.templateId);
+    if (act) {
+      apply(a.templateId, rateTags(act.tags, st.puzzleRatings[a.templateId] ?? act.rating, st.skills, a), a.correct);
+      continue;
+    }
     if (!t) {
       st.skipped++;
       st.deltas.push({});
@@ -128,14 +173,7 @@ export function replay(
     }
     const n = st.puzzleAttempts[t.id] ?? 0;
     const conf = puzzleConfidence({ provisional: opts.provisional?.(t.id) ?? false, attempts: n, calibratedAttempts: opts.calibratedAttempts?.(t.id) });
-    const u = rate(t, st.puzzleRatings[t.id] ?? t.rating, st.skills, a, conf);
-    for (const [id, d] of Object.entries(u.skills)) {
-      const prev = st.skills[id] ?? { rating: START_RATING, attempted: 0, solved: 0 };
-      st.skills[id] = { rating: d.after, attempted: prev.attempted + 1, solved: prev.solved + (a.correct ? 1 : 0) };
-    }
-    st.puzzleRatings[t.id] = u.puzzleAfter;
-    st.puzzleAttempts[t.id] = n + 1;
-    st.deltas.push(u.skills);
+    apply(t.id, rate(t, st.puzzleRatings[t.id] ?? t.rating, st.skills, a, conf), a.correct);
   }
   return st;
 }

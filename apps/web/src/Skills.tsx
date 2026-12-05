@@ -1,5 +1,6 @@
 import { templateSkills } from "@academic-benchmark/content/browser";
-import { overall } from "@academic-benchmark/engine";
+import { calibration, CALIBRATION_MIN, overall, type Confidence } from "@academic-benchmark/engine";
+import { dueFor, primaryOf, upcomingFor, inTime } from "./review.ts";
 import { content, groupsFor, skillById, type Subject } from "./content.ts";
 import { DataPanel } from "./DataPanel.tsx";
 import { fmt, type Progress } from "./store.ts";
@@ -10,12 +11,13 @@ interface Props {
   progress: Progress;
   setProgress: Dispatch<SetStateAction<Progress>>;
   onPractise: (skillId: string) => void;
+  onReview: () => void;
   onReset: () => void;
 }
 
 const hasPuzzles = (id: string) => content.templates.some((t) => templateSkills(t).some((s) => s.id === id));
 
-export function Skills({ subject, progress, setProgress, onPractise, onReset }: Props) {
+export function Skills({ subject, progress, setProgress, onPractise, onReview, onReset }: Props) {
   const groups = groupsFor(subject);
   const started = groups.flatMap((g) => g.skills).filter((s) => progress.skills[s.id]?.attempted);
   const sorted = [...started].sort((a, b) => progress.skills[a.id]!.rating - progress.skills[b.id]!.rating);
@@ -40,6 +42,8 @@ export function Skills({ subject, progress, setProgress, onPractise, onReset }: 
           </div>
         )}
       </div>
+
+      <SelfCheck subject={subject} progress={progress} onReview={onReview} />
 
       {groups.map((g) => {
         const avg = overall(progress.skills, g.skills.map((s) => s.id));
@@ -132,6 +136,80 @@ export function Skills({ subject, progress, setProgress, onPractise, onReset }: 
           Reset progress
         </button>
       </div>
+    </div>
+  );
+}
+
+const LEVELS: { id: Confidence; label: string }[] = [
+  { id: "sure", label: "When you said sure" },
+  { id: "think", label: "When you said think so" },
+  { id: "guess", label: "When you said guessing" },
+];
+
+const pct = (a: number, b: number) => `${Math.round((100 * a) / b)}%`;
+
+/** Review queue status and confidence calibration for this subject. */
+function SelfCheck({ subject, progress, onReview }: { subject: Subject; progress: Progress; onReview: () => void }) {
+  const ids = new Set(groupsFor(subject).flatMap((g) => g.skills.map((s) => s.id)));
+  const due = dueFor(progress, subject);
+  const next = upcomingFor(progress, subject)[0];
+  const replays = due.filter((d) => d.kind === "replay").length;
+  const stale = due.length - replays;
+  const cal = calibration(progress.attempts, primaryOf, ids);
+  const ready = cal.tagged >= CALIBRATION_MIN;
+  return (
+    <div className="selfcheck">
+      <section className="card">
+        <div className="card-title">Due for review</div>
+        {due.length ? (
+          <>
+            <div className="big">{due.length}</div>
+            <div className="muted small">
+              {[replays && `${replays} puzzle${replays === 1 ? "" : "s"} to retry`, stale && `${stale} topic${stale === 1 ? "" : "s"} not practised for a week`].filter(Boolean).join(", ")}. Mixed across topics; retries aren't rated.
+            </div>
+            <button className="primary" onClick={onReview}>
+              Start review
+            </button>
+          </>
+        ) : (
+          <div className="muted small">
+            Nothing due. Missed, skipped, hinted and guessed puzzles come back here, spaced out as you get them right.
+            {next ? ` Next one ${inTime(next.dueAt - Date.now())}.` : ""}
+          </div>
+        )}
+      </section>
+      <section className="card">
+        <div className="card-title">Do you know what you know?</div>
+        {!ready ? (
+          <div className="muted small">
+            Tap "How sure are you?" before checking a puzzle. After {CALIBRATION_MIN} tagged answers ({cal.tagged} so far) this shows how often each kind of confidence turns out right.
+          </div>
+        ) : (
+          <>
+            {LEVELS.map(({ id, label }) => {
+              const l = cal.levels[id];
+              return (
+                <div key={id} className="cal-row">
+                  <span className="grow">{label}</span>
+                  <span className="cal-bar" aria-hidden>
+                    <span style={{ width: l.n ? pct(l.correct, l.n) : "0%" }} />
+                  </span>
+                  <span className="cal-num">{l.n ? `${pct(l.correct, l.n)} right` : "—"}</span>
+                  <span className="muted tiny">{l.n}</span>
+                </div>
+              );
+            })}
+            <div className="muted small">
+              {cal.levels.sure.n >= 5 && cal.levels.sure.correct / cal.levels.sure.n < 0.8
+                ? "Your \"sure\" answers are wrong more often than they should be. Slow down on those."
+                : cal.levels.guess.n >= 5 && cal.levels.guess.correct / cal.levels.guess.n > 0.6
+                  ? "Your guesses are usually right. You know more than you think."
+                  : "Well calibrated: your confidence tracks how often you're right."}
+              {cal.sureWrong[0] && ` Most confident misses: ${cal.sureWrong.slice(0, 2).map((w) => skillById.get(w.skill)?.name).join(", ")}.`}
+            </div>
+          </>
+        )}
+      </section>
     </div>
   );
 }

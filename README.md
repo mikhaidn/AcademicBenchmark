@@ -10,7 +10,8 @@ soft readiness check.
 | --- | --- |
 | `packages/content` | The question bank as code: skill tree, checkpoints, puzzle templates (YAML), schema validation, seeded generator, version lockfile. |
 | `packages/engine` | Answer checking (numbers, sets, symbolic expressions via Compute Engine, multiple choice), per-skill Elo ratings, next-puzzle selection. Runs in browser and server. |
-| `apps/web` | Static practice app (Puzzles + Skills screens), deployed to GitHub Pages. Progress is stored in the browser. |
+| `packages/labs` | Self-guided labs: interactive challenges that feed the same skill ratings. First one: the graphing lab. |
+| `apps/web` | Static practice app (Puzzles, Labs and Skills screens), deployed to GitHub Pages. Progress is stored in the browser. |
 | `packages/db` | Postgres schema (plain SQL migrations), migrate and seed scripts, for when accounts arrive. |
 | `docs/architecture.md` | The decisions that matter, and why. |
 
@@ -90,6 +91,48 @@ The Skills page has an **Import & export** panel.
 - **Progress files** (`academic-benchmark/progress`) hold the attempt log only.
   Importing merges and dedupes attempts, then recomputes every rating with
   `replay()`, so ratings never travel as trusted numbers.
+## Labs
+
+Labs are hands-on sandboxes. The student shapes something (a graph today; a
+circuit, a titration or a program later), the lab checks the result, and the
+outcome moves the same per-skill Elo ratings as puzzles.
+
+- A **lab** (`packages/labs/src/types.ts`) has a `reasoning` kind and a list of
+  **challenges**. Each challenge has skill tags, a rating, a seeded `generate`,
+  a `check` that returns a one-sentence feedback, and hints. Like templates,
+  `id@version + seed` regenerates the exact instance.
+- A **workbench** (`apps/web/src/labs/workbench.ts`) is the UI for one
+  reasoning kind. The lab shell handles picking, hints, rating and history.
+- The **graphing lab** has 9 challenges: matching lines, |x|, parabolas and
+  sine waves; passing through points; growth and decay; typing the equation of
+  a graph; and finding a tangent line. Students drag handles or use sliders.
+- The **motion lab** (Science) is predict-then-run: make a classmate's
+  experiment a fair test, predict a spring's stretch from noisy data, predict
+  where a ball rolling off a ledge lands, predict a projectile's range, time or
+  height, and set the speed or angle that hits a target in one shot.
+- **Commit before feedback.** A rated challenge never shows the student's own
+  result before they check, so a rating can't be earned by nudging a slider
+  until two curves line up. In the graphing lab, "Show my curve" is allowed but
+  costs the same as a hint. Keep new labs to this rule.
+
+To add a lab: write its challenges in `packages/labs/src/<lab>/`, add it to
+`LABS`, and register a workbench for its reasoning kind (or reuse one).
+
+## Self-assessment
+
+Built from the attempt log the app already keeps (`packages/engine/src/review.ts`).
+
+- **Due for review.** Puzzles you miss, skip, need a hint on, or get right while
+  marked "guessing" come back as the exact same instance (template + seed):
+  10 minutes later, then 1 day, then 4 days, then they retire. Missing a replay
+  starts the item over. Confidently wrong items go first, and the queue
+  interleaves topics. Topics you haven't practised for 7 days come back as
+  fresh puzzles. Replays are recorded but **not rated**, because you've already
+  seen the answer.
+- **Confidence calibration.** An optional "How sure are you?" tap (Sure, Think
+  so, Guessing) before Check. It never changes a rating. The Skills page shows
+  how often each confidence level is right, and the skills with the most
+  confident misses, once there are 20 tagged answers.
 
 ## Deploy
 

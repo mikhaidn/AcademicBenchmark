@@ -1,18 +1,19 @@
 import { overall } from "@academic-benchmark/engine";
-import type { Mode } from "@academic-benchmark/engine";
+import type { PracticeMode } from "./Practice.tsx";
 import { useState } from "react";
 import { skillIdsFor, SUBJECTS, type Subject } from "./content.ts";
+import { Labs } from "./labs/Labs.tsx";
 import { Practice } from "./Practice.tsx";
 import { Skills } from "./Skills.tsx";
 import { fmt, useProgress } from "./store.ts";
 
-export type View = "practice" | "skills";
+export type View = "practice" | "labs" | "skills";
 
 export function App() {
   const { progress, setProgress, reset } = useProgress();
   const [view, setView] = useState<View>("practice");
   const [subject, setSubject] = useState<Subject>(SUBJECTS[0]?.id ?? "math");
-  const [mode, setMode] = useState<Mode>("adaptive");
+  const [mode, setMode] = useState<PracticeMode>("adaptive");
   const [focusSkill, setFocusSkill] = useState<string>();
 
   const practise = (skillId: string) => {
@@ -29,6 +30,9 @@ export function App() {
           <div className="tabs">
             <button className={view === "practice" ? "tab active" : "tab"} onClick={() => setView("practice")}>
               Puzzles
+            </button>
+            <button className={view === "labs" ? "tab active" : "tab"} onClick={() => setView("labs")}>
+              Labs
             </button>
             <button className={view === "skills" ? "tab active" : "tab"} onClick={() => setView("skills")}>
               Skills
@@ -66,8 +70,20 @@ export function App() {
             progress={progress}
             setProgress={setProgress}
           />
+        ) : view === "labs" ? (
+          <Labs key={subject} subject={subject} progress={progress} setProgress={setProgress} />
         ) : (
-          <Skills subject={subject} progress={progress} setProgress={setProgress} onPractise={practise} onReset={reset} />
+          <Skills
+            subject={subject}
+            progress={progress}
+            setProgress={setProgress}
+            onPractise={practise}
+            onReview={() => {
+              setMode("review");
+              setView("practice");
+            }}
+            onReset={reset}
+          />
         )}
       </main>
     </div>

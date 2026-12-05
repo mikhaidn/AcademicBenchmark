@@ -1,4 +1,4 @@
-import { ComputeEngine, type Expression as BoxedExpression } from "@cortex-js/compute-engine";
+import { ComputeEngine, compile, type Expression as BoxedExpression } from "@cortex-js/compute-engine";
 import type { Instance } from "@academic-benchmark/content/browser";
 
 const ce = new ComputeEngine();
@@ -134,4 +134,33 @@ export function checkAnswer(instance: Instance, response: string | number | numb
 export function previewInput(raw: string): string | undefined {
   const s = normalizeInput(raw);
   return parse(s) ? s : undefined;
+}
+
+// A separate engine where x is declared real, so expressions like |x| compile
+// to plain JavaScript instead of falling back to the (slow, noisy) interpreter.
+const plotCe = new ComputeEngine();
+plotCe.declare("x", "real");
+
+/**
+ * Compile what a student typed (`y = 2sin(x) + 1`, `|x-3|`, ...) into a fast
+ * one-variable function for plotting and numeric checks. Returns undefined when
+ * it can't be read or uses a variable other than x.
+ */
+export function plotFunction(raw: string): ((x: number) => number) | undefined {
+  const src = normalizeInput(raw.replace(/^\s*(y|f\(x\))\s*=\s*/i, ""));
+  if (!src) return undefined;
+  const e = plotCe.parse(src);
+  if (!e.isValid) return undefined;
+  if (variables(e).some((v) => v !== "x")) return undefined;
+  try {
+    const c = compile(e) as { success?: boolean; run?: (vars: Record<string, number>) => unknown };
+    const run = c.run;
+    if (!run) return undefined;
+    return (x: number) => {
+      const v = run({ x });
+      return typeof v === "number" ? v : NaN;
+    };
+  } catch {
+    return undefined;
+  }
 }

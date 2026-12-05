@@ -1,3 +1,4 @@
-export { checkAnswer, normalizeInput, previewInput, expressionsEquivalent, type CheckResult } from "./check.ts";
-export { rate, score, expected, overall, studentK, puzzleConfidence, replay, START_RATING, PUZZLE_K, PROVISIONAL_ATTEMPTS, type SkillState, type Outcome, type RatingUpdate, type ReplayAttempt, type ReplayState } from "./rating.ts";
+export { checkAnswer, normalizeInput, previewInput, plotFunction, expressionsEquivalent, type CheckResult } from "./check.ts";
+export { rate, rateTags, score, expected, overall, studentK, puzzleConfidence, replay, START_RATING, PUZZLE_K, PROVISIONAL_ATTEMPTS, type SkillState, type Outcome, type RatingUpdate, type SkillTag, type ReplayAttempt, type ReplayState } from "./rating.ts";
 export { selectNext, unlockedSkills, templatesOf, type Mode, type SelectInput } from "./select.ts";
+export { reviewQueue, upcoming, calibration, INTERVALS, STALE_AFTER, CALIBRATION_MIN, type Confidence, type ReviewAttempt, type ReviewItem, type DueItem, type StaleSkill, type DueReason, type Calibration, type QueueInput } from "./review.ts";

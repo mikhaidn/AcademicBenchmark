@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { SkillState } from "@academic-benchmark/engine";
+import type { Confidence, SkillState } from "@academic-benchmark/engine";
 
 /** One served puzzle. template@version + seed regenerates it exactly. */
 export interface AttemptRecord {
@@ -13,6 +13,10 @@ export interface AttemptRecord {
   /** Content hash of the template version, so the log can be checked against any bank. */
   templateHash?: string;
   deltas: Record<string, { before: number; after: number }>;
+  /** Optional "how sure were you?" tag, for calibration. Never affects ratings. */
+  confidence?: Confidence;
+  /** A replay from the review queue: recorded, but not rated. */
+  review?: boolean;
 }
 
 export interface Progress {

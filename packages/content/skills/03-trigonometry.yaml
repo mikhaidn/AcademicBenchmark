@@ -13,6 +13,9 @@ skills:
   - id: trig.equations
     name: Trig equations
     prereqs: [trig.identities, alg.quadratics]
+  - id: trig.graphs
+    name: Graphs of sine & cosine
+    prereqs: [trig.unit-circle, alg.functions]
   - id: trig.vectors-2d
     name: Vectors in 2D
     prereqs: [trig.unit-circle]

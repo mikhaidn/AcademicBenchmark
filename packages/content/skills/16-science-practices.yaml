@@ -1,0 +1,11 @@
+group: science-practices
+name: Science practices
+subject: science
+grade_band: "6-8"
+order: 16
+skills:
+  - id: sci.variables
+    name: Fair tests & variables
+  - id: sci.data
+    name: Reading trends in data
+    prereqs: [sci.variables]

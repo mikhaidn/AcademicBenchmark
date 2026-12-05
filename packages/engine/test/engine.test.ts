@@ -1,6 +1,6 @@
 import { generate, loadContent } from "@academic-benchmark/content";
 import { describe, expect, it } from "vitest";
-import { checkAnswer, expected, overall, puzzleConfidence, rate, replay, selectNext, START_RATING, templatesOf } from "../src/index.ts";
+import { checkAnswer, expected, overall, plotFunction, puzzleConfidence, rate, rateTags, replay, selectNext, START_RATING, templatesOf } from "../src/index.ts";
 
 const pack = loadContent();
 const templates = templatesOf(pack);
@@ -109,7 +109,7 @@ describe("selectNext", () => {
   it("cross-subject prereqs don't lock a subject", () => {
     const seen = new Set<string>();
     for (let i = 0; i < 200; i++) seen.add(selectNext({ ...base, subject: "science", mode: "adaptive", random: Math.random })!.id.split(".")[0]!);
-    expect([...seen].sort()).toEqual(["bio", "chem", "phys"]);
+    expect([...seen].sort()).toEqual(["bio", "chem", "phys", "sci"]);
   });
 
   it("focus mode only serves the focused skill", () => {
@@ -161,5 +161,33 @@ describe("provisional puzzles and replay", () => {
     expect(a.skipped).toBe(1);
     expect(a.skills["calc1.chain-rule"]!.attempted).toBe(2);
     expect(a.puzzleAttempts[t.id]).toBe(2);
+  });
+  it("replay leaves review replays unrated and re-rates lab activities", () => {
+    const map = new Map(templates.map((x) => [x.id, x]));
+    const log = [
+      { templateId: t.id, correct: false, skipped: false, hintsUsed: 0, at: 1 },
+      { templateId: t.id, correct: true, skipped: false, hintsUsed: 0, at: 2, review: true },
+      { templateId: "lab:motion/fair-test", correct: true, skipped: false, hintsUsed: 0, at: 3 },
+    ];
+    const r = replay(log, map, { activity: (id) => (id.startsWith("lab:") ? { tags: [{ id: "sci.variables", weight: 1 }], rating: 1200 } : undefined) });
+    expect(r.deltas[1]).toEqual({});
+    expect(r.skills["calc1.chain-rule"]!.attempted).toBe(1);
+    expect(r.skills["sci.variables"]!.rating).toBeGreaterThan(START_RATING);
+    expect(r.skipped).toBe(0);
+  });
+});
+
+describe("labs support", () => {
+  it("compiles typed functions for plotting", () => {
+    expect(plotFunction("y = 2|x - 1| + 3")!(4)).toBe(9);
+    expect(plotFunction("sin(x)")!(0)).toBeCloseTo(0);
+    expect(plotFunction("x y")).toBeUndefined();
+    expect(plotFunction("")).toBeUndefined();
+  });
+
+  it("rates arbitrary skill tags like a template", () => {
+    const u = rateTags([{ id: "a", weight: 1 }, { id: "b", weight: 0.5 }], 1200, {}, { correct: true, hintsUsed: 0 });
+    expect(u.skills.a!.after - 1200).toBeCloseTo(2 * (u.skills.b!.after - 1200));
+    expect(u.puzzleAfter).toBeLessThan(1200);
   });
 });

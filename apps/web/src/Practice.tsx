@@ -1,14 +1,24 @@
 import { generate, hashOf, templateSkills, type Instance, type Template } from "@academic-benchmark/content/browser";
-import { checkAnswer, previewInput, puzzleConfidence, rate, selectNext, START_RATING, type Mode } from "@academic-benchmark/engine";
+import { checkAnswer, INTERVALS, previewInput, puzzleConfidence, rate, selectNext, START_RATING, type Confidence, type Mode, type ReviewItem } from "@academic-benchmark/engine";
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { calibrationOf, content, groupsFor, importedFrom, skillById, templateById, type Subject } from "./content.ts";
 import { fmt, type AttemptRecord, type Progress } from "./store.ts";
+import { dueFor, inTime, upcomingFor } from "./review.ts";
 import { Tex } from "./Tex.tsx";
+
+/** Puzzle modes, plus the review queue. */
+export type PracticeMode = Mode | "review";
+
+const CONFIDENCE: { id: Confidence; label: string }[] = [
+  { id: "sure", label: "Sure" },
+  { id: "think", label: "Think so" },
+  { id: "guess", label: "Guessing" },
+];
 
 interface Props {
   subject: Subject;
-  mode: Mode;
-  setMode: (m: Mode) => void;
+  mode: PracticeMode;
+  setMode: (m: PracticeMode) => void;
   focusSkill?: string;
   setFocusSkill: (s: string) => void;
   progress: Progress;
@@ -19,11 +29,23 @@ interface Current {
   template: Template;
   instance: Instance;
   puzzleRating: number;
+  /** Set when this came from the review queue. Replays are unrated. */
+  review?: ReviewItem;
 }
 
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
 
-function pick(subject: Subject, mode: Mode, focusSkill: string | undefined, progress: Progress): Current | undefined {
+function pick(subject: Subject, mode: PracticeMode, focusSkill: string | undefined, progress: Progress): Current | undefined {
+  if (mode === "review") {
+    const item = dueFor(progress, subject)[0];
+    if (!item) return undefined;
+    if (item.kind === "replay") {
+      const template = templateById.get(item.templateId)!;
+      return { template, instance: generate(template, item.seed), puzzleRating: progress.puzzleRatings[template.id] ?? template.rating, review: item };
+    }
+    const fresh = pick(subject, "focus", item.skill, progress);
+    return fresh && { ...fresh, review: item };
+  }
   const template = selectNext({
     templates: content.templates,
     groups: content.groups,
@@ -49,6 +71,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
   const answerRef = useRef<HTMLInputElement>(null);
   const submitRef = useRef<() => void>(() => {});
   const [unreadable, setUnreadable] = useState(false);
+  const [confidence, setConfidence] = useState<Confidence>();
 
   const subjectSkills = useMemo(() => groupsFor(subject).flatMap((g) => g.skills), [subject]);
 
@@ -60,17 +83,22 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
     setHintsShown(0);
     setResult(undefined);
     setUnreadable(false);
+    setConfidence(undefined);
   };
 
   const finish = (correct: boolean, skipped: boolean) => {
     if (!current) return;
     const { template, instance, puzzleRating } = current;
-    const confidence = puzzleConfidence({
+    const trust = puzzleConfidence({
       provisional: importedFrom.has(template.id),
       attempts: progress.puzzleAttempts?.[template.id] ?? 0,
       calibratedAttempts: calibrationOf.get(template.id)?.attempts,
     });
-    const update = rate(template, puzzleRating, progress.skills, { correct, hintsUsed: hintsShown, skipped }, confidence);
+    // A replay shows a puzzle you've already seen the answer to, so it isn't rated.
+    const replay = current.review?.kind === "replay";
+    const update = replay
+      ? { skills: {}, puzzleAfter: puzzleRating }
+      : rate(template, puzzleRating, progress.skills, { correct, hintsUsed: hintsShown, skipped }, trust);
     const record: AttemptRecord = {
       templateId: template.id,
       templateVersion: template.version,
@@ -81,6 +109,8 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
       at: Date.now(),
       templateHash: hashOf(template),
       deltas: update.skills,
+      ...(confidence ? { confidence } : {}),
+      ...(replay ? { review: true } : {}),
     };
     setProgress((p) => {
       const skills = { ...p.skills };
@@ -92,7 +122,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
         ...p,
         skills,
         puzzleRatings: { ...p.puzzleRatings, [template.id]: update.puzzleAfter },
-        puzzleAttempts: { ...p.puzzleAttempts, [template.id]: (p.puzzleAttempts?.[template.id] ?? 0) + 1 },
+        puzzleAttempts: replay ? p.puzzleAttempts : { ...p.puzzleAttempts, [template.id]: (p.puzzleAttempts?.[template.id] ?? 0) + 1 },
         attempts: [...p.attempts, record].slice(-2000),
       };
     });
@@ -112,7 +142,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
     finish(r.correct, false);
   };
 
-  const changeMode = (m: Mode, f?: string) => {
+  const changeMode = (m: PracticeMode, f?: string) => {
     setMode(m);
     if (f) setFocusSkill(f);
     if (!result) next(m, f ?? focusSkill);
@@ -149,6 +179,22 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
     return () => window.removeEventListener("keydown", onKey);
   }, [current, result]);
 
+  if (!current && mode === "review") {
+    const next = upcomingFor(progress, subject)[0];
+    return (
+      <div className="card">
+        <h2>Nothing due for review</h2>
+        <p className="muted">
+          Puzzles you miss, skip, need hints on or guess come back here later, spaced further apart each time you get them right. Topics you haven't practised for a week show up too.
+          {next ? ` Next one is due ${inTime(next.dueAt - Date.now())}.` : ""}
+        </p>
+        <button className="primary" onClick={() => changeMode("adaptive")}>
+          Back to adaptive mix
+        </button>
+      </div>
+    );
+  }
+
   if (!current)
     return (
       <div className="card">
@@ -164,12 +210,20 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
   const primary = tags[0]!.id;
   const isText = instance.format === "text";
   const preview = instance.kind !== "choice" && instance.kind !== "multi" && !isText && input ? previewInput(input) : undefined;
-  const sessionAttempts = progress.attempts.filter((a) => templateById.get(a.templateId) && groupsFor(subject).some((g) => g.skills.some((s) => s.id === templateSkills(templateById.get(a.templateId)!)[0]!.id)));
+  const dueCount = dueFor(progress, subject).length;
+  const sessionAttempts = progress.attempts.filter((a) => !a.review && templateById.get(a.templateId) && groupsFor(subject).some((g) => g.skills.some((s) => s.id === templateSkills(templateById.get(a.templateId)!)[0]!.id)));
 
   return (
     <div className="practice">
       <section className="col-main">
         <div className="card puzzle">
+          {current.review && (
+            <div className="review-note small">
+              {current.review.kind === "replay"
+                ? `Review: ${REASON[current.review.reason]} Not rated; get it right cleanly and it comes back later, then retires.`
+                : `Review: you haven't practised ${skillById.get(current.review.skill)?.name} for a while. This one is rated as usual.`}
+            </div>
+          )}
           <div className="chips">
             <span className="chip">{skillById.get(primary)?.group.name}</span>
             {tags.map((t) => (
@@ -269,6 +323,23 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
               </>
             )}
             {!result && (
+              <div className="confidence" role="group" aria-label="How sure are you? (optional)">
+                <span className="muted small">How sure are you?</span>
+                {CONFIDENCE.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={confidence === c.id ? "mode on" : "mode"}
+                    aria-pressed={confidence === c.id}
+                    onClick={() => setConfidence((x) => (x === c.id ? undefined : c.id))}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+                <span className="muted tiny">optional, never affects your rating</span>
+              </div>
+            )}
+            {!result && (
               <div className="row">
                 <button type="submit" className="primary">
                   Check
@@ -305,6 +376,19 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
                   </>
                 )}
               </div>
+              {result.confidence === "sure" && !result.correct && !result.skipped && (
+                <div className="small strong">You were sure, so this is worth a second look. It's in your review queue, near the top.</div>
+              )}
+              {result.confidence === "guess" && result.correct && <div className="small">A lucky guess counts for the rating, but it'll come back for review.</div>}
+              {result.review && (
+                <div className="small">
+                  {result.correct && !result.hintsUsed && result.confidence !== "guess"
+                    ? (current.review as { box: number }).box + 1 >= INTERVALS.length
+                      ? "Retired from review."
+                      : `Not rated. Next review ${inTime(INTERVALS[(current.review as { box: number }).box + 1]!)}.`
+                    : `Not rated. It'll come back ${inTime(INTERVALS[0]!)}.`}
+                </div>
+              )}
               <div className="small">
                 {Object.entries(result.deltas).map(([id, d]) => {
                   const diff = Math.round(d.after) - Math.round(d.before);
@@ -318,7 +402,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
               </div>
             </div>
             <button className="secondary" onClick={() => next()} autoFocus>
-              Next puzzle
+              {mode === "review" ? (dueCount ? `Next review (${dueCount} left)` : "Finish review") : "Next puzzle"}
             </button>
           </div>
         )}
@@ -330,6 +414,9 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
               {m === "adaptive" ? "Adaptive mix" : m === "weakest" ? "Weakest first" : "Focus one topic"}
             </button>
           ))}
+          <button className={mode === "review" ? "mode on" : "mode"} onClick={() => changeMode("review")}>
+            Due for review{dueCount ? ` (${dueCount})` : ""}
+          </button>
           {mode === "focus" && (
             <select aria-label="Focus topic" value={focusSkill ?? primary} onChange={(e) => changeMode("focus", e.target.value)}>
               {subjectSkills
@@ -372,6 +459,14 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
     </div>
   );
 }
+
+const REASON = {
+  "sure-wrong": "you were sure, but missed this one.",
+  missed: "you missed this one before.",
+  skipped: "you skipped this one before.",
+  hinted: "you needed a hint last time.",
+  guessed: "you guessed last time.",
+} as const;
 
 function TrendCard({ skillId, progress }: { skillId: string; progress: Progress }) {
   const since = Date.now() - 30 * 24 * 3600 * 1000;

@@ -1,9 +1,13 @@
 import { importPack, makePack, type ImportResult } from "@academic-benchmark/content/browser";
+import { challengeKey, challengeTags, LABS } from "@academic-benchmark/labs";
 import { checkAnswer, replay } from "@academic-benchmark/engine";
 import { generate } from "@academic-benchmark/content/browser";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { builtin, calibrationOf, content, groupsFor, importedFrom, packs, savePacks, SUBJECTS, templateById, type Subject } from "./content.ts";
 import { download, emptyProgress, type AttemptRecord, type Progress } from "./store.ts";
+
+/** Lab challenges by attempt key, so imported lab attempts are re-rated too. */
+const labActivity = new Map(LABS.flatMap((l) => l.challenges.map((c) => [challengeKey(l, c), { tags: challengeTags(c), rating: c.rating }] as const)));
 
 const PROGRESS_FORMAT = "academic-benchmark/progress";
 
@@ -132,6 +136,7 @@ export function DataPanel({ subject, progress, setProgress }: Props) {
     const r = replay(attempts, templateById, {
       provisional: (id) => importedFrom.has(id),
       calibratedAttempts: (id) => calibrationOf.get(id)?.attempts ?? 0,
+      activity: (id) => labActivity.get(id),
     });
     setProgress({
       ...emptyProgress(),
