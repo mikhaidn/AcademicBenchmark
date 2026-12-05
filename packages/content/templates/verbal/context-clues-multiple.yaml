@@ -1,0 +1,22 @@
+id: verbal.context-multiple-meaning
+version: 1
+skills: [vocab.context-clues]
+rating: 1450
+format: text
+instruction: Choose the meaning of the word in capitals as it is used in the sentence
+prompt: "[[q]]"
+variants:
+- {q: The general decided to RETIRE his troops to safer ground., right: withdraw, w1: stop working, w2: go to bed, w3: replace, why: Here retire means pull back.}
+- {q: "The witness's account was not CREDIBLE.", right: believable, w1: financial, w2: famous, w3: complete, why: Credible means worthy of belief.}
+- {q: She tried to TEMPER her criticism with praise., right: soften, w1: anger, w2: heat, w3: measure, why: To temper is to moderate.}
+- {q: The committee will TABLE the proposal until next month., right: postpone, w1: furniture, w2: list, w3: approve, why: "In American usage, to table means to set aside."}
+- {q: Profits were FLAT this quarter., right: unchanged, w1: level ground, w2: deflated, w3: musical, why: Flat profits neither rose nor fell.}
+- {q: The judge will SENTENCE him tomorrow., right: assign a punishment, w1: write a statement, w2: think, w3: free, why: Here sentence is a legal verb.}
+- {q: His argument does not HOLD WATER., right: stand up to scrutiny, w1: stay wet, w2: contain liquid, w3: last long, why: An idiom meaning to be sound.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Many words have several meanings; the sentence picks one.
+solution:
+- "[[why]]"

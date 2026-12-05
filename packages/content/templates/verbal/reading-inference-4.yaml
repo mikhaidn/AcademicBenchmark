@@ -1,0 +1,22 @@
+id: verbal.inference-author
+version: 1
+skills: [verbal.reading-inference]
+rating: 1550
+format: text
+instruction: "Read the passage, then answer the question"
+passage: "[[passage]]"
+prompt: "[[question]]"
+variants:
+- {passage: "Some say city parks are a luxury we can't afford. But parks lower summer temperatures, absorb stormwater, and give children safe places to play. A city without parks pays for it in other ways.", question: "The author's purpose is mainly to:", right: Argue that parks are worth their cost, w1: Describe how to plant a park, w2: Explain why parks are expensive, w3: Compare parks in different cities, why: "The author rebuts the 'luxury' claim with benefits."}
+- {passage: "The new phone boasts a 'revolutionary' camera. In practice, its photos look nearly identical to last year's model, and the battery dies by mid-afternoon.", question: "The author's attitude toward the phone is best described as:", right: Unimpressed, w1: Enthusiastic, w2: Neutral, w3: Confused, why: Scare quotes and the criticisms show skepticism.}
+- {passage: "Penicillin was discovered by accident when Alexander Fleming noticed mold killing bacteria in a dish he had left out. Many other discoveries, from X-rays to the microwave oven, began with similar surprises.", question: "Why does the author mention X-rays and microwave ovens?", right: To show accidental discoveries are not unusual, w1: To explain how X-rays work, w2: "To criticize Fleming's lab habits", w3: To argue microwaves are dangerous, why: They extend the pattern beyond penicillin.}
+- {passage: "Every spring, the river floods the low fields. Farmers once saw this as a disaster. Today, many welcome it: the floodwater leaves behind rich silt that boosts their harvests.", question: "The passage mainly describes:", right: A change in how farmers view the floods, w1: How to prevent floods, w2: Why rivers flood, w3: The history of farming tools, why: "'Once ... Today' frames a shift in attitude."}
+- {passage: "Critics called the bridge design 'impossible.' Engineers built it anyway, and a century later it still carries thousands of cars a day.", question: "The author mentions the century of use mainly to:", right: Show the critics were wrong, w1: Explain how bridges are built, w2: Argue that bridges need repair, w3: Describe modern traffic, why: "Long, heavy use refutes 'impossible.'"}
+- {passage: "Many people assume that cold weather causes colds. In fact, colds are caused by viruses. People may catch more colds in winter because they spend more time indoors, close to one another.", question: "The author's main purpose is to:", right: Correct a common misconception, w1: Describe winter activities, w2: Recommend cold medicines, w3: Argue that viruses are harmless, why: "'Many people assume ... In fact' signals a correction."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Ask why the author wrote it and how they feel about the topic.
+solution:
+- "[[why]]"

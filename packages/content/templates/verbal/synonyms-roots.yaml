@@ -1,0 +1,22 @@
+id: verbal.synonyms-roots
+version: 1
+skills: [vocab.synonyms]
+rating: 1500
+format: text
+instruction: Choose the word closest in meaning
+prompt: "[[word]]"
+variants:
+- {word: benevolent, right: kind, w1: wealthy, w2: cruel, w3: clever, why: "Bene- means good, vol- means wish: wishing others well."}
+- {word: incredulous, right: disbelieving, w1: amazing, w2: careless, w3: trusting, why: In- (not) + cred (believe).}
+- {word: malicious, right: spiteful, w1: sickly, w2: clumsy, w3: generous, why: Mal- means bad.}
+- {word: loquacious, right: talkative, w1: quiet, w2: wise, w3: local, why: Loqu- means speak.}
+- {word: omnipotent, right: all-powerful, w1: all-knowing, w2: everywhere, w3: helpless, why: Omni- (all) + potent (powerful).}
+- {word: transient, right: temporary, w1: permanent, w2: traveling, w3: clear, why: "Trans- (across) + ire (go): passing through."}
+- {word: magnanimous, right: generous, w1: huge, w2: angry, w3: magnetic, why: "Magn- (great) + anim (spirit): great-souled, forgiving."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Break the word into prefix and root.
+solution:
+- "[[why]]"

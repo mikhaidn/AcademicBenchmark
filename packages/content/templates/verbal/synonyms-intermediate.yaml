@@ -1,0 +1,23 @@
+id: verbal.synonyms-intermediate
+version: 1
+skills: [vocab.synonyms]
+rating: 1300
+format: text
+instruction: Choose the word closest in meaning
+prompt: "[[word]]"
+variants:
+- {word: candid, right: frank, w1: secretive, w2: cheerful, w3: careful, why: Candid means open and honest.}
+- {word: diligent, right: hardworking, w1: intelligent, w2: lazy, w3: polite, why: A diligent person works steadily and carefully.}
+- {word: feeble, right: weak, w1: angry, w2: foolish, w3: quiet, why: Feeble means lacking strength.}
+- {word: hostile, right: unfriendly, w1: welcoming, w2: nervous, w3: silent, why: Hostile means showing opposition or dislike.}
+- {word: meager, right: scanty, w1: generous, w2: tasty, w3: thin-skinned, why: A meager amount is barely enough.}
+- {word: obsolete, right: outdated, w1: broken, w2: expensive, w3: modern, why: Obsolete things are no longer in use.}
+- {word: prudent, right: sensible, w1: proud, w2: reckless, w3: quick, why: Prudent means acting with care for the future.}
+- {word: serene, right: calm, w1: sad, w2: bright, w3: busy, why: Serene means peaceful and untroubled.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Use the word in a sentence, then swap in each choice."
+solution:
+- "[[why]]"

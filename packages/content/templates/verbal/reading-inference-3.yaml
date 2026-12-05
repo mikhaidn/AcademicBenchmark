@@ -1,0 +1,23 @@
+id: verbal.inference-main-idea
+version: 1
+skills: [verbal.reading-inference]
+rating: 1500
+format: text
+instruction: "Read the passage, then answer the question"
+passage: "[[passage]]"
+prompt: "[[question]]"
+variants:
+- {passage: "Honeybees pollinate about a third of the crops humans eat. In recent years, beekeepers have reported losing large shares of their colonies each winter. Scientists point to pesticides, parasites and habitat loss as likely causes.", question: "What is the main idea of the passage?", right: Bee losses threaten food crops and have several likely causes, w1: Pesticides are the only reason bees are dying, w2: Beekeeping is a profitable business, w3: Bees prefer warm winters, why: The passage links bees to crops and lists multiple causes.}
+- {passage: "Libraries today lend far more than books. Many offer laptops, fishing poles, sewing machines and even seeds. Some host coding classes and job-search workshops.", question: "What is the main idea?", right: Modern libraries offer many services beyond books, w1: Libraries no longer lend books, w2: Fishing is popular among readers, w3: Coding classes are the most popular library service, why: Every detail supports the idea of expanded services.}
+- {passage: "The Great Wall of China was built over many centuries by different dynasties. It is not a single wall but a network of walls, trenches and natural barriers stretching thousands of kilometers.", question: "Which best states the main idea?", right: The Great Wall is a long-built network rather than one continuous wall, w1: The Great Wall was built in a single century, w2: Trenches are stronger than walls, w3: Only one dynasty built the Great Wall, why: The passage stresses its many builders and many parts.}
+- {passage: "Sleep does more than rest the body. During sleep, the brain sorts and stores memories, clears out waste products, and regulates hormones that control hunger and mood.", question: "What is the main idea?", right: Sleep performs several important functions for the brain and body, w1: Sleep only rests the muscles, w2: Hunger causes poor sleep, w3: Memories are stored only during the day, why: The passage lists several jobs sleep does.}
+- {passage: "Volcanic eruptions can be destructive, but the ash they leave behind breaks down into some of the most fertile soil on Earth. That is why farms often crowd the slopes of active volcanoes, from Italy to Indonesia.", question: "What is the main idea?", right: Volcanoes can benefit farming despite their dangers, w1: Volcanoes erupt only in Italy and Indonesia, w2: Farmers should avoid volcanoes, w3: Ash is harmful to all crops, why: The passage balances danger against fertile soil.}
+- {passage: "Before refrigerators, people preserved food by salting, smoking, drying and pickling it. Ice harvested from frozen lakes in winter was stored in insulated icehouses and used through the summer.", question: "What is the passage mainly about?", right: How people preserved food before refrigeration, w1: How to build an icehouse, w2: Why salt is unhealthy, w3: The invention of the refrigerator, why: Every detail is a preservation method.}
+- {passage: "Octopuses can change color in a fraction of a second, solve puzzles to reach food, and escape through gaps barely larger than their eyes. Some have been seen using coconut shells as portable shelters.", question: "The details in the passage mainly support which idea?", right: Octopuses are remarkably capable animals, w1: Octopuses live only in coconut shells, w2: Octopuses are dangerous to humans, w3: Octopuses cannot see color, why: Each detail illustrates an impressive ability.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- The main idea is what every detail supports.
+solution:
+- "[[why]]"

@@ -1,0 +1,22 @@
+id: verbal.grammar-sentences
+version: 1
+skills: [vocab.grammar-usage]
+rating: 1500
+format: text
+instruction: Choose the best-written sentence
+prompt: "[[q]]"
+variants:
+- {q: "Which sentence is correct?", right: "Walking to school, I saw a deer.", w1: "Walking to school, a deer was seen.", w2: "Walking to school, the deer saw me crossing.", w3: "A deer, walking to school, I saw.", why: "The opening phrase must describe the subject who walked: 'I.'"}
+- {q: "Which sentence is correct?", right: "She likes swimming, hiking and biking.", w1: "She likes swimming, hiking and to bike.", w2: "She likes to swim, hiking and biking.", w3: "She likes swim, hikes and biking.", why: Items in a list should be parallel.}
+- {q: "Which sentence avoids a run-on?", right: It rained all day; we stayed inside., w1: It rained all day we stayed inside., w2: "It rained all day, we stayed inside.", w3: "It rained all day and, we stayed inside.", why: "A semicolon can join two independent clauses; a comma alone can't."}
+- {q: "Which sentence is a complete sentence?", right: The dog barked at the mail carrier., w1: Because the dog barked., w2: Barking at the mail carrier all morning., w3: The dog that barked at the mail carrier., why: The others are fragments with no complete main clause.}
+- {q: "Which sentence uses the apostrophe correctly?", right: "The children's toys were everywhere.", w1: "The childrens' toys were everywhere.", w2: The childrens toys were everywhere., w3: "The children's' toys were everywhere.", why: "'Children' is already plural, so add 's."}
+- {q: "Which sentence uses commas correctly?", right: "After dinner, we washed the dishes.", w1: "After dinner we, washed the dishes.", w2: "After, dinner we washed the dishes.", w3: "After dinner we washed, the dishes.", why: A comma follows the introductory phrase.}
+- {q: "Which sentence is correct?", right: "If I were you, I would apologize.", w1: "If I was you, I would apologize.", w2: "If I am you, I would apologize.", w3: "If I be you, I would apologize.", why: "Hypotheticals use the subjunctive 'were.'"}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Check modifiers, parallelism, clause joins and apostrophes."
+solution:
+- "[[why]]"

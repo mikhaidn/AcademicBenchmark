@@ -1,0 +1,22 @@
+id: verbal.grammar-pronouns
+version: 1
+skills: [vocab.grammar-usage]
+rating: 1350
+format: text
+instruction: Choose the word that correctly completes the sentence
+prompt: "[[q]]"
+variants:
+- {q: "Between you and ___, the plan won't work.", right: me, w1: I, w2: myself, w3: mine, why: "'Between' is a preposition and takes the object form."}
+- {q: Sam and ___ went to the store., right: I, w1: me, w2: myself, w3: mine, why: "Remove 'Sam and': 'I went.'"}
+- {q: The prize was given to Ana and ___., right: him, w1: he, w2: himself, w3: his, why: "'To' takes the object form: 'to him.'"}
+- {q: "___ book is this?", right: Whose, w1: "Who's", w2: Who, w3: Whom, why: "'Who's' means 'who is.'"}
+- {q: The dog wagged ___ tail., right: its, w1: "it's", w2: "its'", w3: their, why: "'It's' means 'it is.'"}
+- {q: "To ___ should I address the letter?", right: whom, w1: who, w2: whose, w3: "who's", why: "Object of the preposition 'to.'"}
+- {q: The coach praised Jen and ___ for our effort., right: me, w1: I, w2: myself, w3: mine, why: "Remove 'Jen and': 'praised me.'"}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Test the pronoun alone in the sentence.
+solution:
+- "[[why]]"

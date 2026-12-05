@@ -1,0 +1,22 @@
+id: verbal.context-contrast
+version: 1
+skills: [vocab.context-clues]
+rating: 1400
+format: text
+instruction: Use context to choose the meaning of the word in capitals
+prompt: "[[q]]"
+variants:
+- {q: "Although the speech was meant to be brief, it was quite PROLIX.", right: long-winded, w1: funny, w2: short, w3: angry, why: "'Although ... brief' signals the opposite of brief."}
+- {q: The once-THRIVING town is now nearly empty., right: flourishing, w1: abandoned, w2: tiny, w3: dangerous, why: "'Once' and 'now nearly empty' signal a contrast."}
+- {q: "Rather than being SANGUINE about the results, the coach was worried.", right: optimistic, w1: angry, w2: uninterested, w3: bloody, why: "'Rather than ... worried' means sanguine is the opposite of worried."}
+- {q: "Her room was usually messy, but today it was IMMACULATE.", right: spotless, w1: crowded, w2: dark, w3: cold, why: "'But' contrasts messy with immaculate."}
+- {q: "The first witness was VERACIOUS, while the second clearly lied.", right: truthful, w1: nervous, w2: fast, w3: forgetful, why: "Contrast with 'lied.'"}
+- {q: "Instead of being PARSIMONIOUS, the billionaire gave away most of his fortune.", right: stingy, w1: generous, w2: wise, w3: famous, why: "'Instead of' contrasts with giving away money."}
+- {q: "While his sister was outgoing, Tomas was RETICENT.", right: reserved, w1: loud, w2: kind, w3: clever, why: "'While' contrasts outgoing with reticent."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Signal words like although, but, unlike and instead mark a contrast."
+solution:
+- "[[why]]"

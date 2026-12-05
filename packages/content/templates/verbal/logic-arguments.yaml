@@ -1,0 +1,21 @@
+id: verbal.logic-arguments
+version: 1
+skills: [verbal.logical-reasoning, {id: gre.critical-reasoning, weight: 0.3}]
+rating: 1600
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Since the school started serving breakfast, attendance has risen. So the breakfast program caused the rise. Which assumption does this argument make?", right: Nothing else changed that could explain the rise, w1: Students dislike breakfast, w2: Attendance was already high, w3: The program is expensive, why: Cause-and-effect claims assume no other explanation.}
+- {q: "'Everyone I know likes the new movie, so it must be popular nationwide.' What is the flaw?", right: "It generalizes from a small, unrepresentative sample", w1: It attacks a person instead of the argument, w2: It uses circular reasoning, w3: It confuses cause and effect, why: "The speaker's friends may not represent the country."}
+- {q: "'You can't trust her opinion on taxes; she failed algebra in school.' What is the flaw?", right: It attacks the person rather than her argument, w1: It uses a small sample, w2: It assumes what it tries to prove, w3: It offers only two options, why: This is an ad hominem.}
+- {q: "'Either we ban cars downtown or the city will choke on pollution.' What is the flaw?", right: It presents only two options when others exist, w1: It attacks the speaker, w2: It relies on a small sample, w3: It reverses cause and effect, why: This is a false dilemma.}
+- {q: "'This medicine works because it is effective.' What is the flaw?", right: The conclusion just restates the premise, w1: It generalizes too quickly, w2: It appeals to popularity, w3: It attacks a person, why: Circular reasoning.}
+- {q: "Ice cream sales and drownings both rise in summer. A writer concludes ice cream causes drowning. What is the flaw?", right: A third factor (hot weather) may explain both, w1: The sample is too small, w2: It attacks a person, w3: It offers only two options, why: Correlation is not causation.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Name the gap between the evidence and the conclusion.
+solution:
+- "[[why]]"

@@ -1,0 +1,22 @@
+id: verbal.inference-vocab-detail
+version: 1
+skills: [verbal.reading-inference, {id: vocab.context-clues, weight: 0.3}]
+rating: 1500
+format: text
+instruction: "Read the passage, then answer the question"
+passage: "[[passage]]"
+prompt: "[[question]]"
+variants:
+- {passage: "The village was so remote that mail arrived only once a month, carried by mule over two mountain passes.", question: "In the passage, 'remote' most nearly means:", right: Far away and hard to reach, w1: Controlled from a distance, w2: Unfriendly, w3: Very small, why: Monthly mail by mule shows isolation.}
+- {passage: "After weeks of debate, the council finally reached a consensus: every member agreed to the new budget.", question: "'Consensus' most nearly means:", right: General agreement, w1: A vote count, w2: An argument, w3: A delay, why: "The passage defines it: every member agreed."}
+- {passage: "The museum guard was vigilant, never taking his eyes off the visitors near the famous painting.", question: "'Vigilant' most nearly means:", right: Watchful, w1: Rude, w2: Sleepy, w3: Proud, why: Never taking his eyes off visitors.}
+- {passage: "The startup's growth was meteoric: in a single year it went from three employees to three hundred.", question: "'Meteoric' most nearly means:", right: Extremely rapid, w1: Related to weather, w2: Short-lived, w3: Dangerous, why: Three to three hundred in a year.}
+- {passage: "Her response was terse, just two words, and she turned back to her work.", question: "'Terse' most nearly means:", right: Brief and abrupt, w1: Polite, w2: Angry, w3: Detailed, why: Two words and turning away.}
+- {passage: The old map was so faded that its markings were barely legible., question: "'Legible' most nearly means:", right: Readable, w1: Accurate, w2: Colorful, w3: Legal, why: Faded markings are hard to read.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Replace the word with each choice and see which keeps the meaning.
+solution:
+- "[[why]]"
