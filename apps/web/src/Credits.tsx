@@ -1,3 +1,11 @@
+import { content } from "./content.ts";
+
+/** Open resources linked from course primers (Section 0), one row per book or course. */
+const READING = [...new Map(content.courses.flatMap((c) => (c.primer?.reading ?? []).map((r) => [r.url, { ...r, courses: [] as string[] }] as const))).values()].map((r) => ({
+  ...r,
+  courses: content.courses.filter((c) => c.primer?.reading.some((x) => x.url === r.url)).map((c) => c.name),
+}));
+
 /** Open-source software and data this site is built on, with their licenses. */
 const CREDITS: { name: string; what: string; license: string; url: string; by: string }[] = [
   { name: "Natural Earth", what: "World land outlines in the map lab (1:110m land).", license: "Public domain", url: "https://www.naturalearthdata.com/", by: "Natural Earth contributors" },
@@ -37,6 +45,33 @@ export function Credits() {
               </td>
               <td>{c.what}</td>
               <td>{c.license}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h2>Further reading</h2>
+      <p className="muted">
+        Course primers (Section 0) are written for this site and link to these openly licensed textbooks and courses for deeper reading. Nothing from them is copied here.
+      </p>
+      <table className="runs credits-table">
+        <thead>
+          <tr>
+            <th>Resource</th>
+            <th>Linked from</th>
+            <th>License</th>
+          </tr>
+        </thead>
+        <tbody>
+          {READING.map((r) => (
+            <tr key={r.url}>
+              <td>
+                <a href={r.url} target="_blank" rel="noreferrer">
+                  {r.title}
+                </a>
+                <div className="tiny muted">{r.source}</div>
+              </td>
+              <td>{r.courses.join(", ")}</td>
+              <td>{r.license}</td>
             </tr>
           ))}
         </tbody>

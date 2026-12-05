@@ -9,6 +9,8 @@ interface Props {
   subject: Subject;
   progress: Progress;
   setProgress: Dispatch<SetStateAction<Progress>>;
+  /** Lab to open first, e.g. when coming from a course page. */
+  initialLab?: string;
 }
 
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
@@ -24,7 +26,7 @@ function recommend(lab: Lab, progress: Progress, avoid?: string): Challenge {
   return [...lab.challenges].sort((a, b) => score(a) - score(b))[0]!;
 }
 
-export function Labs({ subject, progress, setProgress }: Props) {
+export function Labs({ subject, progress, setProgress, initialLab }: Props) {
   const labs = LABS.filter((l) => l.subject === subject && benchFor(l));
   if (!labs.length)
     return (
@@ -33,11 +35,11 @@ export function Labs({ subject, progress, setProgress }: Props) {
         <p className="muted">Labs are hands-on sandboxes that feed your skill ratings. Math &amp; quant, Science and History &amp; geography each have labs.</p>
       </div>
     );
-  return <LabPicker labs={labs} progress={progress} setProgress={setProgress} />;
+  return <LabPicker labs={labs} progress={progress} setProgress={setProgress} initialLab={initialLab} />;
 }
 
-function LabPicker({ labs, progress, setProgress }: { labs: Lab[]; progress: Progress; setProgress: Dispatch<SetStateAction<Progress>> }) {
-  const [id, setId] = useState(labs[0]!.id);
+function LabPicker({ labs, progress, setProgress, initialLab }: { labs: Lab[]; progress: Progress; setProgress: Dispatch<SetStateAction<Progress>>; initialLab?: string }) {
+  const [id, setId] = useState(labs.find((l) => l.id === initialLab)?.id ?? labs[0]!.id);
   const lab = labs.find((l) => l.id === id) ?? labs[0]!;
   return (
     <>

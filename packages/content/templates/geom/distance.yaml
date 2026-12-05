@@ -1,0 +1,22 @@
+id: geom.distance-points
+version: 1
+skills: [geom.coordinate, { id: geom.right-triangles, weight: 0.5 }]
+rating: 1400
+instruction: Find the distance between the points
+params:
+  x: { int: [-6, 6] }
+  y: { int: [-6, 6] }
+  m: { int: [2, 4] }
+  n: { int: [1, 3] }
+  sx: { choice: [1, -1] }
+  sy: { choice: [1, -1] }
+constraints: ["m > n", "gcd(m, n) == 1", "(m - n) % 2 == 1"]
+derived:
+  dx: "sx * (m*m - n*n)"
+  dy: "sy * 2 * m * n"
+prompt: "({x}, {y}) \\text{{ and }} ({x + dx}, {y + dy})"
+answer:
+  kind: number
+  latex: "{m*m + n*n}"
+hints:
+  - Draw the horizontal and vertical legs between the points, then use Pythagoras.

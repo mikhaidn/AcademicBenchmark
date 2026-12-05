@@ -1,0 +1,53 @@
+id: thermodynamics
+name: Thermodynamics
+stage: college-y1
+equivalent: University Thermodynamics I
+summary: Heat, heat transfer, cycles, efficiency and entropy.
+order: 14
+prereqs: [physics-1, gen-chem-1]
+units:
+- name: Heat
+  skills: [thermo.heat-capacity, thermo.heat-transfer, thermo.conduction]
+  labs: [thermo]
+- name: Cycles
+  skills: [chem.gas-laws, thermo.cycles, thermo.efficiency]
+  labs: [thermo]
+  planned: [Property tables, First law for open systems]
+- name: Second law
+  skills: [thermo.entropy]
+  labs: [thermo]
+primer:
+  ideas:
+  - 'The first law is energy conservation: heat in minus work out equals the change in internal energy.'
+  - Heat flows from hot to cold by conduction, convection and radiation. Rates depend on temperature difference
+    and material.
+  - Heat engines run in cycles, turning some heat into work and rejecting the rest. No engine beats the Carnot limit,
+    1 - T_cold/T_hot.
+  - Entropy measures how spread out energy is. In an isolated system it never decreases, which is why some processes
+    only run one way.
+  terms:
+  - term: Internal energy
+    meaning: Energy stored in a system's particles.
+  - term: Thermal conductivity
+    meaning: How readily a material conducts heat.
+  - term: Efficiency
+    meaning: Useful work out over heat in.
+  - term: Reversible process
+    meaning: An idealized process that produces no entropy.
+  intuition: A hot cup cools in a cold room, never the reverse, even though either would conserve energy. The first
+    law allows both; the second law picks one. Engineering thermo is mostly these two laws applied with careful
+    bookkeeping of what crosses the system boundary.
+  reading:
+  - title: Engineering Thermodynamics
+    source: Open Textbook Library
+    url: https://open.umn.edu/opentextbooks/textbooks/engineering-thermodynamics
+    license: CC BY-SA
+  - title: University Physics Volume 2
+    source: OpenStax
+    url: https://openstax.org/details/books/university-physics-volume-2
+    license: CC BY 4.0
+    sections: 'Chapters 1-4: temperature, heat, first and second laws'
+  check:
+  - q: 'Using absolute temperatures, an engine between 600 K and 300 K can be at most:'
+    choices: [50% efficient, 100% efficient, 200% efficient, 25% efficient]
+    why: The Carnot limit is 1 - 300/600 = 0.5. Real engines do worse.

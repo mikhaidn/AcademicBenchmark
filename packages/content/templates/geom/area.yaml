@@ -1,0 +1,17 @@
+id: geom.trapezoid-area
+version: 1
+skills: [geom.area]
+rating: 1300
+format: text
+instruction: Find the area
+params:
+  a: { int: [3, 12] }
+  b: { int: [5, 20] }
+  h: { int: [2, 10] }
+constraints: ["a < b", "((a + b) * h) % 2 == 0"]
+prompt: "A trapezoid has parallel sides {a} cm and {b} cm, {h} cm apart. What is its area in cm²?"
+answer:
+  kind: number
+  latex: "{(a + b) * h / 2}"
+hints:
+  - Two copies of the trapezoid, one flipped, make a parallelogram.

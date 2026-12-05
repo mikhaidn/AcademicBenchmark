@@ -39,6 +39,10 @@ function selfCheck(result: ImportResult): string[] {
   return problems;
 }
 
+/** Section 0 completions from a progress file: course id → time read. Ignores anything malformed. */
+const readPrimers = (v: unknown): Record<string, number> =>
+  v && typeof v === "object" ? Object.fromEntries(Object.entries(v).filter((e): e is [string, number] => typeof e[1] === "number")) : {};
+
 export function DataPanel({ subject, progress, setProgress }: Props) {
   const [message, setMessage] = useState<{ ok: boolean; text: string; details?: string[] }>();
   const packInput = useRef<HTMLInputElement>(null);
@@ -104,12 +108,13 @@ export function DataPanel({ subject, progress, setProgress }: Props) {
       version: 1,
       exported_at: new Date().toISOString(),
       attempts: progress.attempts.map(({ deltas: _d, ...a }) => a),
+      primers: progress.primers ?? {},
     });
     setMessage({ ok: true, text: `Exported ${progress.attempts.length} attempts.` });
   };
 
   const importProgress = async (file: File) => {
-    let raw: { format?: string; attempts?: unknown };
+    let raw: { format?: string; attempts?: unknown; primers?: unknown };
     try {
       raw = (await readJson(file)) as typeof raw;
     } catch {
@@ -144,6 +149,7 @@ export function DataPanel({ subject, progress, setProgress }: Props) {
       puzzleRatings: r.puzzleRatings,
       puzzleAttempts: r.puzzleAttempts,
       attempts: attempts.map((a, i) => ({ ...a, deltas: r.deltas[i] ?? {} })).slice(-2000),
+      primers: { ...progress.primers, ...readPrimers(raw.primers) },
     });
     setMessage({
       ok: true,

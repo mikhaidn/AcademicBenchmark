@@ -1,0 +1,14 @@
+id: us-history
+name: US history
+stage: high
+equivalent: High school US History; AP US History
+summary: From the colonies to the civil rights era.
+order: 9
+prereqs: []
+units:
+- name: Founding
+  skills: [ush.colonial-revolution, ush.constitution]
+- name: Growth and conflict
+  skills: [ush.expansion-civil-war, ush.industrial-progressive]
+- name: The modern era
+  skills: [ush.world-wars, ush.cold-war-civil-rights]

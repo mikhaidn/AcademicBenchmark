@@ -14,3 +14,9 @@ skills:
     name: Beam bending & stiffness
     description: How length, depth, width and load change how much a beam sags.
     prereqs: [mech.statics-trusses]
+  - id: mech.moments
+    name: Moments and rigid-body equilibrium
+    prereqs: [phys.rotation, trig.vectors-2d]
+  - id: mech.centroids
+    name: Centroids
+    prereqs: [mech.moments, geom.area]

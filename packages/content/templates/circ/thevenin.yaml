@@ -1,0 +1,18 @@
+id: circ.thevenin-divider
+version: 1
+skills: [circ.thevenin]
+rating: 1650
+format: text
+instruction: Find the Thevenin resistance in kΩ
+params:
+  v: { choice: [6, 9, 12] }
+  r1: { choice: [2, 3, 4, 6, 12] }
+  r2: { choice: [2, 3, 4, 6, 12] }
+constraints: ["(r1 * r2 * 100) % (r1 + r2) == 0"]
+prompt: "A {v} V source in series with {r1} kΩ feeds an output node, with {r2} kΩ from that node to ground. Looking back into the output, what is the Thevenin resistance?"
+answer:
+  kind: number
+  latex: "{r1 * r2 / (r1 + r2)}"
+  tolerance: 0.01
+hints:
+  - Turn off the source (an ideal voltage source becomes a wire), then find the resistance seen from the output.

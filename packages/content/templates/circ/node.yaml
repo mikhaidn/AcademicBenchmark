@@ -1,0 +1,19 @@
+id: circ.node-voltage
+version: 1
+skills: [circ.nodal, { id: alg.linear-equations, weight: 0.3 }]
+rating: 1600
+format: text
+instruction: Find the node voltage in volts
+params:
+  va: { choice: [10, 12, 20, 30] }
+  vb: { choice: [0, 2, 4, 6] }
+  r: { choice: [1, 2, 5] }
+  k: { choice: [1, 2, 3] }
+constraints: ["((k * va + vb) * 100) % (k + 1) == 0"]
+prompt: "Node X connects to a {va} V source through {r} kΩ and to a {vb} V source through {r * k} kΩ. Nothing else is connected to X. What is the voltage at X?"
+answer:
+  kind: number
+  latex: "{(k * va + vb) / (k + 1)}"
+  tolerance: 0.01
+hints:
+  - "KCL at X: the current in from one source equals the current out to the other. Write it with (V − Vsource) / R."

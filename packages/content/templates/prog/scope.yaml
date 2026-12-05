@@ -1,0 +1,22 @@
+id: prog.function-scope
+version: 1
+skills: [prog.functions]
+rating: 1550
+format: text
+instruction: Trace the Python code
+params:
+  x: { int: [2, 9] }
+  k: { int: [2, 6] }
+code: |
+  x = {x}
+  def grow(x):
+      x = x * {k}
+      return x
+  y = grow(x)
+  print(x + y)
+prompt: What does it print?
+answer:
+  kind: number
+  latex: "{x + x * k}"
+hints:
+  - The x inside the function is a separate local variable. Does assigning to it change the outer x?

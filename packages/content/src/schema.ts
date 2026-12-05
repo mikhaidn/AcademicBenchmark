@@ -38,6 +38,89 @@ export const Checkpoint = z.object({
 });
 
 /**
+ * Where a course sits on the path from middle school to the end of a first year
+ * of engineering school. Display order follows this list.
+ */
+export const CourseStage = z.enum(["elementary", "middle", "high", "college-y1", "test-prep"]);
+
+/** One unit of a course: a handful of skill-tree nodes, plus labs that exercise them. */
+export const CourseUnit = z
+  .object({
+    name: z.string().min(1),
+    /** Skill-tree nodes this unit covers. Progress is read from their ratings. */
+    skills: z.array(Id).default([]),
+    /** Lab ids (packages/labs) whose challenges practise this unit. */
+    labs: z.array(Id).default([]),
+    /** Topics a real course covers here that the site has no skills for yet. */
+    planned: z.array(z.string().min(1)).default([]),
+  })
+  .strict()
+  .refine((u) => u.skills.length || u.planned.length, { message: "a unit needs skills or planned topics" });
+
+/** A cited open resource for a primer. Linked, not copied. */
+export const Reading = z
+  .object({
+    title: z.string().min(1),
+    /** Publisher or author, e.g. "OpenStax". */
+    source: z.string().min(1),
+    url: z.string().url().startsWith("https://"),
+    license: z.string().min(1),
+    /** Which parts to read, e.g. "Chapters 2-3". */
+    sections: z.string().optional(),
+  })
+  .strict();
+
+/** A concept question. The first choice is correct; `why` is shown after answering. */
+export const ConceptCheck = z
+  .object({
+    q: z.string().min(1),
+    choices: z.array(z.string().min(1)).min(2).max(5),
+    why: z.string().min(1),
+  })
+  .strict();
+
+/**
+ * "Section 0": required reading before a course's practice unlocks. Orients,
+ * names the ideas and builds intuition; it never works the site's challenges.
+ */
+export const Primer = z
+  .object({
+    /** Three to six core ideas, one sentence or two each. */
+    ideas: z.array(z.string().min(1)).min(2).max(8),
+    terms: z.array(z.object({ term: z.string().min(1), meaning: z.string().min(1) }).strict()).default([]),
+    /** A short worked-intuition paragraph: how to think about it, not how to answer a puzzle. */
+    intuition: z.string().min(1),
+    reading: z.array(Reading).min(1),
+    /** Optional gate: answer these to unlock the course's practice. */
+    check: z.array(ConceptCheck).max(4).default([]),
+  })
+  .strict();
+
+/**
+ * A course equivalent: the skills a typical course of that name covers, as units.
+ * Courses are a view over the skill tree, not a second tree: a skill can sit in
+ * several courses, and ratings stay per skill.
+ */
+export const Course = z
+  .object({
+    id: Id,
+    name: z.string().min(1),
+    stage: CourseStage,
+    /** The courses this lines up with, e.g. "AP Calculus AB; university Calculus I". */
+    equivalent: z.string().min(1),
+    summary: z.string().min(1),
+    /** Display order within the stage. */
+    order: z.number().int(),
+    /** Courses to have done first. Must form a DAG. */
+    prereqs: z.array(Id).default([]),
+    /** Rating each skill should hold for the course to count as done. */
+    threshold: z.number().int().positive().default(1500),
+    units: z.array(CourseUnit).min(1),
+    primer: Primer.optional(),
+  })
+  .strict();
+
+/**
  * A parameter is sampled from a range or a list. Sampling is driven by a seeded
  * RNG, so `template@version + seed` always regenerates the same puzzle.
  */
@@ -76,6 +159,11 @@ export const Template = z
     format: z.enum(["latex", "text"]).optional(),
     /** Optional passage or context shown above the prompt (text format). */
     passage: z.string().optional(),
+    /**
+     * Optional code listing shown in monospace above the prompt (programming items).
+     * `{expr}` placeholders and `[[field]]` are filled; whitespace is kept.
+     */
+    code: z.string().optional(),
     /** Shown to the student. `{expr}` placeholders are evaluated and inlined. */
     prompt: z.string().min(1),
     answer: z.object({
@@ -107,6 +195,11 @@ export type SkillGroup = z.infer<typeof SkillGroup>;
 export type Checkpoint = z.infer<typeof Checkpoint>;
 export type Param = z.infer<typeof Param>;
 export type Template = z.infer<typeof Template>;
+export type Course = z.infer<typeof Course>;
+export type CourseUnit = z.infer<typeof CourseUnit>;
+export type CourseStage = z.infer<typeof CourseStage>;
+export type Primer = z.infer<typeof Primer>;
+export type Reading = z.infer<typeof Reading>;
 
 /** A template's skill tags with weights filled in. The first is primary. */
 export const templateSkills = (t: Template) =>
@@ -117,4 +210,8 @@ export interface ContentBundle {
   groups: SkillGroup[];
   checkpoints: Checkpoint[];
   templates: Template[];
+  courses: Course[];
 }
+
+/** Skill ids a course covers, in unit order, without repeats. */
+export const courseSkills = (c: Course) => [...new Set(c.units.flatMap((u) => u.skills))];

@@ -1,0 +1,12 @@
+id: phys.rolling-race
+version: 1
+skills: [phys.rotation, { id: phys.energy, weight: 0.5 }]
+rating: 1650
+format: text
+instruction: Choose the answer
+prompt: "A solid ball, a solid cylinder and a thin hoop, all the same mass and radius, roll without slipping from rest down the same ramp. Which reaches the bottom first?"
+answer:
+  kind: choice
+  choices: ["The solid ball", "The thin hoop", "The solid cylinder", "They tie"]
+hints:
+  - The same energy is split between moving and spinning. Which shape keeps the least of its mass far from the axis?

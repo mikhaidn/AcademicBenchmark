@@ -8,10 +8,15 @@ soft readiness check.
 
 | Path | What |
 | --- | --- |
-| `packages/content` | The question bank as code: skill tree, checkpoints, puzzle templates (YAML), schema validation, seeded generator, version lockfile. |
+| `packages/content` | The question bank as code: skill tree, checkpoints, course equivalents (`courses/`), puzzle templates (YAML), schema validation, seeded generator, version lockfile. |
 | `packages/engine` | Answer checking (numbers, sets, symbolic expressions via Compute Engine, multiple choice), per-skill Elo ratings, next-puzzle selection. Runs in browser and server. |
+<<<<<<< HEAD
 | `packages/labs` | Self-guided labs: interactive challenges that feed the same skill ratings, from the graphing lab to the CAD modeling lab (`src/cad`: feature-tree solids on Manifold, STL/3MF export). |
 | `apps/web` | Static practice app (Puzzles, Labs and Skills screens), deployed to GitHub Pages. Progress is stored in the browser. |
+=======
+| `packages/labs` | Self-guided labs: interactive challenges that feed the same skill ratings. First one: the graphing lab. |
+| `apps/web` | Static practice app (Puzzles, Labs, Skills and Courses screens), deployed to GitHub Pages. Progress is stored in the browser. |
+>>>>>>> origin/main
 | `packages/db` | Postgres schema (plain SQL migrations), migrate and seed scripts, for when accounts arrive. |
 | `docs/architecture.md` | The decisions that matter, and why. |
 
@@ -26,6 +31,15 @@ pnpm test                      # DB tests run when TEST_DATABASE_URL is set (it 
 export DATABASE_URL=postgres://localhost/academic_benchmark
 pnpm db:migrate && pnpm db:seed
 ```
+
+## Writing a course primer
+
+A course's optional `primer` is its Section 0: required reading before practice
+unlocks on the course page. Keep it short and original: `ideas` (core ideas),
+`terms`, `intuition` (how to think about it, never a worked answer to a site
+challenge), `reading` (links to openly licensed books or courses, with source
+and license; they appear on the Credits page) and an optional `check` of concept
+questions (first choice correct).
 
 ## Writing a template
 
@@ -56,6 +70,7 @@ answer:
 - `answer.kind` is `number`, `set` (comma-separated, any order), `expression`
   (checked for symbolic equivalence) or `choice` (first choice is correct; order
   is shuffled per seed).
+- `code` is an optional listing shown in monospace above the prompt (programming items); `{expr}` placeholders work inside it, so write literal braces as `{{` `}}`.
 - `variants` is a word bank for non-numeric items: the seed picks a row and
   `[[field]]` is replaced with its value. See `templates/verbal/`.
 - `format: text` renders prose instead of LaTeX.

@@ -1,0 +1,21 @@
+id: prog.while-halving
+version: 1
+skills: [prog.loops]
+rating: 1500
+format: text
+instruction: Trace the Python code
+params:
+  n: { int: [5, 100] }
+code: |
+  n = {n}
+  steps = 0
+  while n > 1:
+      n = n // 2
+      steps = steps + 1
+  print(steps)
+prompt: What does it print?
+answer:
+  kind: number
+  latex: "{(n >= 2) + (n >= 4) + (n >= 8) + (n >= 16) + (n >= 32) + (n >= 64)}"
+hints:
+  - Write out n after each pass. The loop checks the condition before every pass.

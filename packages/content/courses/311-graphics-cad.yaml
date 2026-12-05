@@ -1,0 +1,49 @@
+id: graphics-cad
+name: Engineering graphics and CAD
+stage: college-y1
+equivalent: First-year engineering graphics / CAD
+summary: Orthographic views, mental rotation, constrained sketches, solid modeling and design for 3D printing.
+order: 11
+prereqs: []
+units:
+- name: Views
+  skills: [cad.ortho-views, cad.mental-rotation]
+  labs: [drafting]
+- name: Sketching
+  skills: [cad.sketching]
+  labs: [drafting]
+  planned: [Dimensioning and tolerances, Section views, Assemblies]
+- name: Solid modeling and 3D printing
+  skills: [cad.solid-modeling, cad.print-design]
+  labs: [cad]
+primer:
+  ideas:
+  - Orthographic projection shows an object as separate flat views (front, top, right), each looking straight on.
+    Hidden edges are dashed.
+  - 'Views share dimensions: front and top share width, front and right share height. That alignment is how you
+    read a drawing.'
+  - Mental rotation is a skill that improves with practice. Track one distinctive feature as you turn the object.
+  - In CAD, sketches are defined by constraints (parallel, equal, tangent) plus dimensions. A fully constrained
+    sketch can't move.
+  terms:
+  - term: Orthographic view
+    meaning: A 2D projection with parallel lines of sight, perpendicular to the view plane.
+  - term: Isometric
+    meaning: A pictorial view with the three axes 120° apart.
+  - term: Degree of freedom
+    meaning: A way a sketch element can still move or resize.
+  - term: Fully constrained
+    meaning: Every degree of freedom is fixed by a constraint or a dimension.
+  intuition: 'Hold a coffee mug and look straight down: the top view is a ring with a bump. Look from the front:
+    a rectangle with a loop. Neither view alone tells you it''s a mug. Engineers read the views together, matching
+    edges across them, just as you combined those two mental pictures.'
+  reading:
+  - title: CAD Skills for First-Year Engineers
+    source: LibreTexts (Chvosta and Terán)
+    url: https://eng.libretexts.org/Bookshelves/Introductory_Engineering/CAD_Skills_for_First-Year_Engineers%3A_A_Hands-On_Guide_to_Sketching_Drafting_and_Prototyping
+    license: CC BY-NC-SA 4.0
+    sections: Sketching and CAD chapters
+  check:
+  - q: Which two standard views share the object's height?
+    choices: [Front and right side, Front and top, Top and right side, Top and bottom]
+    why: Height is vertical in the front and side views; the top view shows width and depth.

@@ -1,0 +1,17 @@
+id: precalculus
+name: Precalculus
+stage: high
+equivalent: High school Precalculus; college trigonometry
+summary: The unit circle, trig identities and graphs, and 2D vectors.
+order: 4
+prereqs: [algebra-2, geometry]
+units:
+- name: Trigonometry
+  skills: [trig.unit-circle, trig.identities, trig.equations]
+  labs: [waves]
+- name: Trig graphs
+  skills: [trig.graphs]
+  labs: [waves, graphing]
+- name: Vectors
+  skills: [trig.vectors-2d]
+  planned: [Matrices, Conic sections, Parametric equations]

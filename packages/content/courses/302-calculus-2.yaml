@@ -1,0 +1,56 @@
+id: calculus-2
+name: Calculus II
+stage: college-y1
+equivalent: AP Calculus BC; university Calculus II
+summary: Integration techniques, series, and polar and parametric curves.
+order: 2
+prereqs: [calculus-1]
+units:
+- name: Integration
+  skills: [calc2.integration-techniques, calc2.area-volume]
+  planned: [Improper integrals]
+- name: Series
+  skills: [calc2.series, calc2.taylor]
+- name: Polar and parametric
+  skills: [calc2.polar-parametric]
+- name: Differential equations
+  skills: [calc2.separable-odes]
+primer:
+  ideas:
+  - 'Integration adds up infinitely many thin slices. The Fundamental Theorem connects it to derivatives: integrating
+    a rate gives the total change.'
+  - Techniques (substitution, integration by parts) undo derivative rules. Substitution undoes the chain rule; parts
+    undoes the product rule.
+  - A series is an infinite sum. It converges only if its partial sums settle to a number, and many tests compare
+    a series to one whose behavior you already know.
+  - 'Polar and parametric curves describe position with an angle or a time parameter. Calculus still works: slopes
+    and lengths come from derivatives of each coordinate.'
+  terms:
+  - term: Antiderivative
+    meaning: A function whose derivative is the given function.
+  - term: Definite integral
+    meaning: The signed accumulated area under a curve between two limits.
+  - term: Convergence
+    meaning: An infinite sum approaching a finite value.
+  - term: Parameter
+    meaning: An extra variable, often time t, that both x and y depend on.
+  intuition: 'If you know a tank''s fill rate at every moment, integrating that rate gives how much water arrived.
+    Substitution is spotting that an integrand is a disguised chain-rule result. Series feel strange until you see
+    that 1/2 + 1/4 + 1/8 + ... can''t exceed 1: each term covers half of what''s left.'
+  reading:
+  - title: Calculus Volume 2
+    source: OpenStax
+    url: https://openstax.org/details/books/calculus-volume-2
+    license: CC BY-NC-SA 4.0
+    sections: Chapters 1-3 (integration), 5-7 (sequences, series, parametric and polar)
+  check:
+  - q: 'Integrating a velocity function from t = 0 to t = 4 gives:'
+    choices:
+    - The net change in position over those 4 seconds
+    - The acceleration at t = 4
+    - The average velocity
+    - The position at t = 0
+    why: Integrating a rate accumulates the total change in the quantity.
+  - q: Integration by parts is the reverse of which rule?
+    choices: [The product rule, The chain rule, The power rule, The quotient rule]
+    why: Integrate both sides of the product rule and rearrange to get the parts formula.

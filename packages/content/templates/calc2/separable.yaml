@@ -1,0 +1,15 @@
+id: calc2.exponential-ode
+version: 1
+skills: [calc2.separable-odes]
+rating: 1500
+instruction: "Solve the initial value problem. Give y(t)"
+params:
+  k: { int: [2, 5] }
+  y0: { int: [2, 9] }
+  s: { choice: [1, -1] }
+prompt: "\\frac{{dy}}{{dt}} = {s * k}y,\\quad y(0) = {y0}"
+answer:
+  kind: expression
+  latex: "{y0}e^{{{s * k}t}}"
+hints:
+  - Separate to dy/y = k dt, integrate both sides, then use y(0) to fix the constant.

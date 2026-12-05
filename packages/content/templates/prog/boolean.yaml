@@ -1,0 +1,27 @@
+id: prog.boolean-logic
+version: 1
+skills: [prog.conditionals]
+rating: 1450
+format: text
+instruction: Trace the Python code
+params:
+  a: { int: [1, 20] }
+  b: { int: [1, 20] }
+  k: { int: [2, 5] }
+code: |
+  a = {a}
+  b = {b}
+  count = 0
+  if a > b and a % {k} == 0:
+      count = count + 1
+  if a > b or b % {k} == 0:
+      count = count + 10
+  if not a == b:
+      count = count + 100
+  print(count)
+prompt: What does it print?
+answer:
+  kind: number
+  latex: "{(a > b && a % k == 0) * 1 + (a > b || b % k == 0) * 10 + (a != b) * 100}"
+hints:
+  - Each if is independent here. Evaluate each condition on its own.

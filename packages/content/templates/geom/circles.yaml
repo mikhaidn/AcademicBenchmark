@@ -1,0 +1,13 @@
+id: geom.circle-area
+version: 1
+skills: [geom.circles, { id: geom.area, weight: 0.3 }]
+rating: 1250
+instruction: Find the area of a circle with diameter d, in terms of π
+params:
+  r: { int: [1, 12] }
+prompt: "d = {2 * r}"
+answer:
+  kind: expression
+  latex: "{r * r}\\pi"
+hints:
+  - The area formula uses the radius, not the diameter.

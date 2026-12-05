@@ -1,0 +1,60 @@
+id: calculus-1
+name: Calculus I
+stage: college-y1
+equivalent: AP Calculus AB; university Calculus I
+summary: Limits and derivatives, with related rates and optimization.
+order: 1
+prereqs: [precalculus]
+units:
+- name: Limits
+  skills: [calc1.limits, calc1.limits-at-infinity]
+- name: Derivative rules
+  skills: [calc1.power-rule, calc1.product-rule, calc1.chain-rule, calc1.trig-derivatives]
+  labs: [graphing]
+- name: Applications
+  skills: [calc1.implicit-differentiation, calc1.related-rates, calc1.optimization]
+  planned: [Curve sketching, Intro to the definite integral]
+primer:
+  ideas:
+  - A limit asks what value a function approaches as the input approaches a point. It doesn't care what happens
+    exactly at the point.
+  - 'The derivative is a limit of slopes: the slope of a secant line as its two points merge into one. It measures
+    an instantaneous rate of change.'
+  - 'Derivative rules (power, product, chain) are shortcuts for that limit. The chain rule handles functions inside
+    functions: rates multiply.'
+  - Applications all ask some form of 'how fast does one thing change when another does?' Related rates link changing
+    quantities through an equation. Optimization looks for where the rate is zero.
+  terms:
+  - term: Limit
+    meaning: The value f(x) approaches as x approaches a, from both sides.
+  - term: Derivative
+    meaning: f'(x), the instantaneous rate of change; the slope of the tangent line.
+  - term: Chain rule
+    meaning: For f(g(x)), multiply the outer rate by the inner rate.
+  - term: Critical point
+    meaning: Where f' is zero or undefined; a candidate for a max or min.
+  intuition: 'Picture a car''s odometer reading as a function of time. The average speed over an hour is a secant
+    slope. Shrink that hour to a minute, then a second, and the average speeds settle toward one number: the speedometer
+    reading. That settling-down is the limit, and the number is the derivative. Every rule you learn is a way to
+    get that number without shrinking intervals by hand.'
+  reading:
+  - title: Calculus Volume 1
+    source: OpenStax
+    url: https://openstax.org/details/books/calculus-volume-1
+    license: CC BY-NC-SA 4.0
+    sections: 'Chapters 2-4: limits, derivatives, applications'
+  check:
+  - q: What does f'(3) = 5 tell you?
+    choices:
+    - Near x = 3, f increases about 5 units for each unit increase in x
+    - f(3) = 5
+    - f reaches its maximum at x = 3
+    - The average rate of change of f from 0 to 3 is 5
+    why: A derivative is a local rate of change, not a function value or an average over a long interval.
+  - q: Why can a function have a limit at x = a even if f(a) is undefined?
+    choices:
+    - A limit depends only on values near a, not at a
+    - Limits are always equal to f(a)
+    - Undefined values count as zero
+    - Limits only exist at infinity
+    why: Limits describe the approach. The point itself can be missing, as with a removable hole.

@@ -1,0 +1,16 @@
+id: geom.shadow-height
+version: 1
+skills: [geom.similarity]
+rating: 1450
+format: text
+instruction: Find the height in meters
+params:
+  p: { choice: [1.5, 2] }
+  s: { choice: [1, 2, 3] }
+  t: { int: [4, 15] }
+prompt: "A {p} m pole casts a {s} m shadow. At the same moment a tree casts a {t * s} m shadow. How tall is the tree?"
+answer:
+  kind: number
+  latex: "{p * t}"
+hints:
+  - The sun's rays make similar triangles. Height over shadow is the same for both.

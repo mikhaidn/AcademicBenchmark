@@ -13,3 +13,12 @@ skills:
   - id: calc2.polar-parametric
     name: Polar & parametric
     prereqs: [calc1.chain-rule, trig.vectors-2d]
+  - id: calc2.area-volume
+    name: Area and volume by integration
+    prereqs: [calc2.integration-techniques, geom.volume]
+  - id: calc2.taylor
+    name: Taylor series
+    prereqs: [calc2.series, calc1.trig-derivatives]
+  - id: calc2.separable-odes
+    name: Separable differential equations
+    prereqs: [calc2.integration-techniques, alg.exponents-logs]

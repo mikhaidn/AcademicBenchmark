@@ -1,0 +1,52 @@
+id: linear-algebra
+name: Linear algebra and differential equations
+stage: college-y1
+equivalent: University linear algebra; intro ODEs
+summary: Matrices and first-order ODEs. Not on the site yet.
+order: 4
+prereqs: [calculus-2]
+units:
+- name: Matrices
+  planned: [Row reduction, Determinants, Eigenvalues]
+- name: Differential equations
+  skills: [calc2.separable-odes]
+  planned: [First-order linear ODEs, Second-order constant-coefficient ODEs]
+primer:
+  ideas:
+  - A matrix is a function that maps vectors to vectors. Solving Ax = b means finding which input produces a given
+    output.
+  - Row reduction is organized elimination, the same algebra as solving systems by hand.
+  - Eigenvectors are directions a matrix only stretches, never turns. Eigenvalues are the stretch factors.
+  - A differential equation relates a quantity to its own rate of change. First-order linear ODEs model growth,
+    decay, cooling and RC circuits.
+  terms:
+  - term: Determinant
+    meaning: How much a matrix scales area or volume; zero means it collapses space.
+  - term: Eigenvalue
+    meaning: λ with Av = λv for some nonzero v.
+  - term: ODE
+    meaning: An equation involving a function and its derivatives.
+  - term: Initial condition
+    meaning: The starting value that picks one solution from a family.
+  intuition: dy/dt = -ky says 'the more you have, the faster you lose it.' That alone forces exponential decay,
+    the same shape as a cooling cup, a discharging capacitor or a decaying isotope. Learning to read an equation's
+    story before solving it is most of the skill.
+  reading:
+  - title: 18.06 Linear Algebra
+    source: MIT OpenCourseWare (Gilbert Strang)
+    url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
+    license: CC BY-NC-SA 4.0
+    sections: Lectures 1-10 and 21-22
+  - title: 18.03 Differential Equations
+    source: MIT OpenCourseWare
+    url: https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/
+    license: CC BY-NC-SA 4.0
+    sections: 'Unit I: first-order equations'
+  check:
+  - q: 'If det(A) = 0, then:'
+    choices:
+    - Ax = b has either no solution or infinitely many
+    - A is the identity
+    - Every system Ax = b has exactly one solution
+    - A has no eigenvalues
+    why: A zero determinant means A squashes space flat, so it can't be inverted.

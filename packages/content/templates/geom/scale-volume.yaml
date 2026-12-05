@@ -1,0 +1,15 @@
+id: geom.scale-factor-volume
+version: 1
+skills: [geom.volume, { id: geom.similarity, weight: 0.5 }]
+rating: 1600
+format: text
+instruction: Answer with a number
+params:
+  k: { int: [2, 5] }
+  v: { int: [2, 12] }
+prompt: "A model car's volume is {v} cm³. A second model is the same shape but {k} times as long in every direction. What is its volume in cm³?"
+answer:
+  kind: number
+  latex: "{v * k^3}"
+hints:
+  - Scaling lengths by k scales areas by k² and volumes by a higher power.

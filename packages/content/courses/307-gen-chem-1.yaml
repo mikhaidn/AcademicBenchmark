@@ -1,0 +1,47 @@
+id: gen-chem-1
+name: General Chemistry I
+stage: college-y1
+equivalent: AP Chemistry (first half); university General Chemistry I
+summary: Stoichiometry, gases and thermochemistry.
+order: 7
+prereqs: [chemistry, algebra-2]
+units:
+- name: Atoms and reactions
+  skills: [chem.atomic-structure, chem.periodic-table, chem.reactions]
+  planned: [Bonding and molecular shape]
+- name: Stoichiometry and gases
+  skills: [chem.moles, chem.gas-laws]
+  planned: [Limiting reagent]
+- name: Thermochemistry
+  skills: [thermo.heat-capacity]
+  labs: [thermo]
+  planned: [Enthalpy and Hess's law]
+primer:
+  ideas:
+  - Atoms are counted in moles, so that grams on a balance connect to particle counts in an equation.
+  - 'A balanced equation is a recipe: its coefficients give mole ratios, not mass ratios.'
+  - Gases obey PV = nRT closely at everyday conditions. Each variable's effect follows from particles hitting walls.
+  - Reactions absorb or release heat. Heat capacity tells how much the temperature changes for a given amount of
+    heat.
+  terms:
+  - term: Mole
+    meaning: 6.022 × 10²³ particles; molar mass converts it to grams.
+  - term: Limiting reagent
+    meaning: The reactant that runs out first and caps the product.
+  - term: Ideal gas
+    meaning: A model with point particles and no attractions.
+  - term: Specific heat
+    meaning: Heat needed to warm 1 g by 1 °C.
+  intuition: 'Think of a sandwich recipe: 2 bread + 1 cheese → 1 sandwich. With 10 bread and 3 cheese you make 3
+    sandwiches, not 5. Cheese limits you. Chemistry is the same reasoning, except you must convert grams to moles
+    before comparing.'
+  reading:
+  - title: Chemistry 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/chemistry-2e
+    license: CC BY 4.0
+    sections: Chapters 3-5 and 9
+  check:
+  - q: 'Coefficients in a balanced equation give ratios of:'
+    choices: [Moles (particles), Grams, Volumes of liquids, Densities]
+    why: Equal moles of different substances have different masses, so convert to moles first.
