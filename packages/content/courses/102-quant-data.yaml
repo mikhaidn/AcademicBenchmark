@@ -13,3 +13,51 @@ units:
 - name: Describing data
   skills: [stats.center-spread, stats.distributions]
   labs: [stats]
+primer:
+  ideas:
+  - A ratio compares two quantities; a unit rate tells you how much for one of something.
+  - Percent means per hundred. Percent change is the change divided by the original amount.
+  - The mean balances the data; the median is the middle value and resists outliers.
+  - 'Graphs and tables are evidence: read the axes and units before reading the numbers.'
+  terms:
+  - term: Unit rate
+    meaning: A rate per one unit, like $3 per pound.
+  - term: Percent change
+    meaning: (new − old) ÷ old, as a percent.
+  - term: Median
+    meaning: The middle value when the data are in order.
+  - term: Outlier
+    meaning: A value far from the rest of the data.
+  intuition: 'A price that rises 50% and then falls 50% does not return to where it started: $100 becomes $150, then
+    $75. Percents are always of something, so ask ''percent of what?'' every time.'
+  reading:
+  - title: Prealgebra 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/prealgebra-2e
+    license: CC BY 4.0
+    sections: 'Chapter 6: percents'
+  - title: Statistics
+    source: OpenStax
+    url: https://openstax.org/details/books/statistics
+    license: CC BY 4.0
+    sections: 'Chapter 2: descriptive statistics'
+  check:
+  - q: A $40 shirt is 25% off. What is the sale price?
+    choices: [$30, $10, $35, $15]
+    why: 25% of 40 is 10; 40 − 10 = 30.
+  - q: 12 apples cost $6. What is the unit price?
+    choices: [$0.50 per apple, $2 per apple, $6 per apple, $0.25 per apple]
+    why: 6 ÷ 12 = 0.5.
+  - q: 'Data: 2, 3, 3, 4, 50. Which describes a typical value better?'
+    choices: [The median, The mean, The range, The maximum]
+    why: The outlier 50 pulls the mean up; the median stays at 3.
+  - q: 'A town grows from 200 to 250 people. The percent increase is:'
+    choices: [25%, 50%, 20%, 250%]
+    why: Change 50 ÷ original 200.
+  - q: The ratio of cats to dogs is 2:3. If there are 15 dogs, how many cats?
+    choices: ['10', '6', '9', '30']
+    why: 15 is 3 × 5, so cats are 2 × 5.
+  - q: 'The mean of 4, 6 and 8 is:'
+    choices: ['6', '8', '18', '4']
+    why: (4 + 6 + 8) ÷ 3.
+  serve: 3

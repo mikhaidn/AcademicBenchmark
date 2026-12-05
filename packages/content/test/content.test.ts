@@ -55,9 +55,15 @@ describe("courses", () => {
     expect(missing).toEqual([]);
   });
 
-  it("give every first-year engineering course a Section 0 primer with a cited reading", () => {
-    const missing = pack.courses.filter((c) => c.stage === "college-y1" && !c.primer?.reading.length).map((c) => c.id);
+  it("give every school and first-year course a Section 0 primer with a cited reading", () => {
+    const stages = ["elementary", "middle", "high", "college-y1"];
+    const missing = pack.courses.filter((c) => stages.includes(c.stage) && !c.primer?.reading.length).map((c) => c.id);
     expect(missing).toEqual([]);
+  });
+
+  it("serve pooled concept checks from a pool at least twice as large", () => {
+    const thin = pack.courses.filter((c) => c.primer?.serve && c.primer.check.length < 2 * c.primer.serve).map((c) => c.id);
+    expect(thin).toEqual([]);
   });
 
   it("span middle school to a first year of engineering", () => {

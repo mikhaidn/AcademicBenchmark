@@ -12,3 +12,46 @@ units:
   skills: [chem.reactions, chem.moles]
 - name: Gases and acids
   skills: [chem.gas-laws, chem.acids-bases]
+primer:
+  ideas:
+  - Atoms are protons, neutrons and electrons; the number of protons sets the element.
+  - The periodic table is organized by electron structure, so position predicts properties.
+  - Chemical reactions rearrange atoms; they are never created or destroyed, so equations must balance.
+  - The mole counts particles in lab-sized amounts and links mass to number of atoms.
+  terms:
+  - term: Atomic number
+    meaning: The number of protons in an atom.
+  - term: Isotope
+    meaning: Atoms of one element with different numbers of neutrons.
+  - term: Mole
+    meaning: 6.02 × 10²³ particles.
+  - term: pH
+    meaning: A scale of acidity; each step is a factor of 10.
+  intuition: 'A balanced equation is a recipe: 2 H₂ + O₂ → 2 H₂O means two molecules of hydrogen for each one of oxygen,
+    in any batch size. Moles let you scale the recipe from molecules to grams.'
+  reading:
+  - title: Chemistry 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/chemistry-2e
+    license: CC BY 4.0
+    sections: 'Chapters 2-4, 9 and 14: atoms, reactions, stoichiometry, gases and acids'
+  check:
+  - q: 'An atom''s element is determined by its number of:'
+    choices: [Protons, Neutrons, Electrons, Isotopes]
+    why: The atomic number defines the element.
+  - q: 'Balance: _H₂ + O₂ → _H₂O'
+    choices: ['2, 2', '1, 1', '2, 1', '1, 2']
+    why: 2 H₂ + O₂ → 2 H₂O balances 4 H and 2 O.
+  - q: 'Elements in the same group (column) share:'
+    choices: [The same number of valence electrons, The same mass, The same number of neutrons, The same state of matter]
+    why: That's why they react alike.
+  - q: 'A solution with pH 3 compared with pH 5 is:'
+    choices: [100 times more acidic, 2 times more acidic, Less acidic, 20 times more acidic]
+    why: Each pH step is a factor of 10.
+  - q: 'One mole of carbon-12 has a mass of:'
+    choices: [12 g, 1 g, 6.02 g, 12 kg]
+    why: Molar mass in grams equals atomic mass.
+  - q: 'Heating a gas in a sealed rigid container makes its pressure:'
+    choices: [Increase, Decrease, Stay the same, Drop to zero]
+    why: Faster molecules hit the walls harder and more often.
+  serve: 3

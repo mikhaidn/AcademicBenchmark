@@ -10,3 +10,46 @@ units:
   planned: [Place value and rounding, Multi-digit multiplication, Long division]
 - name: Fractions and decimals
   planned: [Equivalent fractions, Decimal place value, Measurement and unit conversion]
+primer:
+  ideas:
+  - 'Place value: each place is worth ten times the place to its right, so 3 in 300 means three hundreds.'
+  - Multiplication is repeated addition and division is fair sharing; each undoes the other.
+  - 'A fraction names equal parts of a whole: the bottom says how many parts, the top how many you have.'
+  - Decimals are fractions with denominators of 10, 100, 1000, written in place-value columns.
+  terms:
+  - term: Place value
+    meaning: What a digit is worth because of its position.
+  - term: Numerator
+    meaning: 'The top of a fraction: how many parts you have.'
+  - term: Denominator
+    meaning: 'The bottom of a fraction: how many equal parts make a whole.'
+  - term: Equivalent fractions
+    meaning: Different-looking fractions with the same value, like 1/2 and 2/4.
+  intuition: Before calculating, estimate. 48 × 21 is about 50 × 20 = 1000, so an answer of 108 or 10,008 is clearly
+    wrong. Rounding to friendly numbers is the fastest way to catch mistakes.
+  reading:
+  - title: Prealgebra 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/prealgebra-2e
+    license: CC BY 4.0
+    sections: 'Chapters 1, 4 and 5: whole numbers, fractions and decimals'
+  check:
+  - q: In 4,507, what is the 5 worth?
+    choices: ['500', '5', '50', '5,000']
+    why: It sits in the hundreds place.
+  - q: Which fraction equals 1/2?
+    choices: [3/6, 2/3, 3/5, 1/4]
+    why: 3 out of 6 equal parts is half.
+  - q: '0.3 is the same as:'
+    choices: [3/10, 3/100, 1/3, '30']
+    why: The first place after the point is tenths.
+  - q: Which is the best estimate of 49 × 31?
+    choices: ['1,500', '150', '15,000', '800']
+    why: 50 × 30 = 1,500.
+  - q: 'Which is larger: 3/4 or 2/3?'
+    choices: [3/4, 2/3, They are equal, Can't tell]
+    why: 3/4 = 9/12 and 2/3 = 8/12.
+  - q: '24 ÷ 6 = 4 because:'
+    choices: [6 × 4 = 24, 24 − 6 = 18, 6 + 4 = 10, 24 × 6 = 144]
+    why: Division undoes multiplication.
+  serve: 3

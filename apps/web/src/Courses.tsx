@@ -1,7 +1,7 @@
-import { courseSkills, type Course, type CourseStage, type Primer } from "@academic-benchmark/content/browser";
+import { courseSkills, rng, type Course, type CourseStage, type Primer } from "@academic-benchmark/content/browser";
 import { CERTIFY_COVERAGE, pct, retakeAt } from "@academic-benchmark/engine";
 import { LABS } from "@academic-benchmark/labs";
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { content, skillById } from "./content.ts";
 import { courseBuilt, courseMastered, finalCheck, passed, playable, unitCheck, unitMastered, unitPassed, type CheckSpec } from "./mastery.ts";
 import { inTime } from "./review.ts";
@@ -399,13 +399,38 @@ function TestOutButton({ label, check, scope, progress, done, onStart }: { label
 /** Stable per-question shuffle, so the right answer isn't always first. */
 const order = (n: number, salt: number) => Array.from({ length: n }, (_, i) => i).sort((a, b) => ((a * 7 + (salt + 1) * 3) % n) - ((b * 7 + (salt + 1) * 3) % n) || a - b);
 
+/** Seconds to wait after a missed concept check before a fresh set is drawn. */
+export const CHECK_PAUSE = 20;
+
+/** Pool indexes served on a given attempt: a fresh shuffle each time, `n` of them. */
+export function drawCheck(pool: number, n: number, attempt: number): number[] {
+  const r = rng(attempt * 7919 + pool);
+  const idx = Array.from({ length: pool }, (_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [idx[i], idx[j]] = [idx[j]!, idx[i]!];
+  }
+  return idx.slice(0, n);
+}
+
 /** Section 0: required reading, then an optional concept check, before practice unlocks. */
 function SectionZero({ primer, done, onDone }: { primer: Primer; done: boolean; onDone: () => void }) {
   const [open, setOpen] = useState(!done);
   const [picks, setPicks] = useState<Record<number, number>>({});
   const [checked, setChecked] = useState(false);
-  const allRight = primer.check.every((_, i) => picks[i] === 0);
-  const answered = primer.check.every((_, i) => picks[i] !== undefined);
+  const [attempt, setAttempt] = useState(0);
+  const [waitUntil, setWaitUntil] = useState(0);
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (waitUntil <= now) return;
+    const t = setTimeout(() => setNow(Date.now()), 500);
+    return () => clearTimeout(t);
+  }, [waitUntil, now]);
+  const serve = Math.min(primer.serve ?? 4, primer.check.length);
+  const served = drawCheck(primer.check.length, serve, attempt);
+  const allRight = served.every((qi) => picks[qi] === 0);
+  const answered = served.every((qi) => picks[qi] !== undefined);
+  const wait = Math.max(0, Math.ceil((waitUntil - now) / 1000));
 
   if (!open)
     return (
@@ -477,32 +502,67 @@ function SectionZero({ primer, done, onDone }: { primer: Primer; done: boolean; 
       {primer.check.length > 0 ? (
         <div className="primer-check">
           <div className="card-title">Check your understanding</div>
-          {primer.check.map((q, qi) => (
-            <fieldset key={q.q} className="concept">
-              <legend className="strong">{q.q}</legend>
-              {order(q.choices.length, qi).map((ci) => (
-                <label key={ci} className={`concept-choice${checked && picks[qi] === ci ? (ci === 0 ? " right" : " wrong") : ""}`}>
-                  <input
-                    type="radio"
-                    name={`q${qi}`}
-                    checked={picks[qi] === ci}
-                    onChange={() => {
-                      setPicks((p) => ({ ...p, [qi]: ci }));
-                      setChecked(false);
-                    }}
-                  />
-                  {q.choices[ci]}
-                </label>
-              ))}
-              {checked && picks[qi] !== undefined && <div className={`small ${picks[qi] === 0 ? "up" : "muted"}`}>{picks[qi] === 0 ? `Right. ${q.why}` : "Not quite. Reread the core ideas and try again."}</div>}
-            </fieldset>
-          ))}
-          {done ? null : checked && allRight ? (
+          {primer.check.length > serve && (
+            <div className="muted small">
+              {serve} questions from a pool of {primer.check.length}. Miss one and you get a fresh set after a short pause.
+            </div>
+          )}
+          {served.map((qi, pos) => {
+            const q = primer.check[qi]!;
+            return (
+              <fieldset key={`${attempt}:${qi}`} className="concept">
+                <legend className="strong">
+                  {pos + 1}. {q.q}
+                </legend>
+                {order(q.choices.length, qi + attempt * 5).map((ci) => (
+                  <label key={ci} className={`concept-choice${checked && picks[qi] === ci ? (ci === 0 ? " right" : " wrong") : ""}`}>
+                    <input
+                      type="radio"
+                      name={`q${attempt}-${qi}`}
+                      disabled={checked}
+                      checked={picks[qi] === ci}
+                      onChange={() => setPicks((p) => ({ ...p, [qi]: ci }))}
+                    />
+                    {q.choices[ci]}
+                  </label>
+                ))}
+                {checked && picks[qi] !== undefined && (
+                  <div className={`small ${picks[qi] === 0 ? "up" : "muted"}`}>
+                    {picks[qi] === 0 ? "Right. " : `Not quite: the answer is "${q.choices[0]}". `}
+                    {q.why}
+                  </div>
+                )}
+              </fieldset>
+            );
+          })}
+          {done && checked && allRight ? null : checked && allRight ? (
             <button className="primary" onClick={onDone}>
               Unlock the course
             </button>
+          ) : checked ? (
+            <button
+              className="secondary"
+              disabled={wait > 0}
+              onClick={() => {
+                setAttempt((a) => a + 1);
+                setPicks({});
+                setChecked(false);
+              }}
+            >
+              {wait > 0 ? `Reread the core ideas. New questions in ${wait}s` : "Try a new set"}
+            </button>
           ) : (
-            <button className="secondary" disabled={!answered} onClick={() => setChecked(true)}>
+            <button
+              className="secondary"
+              disabled={!answered}
+              onClick={() => {
+                setChecked(true);
+                if (!allRight) {
+                  setWaitUntil(Date.now() + CHECK_PAUSE * 1000);
+                  setNow(Date.now());
+                }
+              }}
+            >
               Check answers
             </button>
           )}

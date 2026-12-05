@@ -14,3 +14,46 @@ units:
   labs: [motion]
 - name: Waves and electricity
   skills: [phys.waves, phys.electricity]
+primer:
+  ideas:
+  - Motion is described by position, velocity and acceleration, and graphs connect them.
+  - 'Forces change motion: net force equals mass times acceleration.'
+  - Energy and momentum are conserved, which often solves problems without tracking every force.
+  - Waves carry energy without carrying matter; speed = frequency × wavelength.
+  terms:
+  - term: Velocity
+    meaning: Speed with a direction.
+  - term: Net force
+    meaning: The sum of all forces on an object.
+  - term: Momentum
+    meaning: Mass times velocity.
+  - term: Frequency
+    meaning: How many waves pass per second.
+  intuition: 'If nothing pushes or pulls on it, a moving object keeps moving. Friction is why that seems false on Earth:
+    a hockey puck on ice is closer to how motion really behaves.'
+  reading:
+  - title: Physics
+    source: OpenStax
+    url: https://openstax.org/details/books/physics
+    license: CC BY 4.0
+    sections: 'Chapters 2-5, 8-9 and 13: motion, forces, momentum, energy and waves'
+  check:
+  - q: 'A 2 kg cart has a net force of 10 N. Its acceleration is:'
+    choices: [5 m/s², 20 m/s², 12 m/s², 0.2 m/s²]
+    why: a = F/m.
+  - q: 'An object moving at constant velocity has a net force of:'
+    choices: [Zero, More than its weight, Equal to its speed, Pointing forward]
+    why: Newton's first law.
+  - q: 'On a position–time graph, the slope is:'
+    choices: [Velocity, Acceleration, Distance, Force]
+    why: Change in position per time.
+  - q: 'A ball dropped from rest loses potential energy and gains:'
+    choices: [Kinetic energy, Mass, Momentum only from air, Heat only]
+    why: Energy converts from one form to another.
+  - q: 'A wave has frequency 5 Hz and wavelength 2 m. Its speed is:'
+    choices: [10 m/s, 2.5 m/s, 7 m/s, 0.4 m/s]
+    why: v = fλ.
+  - q: 'Two skaters push apart from rest. Afterward their total momentum is:'
+    choices: [Zero, Doubled, Equal to their weight, Lost as heat]
+    why: Momentum is conserved.
+  serve: 3

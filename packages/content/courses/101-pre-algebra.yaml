@@ -16,3 +16,46 @@ units:
 - name: Expressions
   skills: [pre.expressions]
   planned: [One-step equations and inequalities]
+primer:
+  ideas:
+  - Negative numbers are positions left of zero; subtracting is adding the opposite.
+  - Multiplying or dividing two numbers with the same sign gives a positive; different signs give a negative.
+  - To add fractions, rewrite them with a common denominator first; to multiply, multiply tops and bottoms.
+  - 'An expression is a recipe: substitute the numbers, then follow the order of operations.'
+  terms:
+  - term: Integer
+    meaning: 'A whole number or its opposite: …, −2, −1, 0, 1, 2, …'
+  - term: Opposite
+    meaning: The number the same distance from zero on the other side.
+  - term: Like terms
+    meaning: Terms with the same variable part, such as 3x and 5x.
+  - term: Order of operations
+    meaning: Parentheses, exponents, multiply and divide, then add and subtract.
+  intuition: 'Think of a number line as a thermometer. Going from −3 to 5 is a rise of 8 degrees, which is why 5 − (−3)
+    = 8: subtracting a negative is moving up.'
+  reading:
+  - title: Prealgebra 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/prealgebra-2e
+    license: CC BY 4.0
+    sections: 'Chapters 2-4: language of algebra, integers and fractions'
+  check:
+  - q: −7 + 3 = ?
+    choices: [−4, −10, '4', '10']
+    why: Start at −7 and move 3 to the right.
+  - q: 5 − (−2) = ?
+    choices: ['7', '3', −7, −3]
+    why: Subtracting −2 is adding 2.
+  - q: (−4) × (−6) = ?
+    choices: ['24', −24, −10, '10']
+    why: Same signs give a positive product.
+  - q: 1/3 + 1/6 = ?
+    choices: [1/2, 2/9, 2/6, 1/9]
+    why: 1/3 = 2/6, and 2/6 + 1/6 = 3/6 = 1/2.
+  - q: If x = 3, what is 2x² ?
+    choices: ['18', '36', '12', '9']
+    why: 'Square first: 3² = 9, then 2 × 9.'
+  - q: 'Simplify 3x + 2 + 4x:'
+    choices: [7x + 2, 9x, 7x + 2x, 3x + 6]
+    why: Combine the like terms 3x and 4x.
+  serve: 3
