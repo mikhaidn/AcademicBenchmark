@@ -1,0 +1,22 @@
+id: ush.revolution-people
+version: 1
+skills: [ush.colonial-revolution]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Who commanded the Continental Army during the Revolution?", right: George Washington, w1: Benjamin Franklin, w2: John Adams, w3: Thomas Jefferson, why: The Second Continental Congress appointed Washington in 1775.}
+- {q: "Which diplomat helped win the French alliance while serving in Paris?", right: Benjamin Franklin, w1: Patrick Henry, w2: Samuel Adams, w3: Alexander Hamilton, why: "Franklin's popularity in France helped secure the 1778 treaty."}
+- {q: "Who is famous for the words 'Give me liberty, or give me death!'?", right: Patrick Henry, w1: Paul Revere, w2: John Hancock, w3: Thomas Paine, why: Henry spoke to the Virginia convention in 1775.}
+- {q: "Where did the Continental Army spend the harsh winter of 1777–1778?", right: Valley Forge, w1: Yorktown, w2: Saratoga, w3: Lexington, why: The army suffered there but emerged better trained under Baron von Steuben.}
+- {q: "Which treaty formally ended the Revolutionary War in 1783?", right: The Treaty of Paris, w1: The Treaty of Ghent, w2: The Treaty of Versailles, w3: "Jay's Treaty", why: Britain recognized U.S. independence with borders to the Mississippi.}
+- {q: "Colonists who stayed loyal to the British crown were called:", right: Loyalists (Tories), w1: Patriots, w2: Minutemen, w3: Federalists, why: Perhaps a fifth of colonists sided with Britain.}
+- {q: "Which group organized protests against British taxes, including the Boston Tea Party?", right: The Sons of Liberty, w1: The Continental Navy, w2: The Federalists, w3: The Whiskey Rebels, why: Led by figures such as Samuel Adams.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Think about who did what between 1765 and 1783.
+solution:
+- "[[why]]"

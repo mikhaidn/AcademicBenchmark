@@ -1,0 +1,22 @@
+id: ush.vietnam-era
+version: 1
+skills: [ush.cold-war-civil-rights]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The 1964 congressional resolution that let President Johnson expand the Vietnam War was the:", right: Gulf of Tonkin Resolution, w1: War Powers Act, w2: Truman Doctrine, w3: Eisenhower Doctrine, why: Congress gave broad authority after reported attacks on U.S. ships.}
+- {q: "The 1968 North Vietnamese surprise attack that turned U.S. opinion against the war was the:", right: Tet Offensive, w1: Bay of Pigs, w2: Battle of Dien Bien Phu, w3: My Lai Massacre, why: It showed the war was far from over.}
+- {q: "The theory that if one nation fell to communism its neighbors would follow was the:", right: Domino theory, w1: Containment theory, w2: Massive retaliation, w3: Brinkmanship, why: It justified U.S. involvement in Southeast Asia.}
+- {q: "Which scandal led President Nixon to resign in 1974?", right: Watergate, w1: Iran-Contra, w2: Teapot Dome, w3: The Pentagon Papers, why: A break-in at Democratic headquarters was covered up.}
+- {q: "President Johnson's domestic programs, including Medicare, were called:", right: The Great Society, w1: The New Deal, w2: The New Frontier, w3: The Square Deal, why: They aimed to end poverty and racial injustice.}
+- {q: "Which president visited China in 1972, opening relations with the communist government?", right: Richard Nixon, w1: John F. Kennedy, w2: Jimmy Carter, w3: Ronald Reagan, why: It was part of the policy of détente.}
+- {q: "The failed 1961 invasion of Cuba by U.S.-trained exiles was the:", right: Bay of Pigs invasion, w1: Cuban Missile Crisis, w2: Tet Offensive, w3: Berlin Airlift, why: It embarrassed the Kennedy administration.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "1960s–70s: Vietnam, Great Society, Watergate, détente."
+solution:
+- "[[why]]"

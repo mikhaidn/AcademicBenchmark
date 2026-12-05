@@ -1,0 +1,21 @@
+id: geo.hemispheres
+version: 1
+skills: [geo.continents-oceans, {id: geo.map-skills, weight: 0.3}]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which continent lies in all four hemispheres?", right: Africa, w1: Australia, w2: South America, w3: Europe, why: Both the equator and the prime meridian cross Africa.}
+- {q: "Which imaginary line divides Earth into Northern and Southern Hemispheres?", right: The equator, w1: The prime meridian, w2: The Tropic of Cancer, w3: The International Date Line, why: It is 0° latitude.}
+- {q: "Which line divides Earth into Eastern and Western Hemispheres?", right: The prime meridian, w1: The equator, w2: The Arctic Circle, w3: The Tropic of Capricorn, why: "It is 0° longitude and runs through Greenwich, England."}
+- {q: "North America lies in which hemispheres?", right: Northern and Western, w1: Northern and Eastern, w2: Southern and Western, w3: Southern and Eastern, why: All of North America is north of the equator and west of the prime meridian (ignoring Aleutian islands past 180°).}
+- {q: "Australia lies in which hemispheres?", right: Southern and Eastern, w1: Northern and Eastern, w2: Southern and Western, w3: Northern and Western, why: It is south of the equator and east of the prime meridian.}
+- {q: "When it is summer in the Northern Hemisphere, it is ______ in the Southern Hemisphere.", right: Winter, w1: Summer, w2: Spring, w3: Autumn, why: "Earth's tilt puts the hemispheres in opposite seasons."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Equator splits north/south; prime meridian splits east/west.
+solution:
+- "[[why]]"

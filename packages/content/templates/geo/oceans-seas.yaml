@@ -1,0 +1,22 @@
+id: geo.oceans-seas
+version: 1
+skills: [geo.continents-oceans]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which ocean borders the west coast of the United States?", right: Pacific, w1: Atlantic, w2: Indian, w3: Arctic, why: "California, Oregon and Washington face the Pacific."}
+- {q: "Which ocean surrounds Antarctica?", right: Southern, w1: Arctic, w2: Indian, w3: Atlantic, why: The Southern Ocean circles Antarctica.}
+- {q: "Which sea lies between Europe and Africa?", right: The Mediterranean Sea, w1: The Caribbean Sea, w2: The Red Sea, w3: The Black Sea, why: It connects to the Atlantic at the Strait of Gibraltar.}
+- {q: "The Caribbean Sea is part of which ocean?", right: Atlantic, w1: Pacific, w2: Indian, w3: Arctic, why: It lies between Central America and the Caribbean islands.}
+- {q: "Which ocean is the smallest?", right: Arctic, w1: Indian, w2: Southern, w3: Atlantic, why: The Arctic Ocean is the smallest and shallowest.}
+- {q: "Which body of water separates the Arabian Peninsula from Africa?", right: The Red Sea, w1: The Persian Gulf, w2: The Caspian Sea, w3: The Mediterranean Sea, why: It links to the Mediterranean via the Suez Canal.}
+- {q: "The Gulf of Mexico opens into which ocean?", right: Atlantic, w1: Pacific, w2: Arctic, w3: Indian, why: It connects through the Straits of Florida.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Five oceans: Pacific, Atlantic, Indian, Southern, Arctic."
+solution:
+- "[[why]]"

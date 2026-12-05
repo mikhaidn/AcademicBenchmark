@@ -1,0 +1,22 @@
+id: geo.state-from-capital
+version: 1
+skills: [geo.us-states]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Boise is the capital of which state?", right: Idaho, w1: Montana, w2: Wyoming, w3: Utah, why: "Boise is Idaho's largest city too."}
+- {q: "Juneau is the capital of which state?", right: Alaska, w1: Hawaii, w2: Washington, w3: Oregon, why: It can be reached only by sea or air.}
+- {q: "Des Moines is the capital of which state?", right: Iowa, w1: Nebraska, w2: Kansas, w3: Missouri, why: It sits on the Des Moines River.}
+- {q: "Baton Rouge is the capital of which state?", right: Louisiana, w1: Mississippi, w2: Alabama, w3: Arkansas, why: It lies on the Mississippi River.}
+- {q: "Santa Fe is the capital of which state?", right: New Mexico, w1: Arizona, w2: Colorado, w3: Texas, why: "It is the oldest state capital, founded in 1610."}
+- {q: "Bismarck is the capital of which state?", right: North Dakota, w1: South Dakota, w2: Montana, w3: Minnesota, why: It is named after Otto von Bismarck.}
+- {q: "Annapolis is the capital of which state?", right: Maryland, w1: Virginia, w2: Delaware, w3: New Jersey, why: It is home to the U.S. Naval Academy.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Many capitals are not their state's largest city."
+solution:
+- "[[why]]"

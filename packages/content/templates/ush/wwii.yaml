@@ -1,0 +1,22 @@
+id: ush.wwii
+version: 1
+skills: [ush.world-wars]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The June 6, 1944 Allied invasion of Normandy is known as:", right: D-Day, w1: V-E Day, w2: Operation Barbarossa, w3: The Battle of the Bulge, why: It opened a western front against Germany.}
+- {q: "Which 1941 program let the U.S. supply Allied nations before it entered the war?", right: Lend-Lease, w1: The Marshall Plan, w2: The Truman Doctrine, w3: The New Deal, why: "FDR called America the 'arsenal of democracy.'"}
+- {q: "Which 1942 naval battle was the turning point of the war in the Pacific?", right: Midway, w1: Pearl Harbor, w2: Iwo Jima, w3: Okinawa, why: The U.S. sank four Japanese carriers.}
+- {q: "Which two Japanese cities were struck by atomic bombs in August 1945?", right: Hiroshima and Nagasaki, w1: Tokyo and Osaka, w2: Kyoto and Kobe, w3: Okinawa and Iwo Jima, why: Japan surrendered soon after.}
+- {q: "The U.S. strategy of capturing selected Pacific islands to approach Japan was:", right: Island hopping, w1: Containment, w2: Blitzkrieg, w3: Appeasement, why: It bypassed heavily defended islands.}
+- {q: "Britain and France's policy of giving in to Hitler's demands in 1938 was called:", right: Appeasement, w1: Isolationism, w2: Containment, w3: Détente, why: The Munich Agreement let Germany take part of Czechoslovakia.}
+- {q: "Women who took factory jobs during WWII were symbolized by:", right: Rosie the Riveter, w1: Lady Liberty, w2: Uncle Sam, w3: Molly Pitcher, why: Millions of women entered the wartime workforce.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Europe first, then Japan; 1941 Pearl Harbor to 1945 surrender."
+solution:
+- "[[why]]"

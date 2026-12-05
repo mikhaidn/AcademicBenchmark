@@ -1,0 +1,22 @@
+id: geo.world-capitals-2
+version: 1
+skills: [geo.world-capitals]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "What is the capital of Japan?", right: Tokyo, w1: Kyoto, w2: Osaka, w3: Hiroshima, why: Tokyo became the capital in 1868; Kyoto was the old capital.}
+- {q: "What is the capital of Germany?", right: Berlin, w1: Munich, w2: Frankfurt, w3: Hamburg, why: Berlin became the capital of reunified Germany in 1990.}
+- {q: "What is the capital of Spain?", right: Madrid, w1: Barcelona, w2: Seville, w3: Valencia, why: "Madrid sits near the country's center."}
+- {q: "What is the capital of Argentina?", right: Buenos Aires, w1: Córdoba, w2: Rosario, w3: Santiago, why: "Santiago is Chile's capital."}
+- {q: "What is the capital of South Korea?", right: Seoul, w1: Busan, w2: Pyongyang, w3: Incheon, why: "Pyongyang is North Korea's capital."}
+- {q: "What is the capital of Russia?", right: Moscow, w1: St. Petersburg, w2: Kyiv, w3: Novosibirsk, why: St. Petersburg was the capital until 1918.}
+- {q: "What is the capital of Mexico?", right: Mexico City, w1: Guadalajara, w2: Monterrey, w3: Cancún, why: It was built on the site of the Aztec capital Tenochtitlan.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Recall the capital; ignore well-known but non-capital cities.
+solution:
+- "[[why]]"

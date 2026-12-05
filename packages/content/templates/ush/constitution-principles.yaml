@@ -1,0 +1,22 @@
+id: ush.constitution-principles
+version: 1
+skills: [ush.constitution]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Dividing power between the national government and the states is called:", right: Federalism, w1: Separation of powers, w2: Checks and balances, w3: Popular sovereignty, why: "Some powers are national, some are reserved to the states, and some are shared."}
+- {q: "A president vetoing a bill passed by Congress is an example of:", right: Checks and balances, w1: Federalism, w2: Judicial review, w3: Popular sovereignty, why: Each branch can limit the others.}
+- {q: "The idea that government's power comes from the people is called:", right: Popular sovereignty, w1: Federalism, w2: Limited government, w3: Judicial review, why: "The Constitution begins 'We the People.'"}
+- {q: "Which amendment reserves powers not given to the federal government to the states or the people?", right: The Tenth Amendment, w1: The First Amendment, w2: The Fourteenth Amendment, w3: The Fifth Amendment, why: It underlines the limited nature of federal power.}
+- {q: "Which part of the Constitution states its goals, such as 'to form a more perfect Union'?", right: The Preamble, w1: Article I, w2: The Bill of Rights, w3: The Supremacy Clause, why: The Preamble lists six purposes.}
+- {q: "The Constitution, federal laws and treaties are the 'supreme law of the land' because of:", right: The Supremacy Clause, w1: The Elastic Clause, w2: The Tenth Amendment, w3: The Commerce Clause, why: Article VI makes federal law override conflicting state law.}
+- {q: "The 'necessary and proper' (elastic) clause lets Congress:", right: Make laws needed to carry out its listed powers, w1: Override the Supreme Court, w2: Remove the president at will, w3: Amend the Constitution alone, why: It is the basis of implied powers.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Name the principle: federalism, separation of powers, checks and balances, popular sovereignty."
+solution:
+- "[[why]]"

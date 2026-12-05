@@ -1,0 +1,22 @@
+id: ush.gilded-age
+version: 1
+skills: [ush.industrial-progressive]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Mark Twain's name for the late 1800s, rich on the surface but corrupt beneath, was:", right: The Gilded Age, w1: The Progressive Era, w2: The Roaring Twenties, w3: The Era of Good Feelings, why: Rapid industrial growth came with corruption and inequality.}
+- {q: "Which industrialist built a steel empire and later gave away much of his fortune?", right: Andrew Carnegie, w1: Cornelius Vanderbilt, w2: J. P. Morgan, w3: John D. Rockefeller, why: "Carnegie wrote 'The Gospel of Wealth.'"}
+- {q: "Which inventor created the phonograph and a practical light bulb?", right: Thomas Edison, w1: Alexander Graham Bell, w2: Nikola Tesla, w3: George Westinghouse, why: "Edison's Menlo Park lab produced many inventions."}
+- {q: "Which 1882 law banned immigration from China?", right: The Chinese Exclusion Act, w1: The Immigration Act of 1924, w2: The Homestead Act, w3: The Dawes Act, why: It was the first major law restricting immigration by nationality.}
+- {q: "Corrupt city political organizations like Tammany Hall were called:", right: Political machines, w1: Trusts, w2: Unions, w3: Settlement houses, why: Boss Tweed ran Tammany Hall in New York.}
+- {q: "Which labor union, led by Samuel Gompers, organized skilled workers by craft?", right: The American Federation of Labor (AFL), w1: The Knights of Labor, w2: The Industrial Workers of the World, w3: The United Farm Workers, why: Founded in 1886.}
+- {q: "Settlement houses like Chicago's Hull House were founded to:", right: Help immigrants and the urban poor, w1: House factory owners, w2: Train soldiers, w3: Hold political conventions, why: Jane Addams founded Hull House in 1889.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Big business, immigration, cities and labor in the late 1800s."
+solution:
+- "[[why]]"

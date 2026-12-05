@@ -1,0 +1,22 @@
+id: geo.world-capitals-3
+version: 1
+skills: [geo.world-capitals]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "What is the capital of Pakistan?", right: Islamabad, w1: Karachi, w2: Lahore, w3: Peshawar, why: Islamabad was built as a planned capital in the 1960s.}
+- {q: "What is the capital of South Africa's executive branch?", right: Pretoria, w1: Johannesburg, w2: Durban, w3: Port Elizabeth, why: "South Africa has three capitals: Pretoria, Cape Town and Bloemfontein."}
+- {q: "What is the capital of Myanmar?", right: Naypyidaw, w1: Yangon, w2: Mandalay, w3: Bangkok, why: The government moved from Yangon in 2005–2006.}
+- {q: "What is the capital of Kazakhstan?", right: Astana, w1: Almaty, w2: Tashkent, w3: Bishkek, why: Almaty was the capital until 1997.}
+- {q: "What is the capital of Côte d'Ivoire?", right: Yamoussoukro, w1: Abidjan, w2: Accra, w3: Dakar, why: Abidjan remains the largest city and economic hub.}
+- {q: "What is the capital of Bolivia's government (seat of government)?", right: La Paz, w1: Sucre, w2: Santa Cruz, w3: Lima, why: Sucre is the constitutional capital; La Paz is the seat of government.}
+- {q: "What is the capital of Tanzania?", right: Dodoma, w1: Dar es Salaam, w2: Nairobi, w3: Zanzibar City, why: "Dodoma is the official capital, though many offices remain in Dar es Salaam."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Several countries moved their capitals away from the largest city.
+solution:
+- "[[why]]"

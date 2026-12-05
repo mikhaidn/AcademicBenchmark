@@ -1,0 +1,22 @@
+id: ush.colonial-regions
+version: 1
+skills: [ush.colonial-revolution]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which colonial region relied most on large plantations growing tobacco and rice?", right: The Southern Colonies, w1: New England, w2: The Middle Colonies, w3: The Northwest Territory, why: "A long growing season and fertile land favored plantation crops, worked largely by enslaved people."}
+- {q: "Which colonial region was known as the 'breadbasket' for its wheat and grain?", right: The Middle Colonies, w1: New England, w2: The Southern Colonies, w3: Florida, why: "Rich soil in Pennsylvania, New York and nearby colonies produced surplus grain."}
+- {q: "The New England economy depended heavily on:", right: "Fishing, shipbuilding and trade", w1: Cotton plantations, w2: Silver mining, w3: Cattle ranching, why: Rocky soil and cold winters made large-scale farming hard.}
+- {q: "Pennsylvania was founded by William Penn as a refuge for:", right: Quakers, w1: Puritans, w2: Catholics, w3: Anglicans, why: "Penn promised religious tolerance in his 'holy experiment.'"}
+- {q: "Maryland was founded partly as a haven for:", right: English Catholics, w1: Quakers, w2: Puritans, w3: Huguenots, why: Lord Baltimore established Maryland where Catholics could worship freely.}
+- {q: "The 'triangular trade' linked the colonies, Europe and:", right: Africa and the Caribbean, w1: Asia, w2: South America only, w3: Australia, why: "Goods, enslaved Africans and sugar or molasses moved along these routes."}
+- {q: "Which colony was founded by Roger Williams after he was expelled from Massachusetts?", right: Rhode Island, w1: Connecticut, w2: New Hampshire, w3: Georgia, why: Williams championed separation of church and state.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Match each region's geography to its economy."
+solution:
+- "[[why]]"

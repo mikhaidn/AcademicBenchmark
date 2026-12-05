@@ -1,0 +1,22 @@
+id: geo.state-facts
+version: 1
+skills: [geo.us-states]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which is the largest U.S. state by area?", right: Alaska, w1: Texas, w2: California, w3: Montana, why: Alaska is more than twice the size of Texas.}
+- {q: "Which is the smallest U.S. state by area?", right: Rhode Island, w1: Delaware, w2: Connecticut, w3: Vermont, why: "It is about 3,100 km² including water."}
+- {q: "Which is the most populous U.S. state?", right: California, w1: Texas, w2: Florida, w3: New York, why: It has nearly 40 million people.}
+- {q: "Which state was the last admitted, in 1959?", right: Hawaii, w1: Alaska, w2: Arizona, w3: New Mexico, why: Alaska joined earlier in 1959.}
+- {q: "Which state was the first to ratify the Constitution?", right: Delaware, w1: Pennsylvania, w2: Virginia, w3: Massachusetts, why: "It is nicknamed 'The First State.'"}
+- {q: "Which four states meet at the Four Corners?", right: "Arizona, Colorado, New Mexico and Utah", w1: "Arizona, Nevada, Utah and Colorado", w2: "Colorado, Kansas, Oklahoma and New Mexico", w3: "Utah, Wyoming, Idaho and Nevada", why: It is the only point where four states meet.}
+- {q: "How many states border the Pacific Ocean?", right: Five, w1: Three, w2: Four, w3: Six, why: "California, Oregon, Washington, Alaska and Hawaii."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Know the extremes: largest, smallest, most populous, first and last."
+solution:
+- "[[why]]"

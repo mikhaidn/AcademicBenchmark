@@ -1,0 +1,22 @@
+id: ush.ratification
+version: 1
+skills: [ush.constitution]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "People who supported ratifying the Constitution in 1787–1788 were called:", right: Federalists, w1: Anti-Federalists, w2: Loyalists, w3: Whigs, why: They favored a stronger national government.}
+- {q: "Anti-Federalists' main demand before supporting the Constitution was:", right: A bill of rights, w1: A king, w2: Abolishing the states, w3: A one-house Congress, why: Many states ratified on the promise of amendments.}
+- {q: "The Federalist Papers were written by Hamilton, Madison and:", right: John Jay, w1: Thomas Jefferson, w2: George Washington, w3: Patrick Henry, why: 85 essays urged New York to ratify.}
+- {q: "Which weakness of the Articles of Confederation did the Constitution fix?", right: Congress could not levy taxes, w1: There were too many courts, w2: The president was too strong, w3: States had no power, why: "Under the Articles, Congress could only request money from states."}
+- {q: "Which 1786–1787 uprising of Massachusetts farmers exposed the weakness of the Articles?", right: "Shays' Rebellion", w1: The Whiskey Rebellion, w2: "Bacon's Rebellion", w3: "Nat Turner's Rebellion", why: The national government could not raise an army to respond.}
+- {q: "Who is often called the 'Father of the Constitution'?", right: James Madison, w1: George Washington, w2: Alexander Hamilton, w3: Benjamin Franklin, why: Madison drafted the Virginia Plan and kept detailed notes.}
+- {q: "The Three-Fifths Compromise concerned:", right: How enslaved people were counted for representation and taxes, w1: How many senators each state gets, w2: "The length of the president's term", w3: Where the capital would be, why: Southern states wanted enslaved people counted; Northern states did not.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Federalists wanted a stronger center; Anti-Federalists feared it and demanded rights.
+solution:
+- "[[why]]"

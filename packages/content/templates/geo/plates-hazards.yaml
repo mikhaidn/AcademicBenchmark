@@ -1,0 +1,22 @@
+id: geo.plates-hazards
+version: 1
+skills: [geo.physical]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The zone of frequent earthquakes and volcanoes circling the Pacific Ocean is the:", right: Ring of Fire, w1: Mid-Atlantic Ridge, w2: Great Rift Valley, w3: Pacific Trench, why: It follows plate boundaries around the Pacific.}
+- {q: "The Himalayas formed when the Indian Plate collided with the:", right: Eurasian Plate, w1: Pacific Plate, w2: African Plate, w3: North American Plate, why: The collision is still raising the mountains.}
+- {q: "Which California fault marks a boundary where two plates slide past each other?", right: The San Andreas Fault, w1: The New Madrid Fault, w2: The Cascadia Subduction Zone, w3: The Great Rift, why: It is a transform boundary.}
+- {q: "Giant ocean waves caused by undersea earthquakes are called:", right: Tsunamis, w1: Hurricanes, w2: Monsoons, w3: Tides, why: They can cross whole oceans at jet-airliner speeds.}
+- {q: "Seasonal winds that bring heavy summer rains to South Asia are:", right: Monsoons, w1: Trade winds, w2: Jet streams, w3: Tornadoes, why: Farmers depend on the summer monsoon.}
+- {q: "The Mid-Atlantic Ridge is where plates:", right: Move apart and new crust forms, w1: Collide and form mountains, w2: Slide past each other, w3: Sink into the mantle, why: It is a divergent boundary.}
+- {q: "Hurricanes in the western Pacific are called:", right: Typhoons, w1: Cyclones, w2: Tornadoes, w3: Monsoons, why: In the Indian Ocean they are called cyclones.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Plates diverge, converge or slide past; hazards cluster at their edges."
+solution:
+- "[[why]]"

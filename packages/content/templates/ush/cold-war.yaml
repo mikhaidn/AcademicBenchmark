@@ -1,0 +1,22 @@
+id: ush.cold-war
+version: 1
+skills: [ush.cold-war-civil-rights]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The U.S. policy of stopping the spread of communism was called:", right: Containment, w1: Appeasement, w2: Isolationism, w3: Détente, why: George Kennan proposed it in 1946–1947.}
+- {q: "The military alliance formed in 1949 by the U.S., Canada and Western European nations is:", right: NATO, w1: The Warsaw Pact, w2: The United Nations, w3: SEATO, why: Members pledged to defend one another.}
+- {q: "The 1948–1949 operation that flew supplies into a blockaded city was the:", right: Berlin Airlift, w1: Marshall Plan, w2: Bay of Pigs, w3: Operation Overlord, why: The Soviets had cut off land routes to West Berlin.}
+- {q: "Senator Joseph McCarthy is known for:", right: Accusing people of being communists with little evidence, w1: Leading the space program, w2: Negotiating the end of the Korean War, w3: Writing the Truman Doctrine, why: "'McCarthyism' now means reckless accusations."}
+- {q: "The Soviet satellite whose 1957 launch started the space race was:", right: Sputnik, w1: Apollo, w2: Vostok, w3: Explorer, why: The U.S. responded by creating NASA in 1958.}
+- {q: "The war fought from 1950 to 1953 that ended near the 38th parallel was:", right: The Korean War, w1: The Vietnam War, w2: The Gulf War, w3: World War II, why: An armistice divided North and South Korea.}
+- {q: "The wall dividing East and West Berlin fell in:", right: '1989', w1: '1961', w2: '1975', w3: '1991', why: The Soviet Union itself dissolved in 1991.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Containment shaped U.S. policy from 1947 to 1991.
+solution:
+- "[[why]]"
