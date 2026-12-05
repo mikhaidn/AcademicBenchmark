@@ -14,3 +14,36 @@ units:
 - name: Debugging
   skills: [prog.debugging]
   planned: [Writing and running your own code]
+primer:
+  ideas:
+  - A program runs top to bottom, one line at a time, changing values stored in variables. Tracing by hand means
+    keeping a table of every variable.
+  - 'Conditionals pick a path. Loops repeat a block. Most bugs live at the boundaries: the first pass, the last
+    pass, or a condition that''s off by one.'
+  - Functions package steps behind a name. Variables inside a function are local; they don't leak out.
+  - Lists hold many values by position, starting at index 0. Slices take a range that stops before the end index.
+  terms:
+  - term: Variable
+    meaning: A name bound to a value; assignment rebinds it.
+  - term: Integer division
+    meaning: // gives the whole-number quotient; % gives the remainder.
+  - term: Loop invariant
+    meaning: Something true before and after every pass; useful for checking a loop.
+  - term: Off-by-one
+    meaning: A loop that runs one time too many or too few.
+  intuition: 'Read code like a debugger, not like prose. For x = x + 1, the right side is computed first with the
+    old x, then x is overwritten. When stuck, shrink the input: run the loop on a list of two items and check each
+    pass.'
+  reading:
+  - title: Introduction to Python Programming
+    source: OpenStax
+    url: https://openstax.org/details/books/introduction-python-programming
+    license: CC BY 4.0
+    sections: 'Early chapters: statements, expressions, decisions, loops, functions and lists'
+  check:
+  - q: 'How many times does the body of for i in range(2, 7): run?'
+    choices: ['5', '6', '7', '4']
+    why: range(2, 7) gives 2, 3, 4, 5, 6 and stops before 7.
+  - q: 'After x = 5, then x = x * 2, then x = x - 3, x is:'
+    choices: ['7', '5', '10', '2']
+    why: 'Each line uses the current value: 5 → 10 → 7.'

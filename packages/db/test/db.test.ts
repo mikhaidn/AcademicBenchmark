@@ -72,6 +72,14 @@ describe.skipIf(!url)("schema + seed", () => {
     const [prereqs] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM course_prereqs WHERE course_id = 'circuits'`;
     expect(prereqs!.n).toBeGreaterThan(0);
 
+    // Primer reads are runtime data and survive a reseed.
+    await sql`INSERT INTO course_primer_reads (student_id, course_id) VALUES (${student!.id}, 'statics')`;
+    await seed(sql, pack);
+    const [reads] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM course_primer_reads`;
+    expect(reads!.n).toBe(1);
+    const [primer] = await sql<{ p: { reading: unknown[] } }[]>`SELECT primer AS p FROM courses WHERE id = 'statics'`;
+    expect(primer!.p.reading.length).toBeGreaterThan(0);
+
     await expect(
       sql`INSERT INTO attempts (student_id, template_id, template_version, seed)
           VALUES (${student!.id}, ${t.id}, 999, 1)`,

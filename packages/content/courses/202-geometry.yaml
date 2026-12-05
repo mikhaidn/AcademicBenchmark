@@ -14,3 +14,31 @@ units:
 - name: Coordinate geometry
   skills: [geom.coordinate]
   planned: [Transformations]
+primer:
+  ideas:
+  - 'Angle facts follow from a few basics: straight lines make 180°, triangles total 180°, and parallel lines create
+    equal angles.'
+  - The Pythagorean theorem relates the sides of right triangles. Distance on a coordinate grid is the same idea.
+  - Similar figures have the same shape. Lengths scale by k, areas by k² and volumes by k³.
+  - 'Area and volume formulas come from cutting shapes into simpler pieces: rectangles, triangles, or thin slices.'
+  terms:
+  - term: Similar
+    meaning: Same angles, proportional sides.
+  - term: Hypotenuse
+    meaning: The side opposite the right angle; the longest side.
+  - term: Inscribed angle
+    meaning: An angle with its vertex on the circle.
+  - term: Scale factor
+    meaning: The ratio of matching lengths in similar figures.
+  intuition: Double every length of a box and it holds eight times as much, not twice. That one fact explains why
+    big animals have thick legs and small ones don't.
+  reading:
+  - title: Prealgebra 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/prealgebra-2e
+    license: CC BY 4.0
+    sections: 'Chapter 9: math models and geometry'
+  check:
+  - q: 'If two similar triangles have sides in ratio 1:3, their areas are in ratio:'
+    choices: ['1:9', '1:3', '1:6', '1:27']
+    why: Area scales with the square of the length ratio.

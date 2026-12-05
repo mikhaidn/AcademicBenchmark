@@ -13,3 +13,35 @@ units:
   skills: [mech.statics-trusses, mech.beams]
   labs: [mechanics]
   planned: [Centroids, Friction]
+primer:
+  ideas:
+  - 'Statics is Newton''s laws with acceleration set to zero: forces balance, and so do moments (torques).'
+  - 'Everything starts with a free-body diagram: isolate the part, replace supports with the forces they can apply.'
+  - Trusses are built from two-force members, so every member is in pure tension or pure compression.
+  - Beams carry loads by bending. Shear and moment diagrams show where the beam works hardest.
+  terms:
+  - term: Moment
+    meaning: Force times perpendicular distance; it causes rotation.
+  - term: Equilibrium
+    meaning: ΣF = 0 and ΣM = 0 at the same time.
+  - term: Two-force member
+    meaning: A member loaded only at its two ends, so the force runs along its axis.
+  - term: Support reaction
+    meaning: The force or moment a pin, roller or fixed support supplies.
+  intuition: Push a door near its hinge and it barely moves; push at the handle and it swings. Same force, bigger
+    moment arm. Statics problems are often easiest when you sum moments about a point where unknown forces act,
+    because those unknowns then drop out.
+  reading:
+  - title: 'Engineering Statics: Open and Interactive'
+    source: Baker and Haynes
+    url: https://engineeringstatics.org/
+    license: CC BY-NC-SA 4.0
+    sections: Chapters on forces, equilibrium, trusses and beams
+  check:
+  - q: Why sum moments about a point where an unknown force acts?
+    choices:
+    - That force has zero moment arm there, so it drops out of the equation
+    - Moments are only defined at supports
+    - It makes the force larger
+    - It's required by Newton's third law
+    why: A force through the pivot point creates no moment, leaving fewer unknowns.

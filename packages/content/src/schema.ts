@@ -57,6 +57,45 @@ export const CourseUnit = z
   .strict()
   .refine((u) => u.skills.length || u.planned.length, { message: "a unit needs skills or planned topics" });
 
+/** A cited open resource for a primer. Linked, not copied. */
+export const Reading = z
+  .object({
+    title: z.string().min(1),
+    /** Publisher or author, e.g. "OpenStax". */
+    source: z.string().min(1),
+    url: z.string().url().startsWith("https://"),
+    license: z.string().min(1),
+    /** Which parts to read, e.g. "Chapters 2-3". */
+    sections: z.string().optional(),
+  })
+  .strict();
+
+/** A concept question. The first choice is correct; `why` is shown after answering. */
+export const ConceptCheck = z
+  .object({
+    q: z.string().min(1),
+    choices: z.array(z.string().min(1)).min(2).max(5),
+    why: z.string().min(1),
+  })
+  .strict();
+
+/**
+ * "Section 0": required reading before a course's practice unlocks. Orients,
+ * names the ideas and builds intuition; it never works the site's challenges.
+ */
+export const Primer = z
+  .object({
+    /** Three to six core ideas, one sentence or two each. */
+    ideas: z.array(z.string().min(1)).min(2).max(8),
+    terms: z.array(z.object({ term: z.string().min(1), meaning: z.string().min(1) }).strict()).default([]),
+    /** A short worked-intuition paragraph: how to think about it, not how to answer a puzzle. */
+    intuition: z.string().min(1),
+    reading: z.array(Reading).min(1),
+    /** Optional gate: answer these to unlock the course's practice. */
+    check: z.array(ConceptCheck).max(4).default([]),
+  })
+  .strict();
+
 /**
  * A course equivalent: the skills a typical course of that name covers, as units.
  * Courses are a view over the skill tree, not a second tree: a skill can sit in
@@ -77,6 +116,7 @@ export const Course = z
     /** Rating each skill should hold for the course to count as done. */
     threshold: z.number().int().positive().default(1500),
     units: z.array(CourseUnit).min(1),
+    primer: Primer.optional(),
   })
   .strict();
 
@@ -158,6 +198,8 @@ export type Template = z.infer<typeof Template>;
 export type Course = z.infer<typeof Course>;
 export type CourseUnit = z.infer<typeof CourseUnit>;
 export type CourseStage = z.infer<typeof CourseStage>;
+export type Primer = z.infer<typeof Primer>;
+export type Reading = z.infer<typeof Reading>;
 
 /** A template's skill tags with weights filled in. The first is primary. */
 export const templateSkills = (t: Template) =>

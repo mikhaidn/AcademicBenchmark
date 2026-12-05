@@ -39,11 +39,15 @@ export async function seed(sql: Sql, pack: ContentPack, lock = readLock()): Prom
       for (const s of c.skills) await tx`INSERT INTO checkpoint_skills (checkpoint_id, skill_id) VALUES (${c.id}, ${s})`;
     }
 
-    // Courses: replace wholesale, like prereqs. Nothing at runtime references them.
-    await tx`DELETE FROM courses`;
+    // Courses: upsert, so runtime rows that reference them (primer reads) survive a reseed.
+    // Units and prereqs are content only and are replaced wholesale.
+    await tx`DELETE FROM course_prereqs`;
     for (const [i, c] of pack.courses.entries()) {
-      await tx`INSERT INTO courses (id, name, stage, equivalent, summary, threshold, sort_order)
-        VALUES (${c.id}, ${c.name}, ${c.stage}, ${c.equivalent}, ${c.summary}, ${c.threshold}, ${i})`;
+      await tx`INSERT INTO courses (id, name, stage, equivalent, summary, threshold, sort_order, primer)
+        VALUES (${c.id}, ${c.name}, ${c.stage}, ${c.equivalent}, ${c.summary}, ${c.threshold}, ${i}, ${c.primer ? tx.json(c.primer as never) : null})
+        ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, stage = EXCLUDED.stage, equivalent = EXCLUDED.equivalent,
+          summary = EXCLUDED.summary, threshold = EXCLUDED.threshold, sort_order = EXCLUDED.sort_order, primer = EXCLUDED.primer`;
+      await tx`DELETE FROM course_units WHERE course_id = ${c.id}`;
       for (const [pos, u] of c.units.entries()) {
         await tx`INSERT INTO course_units (course_id, position, name, labs, planned)
           VALUES (${c.id}, ${pos}, ${u.name}, ${u.labs}, ${u.planned})`;
@@ -51,6 +55,7 @@ export async function seed(sql: Sql, pack: ContentPack, lock = readLock()): Prom
           await tx`INSERT INTO course_unit_skills (course_id, position, skill_id) VALUES (${c.id}, ${pos}, ${s})`;
       }
     }
+    await tx`DELETE FROM courses WHERE NOT (id = ANY(${pack.courses.map((c) => c.id)}))`;
     for (const c of pack.courses)
       for (const p of c.prereqs) await tx`INSERT INTO course_prereqs (course_id, prereq_id) VALUES (${c.id}, ${p})`;
 

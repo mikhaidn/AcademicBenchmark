@@ -27,6 +27,15 @@ export DATABASE_URL=postgres://localhost/academic_benchmark
 pnpm db:migrate && pnpm db:seed
 ```
 
+## Writing a course primer
+
+A course's optional `primer` is its Section 0: required reading before practice
+unlocks on the course page. Keep it short and original: `ideas` (core ideas),
+`terms`, `intuition` (how to think about it, never a worked answer to a site
+challenge), `reading` (links to openly licensed books or courses, with source
+and license; they appear on the Credits page) and an optional `check` of concept
+questions (first choice correct).
+
 ## Writing a template
 
 Templates live in `packages/content/templates/**.yaml`. Example:
@@ -56,6 +65,7 @@ answer:
 - `answer.kind` is `number`, `set` (comma-separated, any order), `expression`
   (checked for symbolic equivalence) or `choice` (first choice is correct; order
   is shuffled per seed).
+- `code` is an optional listing shown in monospace above the prompt (programming items); `{expr}` placeholders work inside it, so write literal braces as `{{` `}}`.
 - `variants` is a word bank for non-numeric items: the seed picks a row and
   `[[field]]` is replaced with its value. See `templates/verbal/`.
 - `format: text` renders prose instead of LaTeX.

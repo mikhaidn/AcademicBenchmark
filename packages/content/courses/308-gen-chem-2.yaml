@@ -17,3 +17,35 @@ units:
   skills: [thermo.entropy]
   labs: [thermo]
   planned: [Free energy, Electrochemistry]
+primer:
+  ideas:
+  - Kinetics asks how fast a reaction goes. Rates depend on concentrations (rate laws) and on temperature (Arrhenius).
+  - First-order reactions have a constant half-life, which is why radioactive decay and drug clearance look alike.
+  - Equilibrium isn't stopped; forward and reverse rates are equal. K measures where the balance sits.
+  - Entropy and free energy decide which direction is spontaneous. Kinetics decides how fast you get there.
+  terms:
+  - term: Rate law
+    meaning: rate = k[A]^m[B]^n, with orders found by experiment.
+  - term: Activation energy
+    meaning: The energy barrier to react; it sets how strongly rate depends on temperature.
+  - term: Equilibrium constant
+    meaning: K, the ratio of products to reactants at equilibrium.
+  - term: Le Chatelier's principle
+    meaning: A disturbed equilibrium shifts to partly undo the disturbance.
+  intuition: Picture a two-room party with a door. People drift both ways. Soon the flows match and room counts
+    stop changing, though people keep crossing. That's dynamic equilibrium. Widening the door (a catalyst) gets
+    there faster but doesn't change the final split.
+  reading:
+  - title: Chemistry 2e
+    source: OpenStax
+    url: https://openstax.org/details/books/chemistry-2e
+    license: CC BY 4.0
+    sections: Chapters 12-14 and 16
+  check:
+  - q: 'Adding a catalyst to a reaction at equilibrium:'
+    choices:
+    - Doesn't change K; it only speeds up reaching equilibrium
+    - Increases K
+    - Shifts equilibrium toward products
+    - Stops the reverse reaction
+    why: A catalyst lowers the barrier both ways equally, so the balance point stays put.
