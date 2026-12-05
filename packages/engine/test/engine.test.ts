@@ -124,7 +124,8 @@ describe("selectNext", () => {
       "vocab.antonyms": { rating: 1100, attempted: 5, solved: 1 },
     };
     const t = selectNext({ ...base, subject: "verbal", mode: "weakest", skills })!;
-    expect(t.id).toBe("verbal.antonyms");
+    const primary = typeof t.skills[0] === "string" ? t.skills[0] : t.skills[0]!.id;
+    expect(primary).toBe("vocab.antonyms");
   });
   it("avoids immediate repeats", () => {
     const t = selectNext({ ...base, subject: "verbal", mode: "focus", focusSkill: "vocab.synonyms", recent: ["verbal.synonyms-core"] })!;
