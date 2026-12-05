@@ -4,8 +4,10 @@
  *
  * - Fresh items from every puzzle-playable skill in scope, interleaved.
  * - No hints and no feedback until the end; untimed.
- * - Pass at MASTERY_PASS. A pass marks the scope mastered and lifts each skill
- *   answered correctly to at least the course bar.
+ * - Pass at MASTERY_PASS. A pass only certifies "Mastered" when the check
+ *   covered enough of its blueprint (see coverage.ts); otherwise it is a
+ *   partial check. A pass lifts a skill to the course bar only when it was
+ *   answered correctly at least BOOST_MIN_CORRECT times with no misses.
  * - A failed attempt can be retaken after MASTERY_COOLDOWN, so it can't be
  *   brute-forced by re-rolling items.
  */
@@ -17,8 +19,9 @@ export const MASTERY_COOLDOWN = 24 * 60 * 60 * 1000;
 /** Items per skill in a unit check, and the most items in one check. */
 export const UNIT_ITEMS_PER_SKILL = 2;
 export const UNIT_MAX_ITEMS = 12;
-/** A course final asks one item per skill, up to this many. */
-export const FINAL_MAX_ITEMS = 24;
+/** A course final asks this many items per puzzle skill, up to FINAL_MAX_ITEMS. */
+export const FINAL_ITEMS_PER_SKILL = 2;
+export const FINAL_MAX_ITEMS = 32;
 /** Every check asks at least this many items, repeating skills if needed. */
 export const MIN_ITEMS = 4;
 
@@ -29,6 +32,12 @@ export interface MasteryRecord {
   passedAt?: number;
   /** Best score so far, 0..1. */
   best: number;
+  /**
+   * Skills tested in passing attempts (union). Mastery is judged against the
+   * course as it is now, so a pass from before a course grew stops counting
+   * once it no longer covers enough of it.
+   */
+  covered?: string[];
 }
 
 /**
@@ -83,25 +92,56 @@ export function retakeAt(rec: MasteryRecord | undefined): number {
   return rec.lastAt + MASTERY_COOLDOWN;
 }
 
-/** Record an attempt, keeping a pass and the best score. */
-export function recordMastery(rec: MasteryRecord | undefined, correct: number, total: number, now: number): MasteryRecord {
+/**
+ * Record an attempt, keeping a pass and the best score. `tested` is the
+ * skills the attempt's items tested; a passing attempt adds them to `covered`.
+ */
+export function recordMastery(rec: MasteryRecord | undefined, correct: number, total: number, now: number, tested: Iterable<string> = []): MasteryRecord {
   const score = total ? correct / total : 0;
   const passed = masteryPassed(correct, total);
+  const covered = passed ? [...new Set([...(rec?.covered ?? []), ...tested])] : rec?.covered;
   return {
     lastAt: now,
     best: Math.max(rec?.best ?? 0, score),
     ...(rec?.passedAt ? { passedAt: rec.passedAt } : passed ? { passedAt: now } : {}),
+    ...(covered?.length ? { covered } : {}),
   };
 }
 
+/** Merge two records of the same check (e.g. on import): earliest pass, best score, union of coverage. */
+export function mergeMastery(a: MasteryRecord | undefined, b: MasteryRecord | undefined): MasteryRecord | undefined {
+  if (!a || !b) return a ?? b;
+  const passedAt = a.passedAt && b.passedAt ? Math.min(a.passedAt, b.passedAt) : (a.passedAt ?? b.passedAt);
+  const covered = [...new Set([...(a.covered ?? []), ...(b.covered ?? [])])];
+  return { lastAt: Math.max(a.lastAt, b.lastAt), best: Math.max(a.best, b.best), ...(passedAt ? { passedAt } : {}), ...(covered.length ? { covered } : {}) };
+}
+
+/** One item's result in a check, by its primary skill. */
+export interface ItemResult {
+  skill: string;
+  correct: boolean;
+}
+
+/** A skill needs this many correct answers, and no misses, in a passed check to be lifted. */
+export const BOOST_MIN_CORRECT = 2;
+
 /**
- * After a pass, every skill answered correctly at least once is lifted to at
- * least the bar. Skills that were missed every time keep their earned rating,
- * so a pass doesn't paper over a real gap.
+ * After a pass, a skill is lifted to at least the bar only when the check
+ * asked it at least BOOST_MIN_CORRECT times and every answer was right. One
+ * correct answer is weak evidence (a 4-option guess succeeds 25% of the
+ * time), and a skill with any miss keeps its earned rating, so a pass doesn't
+ * paper over a real gap.
  */
-export function masteryBoost(skills: Record<string, SkillState>, solvedSkills: Iterable<string>, bar: number): Record<string, SkillState> {
+export function masteryBoost(skills: Record<string, SkillState>, results: Iterable<ItemResult>, bar: number): Record<string, SkillState> {
+  const tally = new Map<string, { right: number; wrong: number }>();
+  for (const r of results) {
+    const t = tally.get(r.skill) ?? { right: 0, wrong: 0 };
+    r.correct ? t.right++ : t.wrong++;
+    tally.set(r.skill, t);
+  }
   const out: Record<string, SkillState> = {};
-  for (const id of new Set(solvedSkills)) {
+  for (const [id, t] of tally) {
+    if (t.wrong || t.right < BOOST_MIN_CORRECT) continue;
     const st = skills[id];
     if (st && st.rating >= bar) continue;
     out[id] = { attempted: st?.attempted ?? 0, solved: st?.solved ?? 0, rating: bar };
@@ -109,10 +149,56 @@ export function masteryBoost(skills: Record<string, SkillState>, solvedSkills: I
   return out;
 }
 
+/** An attempt as far as rebuilding checks goes: which check, when, which skill, right or wrong. */
+export interface ExamAttempt {
+  exam?: string;
+  at: number;
+  correct: boolean;
+  /** Primary skill of the item, or undefined when the item is no longer in the bank. */
+  skill?: string;
+}
+
+/** One sitting of a check: all its items are recorded with the same time. */
+export interface Sitting {
+  exam: string;
+  at: number;
+  results: ItemResult[];
+  correct: number;
+  total: number;
+}
+
+/** Group exam-tagged attempts into sittings, oldest first. */
+export function sittings(attempts: Iterable<ExamAttempt>): Sitting[] {
+  const by = new Map<string, Sitting>();
+  for (const a of attempts) {
+    if (!a.exam) continue;
+    const k = `${a.exam}|${a.at}`;
+    const s = by.get(k) ?? { exam: a.exam, at: a.at, results: [], correct: 0, total: 0 };
+    s.total++;
+    if (a.correct) s.correct++;
+    if (a.skill) s.results.push({ skill: a.skill, correct: a.correct });
+    by.set(k, s);
+  }
+  return [...by.values()].sort((x, y) => x.at - y.at);
+}
+
+/**
+ * Rebuild check records from an attempt log, so passes travel with exported
+ * progress and every "Mastered" can be traced to the attempts behind it.
+ */
+export function masteryFromAttempts(attempts: Iterable<ExamAttempt>): Record<string, MasteryRecord> {
+  const out: Record<string, MasteryRecord> = {};
+  for (const s of sittings(attempts))
+    out[s.exam] = recordMastery(out[s.exam], s.correct, s.total, s.at, s.results.map((r) => r.skill));
+  return out;
+}
+
 /** Lab challenges per check: one alongside puzzles, more when a unit is labs-only, a few in a final. */
 export const UNIT_LAB_ITEMS = 1;
 export const LAB_ONLY_UNIT_ITEMS = 3;
 export const FINAL_LAB_ITEMS = 3;
+/** A final asks one lab challenge per lab-only skill, up to this many. */
+export const FINAL_MAX_LAB_ITEMS = 8;
 
 /** A lab challenge a check could ask, identified by its attempt key. */
 export interface LabOption {

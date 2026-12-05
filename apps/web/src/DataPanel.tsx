@@ -1,10 +1,29 @@
 import { importPack, makePack, type ImportResult } from "@academic-benchmark/content/browser";
 import { challengeKey, challengeTags, LABS } from "@academic-benchmark/labs";
-import { checkAnswer, replay } from "@academic-benchmark/engine";
+import { checkAnswer, masteryBoost, masteryFromAttempts, masteryPassed, mergeMastery, replay, sittings, type MasteryRecord } from "@academic-benchmark/engine";
 import { generate } from "@academic-benchmark/content/browser";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { builtin, calibrationOf, content, groupsFor, importedFrom, packs, savePacks, SUBJECTS, templateById, type Subject } from "./content.ts";
 import { download, emptyProgress, type AttemptRecord, type Progress } from "./store.ts";
+import { primarySkill } from "./mastery.ts";
+
+const courseBar = new Map(content.courses.map((c) => [c.id, c.threshold]));
+
+/** Check records from a progress file, keeping only well-formed ones. */
+function readMastery(raw: unknown): Record<string, MasteryRecord> {
+  if (!raw || typeof raw !== "object") return {};
+  const out: Record<string, MasteryRecord> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, Partial<MasteryRecord>>)) {
+    if (typeof v?.lastAt !== "number" || typeof v.best !== "number") continue;
+    out[k] = {
+      lastAt: v.lastAt,
+      best: Math.min(1, Math.max(0, v.best)),
+      ...(typeof v.passedAt === "number" ? { passedAt: v.passedAt } : {}),
+      ...(Array.isArray(v.covered) ? { covered: v.covered.filter((x): x is string => typeof x === "string") } : {}),
+    };
+  }
+  return out;
+}
 
 /** Lab challenges by attempt key, so imported lab attempts are re-rated too. */
 const labActivity = new Map(LABS.flatMap((l) => l.challenges.map((c) => [challengeKey(l, c), { tags: challengeTags(c), rating: c.rating }] as const)));
@@ -109,12 +128,13 @@ export function DataPanel({ subject, progress, setProgress }: Props) {
       exported_at: new Date().toISOString(),
       attempts: progress.attempts.map(({ deltas: _d, ...a }) => a),
       primers: progress.primers ?? {},
+      mastery: progress.mastery ?? {},
     });
     setMessage({ ok: true, text: `Exported ${progress.attempts.length} attempts.` });
   };
 
   const importProgress = async (file: File) => {
-    let raw: { format?: string; attempts?: unknown; primers?: unknown };
+    let raw: { format?: string; attempts?: unknown; primers?: unknown; mastery?: unknown };
     try {
       raw = (await readJson(file)) as typeof raw;
     } catch {
@@ -143,8 +163,19 @@ export function DataPanel({ subject, progress, setProgress }: Props) {
       calibratedAttempts: (id) => calibrationOf.get(id)?.attempts ?? 0,
       activity: (id) => labActivity.get(id),
     });
+    // Check records: the file's, this device's, and any rebuilt from exam-tagged attempts, merged.
+    const tagged = attempts.map((a) => ({ ...a, skill: primarySkill(a.templateId) }));
+    const mastery: Record<string, MasteryRecord> = {};
+    for (const src of [readMastery(raw.mastery), progress.mastery ?? {}, masteryFromAttempts(tagged)])
+      for (const [k, rec] of Object.entries(src)) mastery[k] = mergeMastery(mastery[k], rec)!;
+    // Replay rates every attempt but not the lift a passed check gives; reapply it.
+    for (const sit of sittings(tagged)) {
+      const bar = courseBar.get(sit.exam.split("/")[0]!);
+      if (bar && masteryPassed(sit.correct, sit.total)) Object.assign(r.skills, masteryBoost(r.skills, sit.results, bar));
+    }
     setProgress({
       ...emptyProgress(),
+      mastery,
       skills: r.skills,
       puzzleRatings: r.puzzleRatings,
       puzzleAttempts: r.puzzleAttempts,
@@ -162,7 +193,7 @@ export function DataPanel({ subject, progress, setProgress }: Props) {
       <h2>Import & export</h2>
       <div className="muted small">
         Question packs share puzzles (no student data). Imported puzzles start with a provisional rating: they move your ratings less until about 20
-        attempts settle them. Progress files hold your attempt history, and ratings are recomputed from it.
+        attempts settle them. Progress files hold your attempt history and test-out results; ratings and Mastered badges are recomputed from them.
       </div>
       <div className="row">
         <button className="secondary" onClick={exportQuestions}>
