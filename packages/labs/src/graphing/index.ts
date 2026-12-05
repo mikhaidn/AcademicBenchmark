@@ -12,6 +12,8 @@ export interface Viewport {
   xMax: number;
   yMin: number;
   yMax: number;
+  /** Grid and label spacing in world units (default 1). */
+  step?: number;
 }
 
 /**
@@ -276,7 +278,7 @@ export const graphingChallenges: GraphChallenge[] = [
   }),
   challenge({
     id: "rule-from-graph",
-    version: 1,
+    version: 2,
     title: "Name that graph",
     skills: ["alg.functions", { id: "alg.quadratics", weight: 0.5 }],
     rating: 1400,
@@ -286,7 +288,7 @@ export const graphingChallenges: GraphChallenge[] = [
         family === "linear"
           ? linearTarget(r)
           : { a: pick(r, family === "quadratic" ? [-2, -1, -0.5, 0.5, 1, 2] : [-2, -1, 1, 2, 3]), h: pick(r, range(-5, 5)), k: pick(r, range(-6, 6)) };
-      return { mode: "rule", seed, goal: "Type an equation for the dashed graph. Yours draws live as you type.", family, target, start: {}, points: [], view: VIEW };
+      return { mode: "rule", seed, goal: "Type an equation for the dashed graph. Yours is drawn when you check.", family, target, start: {}, points: [], view: VIEW };
     },
     hints: (i) => [
       `It's a ${FAMILIES[i.family].label.toLowerCase()}: ${FAMILIES[i.family].form}.`,
@@ -295,9 +297,9 @@ export const graphingChallenges: GraphChallenge[] = [
   }),
   challenge({
     id: "sine-match",
-    version: 1,
+    version: 2,
     title: "Tune the wave",
-    skills: ["trig.unit-circle", { id: "alg.functions", weight: 0.5 }],
+    skills: ["trig.graphs", { id: "alg.functions", weight: 0.5 }],
     rating: 1500,
     make: (r, seed) => ({
       mode: "match",

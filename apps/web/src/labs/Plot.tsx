@@ -12,6 +12,10 @@ interface Props {
   view: Viewport;
   curves: Curve[];
   points?: [number, number][];
+  /** Data points: smaller filled dots, for measurements. */
+  dots?: [number, number][];
+  /** Axis captions, e.g. "Force (N)". */
+  axes?: { x: string; y: string };
   /** A draggable point; onMove gets the raw coordinates, the caller snaps them. */
   handle?: { x: number; y: number; label: string; onMove: (x: number, y: number) => void; stepX: number; stepY: number };
   label: string;
@@ -27,12 +31,13 @@ const STYLE: Record<Curve["kind"], { stroke: string; width: number; dash?: strin
 };
 
 /** SVG function plot with a unit grid, axes, marked points and an optional drag handle. */
-export function Plot({ view, curves, points = [], handle, label }: Props) {
+export function Plot({ view, curves, points = [], dots = [], axes, handle, label }: Props) {
   const svg = useRef<SVGSVGElement>(null);
   const clip = useId();
   const sx = (x: number) => ((x - view.xMin) / (view.xMax - view.xMin)) * W;
   const sy = (y: number) => H - ((y - view.yMin) / (view.yMax - view.yMin)) * H;
-  const labelStep = view.xMax - view.xMin > 15 ? 2 : 1;
+  const step = view.step ?? 1;
+  const labelStep = step === 1 && view.xMax - view.xMin > 15 ? 2 : step;
 
   const path = (fn: (x: number) => number) => {
     const n = 480;
@@ -73,9 +78,10 @@ export function Plot({ view, curves, points = [], handle, label }: Props) {
   };
 
   const xs = [];
-  for (let x = Math.ceil(view.xMin); x <= view.xMax; x++) xs.push(x);
+  for (let x = Math.ceil(view.xMin / step) * step; x <= view.xMax; x += step) xs.push(x);
   const ys = [];
-  for (let y = Math.ceil(view.yMin); y <= view.yMax; y++) ys.push(y);
+  for (let y = Math.ceil(view.yMin / step) * step; y <= view.yMax; y += step) ys.push(y);
+  const major = (v: number) => (v / step) % 5 === 0;
 
   return (
     <svg
@@ -98,32 +104,45 @@ export function Plot({ view, curves, points = [], handle, label }: Props) {
       </defs>
       <rect width={W} height={H} fill="#fff" />
       {xs.map((x) => (
-        <line key={`gx${x}`} x1={sx(x)} x2={sx(x)} y1={0} y2={H} stroke={x % 5 === 0 ? "#E2E2DE" : "#F0F0ED"} />
+        <line key={`gx${x}`} x1={sx(x)} x2={sx(x)} y1={0} y2={H} stroke={major(x) ? "#E2E2DE" : "#F0F0ED"} />
       ))}
       {ys.map((y) => (
-        <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={0} x2={W} stroke={y % 5 === 0 ? "#E2E2DE" : "#F0F0ED"} />
+        <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={0} x2={W} stroke={major(y) ? "#E2E2DE" : "#F0F0ED"} />
       ))}
       <line x1={sx(0)} x2={sx(0)} y1={0} y2={H} stroke="#8A8C91" strokeWidth="1.5" />
       <line y1={sy(0)} y2={sy(0)} x1={0} x2={W} stroke="#8A8C91" strokeWidth="1.5" />
       {xs
-        .filter((x) => x !== 0 && x % labelStep === 0 && x > view.xMin && x < view.xMax)
+        .filter((x) => x !== 0 && Math.round(x / labelStep) * labelStep === x && x > view.xMin && x < view.xMax)
         .map((x) => (
           <text key={`lx${x}`} x={sx(x)} y={sy(0) + 16} className="tick" textAnchor="middle">
             {x}
           </text>
         ))}
       {ys
-        .filter((y) => y !== 0 && y % labelStep === 0 && y > view.yMin && y < view.yMax)
+        .filter((y) => y !== 0 && Math.round(y / labelStep) * labelStep === y && y > view.yMin && y < view.yMax)
         .map((y) => (
           <text key={`ly${y}`} x={sx(0) - 6} y={sy(y) + 4} className="tick" textAnchor="end">
             {y}
           </text>
         ))}
+      {axes && (
+        <>
+          <text x={W - 8} y={sy(0) - 8} className="tick" textAnchor="end">
+            {axes.x}
+          </text>
+          <text x={sx(0) + 8} y={16} className="tick">
+            {axes.y}
+          </text>
+        </>
+      )}
       <g clipPath={`url(#${clip})`}>
         {curves.map((c, i) => {
           const s = STYLE[c.kind];
           return <path key={i} d={path(c.fn)} fill="none" stroke={s.stroke} strokeWidth={s.width} strokeDasharray={s.dash} strokeLinecap="round" strokeLinejoin="round" />;
         })}
+        {dots.map(([x, y], i) => (
+          <circle key={`d${i}`} cx={sx(x)} cy={sy(y)} r={5} fill="#C77A1A" />
+        ))}
         {points.map(([x, y], i) => (
           <circle key={i} cx={sx(x)} cy={sy(y)} r={7} fill="#fff" stroke="#C77A1A" strokeWidth="3" />
         ))}

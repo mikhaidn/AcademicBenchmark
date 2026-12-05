@@ -1,6 +1,6 @@
 import { loadContent } from "@academic-benchmark/content";
 import { describe, expect, it } from "vitest";
-import { challengeKey, challengeTags, graphing, LABS } from "../src/index.ts";
+import { challengeKey, challengeTags, graphing, LABS, motion } from "../src/index.ts";
 
 const { FAMILIES, graphingLab, snap } = graphing;
 const skillIds = new Set(loadContent().groups.flatMap((g) => g.skills.map((s) => s.id)));
@@ -88,5 +88,83 @@ describe("graphing lab", () => {
     expect(FAMILIES.linear.latex({ m: -0.5, b: 0 })).toBe("y = -0.5x");
     expect(FAMILIES.quadratic.latex({ a: -1, h: -2, k: 4 })).toBe("y = -(x + 2)^2 + 4");
     expect(FAMILIES.sine.latex({ A: 2, B: 1, C: 0, D: -1 })).toBe("y = 2\\sin(x) - 1");
+  });
+});
+
+describe("motion lab", () => {
+  const { motionLab, range, flightTime, peak, trajectory, expectedValue, initialResponse, OPTIONS } = motion;
+  const byId = (id: string) => motionLab.challenges.find((c) => c.id === id)!;
+
+  it("matches textbook projectile results", () => {
+    const l = { angle: 45, speed: 20, height: 0, mass: 1 };
+    expect(range(l)).toBeCloseTo(400 / 9.8, 6);
+    expect(flightTime(l)).toBeCloseTo((2 * 20 * Math.SQRT1_2) / 9.8, 6);
+    expect(peak(l)).toBeCloseTo(200 / (2 * 9.8), 6);
+    const cliff = { angle: 0, speed: 5, height: 20, mass: 1 };
+    expect(range(cliff)).toBeCloseTo(5 * Math.sqrt(40 / 9.8), 6);
+    expect(trajectory(cliff)(range(cliff))).toBeCloseTo(0, 6);
+    expect(trajectory(l)(-1)).toBeNaN();
+  });
+
+  for (const c of motionLab.challenges) {
+    it(`${c.id}: deterministic, has hints, rejects the starting response`, () => {
+      for (const s of SEEDS) {
+        const inst = c.generate(s);
+        expect(c.generate(s)).toEqual(inst);
+        expect(c.hints(inst).length).toBeGreaterThan(0);
+        const start = initialResponse(inst);
+        const fb = c.check(inst, start);
+        if (inst.mode === "aim") {
+          const ok = Math.abs(range((start as { launch: motion.Launch }).launch) - inst.target.x) <= inst.target.halfWidth;
+          expect(fb.correct).toBe(ok);
+        } else if (inst.mode === "fair-test") expect(fb.correct).toBe(false);
+        else expect(fb.unreadable).toBe(true);
+      }
+    });
+  }
+
+  it("aim challenges have an exact slider setting that hits, and one step off misses for speed", () => {
+    for (const s of SEEDS) {
+      const angle = byId("aim-angle");
+      const ia = angle.generate(s);
+      if (ia.mode !== "aim") throw new Error();
+      const hits = Array.from({ length: 90 }, (_, i) => i).filter((a) => angle.check(ia, { launch: { ...ia.launch, angle: a } }).correct);
+      expect(hits.length, `seed ${s}`).toBeGreaterThan(0);
+      expect(hits.length).toBeLessThanOrEqual(6);
+
+      const speed = byId("aim-speed");
+      const is = speed.generate(s);
+      if (is.mode !== "aim") throw new Error();
+      const ok = Array.from({ length: 81 }, (_, i) => i / 2).filter((v) => speed.check(is, { launch: { ...is.launch, speed: v } }).correct);
+      expect(ok.length, `seed ${s}`).toBe(1);
+    }
+  });
+
+  it("predict and fit accept the answer within tolerance, with units, and reject a 15% miss", () => {
+    for (const id of ["off-the-edge", "predict-flight", "spring-fit"]) {
+      const c = byId(id);
+      for (const s of SEEDS) {
+        const inst = c.generate(s);
+        const want = expectedValue(inst);
+        expect(c.check(inst, { value: `${(want * 1.01).toFixed(2)} m` }).correct, `${id} ${s}`).toBe(true);
+        expect(c.check(inst, { value: String(want * 1.15 + 0.6) }).correct, `${id} ${s}`).toBe(false);
+        expect(c.check(inst, { value: "about ten" }).unreadable).toBe(true);
+      }
+    }
+  });
+
+  it("fair tests pass only when the tested variable is the single difference", () => {
+    const c = byId("fair-test");
+    for (const s of SEEDS) {
+      const inst = c.generate(s);
+      if (inst.mode !== "fair-test") throw new Error();
+      const [a] = inst.start;
+      const other = OPTIONS[inst.variable].find((x) => x !== a[inst.variable])!;
+      expect(c.check(inst, { runs: [a, { ...a, [inst.variable]: other }] }).correct).toBe(true);
+      expect(c.check(inst, { runs: [a, { ...a }] }).correct).toBe(false);
+      const confound = motion.VARIABLES.find((v) => v.id !== inst.variable)!.id;
+      const bad = { ...a, [inst.variable]: other, [confound]: OPTIONS[confound].find((x) => x !== a[confound])! };
+      expect(c.check(inst, { runs: [a, bad] }).message).toMatch(/Not fair/);
+    }
   });
 });

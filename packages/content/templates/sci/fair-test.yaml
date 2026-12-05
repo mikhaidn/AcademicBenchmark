@@ -1,0 +1,21 @@
+id: sci.fair-test-concepts
+version: 1
+skills: [sci.variables]
+rating: 1150
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+  - { q: "Maya tests whether fertilizer helps plants grow. She gives fertilizer to plants on a sunny windowsill and none to plants in a dark closet. What is wrong with her test?", right: "Light also differs, so she can't tell what caused any difference", w1: "She should use more fertilizer", w2: "Nothing; it is a fair test", w3: "She should measure the plants every hour" }
+  - { q: "In an experiment on how ramp height affects a toy car's speed, ramp height is the:", right: "Independent variable", w1: "Dependent variable", w2: "Controlled variable", w3: "Hypothesis" }
+  - { q: "In an experiment on how ramp height affects a toy car's speed, the car's speed is the:", right: "Dependent variable", w1: "Independent variable", w2: "Controlled variable", w3: "Constant error" }
+  - { q: "Why do scientists repeat each trial of an experiment several times?", right: "To reduce the effect of random measurement errors", w1: "To make the results come out the way they predicted", w2: "Because the first result is always wrong", w3: "To change more variables at once" }
+  - { q: "A student tests which paper towel brand absorbs the most water. Which should be kept the same for every brand?", right: "The size of the towel and the amount of water", w1: "The brand of the towel", w2: "The amount of water each towel absorbs", w3: "Nothing needs to stay the same" }
+  - { q: "Two groups of mice get the same food, but only one group gets a new vitamin. The group without the vitamin is the:", right: "Control group", w1: "Experimental group", w2: "Independent variable", w3: "Dependent variable" }
+  - { q: "Leo finds that students who eat breakfast get higher test scores. What can he conclude?", right: "The two are related, but this alone doesn't show breakfast causes higher scores", w1: "Breakfast causes higher test scores", w2: "Higher test scores cause students to eat breakfast", w3: "Breakfast and test scores are unrelated" }
+  - { q: "A test changes both the type of ball and the height it is dropped from. Why is it hard to interpret?", right: "Two variables changed, so either could explain the result", w1: "Balls should never be dropped", w2: "Height cannot be measured accurately", w3: "It needs a hypothesis written first" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - "A fair test changes one thing on purpose, measures one thing, and keeps everything else the same."

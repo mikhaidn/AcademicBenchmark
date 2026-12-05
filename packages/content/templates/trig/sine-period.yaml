@@ -1,0 +1,24 @@
+id: trig.sine-period
+version: 1
+skills: [trig.graphs]
+rating: 1500
+instruction: Give the period of the function
+params:
+  A: { int: [2, 5] }
+  D: { int: [-4, 4] }
+prompt: "y = {A}\\[[fn]]\\left([[inner]]\\right) + {D}"
+variants:
+  - { fn: sin, inner: "2x", period: "\\pi" }
+  - { fn: cos, inner: "3x", period: "\\frac{2\\pi}{3}" }
+  - { fn: sin, inner: "4x", period: "\\frac{\\pi}{2}" }
+  - { fn: cos, inner: "\\frac{x}{2}", period: "4\\pi" }
+  - { fn: sin, inner: "\\pi x", period: "2" }
+  - { fn: cos, inner: "\\frac{\\pi x}{2}", period: "4" }
+  - { fn: sin, inner: "6x", period: "\\frac{\\pi}{3}" }
+  - { fn: cos, inner: "\\frac{\\pi x}{3}", period: "6" }
+answer:
+  kind: number
+  latex: "[[period]]"
+hints:
+  - "For y = A sin(Bx) or A cos(Bx), one full cycle takes 2π / |B|."
+  - "Amplitude and midline don't change the period."
