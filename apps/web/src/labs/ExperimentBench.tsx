@@ -1,5 +1,5 @@
 import { motion, type MotionInstance, type MotionResponse } from "@academic-benchmark/labs";
-import { Plot, type Curve } from "./Plot.tsx";
+import { Plot, type Curve, type Handle } from "./Plot.tsx";
 import type { BenchProps, Workbench } from "./workbench.ts";
 
 const { VARIABLES, OPTIONS, range, peak, trajectory, expectedValue, slopeThroughOrigin, initialResponse, n2 } = motion;
@@ -62,6 +62,20 @@ function PredictView({ instance, response, onChange, feedback }: BenchProps<Moti
   const done = !!feedback;
   const text = "value" in response ? response.value : "";
   const unit = instance.mode === "fit" ? instance.unit : instance.ask === "time" ? "s" : "m";
+  // Mark your prediction on the graph by dragging, or type it. Nothing is simulated until you check.
+  const guess = text.trim() === "" ? undefined : Number(text);
+  const v = instance.view;
+  const clampTo = (x: number, lo: number, hi: number) => Math.round(Math.min(hi, Math.max(lo, x)) * 10) / 10;
+  const set = (x: number) => onChange({ value: String(x) });
+  const handle: Handle | undefined = done
+    ? undefined
+    : instance.mode === "fit"
+      ? { x: instance.askAt, y: Number.isFinite(guess) ? guess! : (v.yMin + v.yMax) / 2, label: `Drag up or down to predict at ${instance.askAt}`, stepX: 0, stepY: 0.1, onMove: (_x, y) => set(clampTo(y, Math.max(0, v.yMin), v.yMax)) }
+      : instance.ask === "range"
+        ? { x: Number.isFinite(guess) ? guess! : v.xMax / 2, y: 0, label: "Drag along the ground to where it lands", stepX: 0.1, stepY: 0, onMove: (x) => set(clampTo(x, 0, v.xMax)) }
+        : instance.ask === "peak"
+          ? { x: 0, y: Number.isFinite(guess) ? guess! : v.yMax / 2, label: "Drag up or down to the highest point", stepX: 0, stepY: 0.1, onMove: (_x, y) => set(clampTo(y, 0, v.yMax)) }
+          : undefined;
   let plot;
   if (instance.mode === "fit") {
     const k = slopeThroughOrigin(instance.data);
@@ -69,10 +83,10 @@ function PredictView({ instance, response, onChange, feedback }: BenchProps<Moti
     const asked: [number, number][] = done ? [[instance.askAt, expectedValue(instance)]] : [];
     plot = (
       <>
-        <Plot view={instance.view} curves={curves} dots={instance.data} points={asked} label={`Data plot. ${instance.goal}`} axes={{ x: instance.xLabel, y: instance.yLabel }} />
+        <Plot view={instance.view} curves={curves} dots={instance.data} points={asked} handle={handle} label={`Data plot. ${instance.goal}`} axes={{ x: instance.xLabel, y: instance.yLabel }} />
         <div className="legend small muted">
           <span><i className="sw dot" /> Measurements</span>
-          {done && <span><i className="sw answer" /> Trend and prediction</span>}
+          {done ? <span><i className="sw answer" /> Trend and prediction</span> : <span>Drag the blue dot to your prediction, or type it below.</span>}
         </div>
       </>
     );
@@ -84,10 +98,11 @@ function PredictView({ instance, response, onChange, feedback }: BenchProps<Moti
           view={instance.view}
           curves={[ground(l), ...(done ? [{ kind: "answer" as const, fn: trajectory(l) }] : [])]}
           points={done ? [[range(l), 0]] : []}
+          handle={handle}
           label={`Launch field. ${instance.goal}`}
           axes={{ x: "distance (m)", y: "height (m)" }}
         />
-        <div className="legend small muted">{done ? <span><i className="sw answer" /> What actually happened</span> : <span>Predict first. The run plays when you check.</span>}</div>
+        <div className="legend small muted">{done ? <span><i className="sw answer" /> What actually happened</span> : <span>Predict first. The run plays when you check.{handle ? " Drag the blue dot to mark your prediction, or type it below." : ""}</span>}</div>
       </>
     );
   }

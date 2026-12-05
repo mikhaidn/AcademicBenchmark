@@ -252,6 +252,12 @@ fieldset:disabled .choice { cursor: default; }
 .cad-legend { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 4px; padding: 6px 10px; background: #ffffffd9; border-radius: 8px; max-width: 50%; }
 .cad-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
 .cad-help { position: absolute; bottom: 8px; left: 10px; background: #ffffffc0; padding: 2px 6px; border-radius: 6px; }
+.cad-readout { position: absolute; top: 50px; left: 10px; background: #fffffff0; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line-soft); font-variant-numeric: tabular-nums; pointer-events: none; }
+.cad-num > span.scrub { cursor: ew-resize; user-select: none; touch-action: none; }
+.cad-num > span.scrub:hover { color: var(--accent); }
+.cad-sketch.editable { width: 220px; height: 220px; touch-action: none; }
+.cad-sketch .vtx { cursor: grab; }
+.cad-sketch .mid { cursor: copy; }
 .cad-chip { min-height: 32px; padding: 0 10px; border: 1px solid #c9c9c4; border-radius: 8px; background: #fff; color: var(--ink-2); font-size: 13px; font-weight: 500; cursor: pointer; }
 .cad-chip:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-dark); }
 .cad-chip:disabled { opacity: 0.5; cursor: default; }

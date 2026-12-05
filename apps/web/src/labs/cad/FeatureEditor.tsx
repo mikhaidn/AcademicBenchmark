@@ -1,9 +1,39 @@
 import { cad, type Feature, type Model, type Op, type Pattern, type Plane, type Profile, type Shape, type Vec3 } from "@academic-benchmark/labs";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from "react";
+import { snapMm } from "./handles.ts";
 
-/** A number box that lets you type freely ("-", "3.") and only commits real numbers. */
+/**
+ * A number box that lets you type freely ("-", "3.") and only commits real numbers.
+ * Drag its label left or right to scrub the value, like the fields in most CAD tools.
+ */
 export function Num({ value, onChange, label, disabled, step = 1, min }: { value: number; onChange: (v: number) => void; label: string; disabled?: boolean; step?: number; min?: number }) {
   const [text, setText] = useState(String(value));
+  const scrub = useRef<{ x: number; v: number; moved: boolean }>(undefined);
+  const onDown = (e: RPointerEvent<HTMLSpanElement>) => {
+    if (disabled || e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    scrub.current = { x: e.clientX, v: value, moved: false };
+  };
+  const onMove = (e: RPointerEvent<HTMLSpanElement>) => {
+    const s = scrub.current;
+    if (!s) return;
+    const dx = e.clientX - s.x;
+    if (!s.moved && Math.abs(dx) < 3) return;
+    s.moved = true;
+    // 4 px per step; Shift for tenths of a step.
+    const st = e.shiftKey ? step / 10 : step;
+    let v = Math.round((s.v + Math.round(dx / 4) * st) / st) * st;
+    v = Number(v.toFixed(4));
+    if (min !== undefined) v = Math.max(min, v);
+    if (v !== value) {
+      setText(String(v));
+      onChange(v);
+    }
+  };
+  const onUp = (e: RPointerEvent<HTMLSpanElement>) => {
+    if (scrub.current?.moved) e.preventDefault();
+    scrub.current = undefined;
+  };
   useEffect(() => {
     if (Number(text) !== value) setText(String(value));
     // Only resync when the value changes from outside.
@@ -11,7 +41,9 @@ export function Num({ value, onChange, label, disabled, step = 1, min }: { value
   }, [value]);
   return (
     <label className="cad-num">
-      <span>{label}</span>
+      <span className={disabled ? undefined : "scrub"} title={disabled ? undefined : "Drag left or right to change (Shift for finer steps)"} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onClick={(e) => e.preventDefault()}>
+        {label}
+      </span>
       <input
         type="number"
         inputMode="decimal"
@@ -65,9 +97,19 @@ function parsePts(s: string): [number, number][] | undefined {
   return pts as [number, number][];
 }
 
-function ProfileSketch({ profile, axis }: { profile: Profile; axis?: boolean }) {
-  // A small drawing of the sketch so students can see what they typed.
-  let pts: [number, number][] = [];
+type Pt = [number, number];
+
+/**
+ * A drawing of the sketch. Drag the dots to reshape it: polygon corners, the
+ * rectangle's far corner or the circle's edge. Drag a small midpoint dot to add a
+ * corner there; double-click a corner to remove it.
+ */
+function ProfileSketch({ profile, axis, onChange, disabled }: { profile: Profile; axis?: boolean; onChange?: (p: Profile) => void; disabled?: boolean }) {
+  const svg = useRef<SVGSVGElement>(null);
+  // The view box stays put while dragging, so the drawing doesn't slide under the pointer.
+  const [frozen, setFrozen] = useState<string>();
+  const drag = useRef<(p: Pt, fine: boolean) => void>(undefined);
+  let pts: Pt[] = [];
   if (profile.kind === "polygon") pts = profile.pts;
   else if (profile.kind === "rect") pts = [[0, 0], [profile.w, 0], [profile.w, profile.h], [0, profile.h]];
   else pts = Array.from({ length: 48 }, (_, i) => [(profile.d / 2) * Math.cos((i / 48) * 2 * Math.PI), (profile.d / 2) * Math.sin((i / 48) * 2 * Math.PI)]);
@@ -77,13 +119,80 @@ function ProfileSketch({ profile, axis }: { profile: Profile; axis?: boolean }) 
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   const span = Math.max(x1 - x0, y1 - y0, 1);
   const pad = span * 0.12;
-  const vb = `${x0 - pad} ${-(y1 + pad)} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}`;
+  const vb = frozen ?? `${x0 - pad} ${-(y1 + pad)} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}`;
+  const unit = Number(vb.split(" ")[2]) / 1.24;
+  const editable = !!onChange && !disabled;
+  const r = unit / 26;
+
+  const toSketch = (e: RPointerEvent): Pt | undefined => {
+    const m = svg.current?.getScreenCTM();
+    if (!m) return undefined;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    return [p.x, -p.y];
+  };
+  const begin = (e: RPointerEvent<SVGElement>, set: (p: Pt, fine: boolean) => void) => {
+    if (!editable || e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    svg.current?.setPointerCapture(e.pointerId);
+    setFrozen(vb);
+    drag.current = set;
+  };
+  const snap = (p: Pt, fine: boolean): Pt => [axis ? Math.max(0, snapMm(p[0], fine)) : snapMm(p[0], fine), snapMm(p[1], fine)];
+  const grips: { key: string; at: Pt; mid?: boolean; down: (e: RPointerEvent<SVGElement>) => void; dbl?: () => void }[] = [];
+  if (profile.kind === "polygon") {
+    const P = profile.pts;
+    P.forEach((p, i) => {
+      grips.push({
+        key: `v${i}`,
+        at: p,
+        down: (e) => begin(e, (q, fine) => onChange!({ kind: "polygon", pts: P.map((o, j) => (j === i ? snap(q, fine) : o)) })),
+        dbl: P.length > 3 ? () => onChange!({ kind: "polygon", pts: P.filter((_, j) => j !== i) }) : undefined,
+      });
+      const n = P[(i + 1) % P.length]!;
+      grips.push({
+        key: `m${i}`,
+        at: [(p[0] + n[0]) / 2, (p[1] + n[1]) / 2],
+        mid: true,
+        down: (e) => begin(e, (q, fine) => onChange!({ kind: "polygon", pts: [...P.slice(0, i + 1), snap(q, fine), ...P.slice(i + 1)] })),
+      });
+    });
+  } else if (profile.kind === "rect") {
+    grips.push({ key: "c", at: [profile.w, profile.h], down: (e) => begin(e, (q, fine) => onChange!({ ...profile, w: Math.max(0.5, snapMm(q[0], fine)), h: Math.max(0.5, snapMm(q[1], fine)) })) });
+  } else {
+    grips.push({ key: "d", at: [profile.d / 2, 0], down: (e) => begin(e, (q, fine) => onChange!({ ...profile, d: Math.max(0.5, snapMm(2 * Math.hypot(q[0], q[1]), fine)) })) });
+  }
+
   return (
-    <svg className="cad-sketch" viewBox={vb} role="img" aria-label="Sketch preview">
+    <svg
+      ref={svg}
+      className={editable ? "cad-sketch editable" : "cad-sketch"}
+      viewBox={vb}
+      role="img"
+      aria-label={editable ? "Sketch: drag the dots to reshape it" : "Sketch preview"}
+      onPointerMove={(e) => {
+        const p = drag.current && toSketch(e);
+        if (p) drag.current!(p, e.shiftKey);
+      }}
+      onPointerUp={() => {
+        drag.current = undefined;
+        setFrozen(undefined);
+      }}
+    >
       <line x1={x0 - pad} x2={x1 + pad} y1={0} y2={0} stroke="#d33" strokeWidth={span / 150} />
       <line y1={-(y0 - pad)} y2={-(y1 + pad)} x1={0} x2={0} stroke={axis ? "#33d" : "#2a2"} strokeWidth={span / (axis ? 80 : 150)} strokeDasharray={axis ? `${span / 30} ${span / 50}` : undefined} />
-      <polygon points={pts.map((p) => `${p[0]},${-p[1]}`).join(" ")} fill="#8aa6d633" stroke="#2f5fb8" strokeWidth={span / 100} />
-      {profile.kind === "polygon" && pts.map((p, i) => <circle key={i} cx={p[0]} cy={-p[1]} r={span / 70} fill="#2f5fb8" />)}
+      <polygon points={pts.map((p) => `${p[0]},${-p[1]}`).join(" ")} fill="#8aa6d633" stroke="#2f5fb8" strokeWidth={unit / 100} />
+      {editable
+        ? grips.map((g) =>
+            g.mid ? (
+              <circle key={g.key} className="mid" cx={g.at[0]} cy={-g.at[1]} r={r * 0.6} fill="#fff" stroke="#2f5fb8" strokeWidth={unit / 160} onPointerDown={g.down} />
+            ) : (
+              <circle key={g.key} className="vtx" cx={g.at[0]} cy={-g.at[1]} r={r} fill="#e08a1e" stroke="#fff" strokeWidth={unit / 160} onPointerDown={g.down} onDoubleClick={g.dbl}>
+                <title>{`${g.at[0]}, ${g.at[1]}`}</title>
+              </circle>
+            ),
+          )
+        : profile.kind === "polygon" && pts.map((p, i) => <circle key={i} cx={p[0]} cy={-p[1]} r={span / 70} fill="#2f5fb8" />)}
     </svg>
   );
 }
@@ -134,7 +243,7 @@ function ProfileEditor({ profile, onChange, disabled, revolve }: { profile: Prof
           )}
           {profile.kind === "polygon" && (
             <label className="cad-points">
-              <span className="tiny muted">One point per line: x, y</span>
+              <span className="tiny muted">One point per line: x, y. Or drag the corners in the drawing.</span>
               <textarea
                 rows={Math.min(10, Math.max(4, profile.pts.length + 1))}
                 value={text}
@@ -151,7 +260,11 @@ function ProfileEditor({ profile, onChange, disabled, revolve }: { profile: Prof
             </label>
           )}
         </div>
-        <ProfileSketch profile={profile} axis={revolve} />
+        <ProfileSketch profile={profile} axis={revolve} disabled={disabled} onChange={(p) => {
+          if (p.kind === "polygon") setText(ptsText(p.pts));
+          setBad(false);
+          onChange(p);
+        }} />
       </div>
     </div>
   );
@@ -296,8 +409,14 @@ function FeatureCard({ f, i, n, error, open, setOpen, update, move, remove, disa
 }
 
 /** The feature tree: the part's recipe, top to bottom, like the history panel in any CAD tool. */
-export function FeatureEditor({ model, onChange, errors, disabled, extra }: { model: Model; onChange: (m: Model) => void; errors: Record<string, string>; disabled?: boolean; extra?: ReactNode }) {
-  const [open, setOpen] = useState<string | undefined>(model.features.at(-1)?.id);
+export function FeatureEditor({ model, onChange, errors, disabled, extra, open: openProp, onOpen }: {
+  model: Model; onChange: (m: Model) => void; errors: Record<string, string>; disabled?: boolean; extra?: ReactNode;
+  /** The expanded feature, when the caller wants to know (it gets the 3D drag grips). */
+  open?: string; onOpen?: (id: string | undefined) => void;
+}) {
+  const [openLocal, setOpenLocal] = useState<string | undefined>(model.features.at(-1)?.id);
+  const open = onOpen ? openProp : openLocal;
+  const setOpen = onOpen ?? setOpenLocal;
   const set = (features: Feature[]) => onChange({ ...model, features });
   const add = (kind: Exclude<Shape["kind"], "mesh">) => {
     const anySolid = model.features.some((f) => f.op === "add");

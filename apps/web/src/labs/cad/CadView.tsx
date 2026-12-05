@@ -1,8 +1,9 @@
 import type { CadInstance, CadResponse, Vec3 } from "@academic-benchmark/labs";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Euler, Matrix4, Vector3 } from "three";
 import type { BenchProps } from "../workbench.ts";
 import { FeatureEditor } from "./FeatureEditor.tsx";
+import { featureHandles } from "./handles.ts";
 import { ExportBar, Measurements } from "./Panels.tsx";
 import { buildKey, useBuild, useManifold, useStatic } from "./useBuild.ts";
 import { Viewport, type Ghost } from "./Viewport.tsx";
@@ -62,6 +63,25 @@ export default function CadView({ instance, response, onChange, feedback }: Benc
   }, [zones, showTarget, locked, instance, check]);
 
   const setModel = (model: CadResponse["model"]) => onChange({ ...response, model, measure: undefined });
+
+  // 3D drag grips for the expanded feature. A drag fires many edits before React
+  // re-renders, so read the latest response from a ref.
+  const latest = useRef(response);
+  latest.current = response;
+  const [open, setOpen] = useState<string | undefined>(() => response.model.features.at(-1)?.id);
+  useEffect(() => setOpen(latest.current.model.features.at(-1)?.id), [instance]);
+  const handles = useMemo(() => {
+    const f = !locked && !orientMode ? response.model.features.find((x) => x.id === open) : undefined;
+    return f
+      ? featureHandles(f, (nf) => {
+          const r = latest.current;
+          const next = { ...r, model: { ...r.model, features: r.model.features.map((x) => (x.id === nf.id ? nf : x)) }, measure: undefined };
+          latest.current = next;
+          onChange(next);
+        })
+      : [];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [response.model, open, locked, orientMode]);
   const setOrient = (orient: Vec3) => onChange({ ...response, orient, measure: undefined });
 
   return (
@@ -72,7 +92,7 @@ export default function CadView({ instance, response, onChange, feedback }: Benc
         ))}
       </ul>
       {err && <div className="warn">The 3D engine couldn't load in this browser ({err}). Try a recent Chrome, Edge, Firefox or Safari.</div>}
-      <Viewport mesh={built.raw} flags={showOverhang ? built.flags : undefined} ghosts={ghosts} fitKey={`${instance.seed}`} />
+      <Viewport mesh={built.raw} flags={showOverhang ? built.flags : undefined} ghosts={ghosts} fitKey={`${instance.seed}`} handles={handles} />
       <div className="cad-panels">
         {orientMode ? (
           <div className="cad-tree">
@@ -96,7 +116,7 @@ export default function CadView({ instance, response, onChange, feedback }: Benc
             </div>
           </div>
         ) : (
-          <FeatureEditor model={response.model} onChange={setModel} errors={built.errors} disabled={locked} />
+          <FeatureEditor model={response.model} onChange={setModel} errors={built.errors} disabled={locked} open={open} onOpen={setOpen} />
         )}
         <div className="cad-side">
           <div className="card-title">Measurements</div>

@@ -1,7 +1,8 @@
 import type { RawMesh } from "@academic-benchmark/labs";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import type { Handle3D } from "./handles.ts";
 
 export interface Ghost {
   mesh: RawMesh;
@@ -16,6 +17,8 @@ interface Props {
   ghosts?: Ghost[];
   /** Bump to re-frame the camera on the part. */
   fitKey?: string;
+  /** Drag grips for the feature being edited. */
+  handles?: Handle3D[];
 }
 
 export type ViewName = "iso" | "front" | "top" | "right";
@@ -43,9 +46,13 @@ function geometry(m: RawMesh, flags?: Uint8Array): THREE.BufferGeometry {
 }
 
 /** A Z-up 3D view of the part on a 1 cm grid print bed, with orbit, pan and zoom. */
-export function Viewport({ mesh, flags, ghosts = [], fitKey }: Props) {
+export function Viewport({ mesh, flags, ghosts = [], fitKey, handles = [] }: Props) {
   const host = useRef<HTMLDivElement>(null);
-  const api = useRef<{ setPart: (m?: RawMesh, f?: Uint8Array) => void; setGhosts: (g: Ghost[]) => void; view: (v: ViewName) => void; fit: () => void; refit: () => void }>(undefined);
+  const api = useRef<{ setPart: (m?: RawMesh, f?: Uint8Array) => void; setGhosts: (g: Ghost[]) => void; setHandles: (h: Handle3D[]) => void; view: (v: ViewName) => void; fit: () => void; refit: () => void }>(undefined);
+  const handlesRef = useRef(handles);
+  handlesRef.current = handles;
+  // The grip under the pointer (or being dragged), for the readout.
+  const [hot, setHot] = useState<{ id: string; dragging: boolean }>();
 
   useEffect(() => {
     const el = host.current!;
@@ -81,7 +88,8 @@ export function Viewport({ mesh, flags, ghosts = [], fitKey }: Props) {
 
     const part = new THREE.Group();
     const ghostGroup = new THREE.Group();
-    scene.add(part, ghostGroup);
+    const grips = new THREE.Group();
+    scene.add(part, ghostGroup, grips);
     const clear = (g: THREE.Group) => {
       for (const c of [...g.children]) {
         g.remove(c);
@@ -91,7 +99,11 @@ export function Viewport({ mesh, flags, ghosts = [], fitKey }: Props) {
       }
     };
 
-    const render = () => renderer.render(scene, camera);
+    const render = () => {
+      // Keep grips the same size on screen whatever the zoom.
+      for (const g of grips.children) g.scale.setScalar(camera.position.distanceTo(g.position) * 0.021);
+      renderer.render(scene, camera);
+    };
     controls.addEventListener("change", render);
     const resize = () => {
       const w = el.clientWidth;
@@ -148,6 +160,39 @@ export function Viewport({ mesh, flags, ghosts = [], fitKey }: Props) {
         }
         render();
       },
+      setHandles: (hs) => {
+        for (const g of [...grips.children]) {
+          grips.remove(g);
+          g.traverse((o) => {
+            (o as THREE.Mesh).geometry?.dispose();
+            ((o as THREE.Mesh).material as THREE.Material | undefined)?.dispose();
+          });
+        }
+        for (const h of hs) {
+          const g = new THREE.Group();
+          g.position.set(...h.at);
+          g.userData.id = h.id;
+          const mat = () => new THREE.MeshBasicMaterial({ color: h.color, depthTest: false, transparent: true });
+          if (h.dir) {
+            const ball = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 12), mat());
+            const cone = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.1, 16), mat());
+            cone.position.y = 1.05;
+            const arrow = new THREE.Group();
+            arrow.add(ball, cone);
+            arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...h.dir));
+            g.add(arrow);
+          } else {
+            const disk = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.25, 24), mat());
+            disk.rotation.x = Math.PI / 2;
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.12, 8, 32), mat());
+            g.add(disk, ring);
+          }
+          g.renderOrder = 10;
+          g.traverse((o) => (o.renderOrder = 10));
+          grips.add(g);
+        }
+        render();
+      },
       view: (v) => {
         dir = v === "front" ? new THREE.Vector3(0, -1, 0.0001) : v === "top" ? new THREE.Vector3(0, -0.0001, 1) : v === "right" ? new THREE.Vector3(1, 0, 0.0001) : new THREE.Vector3(0.55, -0.75, 0.5);
         frame();
@@ -158,8 +203,73 @@ export function Viewport({ mesh, flags, ghosts = [], fitKey }: Props) {
         frame();
       },
     };
+    // Grips: a capture-phase listener on the wrapper sees the press before the orbit controls do.
+    const ray = new THREE.Raycaster();
+    const castAt = (e: PointerEvent) => {
+      const r = renderer.domElement.getBoundingClientRect();
+      ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+      return ray.ray;
+    };
+    const gripAt = (e: PointerEvent): string | undefined => {
+      castAt(e);
+      const hit = ray.intersectObjects(grips.children, true)[0];
+      let o: THREE.Object3D | null = hit?.object ?? null;
+      while (o && !o.userData.id) o = o.parent;
+      return o?.userData.id as string | undefined;
+    };
+    /** Where along the line A + t·d the pointer ray passes closest. */
+    const along = (r: THREE.Ray, a: THREE.Vector3, d: THREE.Vector3) => {
+      const w0 = a.clone().sub(r.origin);
+      const b = d.dot(r.direction);
+      const den = 1 - b * b;
+      if (den < 1e-4) return undefined; // looking straight down the axis
+      return (b * r.direction.dot(w0) - d.dot(w0)) / den;
+    };
+    const onBed = (r: THREE.Ray, z: number) => r.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -z), new THREE.Vector3()) ?? undefined;
+    let drag: { id: string; move: (e: PointerEvent) => void } | undefined;
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      const id = gripAt(e);
+      const h = id && handlesRef.current.find((x) => x.id === id);
+      if (!h) return;
+      e.stopPropagation();
+      e.preventDefault();
+      controls.enabled = false;
+      const set = h.start();
+      const a = new THREE.Vector3(...h.at);
+      if (h.dir) {
+        const d = new THREE.Vector3(...h.dir);
+        const t0 = along(castAt(e), a, d) ?? 0;
+        drag = { id: h.id, move: (ev) => { const t = along(castAt(ev), a, d); if (t !== undefined) set([t - t0, 0], ev.shiftKey); } };
+      } else {
+        const p0 = onBed(castAt(e), a.z) ?? a;
+        drag = { id: h.id, move: (ev) => { const p = onBed(castAt(ev), a.z); if (p) set([p.x - p0.x, p.y - p0.y], ev.shiftKey); } };
+      }
+      setHot({ id: h.id, dragging: true });
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up, { once: true });
+    };
+    const move = (e: PointerEvent) => drag?.move(e);
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      drag = undefined;
+      controls.enabled = true;
+      setHot(undefined);
+    };
+    const hover = (e: PointerEvent) => {
+      if (drag || e.buttons) return;
+      const id = gripAt(e);
+      renderer.domElement.style.cursor = id ? "grab" : "";
+      setHot((cur) => (cur?.id === id ? cur : id ? { id, dragging: false } : undefined));
+    };
+    el.addEventListener("pointerdown", down, { capture: true });
+    el.addEventListener("pointermove", hover);
+
     resize();
     return () => {
+      el.removeEventListener("pointerdown", down, { capture: true });
+      el.removeEventListener("pointermove", hover);
+      window.removeEventListener("pointermove", move);
       ro.disconnect();
       controls.dispose();
       clear(part);
@@ -172,6 +282,8 @@ export function Viewport({ mesh, flags, ghosts = [], fitKey }: Props) {
   useEffect(() => api.current?.setPart(mesh, flags), [mesh, flags]);
   useEffect(() => api.current?.setGhosts(ghosts), [ghosts]);
   useEffect(() => api.current?.refit(), [fitKey]);
+  useEffect(() => api.current?.setHandles(handles), [handles]);
+  const hotHandle = hot && handles.find((h) => h.id === hot.id);
 
   return (
     <div className="cad-viewport">
@@ -195,7 +307,16 @@ export function Viewport({ mesh, flags, ghosts = [], fitKey }: Props) {
           ))}
         </div>
       )}
-      <div className="cad-help tiny muted">Drag to orbit · right-drag to pan · scroll to zoom · grid squares are 10 mm</div>
+      {hotHandle && (
+        <div className="cad-readout small" role="status">
+          <span className="strong">{hotHandle.label}</span> {hotHandle.value}
+          {hot?.dragging ? <span className="muted"> · hold Shift for 0.1 mm</span> : null}
+        </div>
+      )}
+      <div className="cad-help tiny muted">
+        Drag to orbit · right-drag to pan · scroll to zoom · grid squares are 10 mm
+        {handles.length > 0 && " · drag orange arrows to resize, the blue disc to move"}
+      </div>
     </div>
   );
 }
