@@ -1,0 +1,20 @@
+id: calc3.partial-value
+version: 1
+skills: [calc3.partial-derivatives]
+rating: 1350
+instruction: Find f_y at the point
+params:
+  a: {int: [-5, 5]}
+  b: {int: [-5, 5]}
+  p: {int: [-3, 3]}
+  q: {int: [-3, 3]}
+constraints: ["a != 0", "b != 0"]
+prompt: "f(x, y) = {a}x^{{2}}y + {b}y^{{3}},\\quad ({p}, {q})"
+answer:
+  kind: number
+  latex: "{a*p*p + 3*b*q*q}"
+hints:
+- "f_y = {a}x² + {3*b}y²."
+solution:
+- "$ f_y = {a}x^2 + {3*b}y^2 $."
+- "At $ ({p}, {q}) $: $ {a}({p})^2 + {3*b}({q})^2 = {a*p*p + 3*b*q*q} $."

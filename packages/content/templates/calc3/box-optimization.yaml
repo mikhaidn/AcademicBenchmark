@@ -1,0 +1,20 @@
+id: calc3.optimization-concepts
+version: 1
+skills: [calc3.multivariable-optimization]
+rating: 1550
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "At a local maximum of a smooth f(x, y), the gradient is:", right: The zero vector, w1: Pointing uphill, w2: Of length 1, w3: Perpendicular to the x-axis, why: Both partial derivatives are zero at an interior extremum.}
+- {q: "The second-derivative test gives D < 0 at a critical point. It is:", right: A saddle point, w1: A minimum, w2: A maximum, w3: Inconclusive, why: "D < 0 means the surface curves up one way and down another."}
+- {q: "In the method of Lagrange multipliers, at the optimum:", right: ∇f is parallel to ∇g, w1: ∇f is perpendicular to ∇g, w2: ∇f is zero, w3: g is maximized, why: The level curve of f is tangent to the constraint curve there.}
+- {q: "To find absolute extrema on a closed, bounded region, you must check:", right: Interior critical points and the boundary, w1: Only interior critical points, w2: Only the corners, w3: "Only where D > 0", why: Extrema can occur on the boundary as well as inside.}
+- {q: "f(x, y) = x² − y² at the origin has:", right: A saddle point, w1: A minimum, w2: A maximum, w3: No critical point, why: "It rises along x and falls along y; D = (2)(−2) − 0 < 0."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Think about the shape of the surface near the point.
+solution:
+- "[[why]]"

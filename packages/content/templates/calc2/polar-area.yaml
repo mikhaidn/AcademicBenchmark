@@ -1,0 +1,19 @@
+id: calc2.polar-area-circle
+version: 1
+skills: [calc2.polar-parametric, {id: calc2.area-volume, weight: 0.3}]
+rating: 1550
+instruction: "Find the enclosed area (in terms of \\pi)"
+params:
+  a: {int: [1, 9]}
+derived:
+  num: "a*a"
+  g: "gcd(num, 4)"
+prompt: "r = {a}\\cos\\theta"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{4 / g}}}\\pi"
+hints:
+- "A = ½ ∫ r² dθ, and r = a cos θ traces its circle once for −π/2 ≤ θ ≤ π/2."
+solution:
+- "$ A = \\frac{{1}}{{2}}\\int_{{-\\pi/2}}^{{\\pi/2}} {a*a}\\cos^2\\theta\\,d\\theta = \\frac{{{a*a}}}{{2}} \\cdot \\frac{{\\pi}}{{2}} $."
+- "$ = \\frac{{{a*a}}}{{4}}\\pi $. (It's a circle of diameter $ {a} $.)"

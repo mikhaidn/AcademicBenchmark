@@ -1,0 +1,19 @@
+id: calc3.critical-point-y
+version: 1
+skills: [calc3.multivariable-optimization, {id: calc3.partial-derivatives, weight: 0.4}]
+rating: 1450
+instruction: Find the y-coordinate of the critical point
+params:
+  h: {int: [-6, 6]}
+  k: {int: [-6, 6]}
+  a: {int: [1, 4]}
+  c: {int: [-9, 9]}
+prompt: "f(x, y) = {a}x^{{2}} + {-2*a*h}x + 3y^{{2}} + {-6*k}y + {c}"
+answer:
+  kind: number
+  latex: "{k}"
+hints:
+- Set both partial derivatives to zero.
+solution:
+- "$ f_x = {2*a}x + {-2*a*h} = 0 \\Rightarrow x = {h} $."
+- "$ f_y = 6y + {-6*k} = 0 \\Rightarrow y = {k} $."

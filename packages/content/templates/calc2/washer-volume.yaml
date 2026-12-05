@@ -1,0 +1,20 @@
+id: calc2.disk-volume-line
+version: 1
+skills: [calc2.area-volume]
+rating: 1450
+instruction: "Find the volume (in terms of \\pi)"
+params:
+  m: {int: [1, 4]}
+  h: {int: [1, 6]}
+derived:
+  num: "m*m*h^3"
+  g: "gcd(num, 3)"
+prompt: "\\text{{Region under }} y = {m}x,\\ 0 \\le x \\le {h}, \\text{{ revolved about the x-axis}}"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{3 / g}}}\\pi"
+hints:
+- "Disks: V = ∫ π y² dx."
+solution:
+- "$ V = \\int_0^{{{h}}} \\pi({m}x)^2\\,dx = {m*m}\\pi \\int_0^{{{h}}} x^2\\,dx $."
+- "$ = {m*m}\\pi \\cdot \\frac{{{h}^3}}{{3}} = \\frac{{{num / g}}}{{{3 / g}}}\\pi $ (a cone)."

@@ -1,0 +1,23 @@
+id: calc3.second-derivative-test
+version: 1
+skills: [calc3.multivariable-optimization]
+rating: 1550
+instruction: Classify the critical point at the origin
+params:
+  a: {int: [-5, 5]}
+  b: {int: [-6, 6]}
+  c: {int: [-5, 5]}
+derived:
+  D: "4*a*c - b*b"
+  kind: "(D > 0)*(a > 0)*1 + (D > 0)*(a < 0)*2 + (D < 0)*3"
+constraints: ["a != 0", "c != 0", "D != 0"]
+prompt: "f(x, y) = {a}x^{{2}} + {b}xy + {c}y^{{2}}.\\ \\text{{Enter 1 for a minimum, 2 for a maximum, 3 for a saddle point.}}"
+answer:
+  kind: number
+  latex: "{kind}"
+hints:
+- "D = f_xx f_yy − (f_xy)². D > 0 and f_xx > 0: min; D > 0 and f_xx < 0: max; D < 0: saddle."
+solution:
+- "$ f_{{xx}} = {2*a} $, $ f_{{yy}} = {2*c} $, $ f_{{xy}} = {b} $."
+- "$ D = ({2*a})({2*c}) - ({b})^2 = {D} $."
+- "D > 0 with f_xx > 0 is a minimum (1), with f_xx < 0 a maximum (2); D < 0 is a saddle (3). Here: {kind}."

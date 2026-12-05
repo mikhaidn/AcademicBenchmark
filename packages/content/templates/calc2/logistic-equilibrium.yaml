@@ -1,0 +1,21 @@
+id: calc2.ode-concepts
+version: 1
+skills: [calc2.separable-odes]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "dP/dt = 0.3P(1 − P/500). As t → ∞ (starting with 0 < P < 500), P approaches:", right: '500', w1: '0', w2: '0.3', w3: ∞, why: "Logistic growth levels off at the carrying capacity, 500."}
+- {q: "Which equation is separable?", right: "dy/dx = x²y", w1: "dy/dx = x + y", w2: "dy/dx = sin(x + y)", w3: "dy/dx = x − y²·x + y", why: x²y factors as a function of x times a function of y.}
+- {q: "dy/dt = −2y describes:", right: Exponential decay, w1: Exponential growth, w2: Linear decay, w3: Logistic growth, why: "y = Ce^(−2t): the rate is proportional to the amount, with a negative constant."}
+- {q: "Newton's law of cooling, dT/dt = −k(T − 20), has the equilibrium:", right: "T = 20", w1: "T = 0", w2: "T = k", w3: There is none, why: "dT/dt = 0 when T equals the surrounding temperature, 20."}
+- {q: "The general solution of dy/dx = y is:", right: "y = Ceˣ", w1: "y = x + C", w2: "y = eˣ + C", w3: "y = Cx", why: "Separate: dy/y = dx, so ln|y| = x + C."}
+- {q: "dy/dx = y(3 − y). Which constant solutions exist?", right: "y = 0 and y = 3", w1: "Only y = 3", w2: "Only y = 0", w3: "y = 1 and y = 3", why: Constant solutions make the right side zero.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Equilibria are where the rate is zero.
+solution:
+- "[[why]]"

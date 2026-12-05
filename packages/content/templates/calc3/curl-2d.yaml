@@ -1,0 +1,19 @@
+id: calc3.curl-2d
+version: 1
+skills: [calc3.vector-fields]
+rating: 1500
+instruction: "Find the scalar curl \\partial Q/\\partial x - \\partial P/\\partial y"
+params:
+  a: {int: [-6, 6]}
+  b: {int: [-6, 6]}
+  c: {int: [-6, 6]}
+constraints: ["a != 0", "b != 0", "c != 0"]
+prompt: "\\vec F = \\langle {a}y + {c}x,\\ {b}x \\rangle"
+answer:
+  kind: number
+  latex: "{b - a}"
+hints:
+- "P = {a}y + {c}x and Q = {b}x."
+solution:
+- "$ \\frac{{\\partial Q}}{{\\partial x}} = {b} $ and $ \\frac{{\\partial P}}{{\\partial y}} = {a} $."
+- "Curl $ = {b} - ({a}) = {b - a} $."

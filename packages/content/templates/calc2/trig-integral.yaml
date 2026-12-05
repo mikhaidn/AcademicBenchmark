@@ -1,0 +1,17 @@
+id: calc2.trig-integral
+version: 1
+skills: [calc2.integration-techniques]
+rating: 1400
+instruction: Evaluate the integral
+params:
+  a: {int: [1, 9]}
+  b: {int: [1, 9]}
+prompt: "\\int_{{0}}^{{\\pi/2}} \\left({a}\\cos x + {b}\\sin x\\right)dx"
+answer:
+  kind: number
+  latex: "{a + b}"
+hints:
+- "An antiderivative is {a} sin x − {b} cos x."
+solution:
+- "$ \\left[{a}\\sin x - {b}\\cos x\\right]_0^{{\\pi/2}} = ({a} - 0) - (0 - {b}) $."
+- "$ = {a + b} $."

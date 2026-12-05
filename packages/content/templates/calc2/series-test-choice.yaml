@@ -1,0 +1,23 @@
+id: calc2.series-tests
+version: 1
+skills: [calc2.series]
+rating: 1550
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Σ 1/n² (n from 1):", right: "Converges (p-series, p = 2 > 1)", w1: Diverges (p-series), w2: Diverges by the divergence test, w3: Converges to 1, why: "A p-series converges when p > 1."}
+- {q: "Σ 1/√n (n from 1):", right: "Diverges (p-series, p = 1/2 ≤ 1)", w1: Converges (p-series), w2: Converges by the ratio test, w3: Converges to 2, why: "p = 1/2 ≤ 1, so it diverges."}
+- {q: "Σ n/(n + 1):", right: "Diverges, because the terms approach 1, not 0", w1: Converges by comparison with Σ 1/n, w2: Converges to 1, w3: Converges by the alternating series test, why: "If the terms don't approach 0, the series diverges."}
+- {q: "Σ (−1)ⁿ⁺¹ / n:", right: Converges conditionally, w1: Converges absolutely, w2: Diverges, w3: Converges to 1, why: "It passes the alternating series test, but Σ 1/n diverges."}
+- {q: "Σ 2ⁿ / n!:", right: Converges (ratio test), w1: Diverges (ratio test), w2: Diverges because 2ⁿ grows, w3: The ratio test is inconclusive, why: "aₙ₊₁/aₙ = 2/(n + 1) → 0 < 1."}
+- {q: "Σ 1/(n² + 5):", right: Converges by comparison with Σ 1/n², w1: Diverges by comparison with Σ 1/n, w2: Diverges by the divergence test, w3: Converges to 1/5, why: "1/(n² + 5) < 1/n², and Σ 1/n² converges."}
+- {q: "Σ (3/2)ⁿ:", right: "Diverges (geometric, |r| > 1)", w1: Converges to 3, w2: Converges (geometric), w3: Converges to 2, why: "A geometric series diverges when |r| ≥ 1."}
+- {q: "The harmonic series Σ 1/n:", right: Diverges, w1: Converges to 2, w2: Converges to e, w3: Converges very slowly, why: "Its partial sums grow like ln n, without bound."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- First check whether the terms go to 0; then compare with a p-series or geometric series.
+solution:
+- "[[why]]"

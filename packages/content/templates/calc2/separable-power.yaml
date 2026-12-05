@@ -1,0 +1,19 @@
+id: calc2.separable-xy
+version: 1
+skills: [calc2.separable-odes]
+rating: 1550
+instruction: Find y at the given x
+params:
+  a: {int: [1, 4]}
+  x1: {int: [1, 3]}
+derived:
+  c: "2*a"
+prompt: "\\frac{{dy}}{{dx}} = \\frac{{{c}x}}{{y}},\\quad y(0) = {a},\\quad y({x1}) = \\,? \\ (y > 0)"
+answer:
+  kind: number
+  latex: "\\sqrt{{{a*a + c*x1*x1}}}"
+hints:
+- "Separate: y dy = {c}x dx, then integrate both sides."
+solution:
+- "$ y\\,dy = {c}x\\,dx \\Rightarrow \\frac{{y^2}}{{2}} = \\frac{{{c}x^2}}{{2}} + C $, so $ y^2 = {c}x^2 + C' $."
+- "$ y(0) = {a} $ gives $ C' = {a*a} $. At $ x = {x1} $: $ y = \\sqrt{{{c*x1*x1} + {a*a}}} = \\sqrt{{{a*a + c*x1*x1}}} $."

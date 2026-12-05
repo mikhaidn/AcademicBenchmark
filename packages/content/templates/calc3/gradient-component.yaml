@@ -1,0 +1,20 @@
+id: calc3.gradient-component
+version: 1
+skills: [calc3.gradient]
+rating: 1350
+instruction: Find the y-component of the gradient at the point
+params:
+  a: {int: [-5, 5]}
+  b: {int: [-5, 5]}
+  p: {int: [-3, 3]}
+  q: {int: [-3, 3]}
+constraints: ["a != 0", "b != 0"]
+prompt: "f(x, y) = {a}xy^{{2}} + {b}y,\\quad ({p}, {q})"
+answer:
+  kind: number
+  latex: "{2*a*p*q + b}"
+hints:
+- The y-component of ∇f is ∂f/∂y.
+solution:
+- "$ f_y = {2*a}xy + {b} $."
+- "At $ ({p}, {q}) $: $ {2*a}({p})({q}) + {b} = {2*a*p*q + b} $."

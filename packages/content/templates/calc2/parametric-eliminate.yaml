@@ -1,0 +1,23 @@
+id: calc2.parametric-speed
+version: 1
+skills: [calc2.polar-parametric]
+rating: 1500
+instruction: Find the speed at the given time
+params:
+  m: {int: [2, 6]}
+  n: {int: [1, 5]}
+  t0: {int: [1, 3]}
+derived:
+  vx: "m*m - n*n"
+  vy: "2*m*n"
+  s: "m*m + n*n"
+constraints: ["m > n", "gcd(m, n) == 1", "(m - n) % 2 == 1", "vy % (2*t0) == 0"]
+prompt: "x(t) = {vx}t,\\quad y(t) = {vy/(2*t0)}t^{{2}},\\quad t = {t0}"
+answer:
+  kind: number
+  latex: "{s}"
+hints:
+- "Speed = √(x'(t)² + y'(t)²)."
+solution:
+- "$ x'(t) = {vx} $ and $ y'(t) = {vy/t0}t $, so at $ t = {t0} $: $ y' = {vy} $."
+- "Speed $ = \\sqrt{{{vx}^2 + {vy}^2}} = {s} $."

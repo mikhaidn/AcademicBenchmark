@@ -1,0 +1,20 @@
+id: calc3.conservative-fields
+version: 1
+skills: [calc3.vector-fields]
+rating: 1550
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Is F = ⟨2xy, x²⟩ conservative?", right: "Yes, F = ∇(x²y)", w1: "No, its curl is nonzero", w2: "Only for x > 0", w3: It cannot be determined, why: "∂Q/∂x = 2x = ∂P/∂y, and x²y is a potential."}
+- {q: "Is F = ⟨y, −x⟩ conservative?", right: "No: ∂Q/∂x − ∂P/∂y = −2", w1: "Yes, F = ∇(xy)", w2: "Yes, its divergence is zero", w3: Only on the unit circle, why: "The scalar curl is −1 − 1 = −2 ≠ 0."}
+- {q: "For a conservative field, the line integral around any closed loop is:", right: '0', w1: The area inside, w2: 2π, w3: Undefined, why: "It equals f(end) − f(start), and a loop starts and ends at the same point."}
+- {q: "F = ∇f. Then ∫_C F · dr from A to B equals:", right: f(B) − f(A), w1: f(A) − f(B), w2: The length of C, w3: It depends on the path, why: The fundamental theorem for line integrals.}
+- {q: "Divergence of F = ⟨x, y, z⟩ is:", right: '3', w1: '0', w2: '1', w3: x + y + z, why: "∂x/∂x + ∂y/∂y + ∂z/∂z = 3."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Check whether ∂Q/∂x = ∂P/∂y."
+solution:
+- "[[why]]"

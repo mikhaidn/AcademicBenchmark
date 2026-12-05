@@ -1,0 +1,17 @@
+id: calc3.partial-exp
+version: 1
+skills: [calc3.partial-derivatives]
+rating: 1450
+instruction: "Find \\partial f / \\partial x"
+params:
+  a: {int: [1, 5]}
+  b: {int: [1, 5]}
+prompt: "f(x, y) = e^{{{a}x + {b}y^{{2}}}}"
+answer:
+  kind: expression
+  latex: "{a}e^{{{a}x + {b}y^{{2}}}}"
+hints:
+- Treat y as a constant.
+solution:
+- "Holding $ y $ fixed, the exponent's x-derivative is $ {a} $."
+- "$ f_x = {a}e^{{{a}x + {b}y^2}} $."

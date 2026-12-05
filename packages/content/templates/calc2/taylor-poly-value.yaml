@@ -1,0 +1,21 @@
+id: calc2.taylor-polynomial-value
+version: 1
+skills: [calc2.taylor]
+rating: 1450
+instruction: "Use the degree-2 Taylor polynomial at x = 0 to estimate the value"
+params:
+  a: {int: [1, 5]}
+  b: {int: [-6, 6]}
+  c: {int: [-6, 6]}
+  h: {choice: [0.1, 0.2, 0.5]}
+constraints: ["b != 0", "c != 0"]
+prompt: "f(0) = {a},\\ f'(0) = {b},\\ f''(0) = {c};\\quad f({h}) \\approx \\,?"
+answer:
+  kind: number
+  latex: "{a + b*h + c*h*h/2}"
+  tolerance: 0.001
+hints:
+- "P₂(x) = f(0) + f'(0)x + f''(0)x²/2."
+solution:
+- "$ P_2(x) = {a} + {b}x + \\frac{{{c}}}{{2}}x^2 $."
+- "$ P_2({h}) = {a} + {b*h} + {c*h*h/2} = {a + b*h + c*h*h/2} $."

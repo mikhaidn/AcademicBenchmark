@@ -1,0 +1,18 @@
+id: calc2.area-under-curve
+version: 1
+skills: [calc2.area-volume, {id: calc2.integration-techniques, weight: 0.3}]
+rating: 1350
+instruction: Find the area under the curve
+params:
+  a: {int: [1, 3]}
+  b: {int: [1, 3]}
+  t: {int: [1, 3]}
+prompt: "y = {3*a}x^{{2}} + {2*b}x \\text{{ from }} x = 0 \\text{{ to }} x = {t}"
+answer:
+  kind: number
+  latex: "{a*t^3 + b*t^2}"
+hints:
+- "Integrate, then evaluate from 0 to {t}."
+solution:
+- "$ \\int_0^{{{t}}} ({3*a}x^2 + {2*b}x)\\,dx = \\left[{a}x^3 + {b}x^2\\right]_0^{{{t}}} $."
+- "$ = {a}({t})^3 + {b}({t})^2 = {a*t^3 + b*t^2} $."

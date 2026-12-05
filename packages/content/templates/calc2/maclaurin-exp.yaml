@@ -1,0 +1,21 @@
+id: calc2.maclaurin-exp-coefficient
+version: 1
+skills: [calc2.taylor]
+rating: 1500
+instruction: Find the coefficient of the given power
+params:
+  a: {int: [1, 4]}
+  n: {int: [2, 4]}
+derived:
+  num: a^n
+  den: "(n == 2)*2 + (n == 3)*6 + (n == 4)*24"
+  g: "gcd(num, den)"
+prompt: "e^{{{a}x}},\\quad \\text{{coefficient of }} x^{{{n}}}"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{den / g}}}"
+hints:
+- "eᵘ = Σ uⁿ/n!. Substitute u = {a}x."
+solution:
+- "$ e^{{u}} = 1 + u + \\frac{{u^2}}{{2!}} + \\frac{{u^3}}{{3!}} + \\cdots $ with $ u = {a}x $."
+- "The $ x^{{{n}}} $ term is $ \\frac{{({a}x)^{{{n}}}}}{{{n}!}} = \\frac{{{num}}}{{{den}}}x^{{{n}}} $, so the coefficient is $ \\frac{{{num / g}}}{{{den / g}}} $."

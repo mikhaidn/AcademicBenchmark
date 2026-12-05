@@ -1,0 +1,20 @@
+id: calc3.double-integral-triangle
+version: 1
+skills: [calc3.multiple-integrals]
+rating: 1550
+instruction: Evaluate
+params:
+  a: {int: [1, 6]}
+  c: {int: [1, 6]}
+derived:
+  num: "c*a^3"
+  g: "gcd(num, 3)"
+prompt: "\\int_{{0}}^{{{a}}}\\int_{{0}}^{{x}} {2*c}y\\,dy\\,dx"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{3 / g}}}"
+hints:
+- The inner limit depends on x; integrate in y first.
+solution:
+- "Inner: $ \\int_0^{{x}} {2*c}y\\,dy = {c}x^2 $."
+- "Outer: $ \\int_0^{{{a}}} {c}x^2\\,dx = \\frac{{{c}\\cdot{a}^3}}{{3}} = \\frac{{{num / g}}}{{{3 / g}}} $."

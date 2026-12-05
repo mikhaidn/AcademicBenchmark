@@ -1,0 +1,20 @@
+id: calc2.partial-fractions
+version: 1
+skills: [calc2.integration-techniques]
+rating: 1600
+instruction: Find A
+params:
+  p: {int: [-5, 5]}
+  q: {int: [-5, 5]}
+  A: {int: [-6, 6]}
+  B: {int: [-6, 6]}
+constraints: ["p < q", "A != 0", "B != 0", "A + B != 0"]
+prompt: "\\frac{{{A + B}x + {-(A*q + B*p)}}}{{(x - {p})(x - {q})}} = \\frac{{A}}{{x - {p}}} + \\frac{{B}}{{x - {q}}}"
+answer:
+  kind: number
+  latex: "{A}"
+hints:
+- "Multiply through, then set x = {p} to make the B term vanish."
+solution:
+- "$ {A + B}x + {-(A*q + B*p)} = A(x - {q}) + B(x - {p}) $."
+- "At $ x = {p} $: $ {(A + B)*p - (A*q + B*p)} = A({p - q}) $, so $ A = {A} $."
