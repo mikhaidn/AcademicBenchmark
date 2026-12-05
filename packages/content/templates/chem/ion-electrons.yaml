@@ -1,0 +1,27 @@
+id: chem.ion-electrons
+version: 1
+skills: [chem.atomic-structure]
+rating: 1250
+format: text
+instruction: Calculate
+prompt: "How many electrons does the ion [[ion]] have? ([[el]] has atomic number [[z]].)"
+variants:
+- {ion: Na⁺, el: Na, z: '11', ne: '10'}
+- {ion: Cl⁻, el: Cl, z: '17', ne: '18'}
+- {ion: Mg²⁺, el: Mg, z: '12', ne: '10'}
+- {ion: O²⁻, el: O, z: '8', ne: '10'}
+- {ion: Al³⁺, el: Al, z: '13', ne: '10'}
+- {ion: Ca²⁺, el: Ca, z: '20', ne: '18'}
+- {ion: S²⁻, el: S, z: '16', ne: '18'}
+- {ion: Fe³⁺, el: Fe, z: '26', ne: '23'}
+- {ion: Fe²⁺, el: Fe, z: '26', ne: '24'}
+- {ion: K⁺, el: K, z: '19', ne: '18'}
+- {ion: N³⁻, el: N, z: '7', ne: '10'}
+- {ion: Br⁻, el: Br, z: '35', ne: '36'}
+answer:
+  kind: number
+  latex: "[[ne]]"
+hints:
+- A positive charge means electrons were lost; a negative charge means they were gained.
+solution:
+- "A neutral [[el]] atom has [[z]] electrons. The charge on [[ion]] shifts that to [[ne]]."

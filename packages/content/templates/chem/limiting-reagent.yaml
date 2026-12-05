@@ -1,0 +1,17 @@
+id: chem.mole-ratio
+version: 1
+skills: [chem.reactions, {id: chem.moles, weight: 0.5}]
+rating: 1450
+format: text
+instruction: Calculate (mol)
+params:
+  n: {int: [1, 20]}
+prompt: "In N₂ + 3 H₂ → 2 NH₃, how many moles of NH₃ form from {n} mol of N₂ with plenty of H₂?"
+answer:
+  kind: number
+  latex: "{2*n}"
+hints:
+- Use the coefficients as a mole ratio.
+solution:
+- "The ratio is 1 mol N₂ : 2 mol NH₃."
+- "{n} mol N₂ × 2 = {2*n} mol NH₃."

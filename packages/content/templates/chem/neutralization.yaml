@@ -1,0 +1,22 @@
+id: chem.neutralization-volume
+version: 1
+skills: [chem.acids-bases, {id: chem.moles, weight: 0.4}]
+rating: 1450
+format: text
+instruction: Calculate (mL)
+params:
+  ma: {choice: [0.1, 0.2, 0.5, 1]}
+  va: {choice: [10, 20, 25, 40, 50]}
+  mb: {choice: [0.1, 0.2, 0.5, 1]}
+derived:
+  vb: "ma*va/mb"
+constraints: ["vb == floor(vb)", "vb <= 250"]
+prompt: "How many mL of {mb} M NaOH exactly neutralize {va} mL of {ma} M HCl?"
+answer:
+  kind: number
+  latex: "{vb}"
+hints:
+- "HCl and NaOH react 1 : 1, so moles of acid = moles of base."
+solution:
+- "Moles of HCl: {ma} × {va} mL = {ma*va} mmol."
+- "Volume of NaOH: {ma*va} mmol ÷ {mb} M = {vb} mL."

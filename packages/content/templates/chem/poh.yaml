@@ -1,0 +1,16 @@
+id: chem.ph-from-oh
+version: 1
+skills: [chem.acids-bases, {id: alg.exponents-logs, weight: 0.3}]
+rating: 1450
+instruction: Find the pH (at 25 °C)
+params:
+  n: {int: [1, 13]}
+prompt: "[\\text{{OH}}^{{-}}] = 1 \\times 10^{{-{n}}}\\ \\text{{M}}"
+answer:
+  kind: number
+  latex: "{14 - n}"
+hints:
+- "pOH = −log[OH⁻], and pH + pOH = 14."
+solution:
+- "$ \\text{{pOH}} = {n} $."
+- "$ \\text{{pH}} = 14 - {n} = {14 - n} $."

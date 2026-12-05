@@ -1,0 +1,21 @@
+id: phys.period-frequency
+version: 1
+skills: [phys.waves]
+rating: 1150
+format: text
+instruction: Calculate (s)
+params:
+  f: {choice: [2, 4, 5, 10, 20, 25, 50, 100]}
+prompt: "A [[thing]] vibrates at {f} Hz. What is its period?"
+variants:
+- {thing: guitar string}
+- {thing: tuning fork}
+- {thing: speaker cone}
+- {thing: buoy on the waves}
+answer:
+  kind: number
+  latex: "{1/f}"
+hints:
+- "Period is the time for one cycle: T = 1/f."
+solution:
+- "T = 1 / {f} = {1/f} s."

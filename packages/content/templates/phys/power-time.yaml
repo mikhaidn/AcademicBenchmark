@@ -1,0 +1,20 @@
+id: phys.power-work-time
+version: 1
+skills: [phys.energy]
+rating: 1300
+format: text
+instruction: "Calculate (W), using g = 10 m/s²"
+params:
+  m: {int: [40, 90]}
+  h: {int: [3, 15]}
+  t: {int: [4, 30]}
+constraints: ["(m*10*h) % t == 0"]
+prompt: "A {m} kg student climbs stairs {h} m high in {t} s. What average power do they produce against gravity?"
+answer:
+  kind: number
+  latex: "{m*10*h/t}"
+hints:
+- "Power = work ÷ time, and the work is mgh."
+solution:
+- "Work against gravity: mgh = {m} × 10 × {h} = {m*10*h} J."
+- "Power = {m*10*h} ÷ {t} = {m*10*h/t} W."

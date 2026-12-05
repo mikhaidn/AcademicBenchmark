@@ -1,0 +1,17 @@
+id: phys.work-done
+version: 1
+skills: [phys.energy]
+rating: 1300
+format: text
+instruction: Calculate (J)
+params:
+  f: {int: [5, 80]}
+  d: {int: [2, 30]}
+prompt: "You push a box with a constant {f} N force, in the direction it moves, for {d} m. How much work do you do?"
+answer:
+  kind: number
+  latex: "{f*d}"
+hints:
+- "Work = force × distance moved in the direction of the force."
+solution:
+- "W = F × d = {f} × {d} = {f*d} J."

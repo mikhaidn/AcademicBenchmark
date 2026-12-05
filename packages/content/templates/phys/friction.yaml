@@ -1,0 +1,24 @@
+id: phys.friction-acceleration
+version: 1
+skills: [phys.forces]
+rating: 1450
+format: text
+instruction: "Calculate (m/s²), using g = 10 m/s²"
+params:
+  m: {int: [2, 20]}
+  f: {int: [20, 200]}
+  mu: {choice: [0.1, 0.2, 0.25, 0.3, 0.5]}
+derived:
+  fr: "mu*m*10"
+  a: "(f - mu*m*10)/m"
+constraints: ["f > mu*m*10", "a == floor(a)"]
+prompt: "A {m} kg crate is pulled across a floor with a horizontal force of {f} N. The coefficient of kinetic friction is {mu}. What is its acceleration?"
+answer:
+  kind: number
+  latex: "{a}"
+hints:
+- "Friction = μ × normal force = μmg. Subtract it from the pull to get the net force."
+solution:
+- "Friction: {mu} × {m} × 10 = {fr} N."
+- "Net force: {f} − {fr} = {f - fr} N."
+- "a = {f - fr} ÷ {m} = {a} m/s²."

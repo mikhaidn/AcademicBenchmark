@@ -1,0 +1,29 @@
+id: phys.electric-energy-cost
+version: 1
+skills: [phys.electricity, {id: phys.energy, weight: 0.4}]
+rating: 1350
+format: text
+instruction: Calculate (dollars)
+params:
+  w: {choice: [100, 200, 500, 1000, 1500, 2000]}
+  h: {int: [1, 10]}
+  d: {int: [10, 31]}
+  c: {choice: [0.1, 0.15, 0.2]}
+derived:
+  kwh: "w*h*d/1000"
+  cost: "w*h*d*c/1000"
+prompt: "A {w} W [[thing]] runs {h} hours a day for {d} days. Electricity costs ${c} per kWh. What does it cost?"
+variants:
+- {thing: heater}
+- {thing: fridge compressor}
+- {thing: gaming PC}
+- {thing: dehumidifier}
+answer:
+  kind: number
+  latex: "{cost}"
+  tolerance: 0.005
+hints:
+- "Energy (kWh) = power (kW) × hours."
+solution:
+- "Energy = {w/1000} kW × {h*d} h = {kwh} kWh."
+- "Cost = {kwh} × {c} = ${cost}."

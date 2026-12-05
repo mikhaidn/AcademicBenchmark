@@ -1,0 +1,29 @@
+id: chem.valence-count
+version: 1
+skills: [chem.periodic-table]
+rating: 1250
+format: text
+instruction: Calculate
+prompt: "How many valence electrons does [[el]] have?"
+variants:
+- {el: carbon, v: '4', g: '14'}
+- {el: nitrogen, v: '5', g: '15'}
+- {el: oxygen, v: '6', g: '16'}
+- {el: fluorine, v: '7', g: '17'}
+- {el: neon, v: '8', g: '18'}
+- {el: sodium, v: '1', g: '1'}
+- {el: magnesium, v: '2', g: '2'}
+- {el: aluminum, v: '3', g: '13'}
+- {el: silicon, v: '4', g: '14'}
+- {el: phosphorus, v: '5', g: '15'}
+- {el: sulfur, v: '6', g: '16'}
+- {el: chlorine, v: '7', g: '17'}
+- {el: calcium, v: '2', g: '2'}
+- {el: argon, v: '8', g: '18'}
+answer:
+  kind: number
+  latex: "[[v]]"
+hints:
+- "For main-group elements, use the group number (subtract 10 from groups 13-18)."
+solution:
+- "[[el]] is in group [[g]], so it has [[v]] valence electrons."

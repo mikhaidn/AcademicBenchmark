@@ -1,0 +1,17 @@
+id: chem.grams-to-moles
+version: 1
+skills: [chem.moles]
+rating: 1250
+format: text
+instruction: Calculate (mol)
+params:
+  n: {choice: [0.5, 1, 1.5, 2, 2.5, 3, 4, 5]}
+  mm: {choice: [16, 18, 28, 32, 44, 58.5, 100, 180]}
+prompt: "A sample of a compound with molar mass {mm} g/mol has a mass of {n*mm} g. How many moles is that?"
+answer:
+  kind: number
+  latex: "{n}"
+hints:
+- "moles = mass ÷ molar mass."
+solution:
+- "moles = {n*mm} g ÷ {mm} g/mol = {n} mol."

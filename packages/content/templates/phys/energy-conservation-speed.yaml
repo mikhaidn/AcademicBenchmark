@@ -1,0 +1,19 @@
+id: phys.energy-conservation
+version: 1
+skills: [phys.energy]
+rating: 1450
+format: text
+instruction: "Calculate (m/s), using g = 10 m/s²"
+params:
+  v: {choice: [2, 4, 6, 8, 10, 12, 14, 20]}
+derived:
+  h: "v*v/20"
+prompt: "A skateboarder starts from rest at the top of a smooth ramp {h} m high. Ignoring friction, how fast are they moving at the bottom?"
+answer:
+  kind: number
+  latex: "{v}"
+hints:
+- mgh at the top becomes ½mv² at the bottom; the mass cancels.
+solution:
+- "mgh = ½mv², so v² = 2gh = 2 × 10 × {h} = {v*v}."
+- "v = {v} m/s, whatever the skateboarder's mass."

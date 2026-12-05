@@ -1,0 +1,19 @@
+id: phys.stopping-distance
+version: 1
+skills: [phys.kinematics]
+rating: 1350
+format: text
+instruction: Calculate (m)
+params:
+  v: {int: [4, 30]}
+  a: {choice: [2, 4, 5, 8, 10]}
+constraints: ["(v*v) % (2*a) == 0"]
+prompt: "A car moving at {v} m/s brakes with a constant deceleration of {a} m/s². How far does it travel before stopping?"
+answer:
+  kind: number
+  latex: "{v*v/(2*a)}"
+hints:
+- "Use v² = u² + 2as with final speed 0."
+solution:
+- "0 = {v}² − 2({a})s, so s = {v}² / (2 × {a}) = {v*v} / {2*a} = {v*v/(2*a)} m."
+- "Doubling the speed quadruples the stopping distance, because s grows with v²."

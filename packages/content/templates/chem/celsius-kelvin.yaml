@@ -1,0 +1,25 @@
+id: chem.gas-law-celsius
+version: 1
+skills: [chem.gas-laws]
+rating: 1450
+format: text
+instruction: Calculate (kPa)
+params:
+  p1: {int: [50, 200]}
+  c1: {choice: [-73, 27, 127]}
+  c2: {choice: [27, 127, 327, 527]}
+derived:
+  T1: c1 + 273
+  T2: c2 + 273
+  p2: "p1*(c2 + 273)/(c1 + 273)"
+constraints: ["c2 > c1", "p2 == floor(p2)"]
+prompt: "A sealed rigid can holds gas at {p1} kPa and {c1} °C. It is heated to {c2} °C. What is the new pressure?"
+answer:
+  kind: number
+  latex: "{p2}"
+hints:
+- "Convert to kelvin first: K = °C + 273. Then P₁/T₁ = P₂/T₂."
+solution:
+- "T₁ = {T1} K and T₂ = {T2} K."
+- "P₂ = {p1} × {T2}/{T1} = {p2} kPa."
+- Using °C directly would give the wrong answer.

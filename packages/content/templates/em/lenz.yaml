@@ -1,0 +1,21 @@
+id: phys.lenz-law
+version: 1
+skills: [phys.induction]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A magnet's north pole is pushed into a coil. The induced current makes the near end of the coil:", right: "A north pole, repelling the magnet", w1: "A south pole, attracting the magnet", w2: No pole, w3: Alternately north and south, why: "Lenz's law: the induced current opposes the change that caused it."}
+- {q: "A magnet held still inside a coil induces:", right: No current, w1: A steady current, w2: An alternating current, w3: A current that grows, why: Induction needs a changing flux.}
+- {q: "Spinning a generator's coil faster:", right: Increases the induced emf, w1: Decreases the emf, w2: Has no effect, w3: Reverses the current permanently, why: Faster rotation means a faster rate of change of flux.}
+- {q: "Transformers work only with alternating current because:", right: A steady current gives no changing flux, w1: DC is too dangerous, w2: AC carries more energy, w3: Iron blocks DC, why: Induction in the secondary needs a changing magnetic field.}
+- {q: "Power companies transmit at very high voltage mainly to:", right: Reduce I²R heating losses in the wires, w1: Make electricity travel faster, w2: Increase the current, w3: Make the wires lighter, why: "For the same power, higher voltage means lower current, and losses go as I²R."}
+- {q: "A metal ring falls through a horizontal magnetic field region. While entering the field, it:", right: Is slowed by an upward magnetic force, w1: Speeds up, w2: Is unaffected, w3: Stops in mid-air, why: "Eddy currents oppose the change in flux, which brakes the ring."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Induced currents always oppose the change in magnetic flux.
+solution:
+- "[[why]]"

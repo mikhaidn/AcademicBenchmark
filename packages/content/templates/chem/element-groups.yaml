@@ -1,0 +1,22 @@
+id: chem.element-families
+version: 1
+skills: [chem.periodic-table]
+rating: 1200
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which group are the noble gases?", right: Group 18, w1: Group 1, w2: Group 2, w3: Group 17, why: Full outer shells make them very unreactive.}
+- {q: "Which element is a halogen?", right: Bromine, w1: Sodium, w2: Argon, w3: Calcium, why: "Halogens are group 17: F, Cl, Br, I."}
+- {q: "Which element is an alkaline earth metal?", right: Magnesium, w1: Potassium, w2: Chlorine, w3: Neon, why: "Group 2: Be, Mg, Ca, Sr, Ba."}
+- {q: "Which element is a metalloid?", right: Silicon, w1: Iron, w2: Oxygen, w3: Helium, why: Metalloids such as Si and Ge sit on the staircase between metals and nonmetals.}
+- {q: "How many valence electrons does a group 16 element have?", right: '6', w1: '16', w2: '2', w3: '8', why: Main-group elements have (group number − 10) valence electrons from group 13 on.}
+- {q: "Elements in the same period have the same number of:", right: Electron shells, w1: Valence electrons, w2: Protons, w3: Neutrons, why: "Period number = number of occupied shells."}
+- {q: "Which is a transition metal?", right: Copper, w1: Calcium, w2: Sulfur, w3: Lithium, why: "Transition metals fill the d-block, groups 3-12."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Columns are groups (similar chemistry); rows are periods (same number of shells).
+solution:
+- "[[why]]"

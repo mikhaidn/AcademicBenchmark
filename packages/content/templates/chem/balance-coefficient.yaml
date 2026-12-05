@@ -1,0 +1,24 @@
+id: chem.balance-coefficient
+version: 1
+skills: [chem.reactions]
+rating: 1400
+format: text
+instruction: Find the missing coefficient (smallest whole numbers)
+prompt: "[[eq]]"
+variants:
+- {eq: __ Al + 3 O₂ → 2 Al₂O₃, x: '4', how: 2 Al₂O₃ contains 4 Al.}
+- {eq: N₂ + __ H₂ → 2 NH₃, x: '3', how: "2 NH₃ has 6 H, which is 3 H₂."}
+- {eq: C₃H₈ + __ O₂ → 3 CO₂ + 4 H₂O, x: '5', how: "Products have 6 + 4 = 10 O atoms, which is 5 O₂."}
+- {eq: 2 KClO₃ → 2 KCl + __ O₂, x: '3', how: "2 KClO₃ has 6 O, which is 3 O₂."}
+- {eq: __ Fe + 3 Cl₂ → 2 FeCl₃, x: '2', how: 2 FeCl₃ contains 2 Fe.}
+- {eq: CH₄ + 2 O₂ → CO₂ + __ H₂O, x: '2', how: "CH₄ has 4 H, which is 2 H₂O."}
+- {eq: 2 Na + __ H₂O → 2 NaOH + H₂, x: '2', how: "2 NaOH and H₂ need 4 H, so 2 H₂O."}
+- {eq: __ H₂O₂ → 2 H₂O + O₂, x: '2', how: "Products have 4 H and 4 O, which is 2 H₂O₂."}
+answer:
+  kind: number
+  latex: "[[x]]"
+hints:
+- Count each kind of atom on both sides.
+solution:
+- "[[how]]"
+- "Check: every element now has the same count on both sides."

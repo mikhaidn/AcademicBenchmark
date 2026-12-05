@@ -1,0 +1,21 @@
+id: phys.electric-field-concepts
+version: 1
+skills: [phys.coulomb]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Electric field lines point:", right: Away from positive charges and toward negative ones, w1: Toward positive charges, w2: Around charges in circles, w3: Only between like charges, why: "By convention, the field shows the force on a positive test charge."}
+- {q: "A proton and an electron sit in the same uniform field. The forces on them are:", right: Equal in size and opposite in direction, w1: Equal and in the same direction, w2: Larger on the electron, w3: Zero on the electron, why: "Same |q|, opposite sign: F = qE."}
+- {q: "Inside a charged hollow metal sphere, the electric field is:", right: Zero, w1: Largest at the center, w2: Pointing outward, w3: Equal to the field just outside, why: Charge sits on the outer surface of a conductor; the field inside cancels.}
+- {q: "Doubling the distance from a point charge changes its field by a factor of:", right: 1/4, w1: 1/2, w2: '2', w3: '4', why: "E = kq/r², an inverse-square law."}
+- {q: "The SI unit of electric field can be written as:", right: N/C (or V/m), w1: C/N, w2: J, w3: N·C, why: E is force per unit charge.}
+- {q: "Rubbing a balloon on hair makes the balloon negative. That means the balloon:", right: Gained electrons, w1: Lost protons, w2: Gained protons, w3: Lost electrons, why: Only electrons move in everyday charging.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Think about the force on a small positive test charge.
+solution:
+- "[[why]]"

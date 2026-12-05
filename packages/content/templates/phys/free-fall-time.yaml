@@ -1,0 +1,19 @@
+id: phys.free-fall-time
+version: 1
+skills: [phys.kinematics]
+rating: 1300
+format: text
+instruction: "Calculate (s), using g = 10 m/s²"
+params:
+  t: {int: [1, 6]}
+derived:
+  h: "5*t*t"
+prompt: "A stone is dropped from rest off a {h} m cliff. Ignoring air resistance, how long does it take to hit the ground?"
+answer:
+  kind: number
+  latex: "{t}"
+hints:
+- "h = ½gt² for an object dropped from rest."
+solution:
+- "{h} = ½(10)t² = 5t², so t² = {t*t}."
+- "t = {t} s."

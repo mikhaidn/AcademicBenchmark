@@ -1,0 +1,22 @@
+id: chem.periodic-trends-2
+version: 1
+skills: [chem.periodic-table]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which atom has the largest radius?", right: Cs, w1: Li, w2: F, w3: Ne, why: Radius grows down a group and shrinks across a period; Cs is bottom-left.}
+- {q: "Which element has the highest first ionization energy?", right: He, w1: Na, w2: Cs, w3: O, why: Ionization energy rises up and to the right; helium is the top.}
+- {q: "Which element is the most electronegative?", right: F, w1: O, w2: Cl, w3: Na, why: Fluorine pulls bonding electrons hardest.}
+- {q: "Moving left to right across period 3, atomic radius:", right: Decreases, w1: Increases, w2: Stays the same, w3: "Increases, then decreases", why: More protons pull the same shell in tighter.}
+- {q: "Which pair has the most similar chemical properties?", right: Na and K, w1: Na and Mg, w2: C and N, w3: O and F, why: Elements in the same group share valence-electron patterns.}
+- {q: "Which ion is larger than its neutral atom?", right: Cl⁻, w1: Na⁺, w2: Mg²⁺, w3: Al³⁺, why: "Adding an electron increases electron repulsion, so anions expand."}
+- {q: "Moving down group 1, reactivity with water:", right: Increases, w1: Decreases, w2: Stays the same, w3: Drops to zero, why: The outer electron is farther away and easier to lose.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Size grows down and to the left; ionization energy and electronegativity grow up and to the right.
+solution:
+- "[[why]]"

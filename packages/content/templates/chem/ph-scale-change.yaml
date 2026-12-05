@@ -1,0 +1,17 @@
+id: chem.ph-factor
+version: 1
+skills: [chem.acids-bases]
+rating: 1400
+format: text
+instruction: Calculate
+params:
+  a: {int: [1, 6]}
+  d: {int: [1, 4]}
+prompt: "Solution A has pH {a}. Solution B has pH {a + d}. How many times greater is [H⁺] in A than in B?"
+answer:
+  kind: number
+  latex: "{10^d}"
+hints:
+- "Each pH unit is a factor of 10 in [H⁺]."
+solution:
+- "A is {d} pH unit(s) lower, so its [H⁺] is 10^{d} = {10^d} times greater."

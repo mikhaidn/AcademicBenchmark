@@ -1,0 +1,22 @@
+id: phys.impulse
+version: 1
+skills: [phys.momentum, {id: phys.forces, weight: 0.3}]
+rating: 1350
+format: text
+instruction: Calculate (N)
+params:
+  m: {choice: [0.1, 0.2, 0.5, 1, 2]}
+  v: {int: [5, 40]}
+  t: {choice: [0.01, 0.02, 0.05, 0.1]}
+derived:
+  f: "m*v/t"
+constraints: ["f == floor(f)"]
+prompt: "A {m} kg ball moving at {v} m/s is caught and brought to rest in {t} s. What average force does the catcher apply?"
+answer:
+  kind: number
+  latex: "{f}"
+hints:
+- Impulse F·Δt equals the change in momentum.
+solution:
+- "Change in momentum: {m} × {v} = {m*v} kg·m/s."
+- "F = Δp ÷ Δt = {m*v} ÷ {t} = {f} N. Catching over a longer time lowers the force."

@@ -1,0 +1,21 @@
+id: phys.magnetism-concepts
+version: 1
+skills: [phys.magnetism]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A charged particle moves parallel to a magnetic field. The magnetic force on it is:", right: Zero, w1: Maximum, w2: Along the field, w3: Opposite the field, why: "F = qvB sin θ, and θ = 0."}
+- {q: "A magnetic force on a moving charge can change its:", right: "Direction, but not its speed", w1: "Speed, but not its direction", w2: Charge, w3: Mass, why: "The force is always perpendicular to the velocity, so it does no work."}
+- {q: "Cutting a bar magnet in half gives:", right: "Two smaller magnets, each with N and S poles", w1: A separate N pole and S pole, w2: Two unmagnetized pieces, w3: One magnet and one piece of iron, why: Magnetic poles always come in pairs.}
+- {q: "A compass needle's north pole points toward Earth's geographic north because:", right: "Earth's magnetic pole there is a magnetic south pole", w1: It is a magnetic north pole, w2: Of the Coriolis effect, w3: Iron in the ground pulls it, why: "Opposites attract: the needle's N seeks a magnetic S."}
+- {q: "Two parallel wires carry current in the same direction. They:", right: Attract, w1: Repel, w2: "Don't interact", w3: Twist around each other, why: "Each sits in the other's field; same-direction currents attract."}
+- {q: "Increasing the current in a solenoid will:", right: Strengthen its magnetic field, w1: Weaken its field, w2: Reverse its field, w3: Have no effect, why: The field inside a solenoid is proportional to the current.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Magnetic forces act on moving charges, at right angles to both v and B."
+solution:
+- "[[why]]"

@@ -1,0 +1,23 @@
+id: phys.collision-final-velocity
+version: 1
+skills: [phys.momentum]
+rating: 1450
+format: text
+instruction: Calculate (m/s)
+params:
+  m1: {int: [1, 8]}
+  m2: {int: [1, 8]}
+  u1: {int: [2, 12]}
+  v1: {int: [-6, 6]}
+derived:
+  v2: "m1*(u1 - v1)/m2"
+constraints: ["v1 < u1", "v2 == floor(v2)", "v2 >= v1", "m1*v1*v1 + m2*v2*v2 <= m1*u1*u1"]
+prompt: "A {m1} kg cart at {u1} m/s hits a {m2} kg cart at rest. Afterward the first cart moves at {v1} m/s (positive is forward). What is the second cart's velocity?"
+answer:
+  kind: number
+  latex: "{v2}"
+hints:
+- Momentum before equals momentum after.
+solution:
+- "Before: {m1} × {u1} = {m1*u1} kg·m/s."
+- "After: {m1}({v1}) + {m2}v = {m1*u1}, so {m2}v = {m1*(u1 - v1)} and v = {v2} m/s."

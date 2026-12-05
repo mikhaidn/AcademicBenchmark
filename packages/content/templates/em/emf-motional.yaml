@@ -1,0 +1,19 @@
+id: phys.motional-emf
+version: 1
+skills: [phys.induction]
+rating: 1450
+format: text
+instruction: Calculate (V)
+params:
+  b: {choice: [0.1, 0.2, 0.5, 1, 2]}
+  l: {choice: [0.2, 0.5, 1, 2]}
+  v: {int: [1, 20]}
+prompt: "A {l} m metal rod moves at {v} m/s perpendicular to a {b} T magnetic field. What emf is induced across it?"
+answer:
+  kind: number
+  latex: "{b*l*v}"
+  tolerance: 0.002
+hints:
+- "Motional emf = BLv."
+solution:
+- "emf = BLv = {b} × {l} × {v} = {b*l*v} V."

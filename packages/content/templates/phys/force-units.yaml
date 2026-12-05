@@ -1,0 +1,21 @@
+id: phys.forces-units
+version: 1
+skills: [phys.forces, {id: phys.energy, weight: 0.3}]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which unit is the same as a newton?", right: kg·m/s², w1: kg·m/s, w2: kg·m²/s², w3: J/s, why: "F = ma, so 1 N = 1 kg × 1 m/s²."}
+- {q: "A student finds a = F/m and writes the answer as 12 N. What's wrong?", right: "Acceleration should be in m/s², not N", w1: Nothing, w2: It should be in kg, w3: It should be in J, why: "N ÷ kg = m/s². Units are a quick check on the formula."}
+- {q: "A 3 kg mass hangs from a rope at rest. The tension is closest to:", right: "30 N (using g = 10 m/s²)", w1: 3 N, w2: 0 N, w3: 300 N, why: "At rest the net force is zero, so T = mg = 30 N."}
+- {q: "An elevator accelerates upward. Compared with standing still, a scale under you reads:", right: More than your weight, w1: Less than your weight, w2: The same, w3: Zero, why: "The floor must push harder than mg to accelerate you upward: N = m(g + a)."}
+- {q: "Which pair is an action-reaction pair (Newton's third law)?", right: Earth pulls you down; you pull Earth up, w1: "Your weight and the floor's normal force on you", w2: Friction and the push on a box, w3: Tension and weight on a hanging lamp, why: Third-law pairs act on different objects and are the same type of force.}
+- {q: "A hockey puck slides on frictionless ice at constant velocity. The net force on it is:", right: Zero, w1: In the direction of motion, w2: Opposite to its motion, w3: Equal to its weight, why: "Constant velocity means no acceleration, so no net force (Newton's first law)."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Check the units and think about whether there's acceleration."
+solution:
+- "[[why]]"

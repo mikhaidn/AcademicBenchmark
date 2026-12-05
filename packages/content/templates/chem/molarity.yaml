@@ -1,0 +1,23 @@
+id: chem.molarity
+version: 1
+skills: [chem.moles]
+rating: 1350
+format: text
+instruction: Calculate (mol/L)
+params:
+  n: {choice: [0.1, 0.2, 0.25, 0.5, 1, 2]}
+  v: {choice: [0.1, 0.25, 0.5, 1, 2]}
+prompt: "{n} mol of [[solute]] is dissolved to make {v} L of solution. What is the molarity?"
+variants:
+- {solute: NaCl}
+- {solute: glucose}
+- {solute: KNO₃}
+- {solute: HCl}
+answer:
+  kind: number
+  latex: "{n/v}"
+  tolerance: 0.002
+hints:
+- "Molarity = moles of solute ÷ liters of solution."
+solution:
+- "M = {n} mol ÷ {v} L = {n/v} M."

@@ -1,0 +1,24 @@
+id: chem.conservation-of-mass
+version: 1
+skills: [chem.reactions]
+rating: 1150
+format: text
+instruction: Calculate (g)
+params:
+  a: {int: [5, 80]}
+  b: {int: [5, 80]}
+  c: {int: [2, 60]}
+constraints: ["c < a + b"]
+prompt: "In a sealed flask, {a} g of [[x]] reacts completely with {b} g of [[y]]. One product has a mass of {c} g. What is the mass of the other product?"
+variants:
+- {x: reactant A, y: reactant B}
+- {x: metal powder, y: acid solution}
+- {x: baking soda, y: vinegar}
+answer:
+  kind: number
+  latex: "{a + b - c}"
+hints:
+- Mass is conserved in a closed system.
+solution:
+- "Total mass before: {a} + {b} = {a + b} g."
+- "The products must also total {a + b} g, so the other is {a + b} − {c} = {a + b - c} g."
