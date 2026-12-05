@@ -1,13 +1,16 @@
 import { generate, hashOf, templateSkills, type Instance, type Template } from "@academic-benchmark/content/browser";
-import { checkAnswer, INTERVALS, previewInput, puzzleConfidence, rate, selectNext, START_RATING, type Confidence, type Mode, type ReviewItem } from "@academic-benchmark/engine";
+import { checkAnswer, INTERVALS, placementDone, placementFrontier, placementOrder, placementSeeds, placementSkill, placementStep, PLACED_RATING, PLACEMENT_MAX_STEPS, startPlacement, type PlacementState, previewInput, puzzleConfidence, rate, selectNext, START_RATING, type Confidence, type Mode, type ReviewItem } from "@academic-benchmark/engine";
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { calibrationOf, content, groupsFor, importedFrom, skillById, templateById, type Subject } from "./content.ts";
 import { fmt, type AttemptRecord, type Progress } from "./store.ts";
 import { dueFor, inTime, upcomingFor } from "./review.ts";
 import { Tex } from "./Tex.tsx";
 
-/** Puzzle modes, plus the review queue. */
-export type PracticeMode = Mode | "review";
+/** Puzzle modes, plus the review queue and quick placement. */
+export type PracticeMode = Mode | "review" | "placement";
+
+const playable = new Set(content.templates.flatMap((t) => templateSkills(t).map((s) => s.id)));
+const newPlacement = (subject: Subject) => startPlacement(placementOrder(content.groups, subject, (id) => playable.has(id)));
 
 const CONFIDENCE: { id: Confidence; label: string }[] = [
   { id: "sure", label: "Sure" },
@@ -35,7 +38,11 @@ interface Current {
 
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
 
-function pick(subject: Subject, mode: PracticeMode, focusSkill: string | undefined, progress: Progress): Current | undefined {
+function pick(subject: Subject, mode: PracticeMode, focusSkill: string | undefined, progress: Progress, placement?: PlacementState): Current | undefined {
+  if (mode === "placement") {
+    if (!placement || placementDone(placement)) return undefined;
+    return pick(subject, "focus", placementSkill(placement), progress);
+  }
   if (mode === "review") {
     const item = dueFor(progress, subject)[0];
     if (!item) return undefined;
@@ -62,7 +69,8 @@ function pick(subject: Subject, mode: PracticeMode, focusSkill: string | undefin
 }
 
 export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, progress, setProgress }: Props) {
-  const [current, setCurrent] = useState(() => pick(subject, mode, focusSkill, progress));
+  const [placement, setPlacement] = useState<PlacementState | undefined>(() => (mode === "placement" ? newPlacement(subject) : undefined));
+  const [current, setCurrent] = useState(() => pick(subject, mode, focusSkill, progress, placement));
   const [input, setInput] = useState("");
   const [choice, setChoice] = useState<number>();
   const [picked, setPicked] = useState<number[]>([]);
@@ -75,8 +83,8 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
 
   const subjectSkills = useMemo(() => groupsFor(subject).flatMap((g) => g.skills), [subject]);
 
-  const next = (m = mode, f = focusSkill) => {
-    setCurrent(pick(subject, m, f, progress));
+  const next = (m = mode, f = focusSkill, pl = placement) => {
+    setCurrent(pick(subject, m, f, progress, pl));
     setInput("");
     setChoice(undefined);
     setPicked([]);
@@ -112,12 +120,16 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
       ...(confidence ? { confidence } : {}),
       ...(replay ? { review: true } : {}),
     };
+    // Quick placement: a clean solve moves the search later in the curriculum, anything else earlier.
+    const placed = mode === "placement" && placement && !placementDone(placement) ? placementStep(placement, correct && !skipped && hintsShown === 0) : undefined;
+    if (placed) setPlacement(placed);
     setProgress((p) => {
       const skills = { ...p.skills };
       for (const [id, d] of Object.entries(update.skills)) {
         const prev = skills[id] ?? { rating: START_RATING, attempted: 0, solved: 0 };
         skills[id] = { rating: d.after, attempted: prev.attempted + 1, solved: prev.solved + (correct ? 1 : 0) };
       }
+      if (placed && placementDone(placed)) Object.assign(skills, placementSeeds(placed, skills));
       return {
         ...p,
         skills,
@@ -145,7 +157,9 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
   const changeMode = (m: PracticeMode, f?: string) => {
     setMode(m);
     if (f) setFocusSkill(f);
-    if (!result) next(m, f ?? focusSkill);
+    const pl = m === "placement" ? newPlacement(subject) : placement;
+    if (m === "placement") setPlacement(pl);
+    if (!result || m === "placement") next(m, f ?? focusSkill, pl);
   };
 
   submitRef.current = submit;
@@ -178,6 +192,43 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [current, result]);
+
+  if (!current && mode === "placement" && placement) {
+    const frontier = placementFrontier(placement);
+    const at = placement.order[frontier];
+    const seeded = placement.order.slice(0, frontier).filter((id) => progress.skills[id]?.placed).length;
+    return (
+      <div className="card placement-done">
+        <h2>Placement done</h2>
+        <p>
+          {at ? (
+            <>
+              Your frontier looks like <strong>{skillById.get(at)?.name}</strong> ({skillById.get(at)?.group.name}).
+            </>
+          ) : (
+            "You cleared every topic we tested. Nice."
+          )}{" "}
+          {seeded ? `${seeded} earlier topic${seeded === 1 ? " is" : "s are"} marked as likely known (${fmt(PLACED_RATING)}), so practice starts near your frontier.` : ""}
+        </p>
+        <ul className="placement-log small">
+          {placement.log.map((l, i) => (
+            <li key={i} className={l.passed ? "up" : "down"}>
+              {l.passed ? "Solved" : "Missed"}: {skillById.get(l.skill)?.name}
+            </li>
+          ))}
+        </ul>
+        <p className="muted small">Placed ratings are estimates. They're replaced by real ones as soon as you practise those topics.</p>
+        <div className="row">
+          <button className="primary" onClick={() => changeMode("adaptive")}>
+            Start practising
+          </button>
+          <button className="link" onClick={() => changeMode("placement")}>
+            Retake placement
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (!current && mode === "review") {
     const next = upcomingFor(progress, subject)[0];
@@ -217,6 +268,11 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
     <div className="practice">
       <section className="col-main">
         <div className="card puzzle">
+          {mode === "placement" && placement && (
+            <div className="review-note small">
+              Quick placement: question {Math.min(placement.steps + (result ? 0 : 1), PLACEMENT_MAX_STEPS)} of at most {PLACEMENT_MAX_STEPS}. Answer without hints; skip anything you don't know.
+            </div>
+          )}
           {current.review && (
             <div className="review-note small">
               {current.review.kind === "replay"
@@ -402,7 +458,7 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
               </div>
             </div>
             <button className="secondary" onClick={() => next()} autoFocus>
-              {mode === "review" ? (dueCount ? `Next review (${dueCount} left)` : "Finish review") : "Next puzzle"}
+              {mode === "placement" ? (placement && placementDone(placement) ? "See placement" : "Next question") : mode === "review" ? (dueCount ? `Next review (${dueCount} left)` : "Finish review") : "Next puzzle"}
             </button>
           </div>
         )}
@@ -414,6 +470,9 @@ export function Practice({ subject, mode, setMode, focusSkill, setFocusSkill, pr
               {m === "adaptive" ? "Adaptive mix" : m === "weakest" ? "Weakest first" : "Focus one topic"}
             </button>
           ))}
+          <button className={mode === "placement" ? "mode on" : "mode"} onClick={() => changeMode("placement")}>
+            Quick placement
+          </button>
           <button className={mode === "review" ? "mode on" : "mode"} onClick={() => changeMode("review")}>
             Due for review{dueCount ? ` (${dueCount})` : ""}
           </button>

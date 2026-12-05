@@ -4,6 +4,7 @@ export * as motion from "./motion/index.ts";
 export * as motionGraphs from "./motiongraphs/index.ts";
 export * as waves from "./waves/index.ts";
 export * as map from "./map/index.ts";
+export * as stats from "./stats/index.ts";
 export * as predict from "./sim/predict.ts";
 export * as circuits from "./circuits/index.ts";
 export * as mechanics from "./mechanics/index.ts";
@@ -16,6 +17,7 @@ export { motionLab, type MotionInstance, type MotionResponse } from "./motion/in
 export { motionGraphsLab, type MotionGraphInstance, type MotionGraphResponse } from "./motiongraphs/index.ts";
 export { wavesLab, type WaveInstance, type WaveResponse } from "./waves/index.ts";
 export { mapLab, type MapInstance, type MapResponse } from "./map/index.ts";
+export { statsLab, type StatsInstance, type StatsResponse } from "./stats/index.ts";
 export { circuitsLab } from "./circuits/index.ts";
 export { mechanicsLab } from "./mechanics/index.ts";
 export { thermoLab } from "./thermo/index.ts";
@@ -28,8 +30,9 @@ import { thermoLab } from "./thermo/index.ts";
 import { mapLab } from "./map/index.ts";
 import { motionLab } from "./motion/index.ts";
 import { motionGraphsLab } from "./motiongraphs/index.ts";
+import { statsLab } from "./stats/index.ts";
 import { wavesLab } from "./waves/index.ts";
 import type { Lab } from "./types.ts";
 
 /** Every lab, in display order. */
-export const LABS: Lab<any, any>[] = [graphingLab, wavesLab, motionGraphsLab, motionLab, mapLab, circuitsLab, mechanicsLab, thermoLab, kineticsLab];
+export const LABS: Lab<any, any>[] = [graphingLab, wavesLab, statsLab, motionGraphsLab, motionLab, mapLab, circuitsLab, mechanicsLab, thermoLab, kineticsLab];

@@ -85,6 +85,10 @@ export function App() {
               setMode("review");
               setView("practice");
             }}
+            onPlacement={() => {
+              setMode("placement");
+              setView("practice");
+            }}
             onReset={reset}
           />
         )}

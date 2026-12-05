@@ -4,6 +4,7 @@ import { experimentBench } from "./ExperimentBench.tsx";
 import { graphingBench } from "./GraphingBench.tsx";
 import { mapBench } from "./MapBench.tsx";
 import { motionGraphsBench } from "./MotionGraphsBench.tsx";
+import { statsBench } from "./StatsBench.tsx";
 import { predictBench } from "./predict/PredictBench.tsx";
 import { wavesBench } from "./WavesBench.tsx";
 
@@ -38,6 +39,7 @@ export const WORKBENCHES: Record<string, Workbench<any, any> | undefined> = {
   "motion-graphs": motionGraphsBench,
   waves: wavesBench,
   map: mapBench,
+  stats: statsBench,
   predict: predictBench,
 };
 

@@ -65,7 +65,7 @@ answer:
 
 ## Subjects
 
-- **Math & quant**: pre-algebra through Calculus 3, plus quantitative reasoning
+- **Math & quant**: pre-algebra through Calculus 3, statistics, plus quantitative reasoning
   (percents, ratios and rates, averages, comparing quantities, word problems).
 - **Verbal**: vocabulary and usage, verbal reasoning, and GRE Verbal (text
   completion, sentence equivalence, reading comprehension, argument analysis).
@@ -113,6 +113,9 @@ outcome moves the same per-skill Elo ratings as puzzles.
 - The **trig waves lab** (Math) unwraps the unit circle: place the point for
   an angle on the sine or cosine graph, and sketch one cycle of A·sin(Bθ) from
   its five key points. The wave stays hidden until Check.
+- The **statistics lab** (Math) builds a histogram or a box plot from a raw
+  list, describes correlation in a scatter plot, and fits a trend line by eye
+  (graded against the least-squares line).
 - The **motion graphs lab** (Science) builds a position-time graph from a walk
   described in words, reads speed from slope, matches a graph to its story, and
   finds displacement as the area under a velocity-time graph.
@@ -153,6 +156,18 @@ Built from the attempt log the app already keeps (`packages/engine/src/review.ts
   so, Guessing) before Check. It never changes a rating. The Skills page shows
   how often each confidence level is right, and the skills with the most
   confident misses, once there are 20 tagged answers.
+
+## Quick placement
+
+For someone coming back to brush up (`packages/engine/src/placement.ts`). A
+binary search along the subject's skills in curriculum order (grade band, then
+group order): at most 8 puzzles, a clean solve moves later, anything else
+earlier. Unpractised skills before the frontier are seeded at 1,400 and
+marked `placed`, which also unlocks what follows them. Placement puzzles are
+rated normally; placed estimates are replaced by real ratings on first
+practice. Offered on the Skills page when a subject has no practice yet, and
+as a Puzzles mode any time. (Seeds aren't part of exported progress, which
+carries the attempt log only.)
 
 ## Credits
 

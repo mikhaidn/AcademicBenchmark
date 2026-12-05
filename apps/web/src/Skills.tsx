@@ -12,12 +12,13 @@ interface Props {
   setProgress: Dispatch<SetStateAction<Progress>>;
   onPractise: (skillId: string) => void;
   onReview: () => void;
+  onPlacement: () => void;
   onReset: () => void;
 }
 
 const hasPuzzles = (id: string) => content.templates.some((t) => templateSkills(t).some((s) => s.id === id));
 
-export function Skills({ subject, progress, setProgress, onPractise, onReview, onReset }: Props) {
+export function Skills({ subject, progress, setProgress, onPractise, onReview, onPlacement, onReset }: Props) {
   const groups = groupsFor(subject);
   const started = groups.flatMap((g) => g.skills).filter((s) => progress.skills[s.id]?.attempted);
   const sorted = [...started].sort((a, b) => progress.skills[a.id]!.rating - progress.skills[b.id]!.rating);
@@ -44,6 +45,17 @@ export function Skills({ subject, progress, setProgress, onPractise, onReview, o
       </div>
 
       <SelfCheck subject={subject} progress={progress} onReview={onReview} />
+      {!started.length && (
+        <section className="card placement-cta">
+          <div className="grow">
+            <div className="card-title">Coming back to brush up?</div>
+            <div className="muted small">A quick placement (at most 8 puzzles) finds where you are, so practice starts near your frontier instead of at the beginning.</div>
+          </div>
+          <button className="primary" onClick={onPlacement}>
+            Take quick placement
+          </button>
+        </section>
+      )}
 
       {groups.map((g) => {
         const avg = overall(progress.skills, g.skills.map((s) => s.id));
@@ -56,7 +68,7 @@ export function Skills({ subject, progress, setProgress, onPractise, onReview, o
             <div className="grid">
               {g.skills.map((s) => {
                 const st = progress.skills[s.id];
-                const r = st?.attempted ? st.rating : undefined;
+                const r = st?.attempted || st?.placed ? st.rating : undefined;
                 const pct = r ? Math.max(4, Math.min(100, (r - 1000) / 10)) : 0;
                 const playable = hasPuzzles(s.id);
                 return (
@@ -64,7 +76,7 @@ export function Skills({ subject, progress, setProgress, onPractise, onReview, o
                     <div className="skill-name">{s.name}</div>
                     <div className="between baseline">
                       <span className="rating">{fmt(r)}</span>
-                      <span className="muted tiny">{st?.attempted ? `${st.solved} solved` : playable ? "Not started" : "Coming soon"}</span>
+                      <span className="muted tiny">{st?.attempted ? `${st.solved} solved` : st?.placed ? "Placed (estimate)" : playable ? "Not started" : "Coming soon"}</span>
                     </div>
                     <div className="bar">
                       <div style={{ width: `${pct}%`, background: r && r < 1450 ? "#C77A1A" : "#2F5FB8" }} />
