@@ -147,6 +147,18 @@ Built from the attempt log the app already keeps (`packages/engine/src/review.ts
   how often each confidence level is right, and the skills with the most
   confident misses, once there are 20 tagged answers.
 
+## Quick placement
+
+For someone coming back to brush up (`packages/engine/src/placement.ts`). A
+binary search along the subject's skills in curriculum order (grade band, then
+group order): at most 8 puzzles, a clean solve moves later, anything else
+earlier. Unpractised skills before the frontier are seeded at 1,400 and
+marked `placed`, which also unlocks what follows them. Placement puzzles are
+rated normally; placed estimates are replaced by real ratings on first
+practice. Offered on the Skills page when a subject has no practice yet, and
+as a Puzzles mode any time. (Seeds aren't part of exported progress, which
+carries the attempt log only.)
+
 ## Credits
 
 Outside software and data are listed, with licenses, on the site's Credits

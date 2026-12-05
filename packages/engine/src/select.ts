@@ -17,6 +17,9 @@ export interface SelectInput {
   random?: () => number;
 }
 
+/** Practised, or placed by quick placement. */
+const started = (s: SkillState | undefined) => !!s && (s.attempted > 0 || !!s.placed);
+
 /**
  * Skills whose prereqs have all been started, plus any already started.
  * With `subject`, prereqs from other subjects don't gate (chemistry shouldn't
@@ -27,7 +30,7 @@ export function unlockedSkills(groups: SkillGroup[], skills: Record<string, Skil
   const out = new Set<string>();
   for (const g of groups)
     for (const s of g.skills)
-      if (skills[s.id]?.attempted || s.prereqs.every((p) => !inSubject.has(p) || (skills[p]?.attempted ?? 0) > 0)) out.add(s.id);
+      if (started(skills[s.id]) || s.prereqs.every((p) => !inSubject.has(p) || started(skills[p]))) out.add(s.id);
   return out;
 }
 

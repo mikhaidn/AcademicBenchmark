@@ -7,6 +7,8 @@ export interface SkillState {
   rating: number;
   attempted: number;
   solved: number;
+  /** Seeded by quick placement, not earned by attempts. */
+  placed?: boolean;
 }
 
 export interface Outcome {
