@@ -1,0 +1,17 @@
+{
+  "name": "@academic-benchmark/labs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@academic-benchmark/content": "workspace:*",
+    "@academic-benchmark/engine": "workspace:*"
+  }
+}

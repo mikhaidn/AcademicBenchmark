@@ -113,3 +113,30 @@ fieldset:disabled .choice { cursor: default; }
 .cp-action { min-width: 80px; }
 .footer { padding-top: 8px; }
 .prompt .katex-display > .katex { text-align: left; }
+
+/* Labs */
+.bench { display: flex; flex-direction: column; gap: 14px; }
+.plot { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; touch-action: none; user-select: none; display: block; }
+.plot.draggable { cursor: crosshair; }
+.plot .tick { font-size: 12px; fill: var(--muted); font-family: Inter, system-ui, sans-serif; }
+.plot .handle { fill: var(--accent); stroke: #fff; stroke-width: 3; cursor: grab; }
+.plot .handle:focus { outline: none; stroke: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.sw { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 4px; border-top: 3px solid; }
+.sw.student { border-color: #2f5fb8; }
+.sw.target { border-color: #8a8c91; border-top-style: dashed; }
+.sw.answer { border-color: #1e7b45; border-top-style: dashed; }
+.sw.base { border-color: #45474c; }
+.sw.point { width: 12px; height: 12px; border: 3px solid #c77a1a; border-radius: 50%; }
+.controls { display: flex; flex-direction: column; gap: 10px; }
+.equation { font-size: 22px; min-height: 34px; }
+.slider { display: grid; grid-template-columns: 28px 1fr 52px; align-items: center; gap: 12px; }
+.slider input { width: 100%; accent-color: var(--accent); min-height: 32px; }
+.slider-name { font-size: 18px; }
+.slider-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.challenge-list { display: flex; flex-direction: column; }
+.challenge { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 8px; border: 0; border-top: 1px solid var(--line-soft); background: none; color: inherit; cursor: pointer; border-radius: 8px; }
+.challenge:hover { background: #fafaf8; }
+.challenge.on { background: var(--accent-soft); cursor: default; }
+.block { display: block; }
+.pill { padding: 2px 8px; border-radius: 999px; background: #eaf5ee; color: var(--ok-dark); font-size: 12px; font-weight: 600; }

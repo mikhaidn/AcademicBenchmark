@@ -29,6 +29,9 @@ importers:
       '@academic-benchmark/engine':
         specifier: workspace:*
         version: link:../../packages/engine
+      '@academic-benchmark/labs':
+        specifier: workspace:*
+        version: link:../../packages/labs
       katex:
         specifier: ^0.19.1
         version: 0.19.1
@@ -81,6 +84,15 @@ importers:
       '@cortex-js/compute-engine':
         specifier: ^0.210.4
         version: 0.210.4
+
+  packages/labs:
+    dependencies:
+      '@academic-benchmark/content':
+        specifier: workspace:*
+        version: link:../content
+      '@academic-benchmark/engine':
+        specifier: workspace:*
+        version: link:../engine
 
 packages:
 

@@ -1,6 +1,6 @@
 import { generate, loadContent } from "@academic-benchmark/content";
 import { describe, expect, it } from "vitest";
-import { checkAnswer, expected, overall, rate, selectNext, START_RATING, templatesOf } from "../src/index.ts";
+import { checkAnswer, expected, overall, plotFunction, rate, rateTags, selectNext, START_RATING, templatesOf } from "../src/index.ts";
 
 const pack = loadContent();
 const templates = templatesOf(pack);
@@ -129,5 +129,20 @@ describe("selectNext", () => {
   it("avoids immediate repeats", () => {
     const t = selectNext({ ...base, subject: "verbal", mode: "focus", focusSkill: "vocab.synonyms", recent: ["verbal.synonyms-core"] })!;
     expect(t.id).not.toBe("verbal.synonyms-core");
+  });
+});
+
+describe("labs support", () => {
+  it("compiles typed functions for plotting", () => {
+    expect(plotFunction("y = 2|x - 1| + 3")!(4)).toBe(9);
+    expect(plotFunction("sin(x)")!(0)).toBeCloseTo(0);
+    expect(plotFunction("x y")).toBeUndefined();
+    expect(plotFunction("")).toBeUndefined();
+  });
+
+  it("rates arbitrary skill tags like a template", () => {
+    const u = rateTags([{ id: "a", weight: 1 }, { id: "b", weight: 0.5 }], 1200, {}, { correct: true, hintsUsed: 0 });
+    expect(u.skills.a!.after - 1200).toBeCloseTo(2 * (u.skills.b!.after - 1200));
+    expect(u.puzzleAfter).toBeLessThan(1200);
   });
 });
