@@ -1,0 +1,21 @@
+id: pre.combine-like-terms
+version: 1
+skills: [pre.expressions]
+rating: 1100
+instruction: Simplify
+params:
+  a: { int: [2, 9] }
+  b: { int: [-9, 9] }
+  c: { int: [-9, 9] }
+  d: { int: [-9, 9] }
+constraints: ["b != 0", "c != 0", "d != 0", "a + c != 0", "b + d != 0"]
+prompt: "{a}x + {b} + {c}x + {d}"
+answer:
+  kind: expression
+  latex: "{a + c}x + {b + d}"
+hints:
+  - Group the x terms together and the constant terms together.
+solution:
+  - "x terms: $ {a}x + {c}x = {a + c}x $."
+  - "Constants: $ {b} + {d} = {b + d} $."
+  - "Together: $ {a + c}x + {b + d} $."

@@ -1,0 +1,20 @@
+id: alg.evaluate-function
+version: 1
+skills: [alg.functions]
+rating: 1150
+instruction: Evaluate
+params:
+  a: { int: [-4, 4] }
+  b: { int: [-9, 9] }
+  c: { int: [-9, 9] }
+  k: { int: [-5, 5] }
+constraints: ["a != 0", "k != 0"]
+prompt: "f(x) = {a}x^{{2}} + {b}x + {c}. \\quad \\text{{Find }} f({k})."
+answer:
+  kind: number
+  latex: "{a*k^2 + b*k + c}"
+hints:
+  - "Replace every x with ({k}). Square before multiplying."
+solution:
+  - "$ f({k}) = {a}({k})^2 + {b}({k}) + {c} $."
+  - "$ = {a*k^2} + {b*k} + {c} = {a*k^2 + b*k + c} $."

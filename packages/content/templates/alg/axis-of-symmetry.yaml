@@ -1,0 +1,21 @@
+id: alg.axis-of-symmetry
+version: 1
+skills: [alg.quadratics, { id: alg.functions, weight: 0.4 }]
+rating: 1400
+instruction: Find the x-coordinate of the vertex
+params:
+  a: { int: [-4, 4] }
+  h: { int: [-6, 6] }
+  c: { int: [-9, 9] }
+derived:
+  b: -2*a*h
+constraints: ["a != 0", "h != 0"]
+prompt: "y = {a}x^{{2}} + {b}x + {c}"
+answer:
+  kind: number
+  latex: "{h}"
+hints:
+  - The vertex of y = ax² + bx + c is at x = −b / (2a).
+solution:
+  - "Use $ x = -\\frac{{b}}{{2a}} $ with $ a = {a} $ and $ b = {b} $."
+  - "$ x = -\\frac{{{b}}}{{{2*a}}} = {h} $."

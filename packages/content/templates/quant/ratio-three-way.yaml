@@ -1,0 +1,27 @@
+id: quant.ratio-three-way
+version: 1
+skills: [quant.ratios-rates]
+rating: 1300
+format: text
+instruction: Calculate
+params:
+  a: { int: [1, 6] }
+  b: { int: [1, 6] }
+  c: { int: [1, 6] }
+  k: { int: [2, 25] }
+derived:
+  t: k*(a + b + c)
+constraints: ["a != b", "b != c", "a != c"]
+prompt: "[[who]] split ${t} in the ratio {a} : {b} : {c}. How much does the person with the {b}-part share get, in dollars?"
+variants:
+  - { who: "Three friends" }
+  - { who: "Three business partners" }
+  - { who: "Three siblings" }
+answer:
+  kind: number
+  latex: "{k*b}"
+hints:
+  - "Count the total number of parts: {a} + {b} + {c}."
+solution:
+  - "There are {a} + {b} + {c} = {a + b + c} parts, so one part is {t} ÷ {a + b + c} = ${k}."
+  - "The {b}-part share is {b} × {k} = ${k*b}."

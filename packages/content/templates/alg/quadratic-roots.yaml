@@ -1,0 +1,22 @@
+id: alg.quadratic-roots
+version: 1
+skills: [alg.quadratics]
+rating: 1450
+instruction: "Find every solution (comma-separated)"
+params:
+  p: { int: [-9, 9] }
+  q: { int: [-9, 9] }
+derived:
+  b: -(p + q)
+  c: p*q
+constraints: ["p < q", "b != 0", "c != 0"]
+prompt: "x^{{2}} + {b}x + {c} = 0"
+answer:
+  kind: set
+  latex: "{p}, {q}"
+hints:
+  - "Find two numbers that multiply to {c} and add to {b}."
+solution:
+  - "Look for two numbers with product $ {c} $ and sum $ {b} $: they are $ {-p} $ and $ {-q} $."
+  - "Factor: $ (x + {-p})(x + {-q}) = 0 $."
+  - "Set each factor to zero: $ x = {p} $ or $ x = {q} $."

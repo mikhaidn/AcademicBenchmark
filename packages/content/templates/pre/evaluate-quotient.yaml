@@ -1,0 +1,23 @@
+id: pre.evaluate-quotient
+version: 1
+skills: [pre.expressions, { id: pre.integer-ops, weight: 0.5 }]
+rating: 1250
+instruction: Evaluate
+params:
+  a: { int: [-9, 9] }
+  b: { int: [-9, 9] }
+  k: { int: [-6, 6] }
+  m: { int: [2, 5] }
+derived:
+  c: m
+  num: m * k
+constraints: ["a != 0", "b != 0", "k != 0", "a*a - b == num"]
+prompt: "\\frac{{a^{{2}} - b}}{{c}} \\quad \\text{{when }} a = {a},\\ b = {b},\\ c = {c}"
+answer:
+  kind: number
+  latex: "{k}"
+hints:
+  - Work out the numerator completely before dividing.
+solution:
+  - "Numerator: $ ({a})^2 - ({b}) = {a*a} - ({b}) = {num} $."
+  - "Divide by $ c = {c} $: $ {num} \\div {c} = {k} $."

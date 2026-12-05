@@ -1,0 +1,19 @@
+id: pre.distribute
+version: 1
+skills: [pre.expressions]
+rating: 1150
+instruction: Expand
+params:
+  a: { int: [-9, 9] }
+  b: { int: [2, 9] }
+  c: { int: [-9, 9] }
+constraints: ["a != 0", "a != 1", "c != 0"]
+prompt: "{a}({b}x + {c})"
+answer:
+  kind: expression
+  latex: "{a*b}x + {a*c}"
+hints:
+  - "Multiply {a} by each term inside the parentheses."
+solution:
+  - "Distribute: $ {a} \\cdot {b}x = {a*b}x $ and $ {a} \\cdot ({c}) = {a*c} $."
+  - "So the expression is $ {a*b}x + {a*c} $."

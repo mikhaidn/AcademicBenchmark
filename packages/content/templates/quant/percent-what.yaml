@@ -1,0 +1,21 @@
+id: quant.percent-what
+version: 1
+skills: [quant.percents]
+rating: 1150
+format: text
+instruction: Calculate (percent)
+params:
+  b: { choice: [20, 25, 40, 50, 80, 125, 200, 250, 400] }
+  p: { choice: [5, 10, 12, 15, 20, 30, 35, 40, 60, 75, 120, 150] }
+derived:
+  a: p*b/100
+constraints: ["a == floor(a)"]
+prompt: "{a} is what percent of {b}?"
+answer:
+  kind: number
+  latex: "{p}"
+hints:
+  - Divide the part by the whole, then multiply by 100.
+solution:
+  - "{a} ÷ {b} = {a / b}."
+  - "{a / b} × 100 = {p}%."

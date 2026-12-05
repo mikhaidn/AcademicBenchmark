@@ -1,0 +1,24 @@
+id: quant.compare-geometry
+version: 1
+skills: [quant.compare-quantities]
+rating: 1500
+format: text
+instruction: Compare Quantity A and Quantity B
+prompt: "[[given]] Quantity A: [[a]]. Quantity B: [[b]]."
+variants:
+  - { given: "A circle has radius 3.", a: "Its circumference", b: "Its area", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "Circumference 6π ≈ 18.8; area 9π ≈ 28.3." }
+  - { given: "A square and a circle have the same perimeter.", a: "The square's area", b: "The circle's area", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "For a fixed perimeter, a circle encloses the most area." }
+  - { given: "A triangle has sides 5, 12 and 13.", a: "Its largest angle", b: "90°", right: "They are equal", w1: "A is greater", w2: "B is greater", w3: "It cannot be determined", why: "5² + 12² = 13², so it is a right triangle." }
+  - { given: "Two sides of a triangle are 4 and 9.", a: "The third side", b: "5", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined", why: "The third side must be more than 9 − 4 = 5." }
+  - { given: "A rectangle has perimeter 20.", a: "Its area", b: "25", right: "It cannot be determined", w1: "A is greater", w2: "B is greater", w3: "They are equal", why: "A 5 × 5 square has area 25; a 9 × 1 rectangle has area 9. It can't be more than 25, but it can equal 25." }
+  - { given: "In a triangle, two angles are 50° and 60°.", a: "The third angle", b: "70°", right: "They are equal", w1: "A is greater", w2: "B is greater", w3: "It cannot be determined", why: "180 − 50 − 60 = 70." }
+  - { given: "A cube has edge 2.", a: "Its volume", b: "Its surface area", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "Volume 8; surface area 6 × 4 = 24." }
+  - { given: "The legs of a right triangle are 6 and 8.", a: "Its hypotenuse", b: "Its perimeter ÷ 2", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "Hypotenuse 10; perimeter 24, half is 12." }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - "Sketch it and work out each quantity, or try two different shapes that fit."
+solution:
+  - "Work out each quantity, or find two figures that fit the facts but give different answers."
+  - "[[why]]"

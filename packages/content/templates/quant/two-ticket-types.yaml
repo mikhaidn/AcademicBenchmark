@@ -1,0 +1,30 @@
+id: quant.two-ticket-types
+version: 1
+skills: [quant.word-problems, { id: alg.linear-equations, weight: 0.5 }]
+rating: 1450
+format: text
+instruction: Calculate
+params:
+  a: { int: [6, 15] }
+  k: { int: [2, 8] }
+  x: { int: [10, 90] }
+  y: { int: [10, 90] }
+derived:
+  b: a + k
+  n: x + y
+  total: a*y + b*x
+prompt: "[[event]] sold {n} tickets: [[cheap]] at ${a} and [[dear]] at ${b}. Ticket sales came to ${total}. How many [[dear]] tickets were sold?"
+variants:
+  - { event: "A school play", cheap: "student tickets", dear: "adult" }
+  - { event: "A concert", cheap: "lawn seats", dear: "reserved" }
+  - { event: "A museum", cheap: "child entries", dear: "adult" }
+  - { event: "A science fair", cheap: "early-bird passes", dear: "regular" }
+answer:
+  kind: number
+  latex: "{x}"
+hints:
+  - "If every ticket were the ${a} kind, sales would be {n} × {a}. Each [[dear]] ticket adds ${k}."
+solution:
+  - "If all {n} tickets cost ${a}, sales would be ${n*a}."
+  - "The actual total is ${total - n*a} more, and each [[dear]] ticket adds ${k}."
+  - "So {total - n*a} ÷ {k} = {x} [[dear]] tickets. (Or solve x + y = {n} and {b}x + {a}y = {total}.)"

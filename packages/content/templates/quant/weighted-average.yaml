@@ -1,0 +1,24 @@
+id: quant.weighted-average
+version: 1
+skills: [quant.averages]
+rating: 1400
+format: text
+instruction: Calculate
+params:
+  x: { int: [8, 30] }
+  y: { int: [8, 30] }
+  p: { int: [60, 80] }
+  q: { int: [70, 95] }
+derived:
+  t: p*x + q*y
+constraints: ["p != q", "t % (x + y) == 0"]
+prompt: "One class of {x} students averaged {p} on a test, and another class of {y} students averaged {q}. What was the average of all {x + y} students?"
+answer:
+  kind: number
+  latex: "{t / (x + y)}"
+hints:
+  - The bigger class pulls the overall average toward its own. Combine totals.
+solution:
+  - "Totals: {x} × {p} = {p*x} and {y} × {q} = {q*y}."
+  - "Combined: ({p*x} + {q*y}) ÷ {x + y} = {t} ÷ {x + y} = {t / (x + y)}."
+  - "Simply averaging {p} and {q} would ignore that the classes are different sizes."

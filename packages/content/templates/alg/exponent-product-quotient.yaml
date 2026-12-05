@@ -1,0 +1,21 @@
+id: alg.exponent-product-quotient
+version: 1
+skills: [alg.exponents-logs, { id: pre.expressions, weight: 0.3 }]
+rating: 1250
+instruction: "Simplify to x^k and give k"
+params:
+  a: { int: [2, 9] }
+  b: { int: [-5, 9] }
+  c: { int: [2, 12] }
+  d: { int: [2, 4] }
+constraints: ["b != 0", "b != 1"]
+prompt: "\\frac{{(x^{{{a}}})^{{{d}}} \\cdot x^{{{b}}}}}{{x^{{{c}}}}}"
+answer:
+  kind: number
+  latex: "{a*d + b - c}"
+hints:
+  - A power of a power multiplies exponents; a product adds them; a quotient subtracts them.
+solution:
+  - "$ (x^{{{a}}})^{{{d}}} = x^{{{a*d}}} $."
+  - "Multiply by $ x^{{{b}}} $: add exponents to get $ x^{{{a*d + b}}} $."
+  - "Divide by $ x^{{{c}}} $: subtract to get $ x^{{{a*d + b - c}}} $, so $ k = {a*d + b - c} $."

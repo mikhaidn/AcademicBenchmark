@@ -1,0 +1,19 @@
+id: pre.write-expression
+version: 1
+skills: [pre.expressions]
+rating: 1200
+format: text
+instruction: "Write an expression in n"
+params:
+  a: { int: [2, 15] }
+  b: { int: [2, 9] }
+prompt: "{a} less than {b} times a number n"
+answer:
+  kind: expression
+  latex: "{b}n - {a}"
+hints:
+  - "\"{a} less than\" something means you subtract {a} from it, after the product."
+solution:
+  - "\"{b} times a number n\" is $ {b}n $."
+  - "\"{a} less than\" that takes {a} away from it: $ {b}n - {a} $."
+  - "Watch the order: $ {a} - {b}n $ would be \"{b}n less than {a}\"."

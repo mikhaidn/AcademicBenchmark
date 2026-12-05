@@ -1,0 +1,26 @@
+id: quant.meeting-travelers
+version: 1
+skills: [quant.word-problems, { id: quant.ratios-rates, weight: 0.5 }]
+rating: 1400
+format: text
+instruction: Calculate (hours)
+params:
+  u: { int: [30, 70] }
+  v: { int: [40, 80] }
+  t: { choice: [1.5, 2, 2.5, 3, 4] }
+derived:
+  d: (u + v) * t
+prompt: "Two [[who]] start {d} km apart and travel toward each other, one at {u} km/h and the other at {v} km/h. After how many hours do they meet?"
+variants:
+  - { who: "trains" }
+  - { who: "cyclists on a long course" }
+  - { who: "buses" }
+  - { who: "cars" }
+answer:
+  kind: number
+  latex: "{t}"
+hints:
+  - "Moving toward each other, they close the gap at {u} + {v} km/h."
+solution:
+  - "The gap shrinks by {u} + {v} = {u + v} km every hour."
+  - "Time = distance ÷ closing speed = {d} ÷ {u + v} = {t} hours."

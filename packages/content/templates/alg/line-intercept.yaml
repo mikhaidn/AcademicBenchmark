@@ -1,0 +1,19 @@
+id: alg.line-intercept
+version: 1
+skills: [alg.functions, { id: alg.linear-equations, weight: 0.5 }]
+rating: 1300
+instruction: Find the y-intercept b
+params:
+  m: { int: [-6, 6] }
+  x1: { int: [-6, 6] }
+  y1: { int: [-12, 12] }
+constraints: ["m != 0", "x1 != 0"]
+prompt: "\\text{{The line }} y = {m}x + b \\text{{ passes through }} ({x1}, {y1})."
+answer:
+  kind: number
+  latex: "{y1 - m*x1}"
+hints:
+  - Substitute the point into y = mx + b and solve for b.
+solution:
+  - "Substitute: $ {y1} = {m}({x1}) + b $, so $ {y1} = {m*x1} + b $."
+  - "Solve: $ b = {y1} - ({m*x1}) = {y1 - m*x1} $."

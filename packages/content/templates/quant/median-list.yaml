@@ -1,0 +1,21 @@
+id: quant.median-list
+version: 1
+skills: [quant.averages, { id: stats.center-spread, weight: 0.4 }]
+rating: 1150
+instruction: Find the median
+params:
+  a: { int: [1, 20] }
+  b: { int: [1, 30] }
+  c: { int: [1, 40] }
+  d: { int: [1, 50] }
+  e: { int: [1, 60] }
+constraints: ["a < b", "b < c", "c < d", "d < e"]
+prompt: "{d},\\ {a},\\ {e},\\ {c},\\ {b}"
+answer:
+  kind: number
+  latex: "{c}"
+hints:
+  - Put the values in order first.
+solution:
+  - "In order: $ {a}, {b}, {c}, {d}, {e} $."
+  - "With 5 values the median is the 3rd: $ {c} $."

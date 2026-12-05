@@ -1,0 +1,22 @@
+id: alg.linear-fraction
+version: 1
+skills: [alg.linear-equations, { id: pre.fractions, weight: 0.4 }]
+rating: 1300
+instruction: Solve for x
+params:
+  a: { int: [2, 9] }
+  k: { int: [-9, 9] }
+  b: { int: [-12, 12] }
+derived:
+  x: a*k
+  c: k + b
+constraints: ["k != 0", "b != 0"]
+prompt: "\\frac{{x}}{{{a}}} + {b} = {c}"
+answer:
+  kind: number
+  latex: "{x}"
+hints:
+  - "Isolate the fraction, then multiply both sides by {a}."
+solution:
+  - "Subtract $ {b} $: $ \\frac{{x}}{{{a}}} = {k} $."
+  - "Multiply both sides by $ {a} $: $ x = {x} $."

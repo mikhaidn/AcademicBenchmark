@@ -1,0 +1,20 @@
+id: pre.integer-multiply-divide
+version: 1
+skills: [pre.integer-ops]
+rating: 1100
+instruction: Evaluate
+params:
+  a: { int: [-9, 9] }
+  b: { int: [-9, 9] }
+  c: { int: [-6, 6] }
+constraints: ["a != 0", "b != 0", "c != 0", "c != 1", "(a*b) % c == 0", "a*b < 0 || c < 0"]
+prompt: "({a})({b}) \\div ({c})"
+answer:
+  kind: number
+  latex: "{a*b/c}"
+hints:
+  - Work left to right. Count the negative signs to find the sign of the answer.
+solution:
+  - "Multiply first: $ ({a})({b}) = {a*b} $."
+  - "Then divide: $ {a*b} \\div ({c}) = {a*b/c} $."
+  - "An even number of negative factors gives a positive result; an odd number gives a negative one."

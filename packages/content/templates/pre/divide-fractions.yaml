@@ -1,0 +1,25 @@
+id: pre.divide-fractions
+version: 1
+skills: [pre.fractions]
+rating: 1250
+instruction: Divide and simplify
+params:
+  a: { int: [1, 9] }
+  b: { int: [2, 10] }
+  c: { int: [1, 9] }
+  d: { int: [2, 10] }
+derived:
+  num: a*d
+  den: b*c
+  g: gcd(num, den)
+constraints: ["a < b", "c < d", "gcd(a, b) == 1", "gcd(c, d) == 1", "den / g != 1", "b != d"]
+prompt: "\\frac{{{a}}}{{{b}}} \\div \\frac{{{c}}}{{{d}}}"
+answer:
+  kind: number
+  latex: "\\frac{{{num / g}}}{{{den / g}}}"
+hints:
+  - Dividing by a fraction is the same as multiplying by its reciprocal.
+solution:
+  - "Flip the second fraction and multiply: $\\frac{{{a}}}{{{b}}} \\times \\frac{{{d}}}{{{c}}}$."
+  - "Multiply across: $\\frac{{{num}}}{{{den}}}$."
+  - "Simplify by dividing top and bottom by {g}: $\\frac{{{num / g}}}{{{den / g}}}$."

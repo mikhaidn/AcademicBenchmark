@@ -1,0 +1,23 @@
+id: alg.linear-distribute
+version: 1
+skills: [alg.linear-equations, { id: pre.expressions, weight: 0.4 }]
+rating: 1300
+instruction: Solve for x
+params:
+  a: { int: [2, 9] }
+  b: { int: [-9, 9] }
+  x: { int: [-10, 10] }
+  e: { int: [-12, 12] }
+derived:
+  c: a*(x + b) + e
+constraints: ["b != 0", "e != 0", "x + b != 0"]
+prompt: "{a}(x + {b}) + {e} = {c}"
+answer:
+  kind: number
+  latex: "{x}"
+hints:
+  - "Undo the outside first: subtract {e}, then divide by {a}."
+solution:
+  - "Subtract $ {e} $ from both sides: $ {a}(x + {b}) = {c - e} $."
+  - "Divide by $ {a} $: $ x + {b} = {(c - e) / a} $."
+  - "Subtract $ {b} $: $ x = {x} $."

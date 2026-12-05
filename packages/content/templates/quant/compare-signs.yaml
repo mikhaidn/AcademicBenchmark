@@ -1,0 +1,25 @@
+id: quant.compare-signs
+version: 1
+skills: [quant.compare-quantities]
+rating: 1450
+format: text
+instruction: Compare Quantity A and Quantity B
+prompt: "[[given]] Quantity A: [[a]]. Quantity B: [[b]]."
+variants:
+  - { given: "x < 0.", a: "x³", b: "x²", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "For negative x, x³ is negative and x² is positive." }
+  - { given: "x and y are integers and x + y = 0.", a: "x", b: "y", right: "It cannot be determined", w1: "A is greater", w2: "B is greater", w3: "They are equal", why: "x = 1, y = −1 makes A bigger; x = −1, y = 1 makes B bigger." }
+  - { given: "n is an odd integer.", a: "(−1)ⁿ", b: "−1", right: "They are equal", w1: "A is greater", w2: "B is greater", w3: "It cannot be determined", why: "An odd power of −1 is −1." }
+  - { given: "ab < 0 and a > 0.", a: "b", b: "0", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "a is positive, so b must be negative for the product to be negative." }
+  - { given: "x ≠ 0.", a: "x²", b: "−x²", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined", why: "x² is positive for any nonzero x, so −x² is negative." }
+  - { given: "k is a positive integer.", a: "k", b: "k/2 + k/2", right: "They are equal", w1: "A is greater", w2: "B is greater", w3: "It cannot be determined", why: "k/2 + k/2 = k." }
+  - { given: "p and q are positive and p > q.", a: "−p", b: "−q", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "Negating reverses the order: −p < −q." }
+  - { given: "y > 1.", a: "1/y", b: "y", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "For y > 1, 1/y is less than 1, while y is greater than 1." }
+  - { given: "m is an integer.", a: "m", b: "m²", right: "It cannot be determined", w1: "A is greater", w2: "B is greater", w3: "They are equal", why: "m = 0 or 1 makes them equal; m = 2 makes B bigger. So no single answer." }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - "Test a positive, a negative, zero and a fraction where allowed."
+solution:
+  - "Try values that satisfy the given condition, including edge cases."
+  - "[[why]]"

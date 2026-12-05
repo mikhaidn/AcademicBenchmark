@@ -1,0 +1,29 @@
+id: quant.age-problem
+version: 1
+skills: [quant.word-problems, { id: alg.linear-equations, weight: 0.5 }]
+rating: 1400
+format: text
+instruction: Calculate
+params:
+  c: { int: [4, 16] }
+  m: { choice: [2, 3, 4] }
+  y: { int: [2, 12] }
+derived:
+  p: m*c
+  r: (p + y) / (c + y)
+constraints: ["(p + y) % (c + y) == 0", "r >= 2", "r < m"]
+prompt: "[[parent]] is {m} times as old as [[child]]. In {y} years, [[parent]] will be {r} times as old as [[child]]. How old is [[child]] now?"
+variants:
+  - { parent: "Maya's aunt", child: "Maya" }
+  - { parent: "Leo's father", child: "Leo" }
+  - { parent: "Sam's grandmother", child: "Sam" }
+  - { parent: "Ana's coach", child: "Ana" }
+answer:
+  kind: number
+  latex: "{c}"
+hints:
+  - "Let [[child]] be a years old now. Write both ages {y} years from now."
+solution:
+  - "Now: [[child]] is a, [[parent]] is {m}a. In {y} years: a + {y} and {m}a + {y}."
+  - "{m}a + {y} = {r}(a + {y}), so {m - r}a = {r*y - y}."
+  - "a = {c}. Check: {p} + {y} = {p + y}, which is {r} × {c + y}."

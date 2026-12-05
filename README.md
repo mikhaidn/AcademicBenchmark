@@ -72,7 +72,8 @@ answer:
 - `format: text` renders prose instead of LaTeX.
 - `solution` is a worked solution, one step per entry, shown after the item
   is answered (open by default on a miss). Placeholders fill like the prompt;
-  wrap inline math in `$...$`. Every new template should have one.
+  wrap inline math in `$ ... $` (a `$` followed by a digit is a dollar
+  amount, not math). Every new template should have one.
 - `answer.feedback` (choice items) gives feedback per choice, in the same
   order as `choices`. Name the misconception behind each distractor ("You
   multiplied the bases instead of adding the exponents") rather than just

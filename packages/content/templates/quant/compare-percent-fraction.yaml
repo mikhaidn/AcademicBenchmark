@@ -1,0 +1,24 @@
+id: quant.compare-percent-fraction
+version: 1
+skills: [quant.compare-quantities]
+rating: 1400
+format: text
+instruction: Compare Quantity A and Quantity B
+prompt: "[[given]] Quantity A: [[a]]. Quantity B: [[b]]."
+variants:
+  - { given: "", a: "40% of 60", b: "60% of 40", right: "They are equal", w1: "A is greater", w2: "B is greater", w3: "It cannot be determined", why: "Both equal 0.4 × 0.6 × 100 = 24." }
+  - { given: "", a: "3/7", b: "0.43", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "3/7 ≈ 0.4286, which is less than 0.43." }
+  - { given: "A price rises 10%, then falls 10%.", a: "The final price", b: "The original price", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "1.1 × 0.9 = 0.99, so the final price is 1% lower." }
+  - { given: "", a: "5/6 of 30", b: "3/4 of 32", right: "A is greater", w1: "B is greater", w2: "They are equal", w3: "It cannot be determined", why: "5/6 of 30 is 25; 3/4 of 32 is 24." }
+  - { given: "", a: "12.5%", b: "1/8", right: "They are equal", w1: "A is greater", w2: "B is greater", w3: "It cannot be determined", why: "1/8 = 0.125 = 12.5%." }
+  - { given: "x is a positive number.", a: "x increased by 20%", b: "x decreased by 20%, then increased by 50%", right: "They are equal", w1: "A is greater", w2: "B is greater", w3: "It cannot be determined", why: "1.2x versus 0.8 × 1.5x = 1.2x." }
+  - { given: "", a: "2/3 − 1/2", b: "1/5", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "2/3 − 1/2 = 1/6, which is less than 1/5." }
+  - { given: "A shirt is discounted 30% and then 20% more off the sale price.", a: "The total discount", b: "50%", right: "B is greater", w1: "A is greater", w2: "They are equal", w3: "It cannot be determined", why: "0.7 × 0.8 = 0.56, a 44% total discount." }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - "Convert both quantities to the same form, such as decimals."
+solution:
+  - "Rewrite both sides as decimals or work out each value."
+  - "[[why]]"
