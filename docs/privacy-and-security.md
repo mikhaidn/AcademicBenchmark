@@ -18,6 +18,7 @@ are met by design. The second half says what must be true before accounts
 | Imported question packs | Browser local storage | Only that browser | Until removed |
 | Exported progress files | Wherever the learner saves them | Whoever the learner gives them to | The learner's (or school's) choice |
 | IP address and browser details | Request logs at the host | GitHub (GitHub Pages) | GitHub's policy |
+| Offline copy of the site's files (Cache Storage, via the service worker) | Browser on the learner's device | Only that browser | Replaced on each deploy; until the learner clears site data |
 
 We operate no server, database, analytics, advertising, cookies or error
 reporting. Fonts (Inter), math rendering (KaTeX) and lab engines are bundled
@@ -27,7 +28,10 @@ into the build.
 
 - **GitHub Pages** (host): every page load.
 - **cdn.jsdelivr.net**: only when a Python playground program imports a
-  non-standard-library package. Pyodide itself is self-hosted.
+  non-standard-library package, or the learner presses "Save numpy and
+  matplotlib for offline". Pyodide itself is self-hosted. The service worker
+  caches each package after its first download (the URLs are pinned to the
+  Pyodide version), so it is not requested again and works offline.
 - **Linked sites** (readings, credits): only when the learner clicks and
   confirms the leaving-the-site prompt (`ExternalLink`). Links open with
   `rel="noopener noreferrer"`, and the page sets `referrer: no-referrer`.

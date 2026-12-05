@@ -4,6 +4,7 @@ import { useState } from "react";
 import { skillById, skillIdsFor, SUBJECTS, type Subject } from "./content.ts";
 import { Courses } from "./Courses.tsx";
 import { Privacy, Terms } from "./Legal.tsx";
+import { OfflineBadge, PwaToast } from "./PwaStatus.tsx";
 import { Credits } from "./Credits.tsx";
 import { LABS } from "@academic-benchmark/labs";
 import { Labs } from "./labs/Labs.tsx";
@@ -101,6 +102,7 @@ export function App() {
               </button>
             ))}
           </div>
+          <OfflineBadge />
           <div className="overall">
             Overall <strong>{fmt(overall(progress.skills, skillIdsFor(subject)))}</strong>
           </div>
@@ -165,6 +167,7 @@ export function App() {
           Credits and open-source licenses
         </button>
       </footer>
+      <PwaToast />
     </div>
   );
 }

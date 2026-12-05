@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { OFFLINE_PY_PACKAGES, pythonCachedFor, usePwa } from "../../pwa.ts";
 import { shareLink, takeShared } from "./share.ts";
 import { STARTERS } from "./starters.ts";
 import type { FromWorker, ToWorker } from "./worker.ts";
@@ -49,6 +50,9 @@ export default function PythonPlayground() {
   const [name, setName] = useState("");
   const [link, setLink] = useState<string>();
   const [note, setNote] = useState<string>();
+  // Offline: "unknown" until checked, then whether numpy and matplotlib are already cached.
+  const [offline, setOffline] = useState<"unknown" | "no" | "saving" | "yes" | "failed">("unknown");
+  const { online } = usePwa();
   const storeSaved = (list: SavedProgram[]) => {
     setSavedList(list);
     localStorage.setItem(SAVED_KEY, JSON.stringify(list));
@@ -93,6 +97,10 @@ export default function PythonPlayground() {
     w.onmessage = (e: MessageEvent<FromWorker>) => {
       const m = e.data;
       if (m.type === "status") setStatus(m.text);
+      else if (m.type === "preloaded") {
+        setOffline(m.error ? "failed" : "yes");
+        setStatus(m.error ? "Couldn't save the packages. Check your connection and try again." : "numpy and matplotlib saved for offline use");
+      }
       else if (m.type === "ready") {
         setReady(true);
         setStatus(`Python ${m.version.replace(/^(\d)(\d+)\./, "$1.$2.")} ready`);
@@ -110,6 +118,15 @@ export default function PythonPlayground() {
       setRunning(false);
     };
     worker.current = w;
+  };
+
+  useEffect(() => {
+    if ("serviceWorker" in navigator && navigator.serviceWorker.controller)
+      void pythonCachedFor(OFFLINE_PY_PACKAGES).then((yes) => setOffline((o) => (o === "unknown" ? (yes ? "yes" : "no") : o)));
+  }, []);
+  const saveOffline = () => {
+    setOffline("saving");
+    worker.current?.postMessage({ type: "preload", packages: OFFLINE_PY_PACKAGES } satisfies ToWorker);
   };
 
   useEffect(() => {
@@ -166,6 +183,7 @@ export default function PythonPlayground() {
     setReady(false);
     setRunning(false);
     setOut((o) => [...o, { text: "Stopped.\n", err: true }]);
+    setOffline((o) => (o === "saving" ? "no" : o));
     spawn();
   };
 
@@ -241,6 +259,17 @@ export default function PythonPlayground() {
             <button className="secondary" onClick={share}>
               Share link
             </button>
+            {(offline === "no" || offline === "failed" || offline === "saving") && (
+              <button
+                className="secondary"
+                onClick={saveOffline}
+                disabled={offline === "saving" || !online}
+                title="Downloads numpy and matplotlib (about 15 MB) from cdn.jsdelivr.net and keeps them in this browser, so programs that import them run offline."
+              >
+                {offline === "saving" ? "Saving for offline…" : "Save numpy and matplotlib for offline"}
+              </button>
+            )}
+            {offline === "yes" && <span className="muted small">Python, numpy and matplotlib work offline.</span>}
             {note && <span className="muted small">{note}</span>}
           </div>
           {link && <input className="text-input py-link" readOnly aria-label="Share link" value={link} onFocus={(e) => e.currentTarget.select()} />}
