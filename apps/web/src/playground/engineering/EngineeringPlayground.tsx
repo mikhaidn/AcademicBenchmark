@@ -4,8 +4,9 @@ import { Chart } from "../../labs/predict/Chart.tsx";
 import { BeamView, GearView, TrussView } from "../../labs/predict/MechViews.tsx";
 import { Iso, ViewDrawing } from "../../labs/predict/ViewsView.tsx";
 import { Readouts, r2, r3, Segments, Slider } from "../ui.tsx";
+import { SketchSandbox } from "./SketchSandbox.tsx";
 
-type Tab = "truss" | "beam" | "gears" | "heat" | "engine" | "ac" | "blocks";
+type Tab = "truss" | "beam" | "gears" | "heat" | "engine" | "ac" | "blocks" | "sketch";
 
 export default function EngineeringPlayground() {
   const [tab, setTab] = useState<Tab>("truss");
@@ -23,9 +24,10 @@ export default function EngineeringPlayground() {
           { id: "engine", label: "Heat engines" },
           { id: "ac", label: "AC circuits" },
           { id: "blocks", label: "Drafting views" },
+          { id: "sketch", label: "Sketch constraints" },
         ]}
       />
-      {tab === "truss" ? <Truss /> : tab === "beam" ? <Beams /> : tab === "gears" ? <Gears /> : tab === "heat" ? <Heat /> : tab === "engine" ? <Engine /> : tab === "ac" ? <Ac /> : <Blocks />}
+      {tab === "truss" ? <Truss /> : tab === "beam" ? <Beams /> : tab === "gears" ? <Gears /> : tab === "heat" ? <Heat /> : tab === "engine" ? <Engine /> : tab === "ac" ? <Ac /> : tab === "blocks" ? <Blocks /> : <SketchSandbox />}
     </div>
   );
 }

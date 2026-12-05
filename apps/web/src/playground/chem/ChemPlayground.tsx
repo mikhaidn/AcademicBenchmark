@@ -27,17 +27,40 @@ export default function ChemPlayground() {
 // ---------------------------------------------------------------------------
 // Balance and mix
 
-const REACTIONS = [
-  { label: "Water from hydrogen and oxygen", eq: "H2 + O2 -> H2O" },
-  { label: "Burning propane", eq: "C3H8 + O2 -> CO2 + H2O" },
-  { label: "Rusting iron", eq: "Fe + O2 -> Fe2O3" },
-  { label: "Making ammonia", eq: "N2 + H2 -> NH3" },
-  { label: "Baking soda and vinegar", eq: "NaHCO3 + CH3COOH -> CH3COONa + H2O + CO2" },
-  { label: "Neutralizing stomach acid", eq: "Mg(OH)2 + HCl -> MgCl2 + H2O" },
-  { label: "Thermite", eq: "Al + Fe2O3 -> Al2O3 + Fe" },
-  { label: "Precipitating silver chloride", eq: "AgNO3 + NaCl -> AgCl + NaNO3" },
-  { label: "Photosynthesis", eq: "CO2 + H2O -> C6H12O6 + O2" },
+const REACTIONS: { group: string; label: string; eq: string }[] = [
+  { group: "Synthesis", label: "Water from hydrogen and oxygen", eq: "H2 + O2 -> H2O" },
+  { group: "Synthesis", label: "Making ammonia (Haber process)", eq: "N2 + H2 -> NH3" },
+  { group: "Synthesis", label: "Rusting iron", eq: "Fe + O2 -> Fe2O3" },
+  { group: "Synthesis", label: "Burning magnesium", eq: "Mg + O2 -> MgO" },
+  { group: "Synthesis", label: "Table salt from its elements", eq: "Na + Cl2 -> NaCl" },
+  { group: "Combustion", label: "Burning methane (natural gas)", eq: "CH4 + O2 -> CO2 + H2O" },
+  { group: "Combustion", label: "Burning propane", eq: "C3H8 + O2 -> CO2 + H2O" },
+  { group: "Combustion", label: "Burning octane (petrol)", eq: "C8H18 + O2 -> CO2 + H2O" },
+  { group: "Combustion", label: "Burning ethanol", eq: "C2H5OH + O2 -> CO2 + H2O" },
+  { group: "Combustion", label: "Respiration (glucose)", eq: "C6H12O6 + O2 -> CO2 + H2O" },
+  { group: "Decomposition", label: "Splitting water (electrolysis)", eq: "H2O -> H2 + O2" },
+  { group: "Decomposition", label: "Heating limestone", eq: "CaCO3 -> CaO + CO2" },
+  { group: "Decomposition", label: "Hydrogen peroxide breaking down", eq: "H2O2 -> H2O + O2" },
+  { group: "Decomposition", label: "Potassium chlorate for oxygen", eq: "KClO3 -> KCl + O2" },
+  { group: "Acids and bases", label: "Baking soda and vinegar", eq: "NaHCO3 + CH3COOH -> CH3COONa + H2O + CO2" },
+  { group: "Acids and bases", label: "Neutralizing stomach acid", eq: "Mg(OH)2 + HCl -> MgCl2 + H2O" },
+  { group: "Acids and bases", label: "Sulfuric acid and sodium hydroxide", eq: "H2SO4 + NaOH -> Na2SO4 + H2O" },
+  { group: "Acids and bases", label: "Acid on chalk", eq: "CaCO3 + HCl -> CaCl2 + H2O + CO2" },
+  { group: "Displacement", label: "Zinc in hydrochloric acid", eq: "Zn + HCl -> ZnCl2 + H2" },
+  { group: "Displacement", label: "Iron nail in copper sulfate", eq: "Fe + CuSO4 -> FeSO4 + Cu" },
+  { group: "Displacement", label: "Copper in silver nitrate", eq: "Cu + AgNO3 -> Cu(NO3)2 + Ag" },
+  { group: "Displacement", label: "Thermite", eq: "Al + Fe2O3 -> Al2O3 + Fe" },
+  { group: "Displacement", label: "Sodium in water", eq: "Na + H2O -> NaOH + H2" },
+  { group: "Precipitation", label: "Silver chloride", eq: "AgNO3 + NaCl -> AgCl + NaNO3" },
+  { group: "Precipitation", label: "Golden rain (lead iodide)", eq: "Pb(NO3)2 + KI -> PbI2 + KNO3" },
+  { group: "Precipitation", label: "Barium sulfate", eq: "BaCl2 + Na2SO4 -> BaSO4 + NaCl" },
+  { group: "Redox", label: "Permanganate and hydrochloric acid", eq: "KMnO4 + HCl -> KCl + MnCl2 + H2O + Cl2" },
+  { group: "Redox", label: "Smelting iron in a blast furnace", eq: "Fe2O3 + CO -> Fe + CO2" },
+  { group: "Redox", label: "Copper and nitric acid", eq: "Cu + HNO3 -> Cu(NO3)2 + NO + H2O" },
+  { group: "Living things", label: "Photosynthesis", eq: "CO2 + H2O -> C6H12O6 + O2" },
+  { group: "Living things", label: "Fermentation", eq: "C6H12O6 -> C2H5OH + CO2" },
 ];
+const REACTION_GROUPS = [...new Set(REACTIONS.map((r) => r.group))];
 
 function Mix() {
   const [text, setText] = useState(REACTIONS[0]!.eq);
@@ -128,12 +151,22 @@ function Mix() {
       </section>
       <aside className="col-side">
         <div className="card">
-          <div className="card-title">Reactions to try</div>
-          {REACTIONS.map((r) => (
-            <button key={r.eq} className="link left" onClick={() => setText(r.eq)}>
-              {r.label}
-            </button>
-          ))}
+          <label className="card-title" htmlFor="chem-pick">
+            Reactions to try
+          </label>
+          <select id="chem-pick" className="pg-select" value={REACTIONS.find((r) => r.eq === text)?.eq ?? ""} onChange={(e) => e.target.value && setText(e.target.value)}>
+            <option value="">Choose a reaction…</option>
+            {REACTION_GROUPS.map((g) => (
+              <optgroup key={g} label={g}>
+                {REACTIONS.filter((r) => r.group === g).map((r) => (
+                  <option key={r.eq} value={r.eq}>
+                    {r.label}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <div className="muted small">Or type your own above: any equation with up to a few dozen atoms balances. Coefficients you type are ignored and worked out again.</div>
         </div>
         <div className="card">
           <label className="card-title" htmlFor="chem-mm">
@@ -275,6 +308,14 @@ const SYSTEMS: { id: string; name: string; species: [string, string, string, str
     eq: { a: 1, b: 1, c: 2, d: 0, kf: 0.4, kr: 0.008, EaF: 165, EaR: 175 },
     start: { A: 1, B: 1, C: 0, D: 0 },
     note: "Two molecules in, two out: pressure changes wouldn't shift this one, but concentrations do.",
+  },
+  {
+    id: "haber",
+    name: "N₂ + 3 H₂ ⇌ 2 NH₃ (Haber)",
+    species: ["N₂", "H₂", "NH₃", ""],
+    eq: { a: 1, b: 3, c: 2, d: 0, kf: 0.5, kr: 0.05, EaF: 20, EaR: 112 },
+    start: { A: 1, B: 1.5, C: 0, D: 0 },
+    note: "Making ammonia is exothermic: heat makes it faster but lowers the yield, the trade-off real plants balance with a catalyst and high pressure.",
   },
   {
     id: "ester",

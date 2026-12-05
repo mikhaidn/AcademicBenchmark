@@ -191,7 +191,7 @@ function shape(r: () => number): Sketch {
 }
 
 /** Constraints that already hold on the drawn geometry. */
-function candidates(s: Sketch): Constraint[] {
+export function candidates(s: Sketch): Constraint[] {
   const out: Constraint[] = [{ type: "fix", p: 0 }];
   const dir = (l: number) => {
     const [a, b] = s.lines[l]!;

@@ -75,3 +75,9 @@
 .pg-block.h1 { background: #e8eef9; }
 .pg-block.h2 { background: #c5d4f0; }
 .pg-block.h3 { background: #8fb0e3; color: #fff; }
+.pg-constraints { display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow: auto; }
+.warn-pill { margin-left: 6px; background: #fdf3e6; color: #8a5210; }
+.py-link { width: 100%; font-size: 13px; height: 40px; }
+.py-save { flex-wrap: nowrap; gap: 8px; }
+.py-save .text-input { flex: 1; min-width: 0; height: 44px; font-size: 15px; }
+.py-saved { display: flex; flex-direction: column; max-height: 260px; overflow: auto; }

@@ -79,7 +79,7 @@ export const PLAYGROUNDS: PlaygroundDef[] = [
     id: "engineering",
     name: "Engineering bench",
     group: "Engineering",
-    blurb: "Load trusses and beams, spin gear trains, run heat flow and heat engines, sweep AC circuits, and build blocks for drafting views.",
+    blurb: "Load trusses and beams, spin gear trains, run heat flow and heat engines, sweep AC circuits, build blocks for drafting views, and constrain CAD sketches.",
     labs: ["mechanics", "thermo", "drafting"],
     courses: ["intro-engineering", "statics", "thermodynamics", "graphics-cad"],
     Component: lazy(() => import("./engineering/EngineeringPlayground.tsx")),
