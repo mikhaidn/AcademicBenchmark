@@ -1,0 +1,23 @@
+id: sci.rate-from-data
+version: 1
+skills: [sci.data]
+rating: 1300
+format: text
+instruction: Calculate the rate (per minute)
+params:
+  s: {int: [0, 40]}
+  r: {int: [2, 15]}
+prompt: "A [[what]] was recorded every 2 minutes: 0 min: {s}, 2 min: {s + 2*r}, 4 min: {s + 4*r}, 6 min: {s + 6*r}, 8 min: {s + 8*r}. What is the rate of change per minute?"
+variants:
+- {what: volume of gas (mL)}
+- {what: temperature of water being heated (°C)}
+- {what: "plant's height (mm)"}
+- {what: distance travelled by a toy car (cm)}
+answer:
+  kind: number
+  latex: "{r}"
+hints:
+- "Rate = change in value ÷ change in time."
+solution:
+- "Between 0 and 8 min the value rises from {s} to {s + 8*r}: a change of {8*r}."
+- "Rate = {8*r} ÷ 8 = {r} per minute. The steady increase means the graph is a straight line."

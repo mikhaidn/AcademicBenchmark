@@ -1,0 +1,18 @@
+id: bio.atp-yield
+version: 1
+skills: [bio.energy-in-cells]
+rating: 1400
+format: text
+instruction: Calculate
+params:
+  n: {int: [2, 12]}
+  y: {choice: [30, 32, 36, 38]}
+prompt: "Suppose aerobic respiration yields about {y} ATP per glucose and fermentation yields 2. How many times more ATP does aerobic respiration make from {n} glucose molecules?"
+answer:
+  kind: number
+  latex: "{y/2}"
+hints:
+- The number of glucose molecules cancels.
+solution:
+- "Aerobic: {n} × {y} = {n*y} ATP. Fermentation: {n} × 2 = {2*n} ATP."
+- "Ratio: {n*y} ÷ {2*n} = {y/2}."

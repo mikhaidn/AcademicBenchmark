@@ -1,0 +1,22 @@
+id: bio.species-interactions
+version: 1
+skills: [bio.ecology]
+rating: 1250
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Bees get nectar and flowers get pollinated. This is:", right: Mutualism, w1: Parasitism, w2: Commensalism, w3: Competition, why: Both partners benefit.}
+- {q: "A tick feeding on a deer is an example of:", right: Parasitism, w1: Mutualism, w2: Commensalism, w3: Predation of a plant, why: The tick benefits and the deer is harmed.}
+- {q: "Barnacles riding on a whale, which is unaffected, is:", right: Commensalism, w1: Mutualism, w2: Parasitism, w3: Predation, why: "One benefits, the other is neither helped nor harmed."}
+- {q: "Lions and hyenas both hunting zebras is:", right: Competition, w1: Mutualism, w2: Commensalism, w3: Symbiosis, why: They share a limited resource.}
+- {q: "Removing a keystone species, like sea otters, tends to:", right: Cause large changes across the whole ecosystem, w1: Have no effect, w2: Increase biodiversity everywhere, w3: Only affect the otters, why: Keystone species have outsized effects (otters control urchins that eat kelp).}
+- {q: "Mercury concentration increasing up a food chain is called:", right: Biomagnification, w1: Eutrophication, w2: Succession, w3: Decomposition, why: "Each level eats many of the level below, concentrating the toxin."}
+- {q: "Lichens colonizing bare rock after a glacier retreats is the start of:", right: Primary succession, w1: Secondary succession, w2: Climax community, w3: Eutrophication, why: Primary succession begins where there is no soil.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Ask who benefits, who is harmed and who is unaffected."
+solution:
+- "[[why]]"

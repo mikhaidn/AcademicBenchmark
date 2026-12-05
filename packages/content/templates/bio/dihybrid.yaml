@@ -1,0 +1,22 @@
+id: bio.dihybrid-ratio
+version: 1
+skills: [bio.genetics, {id: pre.fractions, weight: 0.3}]
+rating: 1500
+format: text
+instruction: Give the probability as a fraction
+prompt: "Two pea plants heterozygous for seed color and seed shape (YyRr × YyRr) are crossed. The genes assort independently. What fraction of offspring are expected to show [[what]]?"
+variants:
+- {what: "both dominant traits (yellow, round)", p: "\\frac{9}{16}", how: "P(Y_) = 3/4 and P(R_) = 3/4, so 9/16."}
+- {what: "both recessive traits (green, wrinkled)", p: "\\frac{1}{16}", how: "P(yy) = 1/4 and P(rr) = 1/4, so 1/16."}
+- {what: yellow and wrinkled, p: "\\frac{3}{16}", how: "P(Y_) = 3/4 and P(rr) = 1/4, so 3/16."}
+- {what: green and round, p: "\\frac{3}{16}", how: "P(yy) = 1/4 and P(R_) = 3/4, so 3/16."}
+- {what: the genotype YYRR, p: "\\frac{1}{16}", how: "P(YY) = 1/4 and P(RR) = 1/4, so 1/16."}
+- {what: the genotype YyRr, p: "\\frac{1}{4}", how: "P(Yy) = 1/2 and P(Rr) = 1/2, so 1/4."}
+answer:
+  kind: number
+  latex: "[[p]]"
+hints:
+- "Treat each gene as its own monohybrid cross, then multiply."
+solution:
+- "[[how]]"
+- Multiplying works because the two genes are inherited independently.

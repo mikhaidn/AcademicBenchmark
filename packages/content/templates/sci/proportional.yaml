@@ -1,0 +1,19 @@
+id: sci.proportional-reasoning
+version: 1
+skills: [sci.data, {id: quant.ratios-rates, weight: 0.3}]
+rating: 1350
+format: text
+instruction: Predict
+params:
+  k: {int: [2, 9]}
+  x1: {int: [2, 10]}
+  x2: {int: [11, 30]}
+prompt: "In a spring experiment, the stretch is directly proportional to the mass hung on it. A {x1} kg mass stretches the spring {k*x1} cm. Predict the stretch for {x2} kg (within the spring's elastic limit)."
+answer:
+  kind: number
+  latex: "{k*x2}"
+hints:
+- Directly proportional means stretch ÷ mass is constant.
+solution:
+- "Stretch per kg: {k*x1} ÷ {x1} = {k} cm/kg."
+- "For {x2} kg: {k} × {x2} = {k*x2} cm. (Beyond the elastic limit this prediction would fail.)"

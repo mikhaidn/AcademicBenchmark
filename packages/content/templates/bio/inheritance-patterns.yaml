@@ -1,0 +1,22 @@
+id: bio.inheritance-patterns
+version: 1
+skills: [bio.genetics]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A red flower crossed with a white flower gives all pink offspring. This is:", right: Incomplete dominance, w1: Complete dominance, w2: Codominance, w3: Sex linkage, why: The heterozygote shows a blend between the two.}
+- {q: "A person with type AB blood shows both A and B antigens. This is:", right: Codominance, w1: Incomplete dominance, w2: Recessive inheritance, w3: Polygenic inheritance, why: Both alleles are fully expressed.}
+- {q: "Color blindness is more common in males because the gene is:", right: X-linked recessive, w1: Y-linked dominant, w2: Autosomal dominant, w3: On mitochondrial DNA, why: "Males have one X, so one recessive allele is enough."}
+- {q: "Human height varies continuously because it is:", right: "Polygenic, influenced by many genes and the environment", w1: Controlled by one dominant gene, w2: Sex-linked, w3: Codominant, why: "Many genes add small effects, giving a bell-shaped distribution."}
+- {q: "Two carriers of a recessive disorder (Aa × Aa) have a child. The chance the child has the disorder is:", right: 1/4, w1: 1/2, w2: 3/4, w3: '0', why: "Only aa shows the trait: 1 in 4."}
+- {q: "A test cross pairs an organism showing the dominant trait with:", right: A homozygous recessive individual, w1: Another dominant individual, w2: A heterozygote, w3: A clone of itself, why: Any recessive offspring reveal that the parent was heterozygous.}
+- {q: "A mother is a carrier for an X-linked recessive disorder and the father is unaffected. What chance does a son have of being affected?", right: 1/2, w1: 1/4, w2: '0', w3: '1', why: "A son gets his X from his mother: half the time it carries the allele."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Write out the genotypes and use a Punnett square.
+solution:
+- "[[why]]"

@@ -1,0 +1,22 @@
+id: bio.cell-division
+version: 1
+skills: [bio.cells, {id: bio.genetics, weight: 0.3}]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Mitosis produces:", right: Two genetically identical diploid cells, w1: Four haploid cells, w2: Two haploid gametes, w3: One larger cell, why: Mitosis copies the cell for growth and repair.}
+- {q: "Meiosis produces:", right: Four genetically different haploid cells, w1: Two identical diploid cells, w2: Two haploid identical cells, w3: Four diploid cells, why: Meiosis halves the chromosome number and shuffles alleles to make gametes.}
+- {q: "A human body cell has 46 chromosomes. A human egg cell has:", right: '23', w1: '46', w2: '92', w3: '12', why: "Gametes are haploid, half the diploid number."}
+- {q: "During which phase do sister chromatids separate in mitosis?", right: Anaphase, w1: Prophase, w2: Metaphase, w3: Telophase, why: Spindle fibers pull the chromatids to opposite poles in anaphase.}
+- {q: "DNA is copied during:", right: The S phase of interphase, w1: Metaphase, w2: Cytokinesis, w3: Anaphase, why: Replication happens before division starts.}
+- {q: "Cancer often results from:", right: Cells dividing without normal controls, w1: Cells stopping division, w2: Too much meiosis, w3: Cells losing their membranes, why: Mutations in genes that regulate the cell cycle can cause uncontrolled division.}
+- {q: "Crossing over during meiosis:", right: Increases genetic variation, w1: Doubles the chromosome number, w2: Happens in mitosis too, w3: Destroys DNA, why: "Homologous chromosomes swap segments, creating new allele combinations."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Mitosis: copy (2n → 2n). Meiosis: halve and shuffle (2n → n)."
+solution:
+- "[[why]]"

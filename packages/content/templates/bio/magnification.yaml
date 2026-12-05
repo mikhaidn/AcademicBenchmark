@@ -1,0 +1,19 @@
+id: bio.microscope-size
+version: 1
+skills: [bio.cells, {id: quant.ratios-rates, weight: 0.3}]
+rating: 1300
+format: text
+instruction: Calculate (μm)
+params:
+  m: {choice: [100, 200, 400, 1000]}
+  a: {int: [2, 40]}
+constraints: ["(a*1000) % m == 0"]
+prompt: "Under a microscope at {m}× magnification, a cell's image measures {a} mm across. What is the cell's actual size, in micrometres? (1 mm = 1000 μm)"
+answer:
+  kind: number
+  latex: "{a*1000/m}"
+hints:
+- "Actual size = image size ÷ magnification."
+solution:
+- "Image size: {a} mm = {a*1000} μm."
+- "Actual size = {a*1000} ÷ {m} = {a*1000/m} μm."

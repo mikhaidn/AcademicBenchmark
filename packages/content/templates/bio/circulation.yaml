@@ -1,0 +1,22 @@
+id: bio.circulatory-respiratory
+version: 1
+skills: [bio.human-body]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which blood vessels carry blood away from the heart?", right: Arteries, w1: Veins, w2: Capillaries, w3: Lymph vessels, why: Arteries carry blood away; veins return it.}
+- {q: "Gas exchange in the lungs happens in the:", right: Alveoli, w1: Trachea, w2: Bronchi, w3: Diaphragm, why: Thin-walled air sacs surrounded by capillaries.}
+- {q: "Which chamber pumps oxygen-rich blood to the body?", right: Left ventricle, w1: Right ventricle, w2: Left atrium, w3: Right atrium, why: It has the thickest wall because it pumps to the whole body.}
+- {q: "Red blood cells carry oxygen bound to:", right: Hemoglobin, w1: Insulin, w2: Plasma, w3: Platelets, why: "Hemoglobin's iron binds O₂."}
+- {q: "The pulmonary artery carries:", right: Oxygen-poor blood to the lungs, w1: Oxygen-rich blood to the body, w2: Oxygen-rich blood to the lungs, w3: Lymph, why: "It's the one artery that carries deoxygenated blood."}
+- {q: "Valves in veins:", right: Stop blood flowing backward, w1: Speed up the heart, w2: Add oxygen to blood, w3: Make red blood cells, why: They keep blood moving toward the heart at low pressure.}
+- {q: "When you breathe in, your diaphragm:", right: Contracts and moves down, w1: Relaxes and moves up, w2: Stays still, w3: Pushes air out, why: That enlarges the chest cavity and lowers lung pressure.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Arteries away, veins back; gas exchange across thin membranes."
+solution:
+- "[[why]]"

@@ -1,0 +1,22 @@
+id: sci.identify-variables
+version: 1
+skills: [sci.variables]
+rating: 1200
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A student tests whether the amount of fertilizer affects plant height. The independent variable is:", right: The amount of fertilizer, w1: Plant height, w2: The type of plant, w3: The amount of water, why: The independent variable is the one the experimenter changes.}
+- {q: "In the same fertilizer experiment, the dependent variable is:", right: Plant height, w1: The amount of fertilizer, w2: The pot size, w3: The light, why: "It's what you measure to see the effect."}
+- {q: "Which should be kept the same (controlled) in the fertilizer experiment?", right: "Water, light and plant type", w1: The amount of fertilizer, w2: Plant height, w3: The number of measurements, why: Everything except the independent variable should stay constant.}
+- {q: "A group of plants that gets no fertilizer is the:", right: Control group, w1: Experimental group, w2: Dependent variable, w3: Hypothesis, why: "It's the baseline for comparison."}
+- {q: "Testing how ramp height affects a toy car's speed, which is a controlled variable?", right: The car used, w1: Ramp height, w2: "The car's speed", w3: The result, why: Using the same car makes it a fair test.}
+- {q: "Why should an experiment be repeated several times?", right: To check that the results are reliable and not due to chance, w1: To change the independent variable, w2: To prove the hypothesis is right, w3: To use up materials, why: Repeats reveal random variation.}
+- {q: "A hypothesis is best written as:", right: "If fertilizer increases, then plant height will increase", w1: Plants are nice, w2: Fertilizer is a chemical, w3: I will grow plants, why: A testable prediction linking the two variables.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Independent: what you change. Dependent: what you measure. Controlled: what you keep the same."
+solution:
+- "[[why]]"

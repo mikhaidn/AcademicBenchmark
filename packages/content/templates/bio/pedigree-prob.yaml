@@ -1,0 +1,22 @@
+id: bio.offspring-count
+version: 1
+skills: [bio.genetics, {id: quant.percents, weight: 0.3}]
+rating: 1300
+format: text
+instruction: Calculate
+params:
+  n: {choice: [40, 80, 100, 200, 400, 800]}
+prompt: "Two heterozygous [[org]] (Aa × Aa) have {n} offspring. About how many would you expect to show the recessive trait?"
+variants:
+- {org: pea plants}
+- {org: guinea pigs}
+- {org: fruit flies}
+- {org: mice}
+answer:
+  kind: number
+  latex: "{n/4}"
+hints:
+- The expected fraction of aa offspring is 1/4.
+solution:
+- "Aa × Aa gives AA : Aa : aa in a 1 : 2 : 1 ratio, so 1/4 are aa."
+- "{n} × 1/4 = {n/4}. Real counts will vary a little around this."

@@ -1,0 +1,21 @@
+id: bio.biogeochemical-cycles
+version: 1
+skills: [bio.ecology]
+rating: 1350
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Nitrogen-fixing bacteria convert:", right: Nitrogen gas into ammonia that plants can use, w1: Ammonia into nitrogen gas, w2: Carbon dioxide into sugar, w3: Water into oxygen, why: "Most organisms can't use N₂ directly."}
+- {q: "Burning fossil fuels adds to the atmosphere:", right: Carbon that was stored underground for millions of years, w1: Nitrogen, w2: Oxygen, w3: Water vapor only, why: It moves carbon from long-term stores into the air as CO₂.}
+- {q: "Decomposers such as fungi:", right: Return nutrients from dead matter to the soil, w1: Make their own food from light, w2: Eat only living plants, w3: Remove oxygen from water, why: They recycle nutrients for producers.}
+- {q: "Which process removes CO₂ from the atmosphere?", right: Photosynthesis, w1: Respiration, w2: Combustion, w3: Decomposition, why: Plants and algae fix CO₂ into sugars.}
+- {q: "Fertilizer runoff causing algae blooms and low oxygen in lakes is called:", right: Eutrophication, w1: Transpiration, w2: Succession, w3: Biomagnification, why: Excess nutrients fuel algae; their decay uses up oxygen.}
+- {q: "Water moves from plant leaves to the air by:", right: Transpiration, w1: Condensation, w2: Precipitation, w3: Infiltration, why: Water evaporates through stomata.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Follow where the atoms go: air, organisms, soil and water."
+solution:
+- "[[why]]"

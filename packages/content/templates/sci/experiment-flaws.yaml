@@ -1,0 +1,21 @@
+id: sci.experiment-flaws
+version: 1
+skills: [sci.variables]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A student gives Plant A fertilizer in sunlight and Plant B none in the shade. What's wrong?", right: "Two variables changed, so you can't tell which caused any difference", w1: Nothing, w2: "There's no dependent variable", w3: Too many plants, why: Only one variable should change at a time.}
+- {q: "A drug trial gives the drug to volunteers who know they're getting it, with no comparison group. The biggest problem is:", right: "No control group or placebo, so the placebo effect can't be ruled out", w1: Too many volunteers, w2: The drug is new, w3: It measures health, why: "A blind, placebo-controlled design is needed."}
+- {q: "A survey about exercise habits only asks people at a gym. The problem is:", right: "A biased sample that doesn't represent everyone", w1: The question is too short, w2: Too few questions, w3: Gyms are noisy, why: The sample over-represents people who exercise.}
+- {q: "Testing one seed of each type to compare germination is weak because:", right: The sample size is too small to trust, w1: "Seeds don't germinate", w2: Two variables changed, w3: "There's no hypothesis", why: One seed could fail for random reasons.}
+- {q: "An experimenter who knows which mice got the treatment rates their health. A better design is:", right: Blind the person rating the mice, w1: Use fewer mice, w2: Skip the control group, w3: Rate only treated mice, why: Blinding removes unconscious bias.}
+- {q: "Cities with more ice cream sales have more sunburns. Concluding ice cream causes sunburn is wrong because:", right: "Correlation doesn't show causation; sunny weather drives both", w1: The data is fake, w2: Ice cream prevents sunburn, w3: Sunburn is rare, why: A lurking variable explains both.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Look for more than one changing variable, missing controls, small or biased samples, and bias in measurement."
+solution:
+- "[[why]]"

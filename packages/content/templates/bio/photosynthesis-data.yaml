@@ -1,0 +1,19 @@
+id: bio.photosynthesis-rate-data
+version: 1
+skills: [bio.energy-in-cells, {id: sci.data, weight: 0.5}]
+rating: 1450
+format: text
+instruction: Calculate (bubbles per minute)
+params:
+  r: {int: [2, 8]}
+  d0: {int: [10, 20]}
+prompt: "An aquatic plant gives off {r*16} oxygen bubbles per minute when a lamp is {d0} cm away. Light intensity falls with the square of distance, and the bubble rate is proportional to light intensity. About how many bubbles per minute would you expect at {2*d0} cm?"
+answer:
+  kind: number
+  latex: "{r*4}"
+hints:
+- Doubling the distance cuts the light to one quarter.
+solution:
+- "At twice the distance, intensity is (1/2)² = 1/4 as much."
+- "If the rate is proportional to light, it drops to {r*16} ÷ 4 = {r*4} bubbles per minute."
+- "Real plants eventually hit other limits, such as CO₂ or temperature."

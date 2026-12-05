@@ -1,0 +1,22 @@
+id: bio.cell-transport
+version: 1
+skills: [bio.cells]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "A red blood cell is placed in pure water. What happens?", right: "Water rushes in and the cell swells, possibly bursting", w1: Water leaves and the cell shrivels, w2: Nothing changes, w3: Salt moves into the cell, why: "Water moves by osmosis toward the higher solute concentration, inside the cell."}
+- {q: "Moving molecules against their concentration gradient requires:", right: "Active transport, using energy (ATP)", w1: Simple diffusion, w2: Osmosis, w3: Facilitated diffusion only, why: "Going 'uphill' needs energy, usually from ATP, through pump proteins."}
+- {q: "Oxygen enters a cell mainly by:", right: Simple diffusion through the membrane, w1: Active transport, w2: Endocytosis, w3: Pumping by ribosomes, why: "O₂ is small and nonpolar, and moves from high to low concentration."}
+- {q: "A plant cell in salty water loses water. This is called:", right: Plasmolysis, w1: Lysis, w2: Photosynthesis, w3: Mitosis, why: The membrane pulls away from the cell wall as water leaves.}
+- {q: "A white blood cell engulfing a bacterium is an example of:", right: Phagocytosis (a type of endocytosis), w1: Exocytosis, w2: Osmosis, w3: Diffusion, why: The membrane wraps around the particle and pinches off a vesicle.}
+- {q: "The cell membrane is described as 'selectively permeable' because:", right: It lets some substances cross and blocks others, w1: It lets everything through, w2: It blocks all substances, w3: It is made of cellulose, why: The lipid bilayer and its proteins control what passes.}
+- {q: "Why are cells small?", right: A high surface-area-to-volume ratio allows fast enough exchange, w1: "Large cells can't hold DNA", w2: "Membranes can't stretch", w3: Small cells use more energy, why: "As a cell grows, volume rises faster than surface area."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Think about concentration gradients and whether energy is needed.
+solution:
+- "[[why]]"

@@ -1,0 +1,19 @@
+id: sci.interpolate
+version: 1
+skills: [sci.data]
+rating: 1250
+format: text
+instruction: Estimate
+params:
+  a: {int: [10, 50]}
+  r: {int: [2, 12]}
+  x: {choice: [1, 3, 5, 7]}
+prompt: "A sensor reading rises steadily: at 0 s it reads {a}, at 2 s {a + 2*r}, at 4 s {a + 4*r}, at 6 s {a + 6*r}, at 8 s {a + 8*r}. Estimate the reading at {x} s."
+answer:
+  kind: number
+  latex: "{a + r*x}"
+hints:
+- "The reading rises by the same amount each second, so read between the points."
+solution:
+- "The reading rises {2*r} every 2 s, which is {r} per second."
+- "At {x} s: {a} + {r} × {x} = {a + r*x}. Estimating between measured points is interpolation."
