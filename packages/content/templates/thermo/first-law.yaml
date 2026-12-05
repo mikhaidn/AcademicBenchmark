@@ -1,0 +1,17 @@
+id: thermo.first-law
+version: 1
+skills: [thermo.cycles]
+rating: 1400
+format: text
+instruction: Find the change in internal energy in joules
+params:
+  q: {choice: [300, 500, 800, 1000]}
+  w: {choice: [100, 200, 250]}
+prompt: "A gas absorbs {q} J of heat and does {w} J of work on its surroundings. What is the change in its internal energy?"
+answer:
+  kind: number
+  latex: "{q - w}"
+hints:
+- "First law: ΔU = Q − W (W done by the gas)."
+solution:
+- "ΔU = {q} − {w} = {q - w} J."

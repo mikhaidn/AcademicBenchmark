@@ -1,0 +1,21 @@
+id: thermo.heat-capacity-concepts
+version: 1
+skills: [thermo.heat-capacity]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Coastal cities have milder climates than inland ones mainly because water:", right: Has a high specific heat, w1: Is a good conductor, w2: Reflects sunlight, w3: Evaporates slowly, why: Oceans absorb and release large amounts of heat with small temperature changes.}
+- {q: "Equal masses of iron (c = 0.45) and water (c = 4.18) get the same heat. Which warms more?", right: Iron, w1: Water, w2: Both the same, w3: Neither, why: Lower specific heat means a bigger temperature change.}
+- {q: "While ice is melting at 0 °C, adding heat:", right: Changes the phase without raising the temperature, w1: Raises the temperature steadily, w2: Lowers the temperature, w3: Has no effect, why: The energy goes into latent heat.}
+- {q: "Specific heat capacity is the energy needed to:", right: Raise 1 kg (or 1 g) of a substance by 1 °C, w1: Melt 1 kg of a substance, w2: Boil any liquid, w3: Raise any object by 1 °C, why: "It's per unit mass."}
+- {q: "Steam at 100 °C causes worse burns than water at 100 °C because:", right: It releases latent heat as it condenses, w1: It is hotter, w2: It has lower specific heat, w3: It moves faster, why: Condensation releases about 2260 J/g.}
+- {q: "Two blocks of the same metal, one twice the mass, get the same heat. The heavier block's temperature rise is:", right: Half as much, w1: Twice as much, w2: The same, w3: Four times, why: "ΔT = Q/(mc)."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Q = mcΔT, plus latent heat during phase changes."
+solution:
+- "[[why]]"

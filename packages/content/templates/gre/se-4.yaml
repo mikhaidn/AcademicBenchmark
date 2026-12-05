@@ -1,0 +1,22 @@
+id: gre.se-advanced
+version: 1
+skills: [gre.sentence-equivalence, {id: gre.vocabulary, weight: 0.5}]
+rating: 1900
+format: text
+instruction: Select the two words that each complete the sentence and give it the same meaning
+prompt: "[[text]]"
+variants:
+- {text: "The politician's ___ statements, which could be read to support either side, frustrated reporters seeking a clear position.", r1: equivocal, r2: ambiguous, w1: categorical, w2: unequivocal, w3: inflammatory, w4: lengthy, why: "Supporting either side: ambiguous."}
+- {text: "The CEO's ___ spending on luxury offices angered shareholders during a year of losses.", r1: profligate, r2: extravagant, w1: parsimonious, w2: frugal, w3: routine, w4: secret, why: "Angering shareholders during losses: wasteful."}
+- {text: "The scientist's theory, once considered ___, is now accepted by most of her peers.", r1: heterodox, r2: unorthodox, w1: conventional, w2: canonical, w3: proven, w4: simple, why: "Contrast with 'now accepted': unconventional."}
+- {text: "His apology seemed ___, offered only to end the controversy rather than out of genuine regret.", r1: perfunctory, r2: cursory, w1: heartfelt, w2: sincere, w3: public, w4: late, why: "Not genuine: done as a formality."}
+- {text: "The town's ___ residents rarely welcomed outsiders or new ideas.", r1: insular, r2: parochial, w1: cosmopolitan, w2: worldly, w3: wealthy, w4: elderly, why: "Rejecting outsiders: narrow-minded."}
+- {text: The once-___ debate became heated when the topic turned to funding., r1: placid, r2: tranquil, w1: acrimonious, w2: rancorous, w3: public, w4: brief, why: "Contrast with heated: calm."}
+answer:
+  kind: multi
+  correct_count: 2
+  choices: ["[[r1]]", "[[r2]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- "Predict a word from the sentence, then find two options that both mean it. A lone word that fits but has no partner is a trap."
+solution:
+- "[[why]]"

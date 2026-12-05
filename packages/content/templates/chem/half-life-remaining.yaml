@@ -1,0 +1,19 @@
+id: kin.half-life-remaining
+version: 1
+skills: [kin.half-life]
+rating: 1350
+format: text
+instruction: Find the mass in grams
+params:
+  m: {choice: [80, 160, 320, 640]}
+  h: {choice: [2, 5, 8, 10]}
+  n: {choice: [1, 2, 3, 4]}
+prompt: "A sample of {m} g has a half-life of {h} days. How much remains after {n * h} days?"
+answer:
+  kind: number
+  latex: "{m / 2^n}"
+hints:
+- "Count half-lives, then halve that many times."
+solution:
+- "{n * h} days = {n} half-lives."
+- "Remaining = {m}/2^{n} = {m / 2^n} g."

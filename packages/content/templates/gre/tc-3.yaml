@@ -1,0 +1,21 @@
+id: gre.tc-one-blank-2
+version: 1
+skills: [gre.text-completion]
+rating: 1750
+format: text
+instruction: Choose the word that best completes the text
+prompt: "[[text]]"
+variants:
+- {text: "The novelist's early works were ___, but her later books, stripped of ornament, are admired for their restraint.", right: florid, w1: spare, w2: concise, w3: subtle, w4: realistic, why: "'Later ... stripped of ornament' contrasts with early ornate prose."}
+- {text: "Scientists were initially ___ about the claim, since it contradicted decades of careful research.", right: skeptical, w1: enthusiastic, w2: indifferent, w3: certain, w4: gleeful, why: Contradicting research invites doubt.}
+- {text: "The diplomat's ___ allowed her to defuse tense negotiations without offending either side.", right: tact, w1: bluntness, w2: arrogance, w3: indecision, w4: impatience, why: Defusing without offending requires tact.}
+- {text: "Although the theory was initially ___, subsequent experiments confirmed it beyond doubt.", right: controversial, w1: accepted, w2: proven, w3: popular, w4: obvious, why: "'Although ... confirmed' contrasts with initial doubt."}
+- {text: "The company's ___ growth, doubling every year for a decade, astonished analysts.", right: exponential, w1: modest, w2: erratic, w3: declining, w4: gradual, why: Doubling every year is exponential.}
+- {text: "The critic, usually ___ in her judgments, was uncharacteristically generous toward the young director.", right: severe, w1: lenient, w2: fair, w3: kind, w4: vague, why: "'Uncharacteristically generous' implies she is usually harsh."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- "Cover the choices, predict a word from the clues, then match."
+solution:
+- "[[why]]"

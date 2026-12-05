@@ -1,0 +1,21 @@
+id: circ.resonance-concepts
+version: 1
+skills: [circ.resonance]
+rating: 1500
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "At resonance in a series RLC circuit, the impedance is:", right: Minimum and equal to R, w1: Maximum, w2: Zero always, w3: Purely capacitive, why: X_L and X_C cancel.}
+- {q: "At resonance, the current in a series RLC circuit is:", right: Maximum, w1: Minimum, w2: Zero, w3: Lagging by 90°, why: Impedance is smallest.}
+- {q: "A higher Q means the resonance peak is:", right: Narrower and taller, w1: Wider and flatter, w2: Shifted to higher frequency, w3: Unchanged, why: Q measures sharpness.}
+- {q: "Adding resistance to a series RLC circuit makes its Q:", right: Lower, w1: Higher, w2: Unchanged, w3: Infinite, why: More loss broadens the peak.}
+- {q: "At resonance, the inductive and capacitive reactances are:", right: Equal, w1: Both zero, w2: Opposite in sign and unequal, w3: Doubled, why: "X_L = X_C defines resonance."}
+- {q: "A wine glass shattering from a sung note is an example of:", right: Mechanical resonance, w1: Electrical filtering, w2: Damping, w3: Refraction, why: Driving at the natural frequency builds large oscillations.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "At resonance, X_L = X_C and the circuit is purely resistive."
+solution:
+- "[[why]]"

@@ -1,0 +1,18 @@
+id: circ.node-two-sources
+version: 1
+skills: [circ.nodal]
+rating: 1550
+format: text
+instruction: Find the node voltage in volts
+params:
+  v1: {choice: [6, 12, 18]}
+  v2: {choice: [0, 6, 12]}
+  r: {choice: [1, 2, 5]}
+prompt: "Node X connects to a {v1} V source through {r} kΩ and to a {v2} V source through another {r} kΩ. Nothing else is attached to X. What is V_X?"
+answer:
+  kind: number
+  latex: "{(v1 + v2) / 2}"
+hints:
+- "With equal resistors, the node sits halfway between the two sources."
+solution:
+- "KCL: (V₁ − V_X)/R = (V_X − V₂)/R, so V_X = ({v1} + {v2})/2 = {(v1 + v2) / 2} V."

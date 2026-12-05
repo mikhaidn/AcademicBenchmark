@@ -1,0 +1,19 @@
+id: circ.rc-cutoff
+version: 1
+skills: [circ.filters]
+rating: 1550
+format: text
+instruction: Find the cutoff frequency in hertz
+params:
+  r: {choice: [1, 2, 5, 10]}
+  c: {choice: [1, 10, 100]}
+prompt: "An RC low-pass filter has R = {r} kΩ and C = {c} nF. Find its cutoff frequency f = 1/(2πRC) using π ≈ 3.14."
+answer:
+  kind: number
+  latex: "{1000000 / (2 * 3.14 * r * c)}"
+  tolerance: 0.02
+hints:
+- "kΩ × nF = μs; convert before inverting."
+solution:
+- "RC = {r}·{c} μs = {r * c}×10⁻⁶ s."
+- "f = 1/(2·3.14·{r * c}×10⁻⁶) ≈ {round(1000000 / (2 * 3.14 * r * c))} Hz."

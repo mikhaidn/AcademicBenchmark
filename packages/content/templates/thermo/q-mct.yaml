@@ -1,0 +1,18 @@
+id: thermo.q-mcdt
+version: 1
+skills: [thermo.heat-capacity]
+rating: 1300
+format: text
+instruction: Find the heat in kilojoules
+params:
+  m: {choice: [0.5, 1, 2, 3]}
+  dt: {choice: [10, 20, 25, 40, 50]}
+prompt: "How much heat raises {m} kg of water by {dt} °C? (c = 4.18 kJ/(kg·°C))"
+answer:
+  kind: number
+  latex: "{m * 4.18 * dt}"
+  tolerance: 0.01
+hints:
+- "Q = mcΔT."
+solution:
+- "Q = {m}·4.18·{dt} = {m * 4.18 * dt} kJ."

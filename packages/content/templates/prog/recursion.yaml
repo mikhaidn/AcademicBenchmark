@@ -1,0 +1,20 @@
+id: prog.recursion
+version: 1
+skills: [prog.functions]
+rating: 1600
+format: text
+instruction: Trace the Python code
+code: "def f(n):\n    if n == 0:\n        return {c}\n    return f(n - 1) + {k}\nprint(f({m}))\n"
+params:
+  c: {int: [1, 9]}
+  k: {int: [2, 6]}
+  m: {int: [2, 6]}
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{c + m * k}"
+hints:
+- "Unwind the calls down to the base case, then add back up."
+solution:
+- "f(0) = {c}, and each level adds {k}."
+- "f({m}) = {c} + {m}·{k} = {c + m * k}."

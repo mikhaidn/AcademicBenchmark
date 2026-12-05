@@ -1,0 +1,19 @@
+id: prog.tuple-return
+version: 1
+skills: [prog.functions, {id: prog.variables, weight: 0.3}]
+rating: 1550
+format: text
+instruction: Trace the Python code
+code: "def split(x):\n    return x // {m}, x % {m}\nq, r = split({a})\nprint(q + r)\n"
+params:
+  a: {int: [20, 99]}
+  m: {int: [3, 9]}
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{floor(a / m) + a % m}"
+hints:
+- "// is whole-number division; % is the remainder."
+solution:
+- "{a} // {m} = {floor(a / m)} and {a} % {m} = {a % m}."
+- "q + r = {floor(a / m) + a % m}."

@@ -1,0 +1,22 @@
+id: gre.cr-assumption
+version: 1
+skills: [gre.critical-reasoning]
+rating: 1850
+format: text
+instruction: "Read the argument, then answer the question"
+passage: "[[argument]]"
+prompt: "[[question]]"
+variants:
+- {argument: "The museum should extend its hours to the evening, because many working people cannot visit during the day.", question: "The argument assumes which of the following?", right: Working people who cannot visit during the day would visit in the evening., w1: The museum is currently unprofitable., w2: Evening visits are cheaper to staff., w3: Most visitors are retired., w4: Other museums are open in the evening., why: "Without this, longer hours wouldn't help them."}
+- {argument: "Our competitor's sales rose after they lowered prices. If we lower our prices, our sales will rise too.", question: "The argument depends on which assumption?", right: "Our customers respond to price changes as our competitor's customers did.", w1: Our competitor is larger than we are., w2: Lower prices always reduce profits., w3: Sales rose for all companies last year., w4: Our products are higher quality., why: The analogy requires similar customer behavior.}
+- {argument: "Since this neighborhood has more coffee shops than any other, it must have the most coffee drinkers.", question: "The conclusion depends on which assumption?", right: The number of coffee shops reflects the number of coffee drinkers who live or spend time there., w1: Coffee shops are profitable., w2: Coffee drinking is increasing., w3: Other neighborhoods have tea shops., w4: Coffee prices are the same everywhere., why: "Shops might cluster for other reasons, like rent or tourism."}
+- {argument: "Hiring more teachers will improve student performance, because smaller classes let teachers give more individual attention.", question: The argument assumes that, right: the extra teachers would be used to reduce class sizes., w1: all teachers are equally skilled., w2: students prefer large classes., w3: school budgets are growing., w4: student performance is currently poor., why: "If new teachers went elsewhere, classes wouldn't shrink."}
+- {argument: The new medication lowered blood pressure in a trial of 50 young adults. Therefore it will be effective for elderly patients., question: "Which assumption does the argument rely on?", right: The medication works similarly in elderly and young adults., w1: Elderly patients have higher blood pressure., w2: The trial lasted several months., w3: The medication is affordable., w4: Young adults rarely have high blood pressure., why: Extending results across age groups requires similarity.}
+- {argument: "Since sales of e-books rose last year, printed book sales must have fallen.", question: The argument assumes that, right: the total number of books bought did not increase enough to absorb e-book growth., w1: e-books are cheaper than printed books., w2: printed books are higher quality., w3: most readers own e-readers., w4: bookstores are closing., why: "If total demand grew, both could rise."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- An assumption is an unstated premise the conclusion needs; negate an option to test it.
+solution:
+- "[[why]]"

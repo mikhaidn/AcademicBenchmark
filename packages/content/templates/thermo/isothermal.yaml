@@ -1,0 +1,17 @@
+id: thermo.boyle
+version: 1
+skills: [thermo.cycles]
+rating: 1400
+format: text
+instruction: Find the pressure in kPa
+params:
+  p: {choice: [100, 150, 200, 300]}
+  k: {choice: [2, 3, 4]}
+prompt: "An ideal gas at {p} kPa is compressed isothermally to 1/{k} of its volume. What is its new pressure?"
+answer:
+  kind: number
+  latex: "{p * k}"
+hints:
+- "Isothermal: PV is constant (Boyle's law)."
+solution:
+- "P₂ = P₁·V₁/V₂ = {p}·{k} = {p * k} kPa."

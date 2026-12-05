@@ -1,0 +1,21 @@
+id: thermo.entropy-concepts
+version: 1
+skills: [thermo.entropy]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "The second law says the total entropy of an isolated system:", right: Never decreases, w1: Always stays constant, w2: Always decreases, w3: Is zero, why: Entropy rises in real processes.}
+- {q: "Which process increases entropy?", right: Ice melting, w1: Water freezing in a freezer (system only), w2: Gas being compressed into a small tank (system only), w3: Sorting mixed marbles by color, why: Melting increases molecular disorder.}
+- {q: "Heat flows spontaneously from hot to cold because:", right: That direction increases total entropy, w1: Cold objects attract heat, w2: Energy is lost, w3: Hot objects have more mass, why: "Q/T_c > Q/T_h."}
+- {q: "A cup of hot coffee cooling in a room:", right: Increases the total entropy of coffee plus room, w1: Decreases total entropy, w2: Leaves entropy unchanged, w3: Violates the second law, why: The room gains more entropy than the coffee loses.}
+- {q: "A refrigerator lowers the entropy of its contents. This doesn't violate the second law because:", right: It increases entropy of the surroundings more, w1: Refrigerators are exempt, w2: "Entropy isn't real", w3: It uses no energy, why: "Rejected heat raises the room's entropy."}
+- {q: "Which state of water has the highest entropy per molecule?", right: Steam, w1: Liquid water, w2: Ice, w3: All equal, why: Gas molecules have the most possible arrangements.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Entropy measures the number of ways energy and matter can be arranged.
+solution:
+- "[[why]]"

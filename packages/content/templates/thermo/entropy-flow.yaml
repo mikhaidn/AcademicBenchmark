@@ -1,0 +1,22 @@
+id: thermo.entropy-total
+version: 1
+skills: [thermo.entropy]
+rating: 1600
+format: text
+instruction: Find the total entropy change in J/K
+params:
+  q: {choice: [1200, 2400, 6000]}
+  th: {choice: [600, 400]}
+  tc: {choice: [300, 200]}
+constraints: ["th > tc"]
+prompt: "{q} J of heat flows from a reservoir at {th} K to one at {tc} K. What is the total entropy change of the two reservoirs?"
+answer:
+  kind: number
+  latex: "{q / tc - q / th}"
+  tolerance: 0.01
+hints:
+- Hot loses Q/T_h; cold gains Q/T_c.
+solution:
+- "Hot: −{q}/{th} = {-q / th} J/K."
+- "Cold: +{q}/{tc} = {q / tc} J/K."
+- "Total: {q / tc - q / th} J/K (positive, as the second law requires)."

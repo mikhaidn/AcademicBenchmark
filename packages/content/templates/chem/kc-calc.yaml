@@ -1,0 +1,19 @@
+id: kin.kc-calc
+version: 1
+skills: [kin.equilibrium]
+rating: 1500
+format: text
+instruction: Find K_c
+params:
+  a: {choice: [0.1, 0.2, 0.5]}
+  b: {choice: [0.1, 0.2, 0.4]}
+  c: {choice: [0.2, 0.4, 0.8, 1]}
+prompt: "For A + B ⇌ C at equilibrium, [A] = {a} M, [B] = {b} M and [C] = {c} M. What is K_c?"
+answer:
+  kind: number
+  latex: "{c / (a * b)}"
+  tolerance: 0.01
+hints:
+- "K_c = [C]/([A][B])."
+solution:
+- "K_c = {c}/({a}·{b}) = {c / (a * b)}."

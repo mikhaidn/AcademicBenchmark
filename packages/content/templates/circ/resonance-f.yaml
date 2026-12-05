@@ -1,0 +1,19 @@
+id: circ.resonant-frequency
+version: 1
+skills: [circ.resonance]
+rating: 1600
+format: text
+instruction: Find the resonant frequency in hertz
+params:
+  l: {choice: [1, 4, 9, 16, 25]}
+  c: {choice: [1, 4, 25, 100]}
+prompt: "An LC circuit has L = {l} mH and C = {c} μF. Find f₀ = 1/(2π√(LC)) using π ≈ 3.14."
+answer:
+  kind: number
+  latex: "{1 / (2 * 3.14 * sqrt(l * c / 1000000000))}"
+  tolerance: 0.02
+hints:
+- Convert to henries and farads first.
+solution:
+- "LC = {l}×10⁻³ · {c}×10⁻⁶ = {l * c}×10⁻⁹ s²."
+- "f₀ = 1/(2·3.14·√(LC)) ≈ {round(1 / (2 * 3.14 * sqrt(l * c / 1000000000)))} Hz."

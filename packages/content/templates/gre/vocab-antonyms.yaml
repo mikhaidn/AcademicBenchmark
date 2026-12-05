@@ -1,0 +1,21 @@
+id: gre.vocabulary-antonyms
+version: 1
+skills: [gre.vocabulary]
+rating: 1800
+format: text
+instruction: Choose the word most nearly opposite in meaning
+prompt: "[[word]]"
+variants:
+- {word: laudatory, right: critical, w1: praising, w2: loud, w3: legal, why: Laudatory means expressing praise.}
+- {word: prosaic, right: imaginative, w1: dull, w2: poetic in form, w3: professional, why: Prosaic means ordinary and unimaginative.}
+- {word: magnanimous, right: petty, w1: generous, w2: magnificent, w3: huge, why: "Magnanimous means generous, especially toward a rival."}
+- {word: loquacious, right: taciturn, w1: talkative, w2: local, w3: liquid, why: Loquacious means talkative.}
+- {word: assiduous, right: negligent, w1: diligent, w2: acidic, w3: assertive, why: Assiduous means showing great care and perseverance.}
+- {word: ephemeral, right: perennial, w1: fleeting, w2: ethereal, w3: imperial, why: Ephemeral means short-lived.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Find the word's meaning, then its opposite; skip the synonym trap."
+solution:
+- "[[why]]"

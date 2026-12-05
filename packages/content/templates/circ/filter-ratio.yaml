@@ -1,0 +1,19 @@
+id: circ.filter-attenuation
+version: 1
+skills: [circ.filters]
+rating: 1600
+format: text
+instruction: Find the output amplitude in volts
+params:
+  v: {choice: [1, 2, 5, 10]}
+  k: {choice: [10, 100]}
+prompt: "A {v} V sine wave at {k}× the cutoff frequency passes through a first-order RC low-pass filter. Approximately what output amplitude remains? (Well above cutoff, gain ≈ f_c/f.)"
+answer:
+  kind: number
+  latex: "{v / k}"
+  tolerance: 0.01
+hints:
+- Gain ≈ f_c/f far above cutoff.
+solution:
+- "Gain ≈ 1/{k}."
+- "Output ≈ {v}/{k} = {v / k} V."

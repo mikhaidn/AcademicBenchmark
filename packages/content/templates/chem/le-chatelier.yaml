@@ -1,0 +1,21 @@
+id: kin.le-chatelier
+version: 1
+skills: [kin.equilibrium]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "For N₂ + 3H₂ ⇌ 2NH₃, adding more N₂ shifts the equilibrium:", right: "Right, making more NH₃", w1: Left, w2: Nowhere, w3: It stops the reaction, why: The system uses up added reactant.}
+- {q: "For an exothermic reaction, raising the temperature shifts equilibrium:", right: Toward reactants, w1: Toward products, w2: Nowhere, w3: It doubles K, why: Heat acts like a product.}
+- {q: "For N₂ + 3H₂ ⇌ 2NH₃, increasing pressure shifts equilibrium:", right: Toward NH₃ (fewer gas moles), w1: Toward N₂ and H₂, w2: Nowhere, w3: It depends on color, why: 4 moles of gas → 2 moles.}
+- {q: "Adding a catalyst to a system at equilibrium:", right: "Doesn't shift the equilibrium", w1: Shifts it right, w2: Shifts it left, w3: Changes K, why: It speeds both directions equally.}
+- {q: "If Q < K, the reaction will:", right: Proceed forward to make more products, w1: Proceed in reverse, w2: Stay put, w3: Stop, why: Too few products relative to equilibrium.}
+- {q: "Removing product from a system at equilibrium causes:", right: More product to form, w1: More reactant to form, w2: No change, w3: K to decrease, why: The system replaces what was removed.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Equilibrium shifts to counteract the change.
+solution:
+- "[[why]]"

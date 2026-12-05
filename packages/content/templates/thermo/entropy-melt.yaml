@@ -1,0 +1,18 @@
+id: thermo.entropy-melting
+version: 1
+skills: [thermo.entropy, {id: thermo.heat-capacity, weight: 0.3}]
+rating: 1550
+format: text
+instruction: Find the entropy change in J/K
+params:
+  m: {choice: [1, 2, 5, 10]}
+prompt: "{m * 100} g of ice melts at 273 K. With L_f = 334 J/g, what is the ice's entropy change? (Round to the nearest whole number.)"
+answer:
+  kind: number
+  latex: "{round(m * 100 * 334 / 273)}"
+  tolerance: 0.01
+hints:
+- "ΔS = Q/T with Q = mL."
+solution:
+- "Q = {m * 100}·334 = {m * 100 * 334} J."
+- "ΔS = {m * 100 * 334}/273 ≈ {round(m * 100 * 334 / 273)} J/K."

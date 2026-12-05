@@ -1,0 +1,19 @@
+id: prog.clamp
+version: 1
+skills: [prog.conditionals]
+rating: 1400
+format: text
+instruction: Trace the Python code
+code: "x = {x}\nif x < 0:\n    x = -x\nif x > {m}:\n    x = {m}\nprint(x)\n"
+params:
+  x: {int: [-15, 15]}
+  m: {int: [4, 10]}
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{min(abs(x), m)}"
+hints:
+- Apply each if in turn to the updated x.
+solution:
+- "After the first if, x = |{x}| = {abs(x)}."
+- "The second caps it at {m}: {min(abs(x), m)}."

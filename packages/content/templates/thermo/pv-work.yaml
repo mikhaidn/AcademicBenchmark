@@ -1,0 +1,18 @@
+id: thermo.isobaric-work
+version: 1
+skills: [thermo.cycles]
+rating: 1450
+format: text
+instruction: Find the work in joules
+params:
+  p: {choice: [100, 200, 300]}
+  v1: {choice: [1, 2, 3]}
+  dv: {choice: [1, 2, 4]}
+prompt: "A gas expands at a constant pressure of {p} kPa from {v1} L to {v1 + dv} L. How much work does the gas do?"
+answer:
+  kind: number
+  latex: "{p * dv}"
+hints:
+- "W = PΔV; kPa × L = J."
+solution:
+- "W = {p} kPa × {dv} L = {p * dv} J."

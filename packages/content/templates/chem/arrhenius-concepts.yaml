@@ -1,0 +1,21 @@
+id: kin.arrhenius-concepts
+version: 1
+skills: [kin.arrhenius]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Raising temperature speeds up reactions mainly because:", right: More collisions have energy above the activation energy, w1: Molecules get larger, w2: Activation energy increases, w3: Fewer collisions occur, why: The high-energy tail of the distribution grows.}
+- {q: "A catalyst speeds up a reaction by:", right: Lowering the activation energy, w1: Raising the temperature, w2: Increasing ΔH, w3: Being consumed, why: It provides an easier pathway.}
+- {q: "In the Arrhenius equation k = A·e^(−Ea/RT), a larger activation energy means:", right: A smaller rate constant, w1: A larger rate constant, w2: No change, w3: Faster reaction at all temperatures, why: "Higher barrier, fewer successful collisions."}
+- {q: "Food is refrigerated to slow spoilage because:", right: Lower temperature slows the chemical and biological reactions, w1: Cold kills all bacteria, w2: Refrigerators remove oxygen, w3: Cold raises activation energy, why: Rates drop with temperature.}
+- {q: "An Arrhenius plot graphs:", right: ln k versus 1/T, w1: k versus T, w2: Rate versus concentration, w3: T versus time, why: The slope is −Ea/R.}
+- {q: "Reactions with high activation energy are:", right: More sensitive to temperature changes, w1: Less sensitive to temperature, w2: Always explosive, w3: Unaffected by catalysts, why: Steeper Arrhenius slope.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Temperature and catalysts change how many collisions clear the energy barrier.
+solution:
+- "[[why]]"

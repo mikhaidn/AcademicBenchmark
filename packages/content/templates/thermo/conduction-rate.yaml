@@ -1,0 +1,20 @@
+id: thermo.conduction-rate
+version: 1
+skills: [thermo.heat-transfer, {id: thermo.conduction, weight: 0.4}]
+rating: 1500
+format: text
+instruction: Find the heat flow in watts
+params:
+  k: {choice: [0.04, 0.8, 1, 200]}
+  a: {choice: [1, 2, 5]}
+  dt: {choice: [10, 20, 30]}
+  d: {choice: [0.01, 0.05, 0.1, 0.2]}
+prompt: "Heat conducts through a slab: k = {k} W/(m·K), area {a} m², thickness {d} m, temperature difference {dt} K. What is the heat flow rate?"
+answer:
+  kind: number
+  latex: "{k * a * dt / d}"
+  tolerance: 0.01
+hints:
+- "Fourier's law: P = kAΔT/d."
+solution:
+- "P = {k}·{a}·{dt}/{d} = {k * a * dt / d} W."

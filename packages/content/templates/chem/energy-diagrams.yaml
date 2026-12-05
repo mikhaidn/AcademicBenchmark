@@ -1,0 +1,21 @@
+id: kin.energy-diagrams
+version: 1
+skills: [kin.arrhenius]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "On a reaction energy diagram, the activation energy is the height from:", right: Reactants to the peak, w1: Products to the peak, w2: Reactants to products, w3: The peak to zero, why: Ea is the barrier from the starting point.}
+- {q: "If products sit lower than reactants on an energy diagram, the reaction is:", right: Exothermic, w1: Endothermic, w2: At equilibrium, w3: Impossible, why: Energy is released.}
+- {q: "A catalyzed pathway on an energy diagram shows:", right: "A lower peak, same reactant and product levels", w1: Higher products, w2: A higher peak, w3: Lower reactants, why: "Catalysts don't change ΔH."}
+- {q: "The top of the energy barrier corresponds to the:", right: Transition state, w1: Products, w2: Intermediate, w3: Catalyst, why: An unstable arrangement at maximum energy.}
+- {q: "A dip between two peaks on an energy diagram represents a(n):", right: Intermediate, w1: Transition state, w2: Catalyst, w3: Product, why: A short-lived species formed in a multistep mechanism.}
+- {q: "For an endothermic reaction, the activation energy of the reverse reaction is:", right: Smaller than the forward Ea, w1: Larger than the forward Ea, w2: Equal to forward Ea, w3: Zero, why: "Products are already higher, closer to the peak."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Read heights relative to the reactants and products.
+solution:
+- "[[why]]"

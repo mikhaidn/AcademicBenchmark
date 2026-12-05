@@ -1,0 +1,21 @@
+id: circ.switch-logic
+version: 1
+skills: [circ.switching]
+rating: 1400
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Two switches in series control one lamp. The lamp is on when:", right: Both switches are closed, w1: Either switch is closed, w2: Both are open, w3: Exactly one is closed, why: Series switches act like AND.}
+- {q: "Two switches in parallel control one lamp. The lamp is on when:", right: Either switch (or both) is closed, w1: Both must be closed, w2: Both are open, w3: Neither matters, why: Parallel switches act like OR.}
+- {q: "Hallway lights that can be switched from both ends of the hall use:", right: Two three-way switches, w1: Two switches in series, w2: Two switches in parallel, w3: A fuse, why: Either switch can toggle the light.}
+- {q: "A switch connected in parallel with a bulb, when closed, will:", right: Short the bulb so it goes out, w1: Turn the bulb on, w2: Make the bulb brighter, w3: Have no effect, why: Current takes the zero-resistance path.}
+- {q: "A safety interlock requires a door closed AND a button pressed. The switches are wired in:", right: Series, w1: Parallel, w2: Neither, w3: Either way works, why: Series wiring requires both.}
+- {q: "A car's dome light turns on if any door is open. The door switches are wired in:", right: Parallel, w1: Series, w2: A short, w3: Open circuit, why: Any one switch completes the path.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Series switches = AND; parallel switches = OR."
+solution:
+- "[[why]]"

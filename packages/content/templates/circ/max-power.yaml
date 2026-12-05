@@ -1,0 +1,18 @@
+id: circ.max-power-transfer
+version: 1
+skills: [circ.thevenin]
+rating: 1650
+format: text
+instruction: Find the power in milliwatts
+params:
+  v: {choice: [4, 6, 8, 10, 12]}
+  r: {choice: [1, 2, 4]}
+prompt: "A source has V_th = {v} V and R_th = {r} kΩ. What is the maximum power it can deliver to a load?"
+answer:
+  kind: number
+  latex: "{v * v / (4 * r)}"
+hints:
+- "Maximum power occurs when R_load = R_th."
+solution:
+- "Choose R_L = {r} kΩ; then V_L = {v / 2} V."
+- "P = V_th²/(4R_th) = {v * v}/{4 * r} = {v * v / (4 * r)} mW."

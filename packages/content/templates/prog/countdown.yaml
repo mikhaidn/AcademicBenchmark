@@ -1,0 +1,20 @@
+id: prog.while-countdown
+version: 1
+skills: [prog.loops]
+rating: 1400
+format: text
+instruction: Trace the Python code
+code: "x = {a}\ncount = 0\nwhile x > 0:\n    x = x - {s}\n    count = count + 1\nprint(count)\n"
+params:
+  a: {int: [10, 40]}
+  s: {int: [3, 7]}
+constraints: ["a % s != 0"]
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{ceil(a / s)}"
+hints:
+- Count how many subtractions it takes for x to reach 0 or below.
+solution:
+- "Each pass subtracts {s} from x, starting at {a}."
+- "The loop stops once x ≤ 0, after ⌈{a}/{s}⌉ = {ceil(a / s)} passes."

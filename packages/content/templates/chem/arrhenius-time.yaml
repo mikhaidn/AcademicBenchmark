@@ -1,0 +1,18 @@
+id: kin.temp-reaction-time
+version: 1
+skills: [kin.arrhenius]
+rating: 1450
+format: text
+instruction: Find the time in minutes
+params:
+  t: {choice: [40, 80, 120, 160]}
+  d: {choice: [10, 20, 30]}
+prompt: "A reaction takes {t} minutes at 20 °C. If the rate doubles for every 10 °C, how long does it take at {20 + d} °C?"
+answer:
+  kind: number
+  latex: "{t / 2^(d / 10)}"
+hints:
+- Faster rate means proportionally shorter time.
+solution:
+- "Rate × {2^(d / 10)}."
+- "Time = {t}/{2^(d / 10)} = {t / 2^(d / 10)} min."

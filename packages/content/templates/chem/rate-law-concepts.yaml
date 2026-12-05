@@ -1,0 +1,21 @@
+id: kin.rate-law-concepts
+version: 1
+skills: [kin.rate-laws]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "For a zero-order reaction, the rate:", right: Does not depend on concentration, w1: Doubles when concentration doubles, w2: Quadruples when concentration doubles, w3: Is always zero, why: "Rate = k."}
+- {q: "The units of k for a first-order reaction are:", right: s⁻¹, w1: M/s, w2: M⁻¹s⁻¹, w3: M²/s, why: "Rate (M/s) = k·[A] (M)."}
+- {q: "Reaction orders in a rate law are found:", right: From experimental data, w1: From balanced equation coefficients always, w2: From molar masses, w3: From the color change, why: Only elementary steps match coefficients.}
+- {q: "For rate = k[A]²[B], the overall order is:", right: '3', w1: '2', w2: '1', w3: '4', why: "2 + 1 = 3."}
+- {q: "A plot of ln[A] versus time is a straight line for a:", right: First-order reaction, w1: Zero-order reaction, w2: Second-order reaction, w3: Any reaction, why: "ln[A] = ln[A]₀ − kt."}
+- {q: "The slowest step in a reaction mechanism is called the:", right: Rate-determining step, w1: Equilibrium step, w2: Activation step, w3: Catalytic step, why: It limits the overall rate.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Rate = k[A]^m[B]^n, with m and n from experiment."
+solution:
+- "[[why]]"

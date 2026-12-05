@@ -1,0 +1,19 @@
+id: thermo.carnot-efficiency
+version: 1
+skills: [thermo.efficiency]
+rating: 1500
+format: text
+instruction: Find the efficiency as a percentage
+params:
+  th: {choice: [500, 600, 800, 1000]}
+  tc: {choice: [250, 300, 400]}
+constraints: ["th > tc"]
+prompt: "A heat engine runs between a hot reservoir at {th} K and a cold reservoir at {tc} K. What is the maximum (Carnot) efficiency?"
+answer:
+  kind: number
+  latex: "{100 * (1 - tc / th)}"
+  tolerance: 0.01
+hints:
+- "η = 1 − T_c/T_h, with temperatures in kelvin."
+solution:
+- "η = 1 − {tc}/{th} = {1 - tc / th} = {100 * (1 - tc / th)}%."

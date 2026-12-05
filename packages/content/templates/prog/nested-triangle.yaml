@@ -1,0 +1,18 @@
+id: prog.nested-loops
+version: 1
+skills: [prog.loops]
+rating: 1500
+format: text
+instruction: Trace the Python code
+code: "count = 0\nfor i in range({a}):\n    for j in range(i):\n        count = count + 1\nprint(count)\n"
+params:
+  a: {int: [3, 9]}
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{a * (a - 1) / 2}"
+hints:
+- The inner loop runs i times on pass i.
+solution:
+- "The inner loop runs 0, 1, 2, …, {a - 1} times."
+- "Total: 0 + 1 + … + {a - 1} = {a}·{a - 1}/2 = {a * (a - 1) / 2}."

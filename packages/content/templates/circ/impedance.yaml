@@ -1,0 +1,17 @@
+id: circ.rl-impedance
+version: 1
+skills: [circ.ac-phase]
+rating: 1550
+format: text
+instruction: Find the impedance in ohms
+params:
+  k: {choice: [1, 2, 5, 10]}
+  t: {choice: [0, 1, 2]}
+prompt: "A resistor of {k * (3 * (t == 0) + 5 * (t == 1) + 8 * (t == 2))} Ω is in series with an inductor whose reactance is {k * (4 * (t == 0) + 12 * (t == 1) + 15 * (t == 2))} Ω. What is the magnitude of the impedance?"
+answer:
+  kind: number
+  latex: "{k * (5 * (t == 0) + 13 * (t == 1) + 17 * (t == 2))}"
+hints:
+- "Resistance and reactance add like perpendicular vectors: |Z| = √(R² + X²)."
+solution:
+- "|Z| = √(R² + X²) = {k * (5 * (t == 0) + 13 * (t == 1) + 17 * (t == 2))} Ω."

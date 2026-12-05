@@ -1,0 +1,18 @@
+id: circ.parallel-pair
+version: 1
+skills: [circ.series-parallel]
+rating: 1300
+format: text
+instruction: Find the resistance in Ω
+params:
+  a: {choice: [4, 6, 10, 12, 20, 30, 60]}
+  b: {choice: [3, 4, 6, 12, 15, 20, 30, 60]}
+constraints: ["(a * b) % (a + b) == 0", "a != b"]
+prompt: "A {a} Ω resistor and a {b} Ω resistor are connected in parallel. What is the equivalent resistance?"
+answer:
+  kind: number
+  latex: "{a * b / (a + b)}"
+hints:
+- "For two resistors in parallel, R = (R₁R₂)/(R₁ + R₂)."
+solution:
+- "R = ({a}·{b})/({a} + {b}) = {a * b}/{a + b} = {a * b / (a + b)} Ω."

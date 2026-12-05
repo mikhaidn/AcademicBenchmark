@@ -1,0 +1,22 @@
+id: gre.se-contrast
+version: 1
+skills: [gre.sentence-equivalence, {id: gre.vocabulary, weight: 0.5}]
+rating: 1750
+format: text
+instruction: Select the two words that each complete the sentence and give it the same meaning
+prompt: "[[text]]"
+variants:
+- {text: "Far from being ___, the critic's review was full of praise.", r1: scathing, r2: caustic, w1: laudatory, w2: glowing, w3: brief, w4: lengthy, why: "'Far from' + praise means the review was not harsh: scathing and caustic."}
+- {text: "Though usually ___, the professor became animated when discussing her research.", r1: reserved, r2: reticent, w1: voluble, w2: garrulous, w3: brilliant, w4: angry, why: "Contrast with animated: reserved, reticent."}
+- {text: The once-___ economy is now struggling under heavy debt., r1: robust, r2: thriving, w1: moribund, w2: stagnant, w3: foreign, w4: small, why: "Contrast with struggling: robust, thriving."}
+- {text: "Despite his ___ manner, the negotiator was known for driving hard bargains.", r1: affable, r2: genial, w1: truculent, w2: belligerent, w3: nervous, w4: sloppy, why: "Contrast with hard bargains: a friendly manner."}
+- {text: "Her ___ approach to research, checking every source twice, set her apart from her hasty colleagues.", r1: meticulous, r2: scrupulous, w1: cavalier, w2: slapdash, w3: novel, w4: expensive, why: "Contrast with hasty: careful."}
+- {text: "Rather than ___ the problem, the committee chose to address it directly.", r1: evade, r2: sidestep, w1: confront, w2: tackle, w3: solve, w4: create, why: "'Rather than ... address directly' means avoid."}
+answer:
+  kind: multi
+  correct_count: 2
+  choices: ["[[r1]]", "[[r2]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- "Predict a word from the sentence, then find two options that both mean it. A lone word that fits but has no partner is a trap."
+solution:
+- "[[why]]"

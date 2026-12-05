@@ -1,0 +1,18 @@
+id: circ.summing-amp
+version: 1
+skills: [circ.opamps]
+rating: 1600
+format: text
+instruction: Find the output voltage in volts
+params:
+  a: {choice: [1, 2, 3]}
+  b: {choice: [1, 2, -1]}
+  r: {choice: [10]}
+prompt: "A summing inverting amplifier has three 10 kΩ resistors (two inputs and feedback). The inputs are {a} V and {b} V. What is the output?"
+answer:
+  kind: number
+  latex: "{-(a + b)}"
+hints:
+- "With equal resistors, V_out = −(V₁ + V₂)."
+solution:
+- "V_out = −({a} + {b}) = {-(a + b)} V."

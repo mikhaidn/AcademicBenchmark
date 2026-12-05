@@ -1,0 +1,21 @@
+id: gre.vocabulary-3
+version: 1
+skills: [gre.vocabulary]
+rating: 1750
+format: text
+instruction: Choose the word closest in meaning
+prompt: "[[word]]"
+variants:
+- {word: intransigent, right: uncompromising, w1: temporary, w2: flexible, w3: intrusive, why: "Intransigent means refusing to change one's views."}
+- {word: lugubrious, right: mournful, w1: slippery, w2: cheerful, w3: luxurious, why: Lugubrious means looking sad and dismal.}
+- {word: mendacious, right: untruthful, w1: mending, w2: honest, w3: begging, why: Mendacious means lying.}
+- {word: obsequious, right: servile, w1: obvious, w2: defiant, w3: obscure, why: Obsequious means excessively eager to please.}
+- {word: pellucid, right: clear, w1: murky, w2: persuasive, w3: polished, why: "Pellucid means translucently clear, or easy to understand."}
+- {word: recalcitrant, right: defiant, w1: recalculating, w2: obedient, w3: calm, why: Recalcitrant means stubbornly uncooperative.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Beware of look-alike words; use roots and a sample sentence.
+solution:
+- "[[why]]"

@@ -1,0 +1,18 @@
+id: circ.thevenin-resistance
+version: 1
+skills: [circ.thevenin]
+rating: 1550
+format: text
+instruction: Find the Thevenin resistance in kΩ
+params:
+  a: {choice: [2, 3, 4, 6, 12]}
+  b: {choice: [2, 3, 4, 6, 12]}
+constraints: ["(a * b) % (a + b) == 0"]
+prompt: "A voltage source feeds a {a} kΩ resistor in series with a {b} kΩ resistor; the output is taken across the {b} kΩ resistor. What is R_th? (Replace the source with a wire.)"
+answer:
+  kind: number
+  latex: "{a * b / (a + b)}"
+hints:
+- "With the source shorted, the two resistors appear in parallel."
+solution:
+- "R_th = {a} ∥ {b} = {a * b}/{a + b} = {a * b / (a + b)} kΩ."

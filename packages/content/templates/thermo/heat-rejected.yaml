@@ -1,0 +1,18 @@
+id: thermo.heat-rejected
+version: 1
+skills: [thermo.efficiency]
+rating: 1450
+format: text
+instruction: Find the heat in joules
+params:
+  q: {choice: [1000, 2000, 5000]}
+  e: {choice: [20, 25, 40]}
+prompt: "An engine absorbs {q} J from the hot reservoir and has {e}% efficiency. How much heat does it reject to the cold reservoir?"
+answer:
+  kind: number
+  latex: "{q * (100 - e) / 100}"
+hints:
+- "Energy is conserved: Q_c = Q_h − W."
+solution:
+- "W = {q * e / 100} J."
+- "Q_c = {q} − {q * e / 100} = {q * (100 - e) / 100} J."

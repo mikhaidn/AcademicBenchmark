@@ -1,0 +1,17 @@
+id: circ.q-bandwidth
+version: 1
+skills: [circ.resonance]
+rating: 1600
+format: text
+instruction: Find the bandwidth in hertz
+params:
+  f: {choice: [1000, 2000, 5000, 10000]}
+  q: {choice: [5, 10, 20, 50]}
+prompt: "A resonant circuit has center frequency {f} Hz and quality factor Q = {q}. What is its bandwidth?"
+answer:
+  kind: number
+  latex: "{f / q}"
+hints:
+- "Bandwidth = f₀/Q."
+solution:
+- "BW = {f}/{q} = {f / q} Hz."

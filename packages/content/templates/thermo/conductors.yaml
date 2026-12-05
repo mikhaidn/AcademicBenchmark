@@ -1,0 +1,21 @@
+id: thermo.conductors-insulators
+version: 1
+skills: [thermo.conduction]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which material is the best thermal conductor?", right: Copper, w1: Wood, w2: Air, w3: Styrofoam, why: Metals have free electrons that carry energy.}
+- {q: "A tile floor feels colder than a carpet at the same temperature because tile:", right: Conducts heat away from your feet faster, w1: Is colder, w2: Absorbs more light, w3: Has more air, why: Both are at room temperature; tile draws heat faster.}
+- {q: "Down jackets insulate well because they:", right: "Trap still air, a poor conductor", w1: Generate heat, w2: Reflect cold, w3: Conduct heat outward, why: Trapped air limits conduction and convection.}
+- {q: "Double-glazed windows reduce heat loss because the gap between panes:", right: Contains gas that conducts poorly, w1: Reflects all light, w2: Is a vacuum always, w3: Stores heat, why: Air or argon is a poor conductor.}
+- {q: "Cooking pans often have copper bottoms and plastic handles because:", right: Copper conducts heat to food; plastic insulates your hand, w1: Copper is cheaper, w2: Plastic is a good conductor, w3: Copper is lighter, why: Match the conductor to the job.}
+- {q: "Thermal diffusivity is high when a material:", right: Conducts well and has low heat capacity per volume, w1: Conducts poorly, w2: Is very dense with high heat capacity, w3: Is transparent, why: "α = k/(ρc)."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Metals conduct; trapped gases insulate.
+solution:
+- "[[why]]"

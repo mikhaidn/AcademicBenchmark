@@ -1,0 +1,19 @@
+id: circ.thevenin-open-circuit
+version: 1
+skills: [circ.thevenin]
+rating: 1550
+format: text
+instruction: Find the Thevenin voltage in volts
+params:
+  v: {choice: [10, 12, 20, 24]}
+  a: {choice: [1, 2, 3, 4]}
+  b: {choice: [1, 2, 3, 4]}
+constraints: ["(v * b) % (a + b) == 0"]
+prompt: "A {v} V source feeds a {a} kΩ resistor in series with a {b} kΩ resistor. Looking into the terminals across the {b} kΩ resistor, what is V_th?"
+answer:
+  kind: number
+  latex: "{v * b / (a + b)}"
+hints:
+- V_th is the open-circuit voltage at the terminals.
+solution:
+- "V_th = {v}·{b}/({a} + {b}) = {v * b / (a + b)} V."

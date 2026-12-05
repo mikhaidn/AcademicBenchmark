@@ -1,0 +1,18 @@
+id: prog.loop-break
+version: 1
+skills: [prog.loops, {id: prog.conditionals, weight: 0.3}]
+rating: 1500
+format: text
+instruction: Trace the Python code
+code: "for i in range(1, 100):\n    if i * i > {n}:\n        break\nprint(i)\n"
+params:
+  n: {int: [5, 90]}
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{floor(sqrt(n)) + 1}"
+hints:
+- The loop stops at the first i whose square exceeds the limit.
+solution:
+- "We need the smallest i with i² > {n}."
+- "{floor(sqrt(n))}² = {floor(sqrt(n))^2} ≤ {n}, but {floor(sqrt(n)) + 1}² = {(floor(sqrt(n)) + 1)^2} > {n}, so it prints {floor(sqrt(n)) + 1}."

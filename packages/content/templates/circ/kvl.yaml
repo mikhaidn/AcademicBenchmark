@@ -1,0 +1,19 @@
+id: circ.kvl-loop
+version: 1
+skills: [circ.nodal]
+rating: 1350
+format: text
+instruction: Find the voltage in volts
+params:
+  v: {choice: [9, 12, 24]}
+  a: {int: [1, 5]}
+  b: {int: [1, 5]}
+constraints: ["v > a + b"]
+prompt: "A {v} V battery drives a loop with three resistors. Two of them drop {a} V and {b} V. What voltage drops across the third?"
+answer:
+  kind: number
+  latex: "{v - a - b}"
+hints:
+- "Kirchhoff's voltage law: the drops around a loop add to the source voltage."
+solution:
+- "V₃ = {v} − {a} − {b} = {v - a - b} V."

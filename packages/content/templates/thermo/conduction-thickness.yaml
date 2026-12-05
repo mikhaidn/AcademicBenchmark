@@ -1,0 +1,18 @@
+id: thermo.conduction-thickness
+version: 1
+skills: [thermo.conduction]
+rating: 1450
+format: text
+instruction: Find the heat flow in watts
+params:
+  p: {choice: [100, 200, 400, 600]}
+  k: {choice: [2, 3, 4]}
+constraints: ["p % k == 0"]
+prompt: "A wall conducts {p} W. If the wall is made {k}× thicker (same material and temperatures), what is the new heat flow?"
+answer:
+  kind: number
+  latex: "{p / k}"
+hints:
+- P ∝ 1/thickness.
+solution:
+- "New P = {p}/{k} = {p / k} W."

@@ -1,0 +1,17 @@
+id: circ.rc-time-constant
+version: 1
+skills: [circ.rc-transients]
+rating: 1350
+format: text
+instruction: Find the time constant in milliseconds
+params:
+  r: {choice: [1, 2, 5, 10, 20, 47]}
+  c: {choice: [10, 22, 47, 100, 220]}
+prompt: "A {r} kΩ resistor charges a {c} μF capacitor. What is the time constant τ = RC?"
+answer:
+  kind: number
+  latex: "{r * c}"
+hints:
+- kΩ × μF gives milliseconds.
+solution:
+- "τ = {r} kΩ × {c} μF = {r * c} ms."

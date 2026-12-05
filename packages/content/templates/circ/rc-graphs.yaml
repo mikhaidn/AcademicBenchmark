@@ -1,0 +1,21 @@
+id: circ.rc-graphs
+version: 1
+skills: [circ.rc-transients]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Which graph shape shows a capacitor's voltage while charging?", right: "Rising steeply, then leveling off", w1: A straight rising line, w2: "Falling steeply, then leveling off", w3: A flat line, why: Exponential approach to the final voltage.}
+- {q: "Which graph shape shows the current while a capacitor charges?", right: Starting high and decaying toward zero, w1: Rising to a maximum, w2: A straight line upward, w3: A sine wave, why: Current is largest at the start.}
+- {q: "Two RC circuits charge to the same voltage. Circuit A reaches 63% in 2 ms, B in 6 ms. Which has the larger RC?", right: B, w1: A, w2: They are equal, w3: "Can't tell", why: "The 63% time equals τ."}
+- {q: "If a charging curve reaches 95% at 15 ms, the time constant is about:", right: 5 ms, w1: 15 ms, w2: 3 ms, w3: 45 ms, why: "95% happens at about 3τ."}
+- {q: "On a discharge curve, the voltage halves roughly every:", right: 0.69τ, w1: τ, w2: 2τ, w3: 0.37τ, why: "t½ = τ ln 2 ≈ 0.69τ."}
+- {q: "Replacing a capacitor with one of half the capacitance makes the charging curve:", right: Rise twice as fast, w1: Rise twice as slowly, w2: Reach a lower final voltage, w3: Unchanged, why: τ halves; the final voltage stays the battery voltage.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Read τ from the 63% point or estimate from 3τ ≈ 95%."
+solution:
+- "[[why]]"

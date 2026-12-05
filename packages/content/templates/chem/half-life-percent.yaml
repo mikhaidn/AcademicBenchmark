@@ -1,0 +1,18 @@
+id: kin.half-life-percent
+version: 1
+skills: [kin.half-life]
+rating: 1400
+format: text
+instruction: Find the percentage remaining
+params:
+  h: {choice: [4, 6, 8, 12]}
+  n: {choice: [1, 2, 3, 4, 5]}
+prompt: "A tracer has a half-life of {h} hours. What percentage remains after {n * h} hours?"
+answer:
+  kind: number
+  latex: "{100 / 2^n}"
+hints:
+- Divide by 2 once per half-life.
+solution:
+- "{n * h}/{h} = {n} half-lives."
+- "100%/2^{n} = {100 / 2^n}%."

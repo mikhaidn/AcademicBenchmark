@@ -1,0 +1,21 @@
+id: circ.series-parallel-concepts
+version: 1
+skills: [circ.series-parallel]
+rating: 1250
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Adding another bulb in series with one bulb on a battery makes each bulb:", right: Dimmer, w1: Brighter, w2: The same brightness, w3: Go out, why: "Series resistance rises, so current falls."}
+- {q: "Adding another identical bulb in parallel (on an ideal battery) makes the first bulb:", right: The same brightness, w1: Dimmer, w2: Brighter, w3: Go out, why: Each parallel branch still gets the full battery voltage.}
+- {q: "In a series circuit, what is the same through every component?", right: The current, w1: The voltage, w2: The power, w3: The resistance, why: There is only one path for charge.}
+- {q: "In a parallel circuit, what is the same across every branch?", right: The voltage, w1: The current, w2: The resistance, w3: The power, why: All branches connect to the same two nodes.}
+- {q: "The equivalent resistance of resistors in parallel is always:", right: Less than the smallest resistor, w1: Greater than the largest resistor, w2: Equal to the average, w3: Equal to the sum, why: Each new path makes it easier for current to flow.}
+- {q: "Household outlets are wired in parallel so that:", right: Each device gets full voltage and works independently, w1: Current is the same in every device, w2: One switch turns everything off, w3: Less power is used, why: "Unplugging one device doesn't affect the others."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Series: one path, current shared. Parallel: same voltage, currents add."
+solution:
+- "[[why]]"

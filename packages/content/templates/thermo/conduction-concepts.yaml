@@ -1,0 +1,21 @@
+id: thermo.conduction-concepts
+version: 1
+skills: [thermo.conduction]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Doubling the thickness of insulation in a wall makes the steady heat flow:", right: Half as much, w1: Twice as much, w2: Four times less, w3: Unchanged, why: P ∝ 1/d.}
+- {q: "A turkey twice as thick takes roughly how much longer to cook through?", right: About four times, w1: About twice, w2: The same, w3: Half as long, why: Diffusion time ∝ thickness².}
+- {q: "Heat flows by conduction from:", right: Higher to lower temperature, w1: Lower to higher temperature, w2: Larger to smaller objects, w3: Denser to less dense materials, why: The second law sets the direction.}
+- {q: "In steady conduction through a uniform wall, the temperature profile is:", right: A straight line through the wall, w1: A step, w2: Constant, w3: Exponential, why: Constant flux gives a linear gradient.}
+- {q: "Which change would most increase conductive heat loss through a window?", right: Using a single thin pane instead of double glazing, w1: Adding curtains, w2: Using argon fill, w3: Adding a low-e coating, why: Thin glass with no gas gap conducts more.}
+- {q: "Why do metal objects outdoors feel colder than wood on a cold day?", right: Metal conducts heat from your hand faster, w1: Metal is colder, w2: Wood is warmer, w3: Metal reflects heat, why: Both are at the same temperature.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "P = kAΔT/d, and soak-in time ∝ thickness²."
+solution:
+- "[[why]]"

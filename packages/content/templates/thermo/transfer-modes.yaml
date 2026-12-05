@@ -1,0 +1,21 @@
+id: thermo.transfer-modes
+version: 1
+skills: [thermo.heat-transfer]
+rating: 1300
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Heat from the Sun reaches Earth by:", right: Radiation, w1: Conduction, w2: Convection, w3: Advection through space, why: "Space is a vacuum, so only radiation works."}
+- {q: "A metal spoon getting hot in soup is mainly:", right: Conduction, w1: Radiation, w2: Convection, w3: Evaporation, why: Heat passes through the solid.}
+- {q: "Warm air rising from a radiator is:", right: Convection, w1: Conduction, w2: Radiation, w3: Insulation, why: Fluid carries heat as it moves.}
+- {q: "A vacuum flask reduces heat loss by conduction and convection using:", right: A vacuum gap, w1: Thick plastic, w2: Metal walls, w3: Water, why: "With no matter, neither can occur."}
+- {q: "A fan cools you faster than still air at the same temperature because it increases:", right: Convective heat transfer, w1: Radiation, w2: Air temperature, w3: Conduction inside your body, why: "Moving air removes warm, humid air near the skin."}
+- {q: "Shiny silver surfaces reduce heat transfer by:", right: Reflecting radiation, w1: Conducting heat away, w2: Increasing convection, w3: Absorbing heat, why: Good reflectors are poor emitters.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Conduction through matter, convection by moving fluid, radiation through space."
+solution:
+- "[[why]]"

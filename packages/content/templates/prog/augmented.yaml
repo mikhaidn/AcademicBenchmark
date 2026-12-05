@@ -1,0 +1,22 @@
+id: prog.augmented-assign
+version: 1
+skills: [prog.variables]
+rating: 1350
+format: text
+instruction: Trace the Python code
+code: "n = {a}\nn += {b}\nn *= {c}\nn -= {d}\nprint(n)\n"
+params:
+  a: {int: [1, 9]}
+  b: {int: [1, 9]}
+  c: {int: [2, 5]}
+  d: {int: [1, 9]}
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{(a + b) * c - d}"
+hints:
+- Apply each update in order.
+solution:
+- "After += : {a + b}."
+- "After *= : {(a + b) * c}."
+- "After -= : {(a + b) * c - d}."

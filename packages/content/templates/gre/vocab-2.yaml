@@ -1,0 +1,21 @@
+id: gre.vocabulary-2
+version: 1
+skills: [gre.vocabulary]
+rating: 1700
+format: text
+instruction: Choose the word closest in meaning
+prompt: "[[word]]"
+variants:
+- {word: ameliorate, right: improve, w1: worsen, w2: soften by melting, w3: praise, why: Ameliorate means make a bad situation better.}
+- {word: capricious, right: unpredictable, w1: capable, w2: careful, w3: goat-like, why: Capricious means given to sudden changes of mood.}
+- {word: diffident, right: shy, w1: different, w2: defiant, w3: confident, why: Diffident means lacking self-confidence.}
+- {word: ebullient, right: exuberant, w1: bullying, w2: sluggish, w3: boiling over with anger, why: Ebullient means cheerful and full of energy.}
+- {word: fastidious, right: meticulous, w1: fast, w2: careless, w3: fantastic, why: Fastidious means very attentive to detail.}
+- {word: gregarious, right: sociable, w1: aggressive, w2: solitary, w3: grand, why: Gregarious means fond of company.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Beware of look-alike words; use roots and a sample sentence.
+solution:
+- "[[why]]"

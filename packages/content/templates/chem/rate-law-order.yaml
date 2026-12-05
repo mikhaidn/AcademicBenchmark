@@ -1,0 +1,17 @@
+id: kin.rate-change
+version: 1
+skills: [kin.rate-laws]
+rating: 1450
+format: text
+instruction: Find the factor
+params:
+  o: {choice: [1, 2]}
+  k: {choice: [2, 3]}
+prompt: "A reaction is order {o} in A (rate = k[A]^{o}). If [A] is multiplied by {k}, by what factor does the rate change?"
+answer:
+  kind: number
+  latex: "{k^o}"
+hints:
+- "Rate ∝ [A]^order."
+solution:
+- "Factor = {k}^{o} = {k^o}."

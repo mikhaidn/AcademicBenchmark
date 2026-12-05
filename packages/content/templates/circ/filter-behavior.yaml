@@ -1,0 +1,21 @@
+id: circ.filter-behavior
+version: 1
+skills: [circ.filters]
+rating: 1500
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Doubling C in an RC low-pass filter moves the cutoff frequency:", right: Down by half, w1: Up by double, w2: Up by four times, w3: Nowhere, why: "f_c = 1/(2πRC)."}
+- {q: "A first-order filter's response well beyond cutoff falls by about:", right: 20 dB per decade, w1: 6 dB per decade, w2: 40 dB per octave, w3: Nothing, why: One reactive element gives −20 dB/decade.}
+- {q: "To make a filter roll off more steeply, you can:", right: Cascade more filter stages (higher order), w1: Increase the input voltage, w2: Use a bigger battery, w3: Remove the resistor, why: Each stage adds slope.}
+- {q: "A signal at 10× the cutoff frequency through an RC low-pass filter is reduced to roughly:", right: 1/10 of its amplitude, w1: 1/2, w2: 1/100, w3: Unchanged, why: −20 dB is a factor of 10.}
+- {q: "An audio high-pass filter with cutoff 100 Hz will mostly block:", right: Low rumbles at 20 Hz, w1: Voices at 1 kHz, w2: Cymbals at 10 kHz, w3: All sound, why: Frequencies well below cutoff are cut.}
+- {q: "The phase shift of an RC low-pass filter at its cutoff frequency is:", right: −45°, w1: 0°, w2: −90°, w3: +45°, why: Half of the eventual −90°.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Find the cutoff, then decide which side of it the signal lies."
+solution:
+- "[[why]]"

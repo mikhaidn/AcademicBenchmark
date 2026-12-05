@@ -1,0 +1,21 @@
+id: thermo.pv-concepts
+version: 1
+skills: [thermo.cycles]
+rating: 1450
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "On a P–V diagram, a vertical line represents a process at constant:", right: Volume (isochoric), w1: Pressure, w2: Temperature, w3: Entropy, why: "V doesn't change."}
+- {q: "On a P–V diagram, a horizontal line represents a process at constant:", right: Pressure (isobaric), w1: Volume, w2: Temperature, w3: Heat, why: "P doesn't change."}
+- {q: "A cycle traversed clockwise on a P–V diagram is a:", right: Heat engine (net work out), w1: Refrigerator, w2: Process with zero work, w3: Constant-volume process, why: Clockwise encloses positive net work.}
+- {q: "Over one complete cycle, the change in a gas's internal energy is:", right: Zero, w1: Equal to the work, w2: Equal to the heat in, w3: Always positive, why: It returns to the same state.}
+- {q: "No work is done by a gas during a(n):", right: Isochoric process, w1: Isobaric expansion, w2: Isothermal expansion, w3: Adiabatic expansion, why: "W = ∫P dV = 0 when V is fixed."}
+- {q: "In an adiabatic process:", right: No heat is exchanged, w1: Temperature is constant, w2: Pressure is constant, w3: Volume is constant, why: "Q = 0."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Area under a path = work; enclosed area = net work."
+solution:
+- "[[why]]"

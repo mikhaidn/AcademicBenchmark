@@ -1,0 +1,21 @@
+id: circ.resonance-applications
+version: 1
+skills: [circ.resonance]
+rating: 1500
+format: text
+instruction: Choose the best answer
+prompt: "[[q]]"
+variants:
+- {q: "Turning a radio's tuning knob usually changes:", right: A variable capacitor to shift the resonant frequency, w1: The speaker size, w2: The battery voltage, w3: The antenna length only, why: Tuning moves f₀ to match a station.}
+- {q: "Quartz crystals are used in watches because they:", right: Resonate at a very stable frequency, w1: Store large charges, w2: Glow when powered, w3: Act as batteries, why: Their high Q gives precise timing.}
+- {q: "Wireless phone chargers work best when transmitter and receiver coils:", right: Are tuned to the same resonant frequency, w1: Are made of plastic, w2: Are far apart, w3: Use DC only, why: Resonant coupling transfers energy efficiently.}
+- {q: "Engineers add damping to bridges to:", right: Prevent dangerous resonant oscillations, w1: Make them lighter, w2: Increase their natural frequency to zero, w3: Improve the paint, why: Damping limits amplitude near resonance.}
+- {q: "An MRI machine uses resonance by:", right: Matching radio waves to the precession frequency of hydrogen nuclei, w1: Vibrating the patient, w2: Heating tissue, w3: Filtering X-rays, why: Nuclear magnetic resonance.}
+- {q: "If the inductance of an LC circuit quadruples, the resonant frequency:", right: Halves, w1: Doubles, w2: Quadruples, w3: Stays the same, why: f₀ ∝ 1/√L.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Match the device to the frequency it is tuned to.
+solution:
+- "[[why]]"

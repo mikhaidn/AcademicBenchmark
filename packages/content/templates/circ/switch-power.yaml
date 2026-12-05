@@ -1,0 +1,19 @@
+id: circ.switch-power
+version: 1
+skills: [circ.switching, {id: circ.series-parallel, weight: 0.3}]
+rating: 1500
+format: text
+instruction: Find the power in watts
+params:
+  v: {choice: [6, 12]}
+  r: {choice: [2, 3, 6]}
+constraints: ["(v * v) % r == 0"]
+prompt: "Two identical {r} Ω bulbs are connected to a {v} V battery. With a switch closed they are in parallel; with it open only one bulb is connected. What total power is drawn with the switch closed?"
+answer:
+  kind: number
+  latex: "{2 * v * v / r}"
+hints:
+- "Each parallel bulb draws P = V²/R."
+solution:
+- "Each bulb: {v}²/{r} = {v * v / r} W."
+- "Two bulbs: {2 * v * v / r} W."
