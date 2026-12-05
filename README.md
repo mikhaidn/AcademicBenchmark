@@ -185,7 +185,10 @@ answered correctly to at least the course bar; topics you missed every time
 keep their earned rating. Every answer is rated like a normal attempt and goes
 into the attempt log, so misses join the review queue and mastered topics still
 come back as they go stale. A failed check can be retaken after 24 hours.
-Lab-only topics aren't covered by checks yet.
+Checks end with lab challenges from the unit's labs, graded by the lab with
+no preview or hints: one challenge alongside the puzzles, up to three when a
+unit's topics are labs-only, and up to three in a course final, favoring topics
+no puzzle can test.
 
 ## Quick placement
 

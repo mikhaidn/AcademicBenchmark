@@ -1,6 +1,8 @@
 import { generate, hashOf, templateSkills, type Instance, type Template } from "@academic-benchmark/content/browser";
-import { checkAnswer, masteryBoost, masteryItems, masteryPassed, MASTERY_PASS, rate, recordMastery, retakeAt, START_RATING } from "@academic-benchmark/engine";
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { checkAnswer, labPicks, masteryBoost, masteryItems, masteryPassed, MASTERY_PASS, rate, rateTags, recordMastery, retakeAt, START_RATING } from "@academic-benchmark/engine";
+import { challengeKey, challengeTags, type Challenge, type Feedback, type Lab } from "@academic-benchmark/labs";
+import { Suspense, useState, type Dispatch, type SetStateAction } from "react";
+import { benchFor } from "./labs/workbench.ts";
 import { content, skillById } from "./content.ts";
 import { fmt, type AttemptRecord, type Progress } from "./store.ts";
 import { inTime } from "./review.ts";
@@ -8,20 +10,64 @@ import { Tex } from "./Tex.tsx";
 
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]!;
 
-interface Item {
+interface PuzzleItem {
+  kind: "puzzle";
   template: Template;
   instance: Instance;
   /** What the person entered, for the results list. Undefined while unanswered or when skipped. */
   shown?: string;
   correct?: boolean;
 }
+interface LabItem {
+  kind: "lab";
+  lab: Lab;
+  challenge: Challenge;
+  instance: { seed: number; goal: string };
+  response: unknown;
+  /** The lab's own verdict, shown only on the results screen. Undefined while unanswered or when skipped. */
+  feedback?: Feedback;
+  correct?: boolean;
+}
+type Item = PuzzleItem | LabItem;
+
+/** A lab challenge a check may draw from. */
+export interface LabChoice {
+  lab: Lab;
+  challenge: Challenge;
+}
+/** Lab part of a check: how many challenges, from which, and which skills to cover first. */
+export interface LabSpec {
+  choices: LabChoice[];
+  count: number;
+  /** Skills no puzzle can test. */
+  prefer: string[];
+}
+
+const keyOf = (c: LabChoice) => challengeKey(c.lab, c.challenge);
+const skillOf = (it: Item) => (it.kind === "puzzle" ? templateSkills(it.template)[0]!.id : challengeTags(it.challenge)[0]!.id);
+const skipped = (it: Item) => (it.kind === "puzzle" ? it.shown === undefined : it.feedback === undefined);
+
+function build(plan: string[], labs: LabSpec | undefined, bar: number, ratings: Record<string, number>): Item[] {
+  const puzzles: Item[] = masteryItems(plan, content.templates, bar).map((template) => ({ kind: "puzzle", template, instance: generate(template, newSeed()) }));
+  if (!labs?.count) return puzzles;
+  const byKey = new Map(labs.choices.map((c) => [keyOf(c), c]));
+  const options = labs.choices.map((c) => ({ id: keyOf(c), skill: challengeTags(c.challenge)[0]!.id, rating: ratings[keyOf(c)] ?? c.challenge.rating }));
+  // Lab challenges come last, as a capstone.
+  const picked: Item[] = labPicks(options, new Set(labs.prefer), bar, labs.count).map((o) => {
+    const { lab, challenge } = byKey.get(o.id)!;
+    const instance = challenge.generate(newSeed()) as LabItem["instance"];
+    return { kind: "lab", lab, challenge, instance, response: benchFor(lab)!.initial(instance) };
+  });
+  return [...puzzles, ...picked];
+}
 
 interface Props {
   /** Progress key, e.g. "alg1/u0" or "alg1/final". */
   examKey: string;
   title: string;
-  /** Planned skill per item (from masteryPlan). */
+  /** Planned skill per puzzle item (from masteryPlan). */
   plan: string[];
+  labs?: LabSpec;
   bar: number;
   progress: Progress;
   setProgress: Dispatch<SetStateAction<Progress>>;
@@ -29,10 +75,9 @@ interface Props {
 }
 
 /** A test-out check: fresh items, no hints, no feedback until the end. */
-export function TestOut({ examKey, title, plan, bar, progress, setProgress, onClose }: Props) {
-  const [items, setItems] = useState<Item[]>(() =>
-    masteryItems(plan, content.templates, bar).map((template) => ({ template, instance: generate(template, newSeed()) })),
-  );
+export function TestOut({ examKey, title, plan, labs, bar, progress, setProgress, onClose }: Props) {
+  const [items, setItems] = useState<Item[]>(() => build(plan, labs, bar, progress.puzzleRatings));
+  const [warn, setWarn] = useState<string>();
   const [at, setAt] = useState(0);
   const [input, setInput] = useState("");
   const [choice, setChoice] = useState<number>();
@@ -49,28 +94,32 @@ export function TestOut({ examKey, title, plan, bar, progress, setProgress, onCl
       const puzzleRatings = { ...p.puzzleRatings };
       const records: AttemptRecord[] = [];
       for (const it of all) {
-        const t = it.template;
         const ok = !!it.correct;
-        const update = rate(t, puzzleRatings[t.id] ?? t.rating, skills, { correct: ok, hintsUsed: 0, skipped: it.shown === undefined });
+        const outcome = { correct: ok, hintsUsed: 0, skipped: skipped(it) };
+        const id = it.kind === "puzzle" ? it.template.id : challengeKey(it.lab, it.challenge);
+        const update =
+          it.kind === "puzzle"
+            ? rate(it.template, puzzleRatings[id] ?? it.template.rating, skills, outcome)
+            : rateTags(challengeTags(it.challenge), puzzleRatings[id] ?? it.challenge.rating, skills, outcome);
         for (const [id, d] of Object.entries(update.skills)) {
           const prev = skills[id] ?? { rating: START_RATING, attempted: 0, solved: 0 };
           skills[id] = { rating: d.after, attempted: prev.attempted + 1, solved: prev.solved + (ok ? 1 : 0) };
         }
-        puzzleRatings[t.id] = update.puzzleAfter;
+        puzzleRatings[id] = update.puzzleAfter;
         records.push({
-          templateId: t.id,
-          templateVersion: t.version,
+          templateId: id,
+          templateVersion: it.kind === "puzzle" ? it.template.version : it.challenge.version,
           seed: it.instance.seed,
           correct: ok,
-          skipped: it.shown === undefined,
+          skipped: skipped(it),
           hintsUsed: 0,
           at: now,
-          templateHash: hashOf(t),
+          ...(it.kind === "puzzle" ? { templateHash: hashOf(it.template) } : {}),
           deltas: update.skills,
           exam: examKey,
         });
       }
-      if (passed) Object.assign(skills, masteryBoost(skills, all.filter((i) => i.correct).map((i) => templateSkills(i.template)[0]!.id), bar));
+      if (passed) Object.assign(skills, masteryBoost(skills, all.filter((i) => i.correct).map(skillOf), bar));
       return {
         ...p,
         skills,
@@ -84,10 +133,17 @@ export function TestOut({ examKey, title, plan, bar, progress, setProgress, onCl
 
   const answer = (skip: boolean) => {
     const it = items[at]!;
-    const kind = it.instance.kind;
     let next: Item;
-    if (skip) next = { ...it, shown: undefined, correct: false };
+    if (it.kind === "lab") {
+      if (skip) next = { ...it, feedback: undefined, correct: false };
+      else {
+        const fb = it.challenge.check(it.instance, it.response);
+        if (fb.unreadable) return setWarn(fb.message);
+        next = { ...it, feedback: fb, correct: fb.correct };
+      }
+    } else if (skip) next = { ...it, shown: undefined, correct: false };
     else {
+      const kind = it.instance.kind;
       const response = kind === "choice" ? choice : kind === "multi" ? picked : input;
       if (response === undefined || response === "" || (Array.isArray(response) && !response.length)) return;
       const r = checkAnswer(it.instance, response);
@@ -102,6 +158,7 @@ export function TestOut({ examKey, title, plan, bar, progress, setProgress, onCl
     setChoice(undefined);
     setPicked([]);
     setUnreadable(false);
+    setWarn(undefined);
     if (at + 1 < all.length) setAt(at + 1);
     else finish(all);
   };
@@ -141,6 +198,19 @@ export function TestOut({ examKey, title, plan, bar, progress, setProgress, onCl
         <section className="card">
           <div className="card-title">Your answers</div>
           {items.map((it, i) => {
+            if (it.kind === "lab")
+              return (
+                <div key={i} className="exam-row">
+                  <span className={it.correct ? "up strong" : "down strong"}>{it.correct ? "✓" : "✗"}</span>
+                  <div className="grow">
+                    <div className="muted small">
+                      {it.lab.name} · {skillById.get(skillOf(it))?.name}
+                    </div>
+                    <div className="strong">{it.challenge.title}</div>
+                    <div className="small">{it.feedback ? it.feedback.message : <em>skipped</em>}</div>
+                  </div>
+                </div>
+              );
             const isText = it.instance.format === "text";
             const inChoices = it.instance.kind === "choice" || it.instance.kind === "multi";
             return (
@@ -148,7 +218,7 @@ export function TestOut({ examKey, title, plan, bar, progress, setProgress, onCl
                 <span className={it.correct ? "up strong" : "down strong"}>{it.correct ? "✓" : "✗"}</span>
                 <div className="grow">
                   <div className="muted small">
-                    {skillById.get(templateSkills(it.template)[0]!.id)?.name} · {it.instance.instruction}
+                    {skillById.get(skillOf(it))?.name} · {it.instance.instruction}
                   </div>
                   <Tex latex={it.instance.promptLatex} text={isText} />
                   <div className="small">
@@ -168,10 +238,9 @@ export function TestOut({ examKey, title, plan, bar, progress, setProgress, onCl
     );
   }
 
-  const { instance } = items[at]!;
-  const isText = instance.format === "text";
-  return (
-    <div className="skills">
+  const cur = items[at]!;
+  const header = (
+    <>
       <div className="between wrap baseline">
         <div>
           <h1>Test out: {title}</h1>
@@ -186,9 +255,56 @@ export function TestOut({ examKey, title, plan, bar, progress, setProgress, onCl
       <div className="bar" role="progressbar" aria-valuenow={at} aria-valuemin={0} aria-valuemax={items.length}>
         <div style={{ width: `${(100 * at) / items.length}%`, background: "#2F5FB8" }} />
       </div>
+    </>
+  );
+  if (cur.kind === "lab") {
+    const bench = benchFor(cur.lab)!;
+    const View = bench.View;
+    return (
+      <div className="skills">
+        {header}
+        <div className="card puzzle">
+          <div className="chips">
+            <span className="chip">{cur.lab.name}</span>
+            <span className="chip">{skillById.get(skillOf(cur))?.name}</span>
+          </div>
+          <div className="prompt-block">
+            <h2>{cur.challenge.title}</h2>
+            <div className="muted">{cur.instance.goal}</div>
+          </div>
+          <Suspense fallback={<div className="muted small">Loading…</div>}>
+            <View
+              key={at}
+              instance={cur.instance}
+              response={cur.response}
+              preview={false}
+              onChange={(r) => {
+                setWarn(undefined);
+                setItems((all) => all.map((x, i) => (i === at && x.kind === "lab" ? { ...x, response: r } : x)));
+              }}
+            />
+          </Suspense>
+          {warn && <div className="warn">{warn}</div>}
+          <div className="row">
+            <button className="primary" onClick={() => answer(false)}>
+              {at + 1 < items.length ? "Submit and continue" : "Submit and finish"}
+            </button>
+            <button className="link" onClick={() => answer(true)}>
+              Skip
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  const { instance } = cur;
+  const isText = instance.format === "text";
+  return (
+    <div className="skills">
+      {header}
       <div className="card puzzle">
         <div className="chips">
-          <span className="chip">{skillById.get(templateSkills(items[at]!.template)[0]!.id)?.name}</span>
+          <span className="chip">{skillById.get(skillOf(cur))?.name}</span>
         </div>
         <div className="prompt-block">
           <div className="muted">{instance.instruction}</div>

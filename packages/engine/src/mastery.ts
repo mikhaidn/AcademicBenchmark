@@ -108,3 +108,39 @@ export function masteryBoost(skills: Record<string, SkillState>, solvedSkills: I
   }
   return out;
 }
+
+/** Lab challenges per check: one alongside puzzles, more when a unit is labs-only, a few in a final. */
+export const UNIT_LAB_ITEMS = 1;
+export const LAB_ONLY_UNIT_ITEMS = 3;
+export const FINAL_LAB_ITEMS = 3;
+
+/** A lab challenge a check could ask, identified by its attempt key. */
+export interface LabOption {
+  id: string;
+  /** Primary skill. */
+  skill: string;
+  rating: number;
+}
+
+/**
+ * Distinct lab challenges for a check: cover as many different skills as
+ * possible, skills in `prefer` (ones no puzzle can test) first, then ratings
+ * near the bar, choosing among the closest few so retakes vary.
+ */
+export function labPicks(options: LabOption[], prefer: Set<string>, bar: number, count: number, random: () => number = Math.random): LabOption[] {
+  const out: LabOption[] = [];
+  const covered = new Set<string>();
+  while (out.length < count) {
+    const left = options.filter((o) => !out.includes(o));
+    if (!left.length) break;
+    const uncovered = left.filter((o) => !covered.has(o.skill));
+    const pool = (uncovered.length ? uncovered : left)
+      .slice()
+      .sort((a, b) => Number(prefer.has(b.skill)) - Number(prefer.has(a.skill)) || Math.abs(a.rating - bar) - Math.abs(b.rating - bar));
+    const tier = pool.filter((o) => prefer.has(o.skill) === prefer.has(pool[0]!.skill)).slice(0, 3);
+    const pick = tier[Math.floor(random() * tier.length)]!;
+    out.push(pick);
+    covered.add(pick.skill);
+  }
+  return out;
+}
