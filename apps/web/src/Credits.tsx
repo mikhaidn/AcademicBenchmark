@@ -1,4 +1,5 @@
 import { content } from "./content.ts";
+import { ExternalLink } from "./ExternalLink.tsx";
 
 /** Open resources linked from course primers (Section 0), one row per book or course. */
 const READING = [...new Map(content.courses.flatMap((c) => (c.primer?.reading ?? []).map((r) => [r.url, { ...r, courses: [] as string[] }] as const))).values()].map((r) => ({
@@ -15,6 +16,7 @@ const CREDITS: { name: string; what: string; license: string; url: string; by: s
   { name: "KaTeX", what: "Renders math notation.", license: "MIT", url: "https://katex.org/", by: "Khan Academy and KaTeX contributors" },
   { name: "Manifold 3.5", what: "Solid geometry for the CAD lab: extrude, revolve, boolean cuts, and watertight meshes for 3D printing.", license: "Apache-2.0", url: "https://github.com/elalish/manifold", by: "Emmett Lalish and Manifold contributors" },
   { name: "three.js", what: "3D view of parts in the CAD lab.", license: "MIT", url: "https://threejs.org/", by: "three.js authors" },
+  { name: "Inter", what: "The site's typeface, bundled with the site (via Fontsource) so no font requests go to third parties.", license: "SIL OFL 1.1", url: "https://rsms.me/inter/", by: "Rasmus Andersson and the Inter Project Authors" },
   { name: "React", what: "User interface.", license: "MIT", url: "https://react.dev/", by: "Meta Platforms, Inc. and contributors" },
   { name: "Zod and yaml", what: "Validate and load the question bank at build time.", license: "MIT and ISC", url: "https://github.com/colinhacks/zod", by: "Colin McDonnell; Eemeli Aro" },
 ];
@@ -38,9 +40,7 @@ export function Credits() {
           {CREDITS.map((c) => (
             <tr key={c.name}>
               <td>
-                <a href={c.url} target="_blank" rel="noreferrer">
-                  {c.name}
-                </a>
+                <ExternalLink href={c.url}>{c.name}</ExternalLink>
                 <div className="tiny muted">{c.by}</div>
               </td>
               <td>{c.what}</td>
@@ -65,9 +65,7 @@ export function Credits() {
           {READING.map((r) => (
             <tr key={r.url}>
               <td>
-                <a href={r.url} target="_blank" rel="noreferrer">
-                  {r.title}
-                </a>
+                <ExternalLink href={r.url}>{r.title}</ExternalLink>
                 <div className="tiny muted">{r.source}</div>
               </td>
               <td>{r.courses.join(", ")}</td>
