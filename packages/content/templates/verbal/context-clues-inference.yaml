@@ -1,0 +1,22 @@
+id: verbal.context-inference
+version: 1
+skills: [vocab.context-clues]
+rating: 1500
+format: text
+instruction: Use context to choose the meaning of the word in capitals
+prompt: "[[q]]"
+variants:
+- {q: The INTREPID explorers pushed on through the blizzard while others turned back., right: fearless, w1: lost, w2: tired, w3: foolish, why: Pushing on while others retreat suggests bravery.}
+- {q: "The politician's EQUIVOCAL answer left reporters unsure what he meant.", right: ambiguous, w1: honest, w2: angry, w3: short, why: Leaving people unsure shows the answer was unclear.}
+- {q: "Years of drought had made the soil FRIABLE, crumbling at a touch.", right: easily crumbled, w1: fertile, w2: muddy, w3: frozen, why: Crumbling at a touch explains the word.}
+- {q: The ESOTERIC lecture was understood only by a few specialists., right: understood by few, w1: boring, w2: short, w3: popular, why: Only specialists understood it.}
+- {q: "He was so OBSEQUIOUS, always flattering the boss and agreeing with everything.", right: overly eager to please, w1: rude, w2: lazy, w3: honest, why: Flattering and always agreeing suggest servility.}
+- {q: Her PERFUNCTORY nod showed she had barely noticed us., right: done without care, w1: enthusiastic, w2: angry, w3: deep, why: Barely noticing shows the nod was routine.}
+- {q: The INCESSANT noise from the construction site went on day and night., right: nonstop, w1: loud, w2: harmless, w3: distant, why: "'Day and night' signals unending."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Infer the meaning from what the rest of the sentence implies.
+solution:
+- "[[why]]"

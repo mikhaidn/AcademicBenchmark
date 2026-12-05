@@ -1,0 +1,22 @@
+id: verbal.antonyms-2
+version: 1
+skills: [vocab.antonyms]
+rating: 1250
+format: text
+instruction: Choose the word most nearly opposite in meaning
+prompt: "[[word]]"
+variants:
+- {word: generous, right: selfish, w1: kind, w2: rich, w3: honest, why: Generous means giving freely; selfish is the opposite.}
+- {word: ancient, right: modern, w1: old, w2: huge, w3: broken, why: Ancient means very old.}
+- {word: victory, right: defeat, w1: battle, w2: triumph, w3: contest, why: Victory means winning.}
+- {word: expand, right: contract, w1: grow, w2: explode, w3: explain, why: Expand means become larger.}
+- {word: cautious, right: reckless, w1: careful, w2: slow, w3: afraid, why: Cautious means careful to avoid risk.}
+- {word: permanent, right: temporary, w1: lasting, w2: solid, w3: fixed, why: Permanent means lasting forever.}
+- {word: praise, right: criticize, w1: admire, w2: reward, w3: notice, why: To praise is to express approval.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Find the meaning first, then its reverse."
+solution:
+- "[[why]]"

@@ -1,0 +1,22 @@
+id: verbal.context-definition
+version: 1
+skills: [vocab.context-clues]
+rating: 1300
+format: text
+instruction: Use context to choose the meaning of the word in capitals
+prompt: "[[q]]"
+variants:
+- {q: "The ARID climate, with almost no rain for months, made farming difficult.", right: very dry, w1: very cold, w2: windy, w3: humid, why: "'Almost no rain' defines arid."}
+- {q: Maria was so GREGARIOUS that she made friends wherever she went., right: sociable, w1: shy, w2: rude, w3: tall, why: Making friends everywhere signals sociability.}
+- {q: The old bridge was PRECARIOUS; it swayed with every step., right: unsafe, w1: beautiful, w2: new, w3: narrow, why: Swaying with each step shows instability.}
+- {q: "After the long hike, the campers were RAVENOUS and ate everything in sight.", right: extremely hungry, w1: exhausted, w2: angry, w3: lost, why: "'Ate everything in sight' signals hunger."}
+- {q: "The teacher's INAUDIBLE whisper could not be heard from the back row.", right: impossible to hear, w1: angry, w2: funny, w3: very loud, why: "The sentence defines it: could not be heard."}
+- {q: "Unlike his CANTANKEROUS brother, Leo was always pleasant.", right: bad-tempered, w1: cheerful, w2: clever, w3: lazy, why: "'Unlike ... pleasant' signals the opposite of pleasant."}
+- {q: "The museum displays ARTIFACTS, such as tools, pottery and jewelry, from ancient times.", right: objects made by people, w1: paintings only, w2: fossils, w3: documents, why: The examples define the word.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Look for definition, example or contrast clues nearby."
+solution:
+- "[[why]]"

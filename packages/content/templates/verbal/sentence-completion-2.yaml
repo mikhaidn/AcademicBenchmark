@@ -1,0 +1,21 @@
+id: verbal.sentence-completion-2
+version: 1
+skills: [verbal.sentence-completion]
+rating: 1400
+format: text
+instruction: Choose the word that best completes the sentence
+prompt: "[[q]]"
+variants:
+- {q: "The hikers were ___ after climbing all day, so they went to bed early.", right: exhausted, w1: energetic, w2: curious, w3: hungry for more, why: Going to bed early fits being tired.}
+- {q: "Because the instructions were so ___, nobody could follow them.", right: confusing, w1: clear, w2: short, w3: helpful, why: "'Nobody could follow' signals unclear."}
+- {q: The scientist was ___ about her results until other labs confirmed them., right: skeptical, w1: certain, w2: boastful, w3: careless, why: "'Until confirmed' implies doubt."}
+- {q: "The museum's collection is so ___ that it would take weeks to see everything.", right: extensive, w1: small, w2: boring, w3: valuable, why: "'Weeks to see' signals large size."}
+- {q: "Despite his ___ start, the runner finished first.", right: slow, w1: fast, w2: strong, w3: early, why: "'Despite' signals a contrast with winning."}
+- {q: "The new law was ___ by voters, who rejected it overwhelmingly.", right: opposed, w1: supported, w2: ignored, w3: written, why: Rejection means opposition.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Find the clue words and predict before looking at choices.
+solution:
+- "[[why]]"

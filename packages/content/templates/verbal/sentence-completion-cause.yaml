@@ -1,0 +1,21 @@
+id: verbal.sentence-completion-cause
+version: 1
+skills: [verbal.sentence-completion]
+rating: 1450
+format: text
+instruction: Choose the word that best completes the sentence
+prompt: "[[q]]"
+variants:
+- {q: The bridge was closed because engineers found it ___., right: unstable, w1: beautiful, w2: busy, w3: new, why: A cause of closure must be a problem.}
+- {q: "Since the area receives so little rainfall, its plants are ___ to drought.", right: adapted, w1: unsuited, w2: allergic, w3: unexposed, why: Plants in dry places must cope with drought.}
+- {q: "The team's ___ practice schedule led to steady improvement.", right: rigorous, w1: irregular, w2: relaxed, w3: canceled, why: Improvement results from demanding practice.}
+- {q: "As a result of the ___ evidence, the jury could not reach a verdict.", right: inconclusive, w1: overwhelming, w2: clear, w3: physical, why: No verdict follows from unclear evidence.}
+- {q: Her ___ research earned her the respect of the entire department., right: meticulous, w1: sloppy, w2: brief, w3: secret, why: Respect follows careful work.}
+- {q: "The lake froze ___ during the cold snap, so skaters could use it safely.", right: solid, w1: partially, w2: slowly, w3: briefly, why: Safe skating requires thick ice.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Because, since and as a result show cause and effect."
+solution:
+- "[[why]]"

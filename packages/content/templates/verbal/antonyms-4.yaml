@@ -1,0 +1,22 @@
+id: verbal.antonyms-4
+version: 1
+skills: [vocab.antonyms]
+rating: 1550
+format: text
+instruction: Choose the word most nearly opposite in meaning
+prompt: "[[word]]"
+variants:
+- {word: ephemeral, right: enduring, w1: fleeting, w2: ethereal, w3: fragile, why: Ephemeral means lasting a very short time.}
+- {word: garrulous, right: taciturn, w1: talkative, w2: angry, w3: gracious, why: Garrulous means excessively talkative.}
+- {word: obscure, right: prominent, w1: unclear, w2: hidden, w3: difficult, why: Obscure means not well known or unclear.}
+- {word: placate, right: provoke, w1: soothe, w2: place, w3: plead, why: To placate is to calm someone.}
+- {word: austere, right: ornate, w1: severe, w2: plain, w3: strict, why: Austere means plain and without decoration.}
+- {word: disparage, right: extol, w1: belittle, w2: separate, w3: despair, why: To disparage is to speak of something as unimportant.}
+- {word: affluent, right: impoverished, w1: wealthy, w2: fluent, w3: influential, why: Affluent means wealthy.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Define the word, then find its opposite; skip look-alike words."
+solution:
+- "[[why]]"

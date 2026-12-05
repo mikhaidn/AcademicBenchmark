@@ -1,0 +1,22 @@
+id: verbal.grammar-confused-words
+version: 1
+skills: [vocab.grammar-usage]
+rating: 1300
+format: text
+instruction: Choose the word that correctly completes the sentence
+prompt: "[[q]]"
+variants:
+- {q: The new policy will ___ everyone in the office., right: affect, w1: effect, w2: affects, w3: effecting, why: "'Affect' is usually the verb; 'effect' the noun."}
+- {q: They left ___ coats in the car., right: their, w1: there, w2: "they're", w3: theirs, why: "'Their' shows possession."}
+- {q: The weather had no ___ on our plans., right: effect, w1: affect, w2: affects, w3: effected, why: "Noun: effect."}
+- {q: I would rather walk ___ drive., right: than, w1: then, w2: that, w3: thane, why: "'Than' compares; 'then' marks time."}
+- {q: Please ___ the book on the desk., right: lay, w1: lie, w2: lain, w3: laid down on, why: "'Lay' takes an object; 'lie' doesn't."}
+- {q: The principal ___ of the school is safety., right: principle, w1: principal, w2: principals, w3: principled, why: "'Principle' is a rule or belief."}
+- {q: There were ___ people at the meeting than expected., right: fewer, w1: less, w2: lesser, w3: least, why: "Use 'fewer' for countable nouns."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Say the sentence aloud and test each choice.
+solution:
+- "[[why]]"

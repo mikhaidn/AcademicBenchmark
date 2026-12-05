@@ -1,0 +1,22 @@
+id: verbal.antonyms-3
+version: 1
+skills: [vocab.antonyms]
+rating: 1400
+format: text
+instruction: Choose the word most nearly opposite in meaning
+prompt: "[[word]]"
+variants:
+- {word: verbose, right: concise, w1: wordy, w2: loud, w3: honest, why: Verbose uses too many words.}
+- {word: lethargic, right: energetic, w1: sleepy, w2: deadly, w3: sad, why: Lethargic means sluggish.}
+- {word: benign, right: harmful, w1: gentle, w2: kind, w3: minor, why: Benign means harmless.}
+- {word: frugal, right: extravagant, w1: thrifty, w2: fruitful, w3: poor, why: Frugal means sparing with money.}
+- {word: candid, right: evasive, w1: honest, w2: sweet, w3: direct, why: Candid means frank.}
+- {word: novice, right: expert, w1: beginner, w2: author, w3: student, why: A novice is a beginner.}
+- {word: tranquil, right: turbulent, w1: peaceful, w2: quiet, w3: clear, why: Tranquil means calm.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Watch for the synonym trap: one choice usually means the same thing."
+solution:
+- "[[why]]"

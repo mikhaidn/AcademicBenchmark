@@ -1,0 +1,21 @@
+id: verbal.analogies-degree
+version: 1
+skills: [verbal.analogies, {id: vocab.synonyms, weight: 0.3}]
+rating: 1600
+format: text
+instruction: Choose the pair that has the same relationship
+prompt: "[[pair]]"
+variants:
+- {pair: "WARM : HOT", right: "cool : frigid", w1: "hot : cold", w2: "sun : heat", w3: "wet : dry", why: Hot is a stronger degree of warm; frigid is a stronger cool.}
+- {pair: "WHISPER : SHOUT", right: "drizzle : downpour", w1: "talk : listen", w2: "song : music", w3: "laugh : cry", why: Mild to intense version of the same thing.}
+- {pair: "PLEASED : ECSTATIC", right: "annoyed : furious", w1: "happy : sad", w2: "angry : calm", w3: "tired : sleep", why: Mild to extreme emotion.}
+- {pair: "HILL : MOUNTAIN", right: "pond : lake", w1: "river : valley", w2: "rock : stone", w3: "tree : leaf", why: Smaller to larger of the same kind.}
+- {pair: "NIBBLE : DEVOUR", right: "sip : gulp", w1: "eat : drink", w2: "chew : swallow", w3: "taste : sweet", why: Small to large amount of the same action.}
+- {pair: "BREEZE : GALE", right: "flurry : blizzard", w1: "wind : sail", w2: "rain : cloud", w3: "storm : calm", why: Weak to strong of the same weather.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Check that both pairs move in the same direction of intensity.
+solution:
+- "[[why]]"

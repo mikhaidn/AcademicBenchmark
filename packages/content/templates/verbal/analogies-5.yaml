@@ -1,0 +1,21 @@
+id: verbal.analogies-worker
+version: 1
+skills: [verbal.analogies]
+rating: 1550
+format: text
+instruction: Choose the pair that has the same relationship
+prompt: "[[pair]]"
+variants:
+- {pair: "CARPENTER : WOOD", right: "sculptor : clay", w1: "doctor : hospital", w2: "teacher : school", w3: "writer : reader", why: A worker and the material they shape.}
+- {pair: "PILOT : AIRPLANE", right: "captain : ship", w1: "passenger : train", w2: "mechanic : engine", w3: "driver : road", why: The person who steers the vehicle.}
+- {pair: "CHEF : KITCHEN", right: "surgeon : operating room", w1: "waiter : tip", w2: "baker : bread", w3: "farmer : crop", why: The worker and where they work.}
+- {pair: "ARCHITECT : BLUEPRINT", right: "composer : score", w1: "builder : brick", w2: "painter : brush", w3: "actor : stage", why: The worker and the plan they produce.}
+- {pair: "ASTRONOMER : STARS", right: "botanist : plants", w1: "geologist : volcano erupting", w2: "doctor : medicine", w3: "pilot : sky", why: The scientist and what they study.}
+- {pair: "TAILOR : SUIT", right: "cobbler : shoe", w1: "banker : money", w2: "judge : law", w3: "nurse : patient", why: The craftsperson and what they make.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Name the exact link: material, place, product or subject of study."
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: verbal.analogies-function
+version: 1
+skills: [verbal.analogies]
+rating: 1450
+format: text
+instruction: Choose the pair that has the same relationship
+prompt: "[[pair]]"
+variants:
+- {pair: "KNIFE : CUT", right: "pen : write", w1: "fork : spoon", w2: "table : chair", w3: "glass : break", why: A knife is used to cut; a pen is used to write.}
+- {pair: "SCISSORS : PAPER", right: "saw : wood", w1: "glue : paste", w2: "hammer : nail head", w3: "book : page", why: Scissors cut paper; a saw cuts wood.}
+- {pair: "TELESCOPE : STARS", right: "microscope : cells", w1: "glasses : eyes", w2: "camera : film", w3: "mirror : face", why: Each instrument is used to view the object.}
+- {pair: "BROOM : SWEEP", right: "shovel : dig", w1: "mop : floor", w2: "rake : leaves", w3: "bucket : water", why: "Tool : action it performs."}
+- {pair: "LOCK : KEY", right: "puzzle : solution", w1: "door : window", w2: "car : road", w3: "chain : link", why: A key opens a lock; a solution resolves a puzzle.}
+- {pair: "OVEN : BAKE", right: "freezer : freeze", w1: "kitchen : cook", w2: "plate : eat", w3: "stove : hot", why: "Appliance : what it does."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Make a sentence linking the capitalized words, then test each pair."
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: verbal.sentence-completion-two-blank
+version: 1
+skills: [verbal.sentence-completion]
+rating: 1600
+format: text
+instruction: Choose the pair of words that best completes the sentence
+prompt: "[[q]]"
+variants:
+- {q: "The coach was ___ in victory and ___ in defeat, never gloating or sulking.", right: gracious … dignified, w1: arrogant … bitter, w2: humble … angry, w3: loud … quiet, why: Never gloating or sulking means graceful either way.}
+- {q: "Although the plan seemed ___ at first, it proved ___ once put into practice.", right: promising … flawed, w1: weak … useless, w2: clever … brilliant, w3: simple … easy, why: "'Although' requires a contrast."}
+- {q: The ___ student asked so many questions that the teacher praised her ___., right: inquisitive … curiosity, w1: bored … patience, w2: quiet … silence, w3: lazy … effort, why: Many questions show curiosity.}
+- {q: The once ___ river has become ___ after years of pollution., right: pristine … contaminated, w1: dirty … filthy, w2: clean … pure, w3: wide … deep, why: "'Once' and 'after pollution' show a change from clean to dirty."}
+- {q: "His ___ remarks offended the hosts, who had expected ___ from their guest.", right: rude … courtesy, w1: kind … rudeness, w2: polite … manners, w3: funny … laughter, why: Offense contrasts with what was expected.}
+- {q: "The evidence was ___, so the detective's conclusion remained ___.", right: scanty … tentative, w1: abundant … uncertain, w2: clear … doubtful, w3: strong … weak, why: Thin evidence supports only a cautious conclusion.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Fill each blank from its own clue, then check the pair works together."
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: verbal.logic-syllogism
+version: 1
+skills: [verbal.logical-reasoning]
+rating: 1450
+format: text
+instruction: Choose the answer that must be true
+prompt: "[[q]]"
+variants:
+- {q: All birds have feathers. Penguins are birds., right: Penguins have feathers., w1: All animals with feathers are penguins., w2: Penguins can fly., w3: Some birds do not have feathers., why: "If every bird has feathers and penguins are birds, penguins have feathers."}
+- {q: No reptiles are mammals. All snakes are reptiles., right: No snakes are mammals., w1: Some snakes are mammals., w2: All reptiles are snakes., w3: Some mammals are snakes., why: "Snakes fall inside 'reptiles,' which is entirely outside 'mammals.'"}
+- {q: All squares are rectangles. Some rectangles are red., right: None of these must be true., w1: Some squares are red., w2: All red shapes are squares., w3: No squares are red., why: The red rectangles might not include any squares.}
+- {q: Every student in the club plays chess. Dana does not play chess., right: Dana is not in the club., w1: Dana is in the club., w2: "Some club members don't play chess.", w3: Dana plays checkers., why: If Dana were in the club she would play chess.}
+- {q: "If it rains, the game is canceled. The game was not canceled.", right: It did not rain., w1: It rained., w2: The game was postponed., w3: It might have rained., why: "This is the contrapositive: not canceled means no rain."}
+- {q: Some doctors are writers. All writers read daily., right: Some doctors read daily., w1: All doctors read daily., w2: All readers are writers., w3: No doctors read daily., why: The doctors who are writers must read daily.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Draw circles (Venn diagram) and test each claim.
+solution:
+- "[[why]]"

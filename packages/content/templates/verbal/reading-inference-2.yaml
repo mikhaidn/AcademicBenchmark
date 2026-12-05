@@ -1,0 +1,22 @@
+id: verbal.inference-character
+version: 1
+skills: [verbal.reading-inference]
+rating: 1450
+format: text
+instruction: "Read the passage, then answer the question"
+passage: "[[passage]]"
+prompt: "[[question]]"
+variants:
+- {passage: "Marcus rehearsed his lines in the car, in the hallway, and twice more in the bathroom mirror. His hands wouldn't stop shaking.", question: "How is Marcus most likely feeling?", right: Nervous about a performance, w1: Bored with his lines, w2: Angry at someone, w3: Sleepy, why: Repeated rehearsal and shaking hands show nerves.}
+- {passage: "When the bell rang, Priya stayed in her seat, sketching. She didn't notice the room empty until the janitor switched off the lights.", question: "What can be inferred about Priya?", right: She was absorbed in her drawing, w1: She wanted to avoid the janitor, w2: She was asleep, w3: She was waiting for a friend, why: Not noticing the room empty shows deep focus.}
+- {passage: "Grandpa set down the letter, removed his glasses, and stared out the window for a long time without saying a word.", question: "The letter most likely contained:", right: Moving or troubling news, w1: A grocery list, w2: An advertisement, w3: A joke, why: His long silence suggests the news affected him.}
+- {passage: "The puppy's tail drooped when Lena picked up her backpack and car keys.", question: "What does the puppy most likely expect?", right: Lena is about to leave, w1: Lena will take it for a walk, w2: It will be fed, w3: A visitor is coming, why: Backpack and keys signal departure; the drooping tail shows sadness.}
+- {passage: "Jamal had checked the weather app four times that morning. Now he stood at the window, watching dark clouds gather over the stadium.", question: "Jamal is most likely worried that:", right: His outdoor event will be rained out, w1: He will be late for school, w2: The stadium is closed for repairs, w3: He lost his phone, why: Repeated weather checks and storm clouds over a stadium.}
+- {passage: "The waiter refilled our water glasses for the third time, then hovered nearby, glancing at the clock and the line of people at the door.", question: "What does the waiter most likely want?", right: For the diners to finish and leave, w1: A bigger tip for water, w2: To take a break, w3: To join the diners, why: The crowd at the door and his clock-watching suggest he needs the table.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Infer from actions and details, not from what the text states outright."
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: verbal.analogies-part-whole
+version: 1
+skills: [verbal.analogies]
+rating: 1500
+format: text
+instruction: Choose the pair that has the same relationship
+prompt: "[[pair]]"
+variants:
+- {pair: "PETAL : FLOWER", right: "page : book", w1: "tree : forest", w2: "water : ocean", w3: "bark : dog", why: A petal is part of a flower; a page is part of a book.}
+- {pair: "WHEEL : CAR", right: "key : piano", w1: "road : traffic", w2: "driver : bus", w3: "gas : engine", why: "Part : whole."}
+- {pair: "PLAYER : TEAM", right: "musician : orchestra", w1: "coach : game", w2: "ball : field", w3: "fan : stadium", why: A member of a group.}
+- {pair: "CHAPTER : NOVEL", right: "act : play", w1: "author : book", w2: "word : letter", w3: "poem : rhyme", why: A section of a larger work.}
+- {pair: "BRICK : WALL", right: "tile : mosaic", w1: "hammer : nail", w2: "door : house", w3: "paint : brush", why: Units that make up the whole.}
+- {pair: "STAR : GALAXY", right: "island : archipelago", w1: "moon : planet", w2: "sun : day", w3: "comet : tail", why: One of many making up a cluster.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Is it part-to-whole, member-to-group or item-to-category?"
+solution:
+- "[[why]]"

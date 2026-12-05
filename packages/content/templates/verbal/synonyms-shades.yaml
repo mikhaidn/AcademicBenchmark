@@ -1,0 +1,22 @@
+id: verbal.synonyms-shades
+version: 1
+skills: [vocab.synonyms]
+rating: 1450
+format: text
+instruction: Choose the word closest in meaning
+prompt: "[[word]]"
+variants:
+- {word: thrifty, right: economical, w1: stingy, w2: poor, w3: greedy, why: Thrifty is positive (careful with money); stingy is the negative shade.}
+- {word: famous, right: renowned, w1: notorious, w2: popular, w3: wealthy, why: Notorious means famous for something bad.}
+- {word: stubborn, right: obstinate, w1: determined, w2: brave, w3: loyal, why: Determined has a positive shade; obstinate keeps the negative one.}
+- {word: curious, right: inquisitive, w1: nosy, w2: strange, w3: careful, why: Nosy implies prying; inquisitive is neutral.}
+- {word: slender, right: slim, w1: skinny, w2: short, w3: weak, why: "Skinny can be unflattering; slim matches slender's positive tone."}
+- {word: confident, right: self-assured, w1: arrogant, w2: lucky, w3: loud, why: Arrogant adds an insulting edge.}
+- {word: aroma, right: fragrance, w1: stench, w2: flavor, w3: smoke, why: Stench is an unpleasant smell; aroma and fragrance are pleasant.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Match both meaning and tone (positive, neutral or negative)."
+solution:
+- "[[why]]"

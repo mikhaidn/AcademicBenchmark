@@ -1,0 +1,21 @@
+id: verbal.antonyms-context
+version: 1
+skills: [vocab.antonyms, {id: vocab.context-clues, weight: 0.3}]
+rating: 1450
+format: text
+instruction: "Choose the word most nearly opposite in meaning to the word in capitals, as used in the sentence"
+prompt: "[[q]]"
+variants:
+- {q: The judge remained IMPARTIAL throughout the trial., right: biased, w1: fair, w2: absent, w3: silent, why: Impartial means not favoring either side.}
+- {q: Her explanation was so LUCID that everyone understood at once., right: confusing, w1: clear, w2: lengthy, w3: brief, why: Lucid means clear and easy to understand.}
+- {q: The storm left the village DESOLATE., right: lively, w1: empty, w2: ruined, w3: flooded, why: Desolate means empty and bleak.}
+- {q: "He gave a TENTATIVE answer, unsure of himself.", right: definite, w1: hesitant, w2: wrong, w3: quiet, why: Tentative means uncertain or not final.}
+- {q: The new rules were LENIENT compared with the old ones., right: strict, w1: gentle, w2: short, w3: fair, why: Lenient means permissive or merciful.}
+- {q: The soldiers showed great FORTITUDE under fire., right: cowardice, w1: courage, w2: strength, w3: fear, why: Fortitude means courage in hardship.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Work out the meaning from the sentence, then flip it."
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: verbal.sentence-completion-3
+version: 1
+skills: [verbal.sentence-completion]
+rating: 1500
+format: text
+instruction: Choose the word that best completes the sentence
+prompt: "[[q]]"
+variants:
+- {q: "The critic praised the novel's ___ prose, noting that not a single word was wasted.", right: economical, w1: flowery, w2: careless, w3: lengthy, why: "'Not a word wasted' signals economical."}
+- {q: "Far from being ___, the senator changed positions whenever public opinion shifted.", right: consistent, w1: popular, w2: flexible, w3: elected, why: "'Far from' signals the opposite of changing positions."}
+- {q: The once-___ factory town has become a ghost town since the plant closed., right: bustling, w1: quiet, w2: polluted, w3: small, why: "Contrast with 'ghost town.'"}
+- {q: "Her ___ attitude toward deadlines frustrated her teammates, who always finished early.", right: lax, w1: strict, w2: punctual, w3: eager, why: "Frustration contrasts with teammates' earliness."}
+- {q: "The witness's testimony was ___: it matched every detail of the video.", right: corroborated, w1: contradicted, w2: invented, w3: exaggerated, why: Matching evidence means confirmed.}
+- {q: "Though the medicine is ___, its side effects are severe enough to limit its use.", right: effective, w1: harmful, w2: rare, w3: cheap, why: "'Though' sets up a contrast with severe side effects."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Signal words (though, far from, since) tell you the direction."
+solution:
+- "[[why]]"

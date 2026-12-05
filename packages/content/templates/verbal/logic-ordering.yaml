@@ -1,0 +1,21 @@
+id: verbal.logic-ordering
+version: 1
+skills: [verbal.logical-reasoning]
+rating: 1500
+format: text
+instruction: Choose the answer that must be true
+prompt: "[[q]]"
+variants:
+- {q: Ann is taller than Ben. Ben is taller than Cal., right: Ann is taller than Cal., w1: Cal is taller than Ann., w2: Ben is the tallest., w3: Ann and Cal are the same height., why: "Taller-than is transitive: Ann > Ben > Cal."}
+- {q: Mia finished before Leo. Leo finished before Zoe. Kai finished after Zoe., right: Kai finished last., w1: Leo finished first., w2: Zoe finished before Mia., w3: Mia finished last., why: "Order: Mia, Leo, Zoe, Kai."}
+- {q: The red house is left of the blue house. The green house is right of the blue house., right: The red house is left of the green house., w1: The green house is in the middle., w2: The blue house is on the far left., w3: The red house is right of the green house., why: "Red, blue, green from left to right."}
+- {q: Tom is older than Sue. Sue is older than Ray. Ray is older than Liz., right: Liz is the youngest., w1: Sue is the oldest., w2: Ray is older than Tom., w3: Liz is older than Sue., why: "Tom > Sue > Ray > Liz."}
+- {q: Box A weighs more than Box B. Box C weighs less than Box B., right: Box C weighs less than Box A., w1: Box C is the heaviest., w2: Box B is the lightest., w3: Box A weighs less than Box C., why: "A > B > C."}
+- {q: Ella scored higher than Finn but lower than Gus., right: Gus scored higher than Finn., w1: Finn scored highest., w2: Ella scored lowest., w3: Finn scored higher than Gus., why: "Gus > Ella > Finn."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Write the items in a line and place each one.
+solution:
+- "[[why]]"

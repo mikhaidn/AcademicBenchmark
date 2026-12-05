@@ -1,0 +1,21 @@
+id: verbal.logic-conditionals
+version: 1
+skills: [verbal.logical-reasoning]
+rating: 1600
+format: text
+instruction: Choose the statement that follows logically
+prompt: "[[q]]"
+variants:
+- {q: "If a shape is a square, it has four sides. This shape has four sides.", right: It may or may not be a square., w1: It is a square., w2: It is not a square., w3: Every four-sided shape is a square., why: "Concluding 'square' would be affirming the consequent; rectangles also have four sides."}
+- {q: "If the alarm sounds, everyone must leave. Everyone did not leave.", right: "The alarm did not sound, if the rule was followed.", w1: The alarm sounded., w2: Some people left., w3: The rule is false., why: "Contrapositive: if not everyone left, the alarm didn't sound (assuming the rule was obeyed)."}
+- {q: Only members may use the pool. Jo used the pool., right: Jo is a member., w1: Jo is not a member., w2: All members used the pool., w3: Jo is a lifeguard., why: "'Only members' means using the pool requires membership."}
+- {q: You will pass only if you study. You passed., right: You studied., w1: You did not study., w2: Studying guarantees passing., w3: You studied for exactly one hour., why: "'Only if' makes studying necessary for passing."}
+- {q: "If the store is open, the lights are on. The lights are on.", right: The store may or may not be open., w1: The store is open., w2: The store is closed., w3: The lights are always on., why: "Lights on doesn't prove the store is open; that would be affirming the consequent."}
+- {q: "Whenever Lee runs, he drinks water afterward. Lee did not drink water today.", right: Lee did not run today., w1: Lee ran today., w2: Lee is dehydrated., w3: Lee drinks water only when running., why: "Contrapositive of 'runs → drinks.'"}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "From 'if P then Q', only 'not Q → not P' follows; 'Q → P' does not."
+solution:
+- "[[why]]"

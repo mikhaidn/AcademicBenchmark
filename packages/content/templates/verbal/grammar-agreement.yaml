@@ -1,0 +1,22 @@
+id: verbal.grammar-agreement
+version: 1
+skills: [vocab.grammar-usage]
+rating: 1300
+format: text
+instruction: Choose the word that correctly completes the sentence
+prompt: "[[q]]"
+variants:
+- {q: Each of the students ___ a book., right: has, w1: have, w2: are having, w3: were having, why: "'Each' is singular, so it takes 'has.'"}
+- {q: Neither the teacher nor the students ___ ready., right: were, w1: was, w2: is, w3: has been, why: "With 'neither…nor,' the verb agrees with the nearer subject, 'students.'"}
+- {q: The box of chocolates ___ on the table., right: is, w1: are, w2: were, w3: have been, why: "The subject is 'box,' not 'chocolates.'"}
+- {q: Everyone ___ invited to the party., right: was, w1: were, w2: are, w3: have been, why: "'Everyone' is singular."}
+- {q: My friends and I ___ going to the game., right: are, w1: is, w2: am, w3: was, why: "A compound subject joined by 'and' is plural."}
+- {q: The team ___ practicing hard for the final., right: is, w1: are, w2: were, w3: have, why: "In American English, a collective noun acting as one unit is singular."}
+- {q: There ___ three reasons for the delay., right: are, w1: is, w2: was, w3: has been, why: "The subject 'reasons' comes after the verb and is plural."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- "Find the true subject, then match the verb to it."
+solution:
+- "[[why]]"
