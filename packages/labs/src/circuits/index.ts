@@ -1,4 +1,6 @@
 import type { Lab } from "../types.ts";
+import { acChallenges } from "./ac.ts";
+export * from "./ac.ts";
 import { solve, zeros } from "../sim/linalg.ts";
 import {
   n2,
@@ -463,12 +465,12 @@ export const circuitChallenges: C[] = [
 ];
 
 
-export const circuitsLab: Lab<CircuitInstance, PredictResponse> = {
+export const circuitsLab: Lab<PredictInstance<any>, PredictResponse> = {
   id: "circuits",
   name: "Circuits lab",
   subject: "engineering",
   reasoning: "experimental",
   bench: "predict",
-  summary: "Predict how bulbs glow, then watch a circuit solver light them up: series vs parallel, switches that short and split, capacitors that fill.",
-  challenges: circuitChallenges,
+  summary: "Predict how bulbs glow, then watch a circuit solver light them up: series vs parallel, switches that short and split, capacitors that fill, and AC: phase, filters and resonance.",
+  challenges: [...circuitChallenges, ...acChallenges],
 };

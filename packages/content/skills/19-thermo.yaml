@@ -13,3 +13,9 @@ skills:
   - id: thermo.conduction
     name: Conduction & diffusion time
     prereqs: [thermo.heat-transfer]
+  - id: thermo.cycles
+    name: Heat engine cycles (P–V diagrams)
+    prereqs: [thermo.heat-capacity, chem.gas-laws]
+  - id: thermo.efficiency
+    name: Efficiency limits (Carnot)
+    prereqs: [thermo.cycles]

@@ -1,4 +1,6 @@
 import type { Lab } from "../types.ts";
+import { engineChallenges } from "./engines.ts";
+export * from "./engines.ts";
 import { niceMax, thin, type ChartScene } from "../sim/chart.ts";
 import { n1, pick, predictChallenge, ratioOptions, shuffle, type PredictChallenge, type PredictInstance, type PredictResponse, type Question } from "../sim/predict.ts";
 
@@ -322,6 +324,6 @@ export const thermoLab: Lab<ThermoInstance, PredictResponse> = {
   subject: "engineering",
   reasoning: "experimental",
   bench: "predict",
-  summary: "Thermal mass, cooling and conduction: predict where temperatures go and how fast, then watch the heat-flow simulation.",
-  challenges: thermoChallenges,
+  summary: "Thermal mass, cooling, conduction and heat engines: predict where heat goes and how much work comes out, then watch the simulation.",
+  challenges: [...thermoChallenges, ...engineChallenges],
 };
