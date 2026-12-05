@@ -1,0 +1,18 @@
+id: phys.right-hand-rule
+version: 1
+skills: [phys.magnetism]
+rating: 1550
+format: text
+instruction: Choose the direction
+prompt: "A positive charge moves [[v]] through a magnetic field that points [[b]]. Which way is the magnetic force on it?"
+variants:
+  - { v: "east", b: "north", right: "Up, out of the ground", w1: "Down, into the ground", w2: "West", w3: "South" }
+  - { v: "north", b: "east", right: "Down, into the ground", w1: "Up, out of the ground", w2: "South", w3: "West" }
+  - { v: "up", b: "north", right: "West", w1: "East", w2: "South", w3: "Down" }
+  - { v: "east", b: "up", right: "South", w1: "North", w2: "West", w3: "Down" }
+  - { v: "north", b: "north", right: "There is no force", w1: "Up", w2: "East", w3: "South" }
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+  - The force is along v × B. Use the right-hand rule, with east, north and up as x, y and z.

@@ -1,0 +1,17 @@
+id: phys.wire-force
+version: 1
+skills: [phys.magnetism]
+rating: 1450
+format: text
+instruction: Calculate the force in newtons
+params:
+  i: { int: [2, 10] }
+  l: { choice: [0.5, 1, 2] }
+  b: { choice: [0.1, 0.2, 0.5] }
+prompt: "A straight wire {l} m long carries {i} A at right angles to a {b} T magnetic field. What is the force on the wire?"
+answer:
+  kind: number
+  latex: "{i * l * b}"
+  tolerance: 0.01
+hints:
+  - F = ILB when the wire is perpendicular to the field.

@@ -22,3 +22,15 @@ skills:
   - id: phys.electricity
     name: Electric circuits
     prereqs: [alg.linear-equations]
+  - id: phys.coulomb
+    name: Electric force and field
+    prereqs: [phys.forces, phys.electricity]
+  - id: phys.magnetism
+    name: Magnetic force
+    prereqs: [phys.coulomb, trig.vectors-2d]
+  - id: phys.induction
+    name: Induction and transformers
+    prereqs: [phys.magnetism]
+  - id: phys.rotation
+    name: Torque and rotation
+    prereqs: [phys.forces, phys.energy]

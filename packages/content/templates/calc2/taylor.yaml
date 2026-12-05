@@ -1,0 +1,20 @@
+id: calc2.maclaurin-coefficient
+version: 1
+skills: [calc2.taylor]
+rating: 1600
+instruction: Find the coefficient of the given power in the Maclaurin series
+prompt: "[[f]],\\quad \\text{{coefficient of }} [[pow]]"
+variants:
+  - { f: "e^{x}", pow: "x^{3}", c: "\\frac{1}{6}" }
+  - { f: "e^{2x}", pow: "x^{2}", c: "2" }
+  - { f: "\\sin x", pow: "x^{3}", c: "-\\frac{1}{6}" }
+  - { f: "\\cos x", pow: "x^{2}", c: "-\\frac{1}{2}" }
+  - { f: "\\cos x", pow: "x^{4}", c: "\\frac{1}{24}" }
+  - { f: "\\frac{1}{1-x}", pow: "x^{5}", c: "1" }
+  - { f: "\\ln(1+x)", pow: "x^{2}", c: "-\\frac{1}{2}" }
+  - { f: "\\sin(2x)", pow: "x^{3}", c: "-\\frac{4}{3}" }
+answer:
+  kind: number
+  latex: "[[c]]"
+hints:
+  - "The coefficient of xⁿ is f⁽ⁿ⁾(0) / n!. Or start from a series you know and substitute."

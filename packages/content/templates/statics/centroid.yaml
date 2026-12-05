@@ -1,0 +1,22 @@
+id: mech.centroid-composite
+version: 1
+skills: [mech.centroids]
+rating: 1550
+format: text
+instruction: Find the x-coordinate of the centroid
+params:
+  w1: { int: [2, 6] }
+  w2: { int: [2, 6] }
+  h1: { int: [1, 4] }
+  h2: { int: [1, 4] }
+derived:
+  a1: "w1 * h1"
+  a2: "w2 * h2"
+constraints: ["((a1 * w1 / 2 + a2 * (w1 + w2 / 2)) * 100) % (a1 + a2) == 0"]
+prompt: "Two rectangles sit side by side on the x-axis. The first spans x = 0 to {w1} and is {h1} tall. The second spans x = {w1} to {w1 + w2} and is {h2} tall. Where is the x-coordinate of the combined centroid?"
+answer:
+  kind: number
+  latex: "{(a1 * w1 / 2 + a2 * (w1 + w2 / 2)) / (a1 + a2)}"
+  tolerance: 0.01
+hints:
+  - Weight each rectangle's own centroid by its area, then divide by the total area.

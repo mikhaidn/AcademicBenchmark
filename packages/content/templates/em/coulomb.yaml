@@ -1,0 +1,17 @@
+id: phys.coulomb-scaling
+version: 1
+skills: [phys.coulomb]
+rating: 1450
+format: text
+instruction: Answer with a number
+params:
+  q: { choice: [2, 3] }
+  d: { choice: [2, 3, 4] }
+  f: { int: [2, 9] }
+prompt: "Two charges attract with a force of {f * 36} N. One charge is multiplied by {q} and the distance between them is multiplied by {d}. What is the new force in newtons?"
+answer:
+  kind: number
+  latex: "{f * 36 * q / (d * d)}"
+  tolerance: 0.01
+hints:
+  - Coulomb force is proportional to each charge and inversely proportional to distance squared.

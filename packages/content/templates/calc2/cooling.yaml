@@ -1,0 +1,16 @@
+id: calc2.half-life-ode
+version: 1
+skills: [calc2.separable-odes, { id: alg.exponents-logs, weight: 0.5 }]
+rating: 1600
+format: text
+instruction: Answer with a number
+params:
+  h: { int: [2, 10] }
+  n: { int: [2, 4] }
+  m: { choice: [80, 160, 320, 640] }
+prompt: "A quantity obeys dy/dt = −ky and halves every {h} hours. Starting at {m} grams, how many grams remain after {h * n} hours?"
+answer:
+  kind: number
+  latex: "{m / 2^n}"
+hints:
+  - Exponential decay with a fixed half-life halves the amount once per half-life.

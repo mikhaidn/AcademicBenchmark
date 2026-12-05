@@ -9,7 +9,8 @@ units:
 - name: Matrices
   planned: [Row reduction, Determinants, Eigenvalues]
 - name: Differential equations
-  planned: [Separable equations, First-order linear ODEs, Second-order constant-coefficient ODEs]
+  skills: [calc2.separable-odes]
+  planned: [First-order linear ODEs, Second-order constant-coefficient ODEs]
 primer:
   ideas:
   - A matrix is a function that maps vectors to vectors. Solving Ax = b means finding which input produces a given

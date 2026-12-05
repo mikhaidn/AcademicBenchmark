@@ -14,7 +14,9 @@ units:
   labs: [motion]
 - name: Energy and momentum
   skills: [phys.energy, phys.momentum]
-  planned: [Rotation and torque, Oscillations, Gravitation]
+- name: Rotation
+  skills: [phys.rotation]
+  planned: [Oscillations, Gravitation]
 primer:
   ideas:
   - Kinematics describes motion with position, velocity and acceleration. Each is the derivative of the one before.

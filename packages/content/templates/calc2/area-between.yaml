@@ -1,0 +1,13 @@
+id: calc2.area-between-curves
+version: 1
+skills: [calc2.area-volume]
+rating: 1550
+instruction: Find the area enclosed between the curves
+params:
+  a: { int: [1, 6] }
+prompt: "y = {a}x \\quad\\text{{and}}\\quad y = x^{{2}}"
+answer:
+  kind: number
+  latex: "\\frac{{{a^3}}}{{6}}"
+hints:
+  - Find where the curves cross, then integrate (top − bottom) between those x-values.

@@ -7,14 +7,14 @@ order: 2
 prereqs: [calculus-1]
 units:
 - name: Integration
-  skills: [calc2.integration-techniques]
-  planned: [Area and volume by integration, Improper integrals]
+  skills: [calc2.integration-techniques, calc2.area-volume]
+  planned: [Improper integrals]
 - name: Series
-  skills: [calc2.series]
-  planned: [Taylor series]
+  skills: [calc2.series, calc2.taylor]
 - name: Polar and parametric
   skills: [calc2.polar-parametric]
-  planned: [Intro to differential equations]
+- name: Differential equations
+  skills: [calc2.separable-odes]
 primer:
   ideas:
   - 'Integration adds up infinitely many thin slices. The Fundamental Theorem connects it to derivatives: integrating

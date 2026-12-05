@@ -7,12 +7,11 @@ order: 12
 prereqs: [physics-1, calculus-1]
 units:
 - name: Vectors and equilibrium
-  skills: [trig.vectors-2d, calc3.vectors-3d, phys.forces]
-  planned: [Moments and rigid-body equilibrium]
+  skills: [trig.vectors-2d, calc3.vectors-3d, phys.forces, mech.moments]
 - name: Structures
-  skills: [mech.statics-trusses, mech.beams]
+  skills: [mech.statics-trusses, mech.beams, mech.centroids]
   labs: [mechanics]
-  planned: [Centroids, Friction]
+  planned: [Friction]
 primer:
   ideas:
   - 'Statics is Newton''s laws with acceleration set to zero: forces balance, and so do moments (torques).'

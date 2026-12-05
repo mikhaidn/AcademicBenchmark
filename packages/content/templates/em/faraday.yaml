@@ -1,0 +1,18 @@
+id: phys.faraday-emf
+version: 1
+skills: [phys.induction]
+rating: 1550
+format: text
+instruction: Calculate the EMF in volts
+params:
+  n: { choice: [10, 20, 50, 100] }
+  f1: { choice: [0.2, 0.4, 0.6] }
+  df: { choice: [0.1, 0.2, 0.3] }
+  t: { choice: [0.1, 0.2, 0.5] }
+prompt: "The magnetic flux through a {n}-turn coil changes steadily from {f1} Wb to {f1 + df} Wb in {t} s. What average EMF is induced?"
+answer:
+  kind: number
+  latex: "{n * df / t}"
+  tolerance: 0.01
+hints:
+  - Faraday's law gives EMF = N × (change in flux) / (time).
