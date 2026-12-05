@@ -209,3 +209,15 @@ page (`apps/web/src/Credits.tsx`). The map outline comes from Natural Earth
 
 Pushing to `main` builds `apps/web` and deploys it with GitHub Pages
 (Settings → Pages → Source: **GitHub Actions**).
+
+## License
+
+- **Code** (everything outside the content folders below): [MIT](LICENSE).
+- **Content**: questions, skills, courses, primers and checkpoints in
+  `packages/content/` (`templates/`, `skills/`, `courses/`, `checkpoints/`):
+  [CC BY-SA 4.0](LICENSE-CONTENT). Credit "AcademicBenchmark contributors"
+  and share adaptations under the same licence.
+- Linked readings keep their own licences (listed on the Credits page and in
+  each primer); nothing from them is copied into this repository.
+- "GRE" is a registered trademark of ETS; this project is not affiliated with
+  or endorsed by ETS.
