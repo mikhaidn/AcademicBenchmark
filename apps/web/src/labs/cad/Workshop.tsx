@@ -1,6 +1,7 @@
 import { cad, cadLab, type Model, type RawMesh } from "@academic-benchmark/labs";
 import { useEffect, useMemo, useState } from "react";
 import { FeatureEditor } from "./FeatureEditor.tsx";
+import { featureHandles } from "./handles.ts";
 import { ExportBar, Measurements } from "./Panels.tsx";
 import { useBuild, useManifold } from "./useBuild.ts";
 import { Viewport } from "./Viewport.tsx";
@@ -56,6 +57,11 @@ export default function Workshop({ onClose }: { onClose: () => void }) {
   const [showOverhang, setShowOverhang] = useState(true);
   const meshesKey = useMemo(() => Object.keys(meshes).sort().join(","), [meshes]);
   const built = useBuild(w, saved.model, { meshes, meshesKey });
+  const [open, setOpen] = useState<string | undefined>(() => saved.model.features.at(-1)?.id);
+  const handles = useMemo(() => {
+    const f = saved.model.features.find((x) => x.id === open);
+    return f ? featureHandles(f, (nf) => setSaved((s) => ({ ...s, model: { ...s.model, features: s.model.features.map((x) => (x.id === nf.id ? nf : x)) } }))) : [];
+  }, [saved.model, open]);
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify(saved));
@@ -123,9 +129,9 @@ export default function Workshop({ onClose }: { onClose: () => void }) {
         </label>
       </div>
       {err && <div className="warn">The 3D engine couldn't load in this browser ({err}).</div>}
-      <Viewport mesh={built.raw} flags={showOverhang ? built.flags : undefined} fitKey={meshesKey + saved.model.features.length} />
+      <Viewport mesh={built.raw} flags={showOverhang ? built.flags : undefined} fitKey={meshesKey + saved.model.features.length} handles={handles} />
       <div className="cad-panels">
-        <FeatureEditor model={saved.model} errors={built.errors} onChange={(model) => setSaved((s) => ({ ...s, model }))} />
+        <FeatureEditor model={saved.model} errors={built.errors} onChange={(model) => setSaved((s) => ({ ...s, model }))} open={open} onOpen={setOpen} />
         <div className="cad-side">
           <div className="card-title">Measurements</div>
           <Measurements m={built.measure} showOverhang={showOverhang} setShowOverhang={setShowOverhang} />

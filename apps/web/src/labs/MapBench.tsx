@@ -24,7 +24,15 @@ function WorldMap({ children, onPick, label }: { children?: React.ReactNode; onP
     if (Math.abs(lon) <= 180 && Math.abs(lat) <= 90) onPick(lon, lat);
   };
   return (
-    <svg ref={svg} viewBox={`0 0 ${360 + ML + M} ${180 + 2 * M}`} className={onPick ? "world-map pickable" : "world-map"} role="img" aria-label={label} onPointerDown={pick}>
+    <svg ref={svg} viewBox={`0 0 ${360 + ML + M} ${180 + 2 * M}`} className={onPick ? "world-map pickable" : "world-map"} role="img"
+      aria-label={label}
+      onPointerDown={(e) => {
+        if (!onPick) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        pick(e);
+      }}
+      onPointerMove={(e) => e.buttons & 1 && pick(e)}
+    >
       <defs>
         <clipPath id="map-box">
           <rect x={ML} y={M} width="360" height="180" />
@@ -72,7 +80,7 @@ function MapView({ instance, response, onChange, feedback }: BenchProps<MapInsta
           {done && <Marker lon={instance.lon} lat={instance.lat} kind="answer" />}
         </WorldMap>
         <div className="legend small muted">
-          <span>{point ? `Your point: ${formatCoords(point[1], point[0])}` : "Click the map to place your point."}</span>
+          <span>{point ? `Your point: ${formatCoords(point[1], point[0])}` : "Click the map to place your point, then drag to adjust it."}</span>
           {done && <span>Green ring: {instance.label ?? "target"} at {formatCoords(instance.lat, instance.lon)}</span>}
         </div>
       </div>
