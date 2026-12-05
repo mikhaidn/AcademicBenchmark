@@ -1,0 +1,23 @@
+id: prog.bug-logic
+version: 1
+skills: [prog.debugging]
+rating: 1550
+format: text
+instruction: Find the bug
+code: "[[code]]"
+prompt: "[[goal]] Which change fixes it?"
+variants:
+- {code: "if age > 13 and age < 19:\n    print('teen')", goal: "This should print 'teen' for ages 13 through 19, but misses 13 and 19.", right: "age >= 13 and age <= 19", w1: "age > 13 or age < 19", w2: "age > 12 and age < 19", w3: "age >= 13 or age <= 19", why: "Inclusive bounds need >= and <=."}
+- {code: "if x = 5:\n    print('five')", goal: "This should print 'five' when x is 5, but is a syntax error.", right: "if x == 5:", w1: "if x := 5:", w2: "if x is not 5:", w3: "if (x = 5):", why: "== compares; = assigns."}
+- {code: "if score >= 60:\n    grade = 'D'\nelif score >= 90:\n    grade = 'A'", goal: "This should give 'A' for scores of 90 or more, but gives 'D'.", right: "Check score >= 90 first", w1: Change elif to if, w2: "Use score > 90", w3: "Use score <= 60", why: "The first true branch wins, so test the higher bound first."}
+- {code: "if day == 'Sat' or 'Sun':\n    print('weekend')", goal: "This should print 'weekend' only on Saturday or Sunday, but prints it every day.", right: "if day == 'Sat' or day == 'Sun':", w1: "if day == 'Sat' and 'Sun':", w2: "if day = 'Sat' or 'Sun':", w3: "if 'Sat' or 'Sun' == day:", why: "A non-empty string like 'Sun' is always true."}
+- {code: "found = False\nfor x in nums:\n    if x == target:\n        found = True\n    else:\n        found = False\nprint(found)", goal: "This should report whether target appears, but only works if it's the last item.", right: Delete the else branch, w1: "Start with found = True", w2: "Use x != target", w3: Move print inside the loop, why: The else resets found on every non-match.}
+- {code: "if temp < 0:\n    print('freezing')\nif temp < 10:\n    print('cold')", goal: "This should print exactly one label, but prints both 'freezing' and 'cold' below 0.", right: Change the second if to elif, w1: "Change < 0 to <= 0", w2: Swap the two prints, w3: "Use temp > 10", why: Two separate ifs can both run; elif makes them exclusive.}
+- {code: "if n % 2 == 1:\n    print('even')", goal: "This should print 'even' for even numbers, but prints it for odd ones.", right: "if n % 2 == 0:", w1: "if n / 2 == 1:", w2: "if n % 1 == 0:", w3: "if n // 2 == 1:", why: Even numbers have remainder 0 when divided by 2.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Test the condition with a value at each boundary.
+solution:
+- "[[why]]"

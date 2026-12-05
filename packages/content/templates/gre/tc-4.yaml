@@ -1,0 +1,21 @@
+id: gre.tc-two-blank-2
+version: 1
+skills: [gre.text-completion]
+rating: 1850
+format: text
+instruction: Choose the pair of words that best completes the text (blank i … blank ii)
+prompt: "[[text]]"
+variants:
+- {text: "The professor's (i) ___ demeanor in lectures belied her (ii) ___ wit in private conversation.", right: stern … playful, w1: jovial … sharp, w2: stern … dull, w3: relaxed … mild, w4: cheerful … gentle, why: "'Belied' signals contrast: stern public face, playful private wit."}
+- {text: "Far from (i) ___ the controversy, the senator's statement only (ii) ___ it.", right: quelling … inflamed, w1: starting … ended, w2: inflaming … calmed, w3: ignoring … settled, w4: quelling … resolved, why: "'Far from' means the opposite happened."}
+- {text: "The explorer's journals, once dismissed as (i) ___, are now valued as (ii) ___ records of the region.", right: fanciful … reliable, w1: accurate … dubious, w2: dull … boring, w3: fanciful … fictional, w4: reliable … useless, why: "'Once dismissed ... now valued' requires opposites."}
+- {text: Her (i) ___ preparation meant that the (ii) ___ questions from the panel did not rattle her., right: thorough … probing, w1: hasty … easy, w2: minimal … simple, w3: thorough … trivial, w4: careless … difficult, why: Good preparation handles hard questions.}
+- {text: "The policy's supporters called it (i) ___, while critics derided it as (ii) ___.", right: visionary … reckless, w1: bold … daring, w2: cautious … prudent, w3: wise … sensible, w4: popular … beloved, why: "'While' sets supporters against critics."}
+- {text: "Though the data were (i) ___, the researchers drew (ii) ___ conclusions, overreaching their evidence.", right: sparse … sweeping, w1: abundant … modest, w2: sparse … tentative, w3: clear … obvious, w4: plentiful … broad, why: Overreaching means broad claims from thin data.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- "Cover the choices, predict a word from the clues, then match."
+solution:
+- "[[why]]"

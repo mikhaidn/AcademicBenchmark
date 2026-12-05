@@ -1,0 +1,21 @@
+id: gre.tc-one-blank-3
+version: 1
+skills: [gre.text-completion]
+rating: 1850
+format: text
+instruction: Choose the word that best completes the text
+prompt: "[[text]]"
+variants:
+- {text: "The artist's late paintings, with their thick, chaotic brushstrokes, show a ___ for disorder that would have shocked his younger, more methodical self.", right: penchant, w1: disdain, w2: remedy, w3: substitute, w4: fear, why: A liking for disorder contrasts with his methodical youth.}
+- {text: "The report's conclusions were so ___ that even experts struggled to say what it recommended.", right: nebulous, w1: trenchant, w2: explicit, w3: radical, w4: popular, why: Experts struggling means vague.}
+- {text: What began as a ___ disagreement over scheduling escalated into a feud that split the department., right: trivial, w1: bitter, w2: historic, w3: permanent, w4: public, why: "'Began ... escalated' contrasts small with large."}
+- {text: "The witness, normally ___, surprised the court by speaking at length and with great passion.", right: laconic, w1: verbose, w2: dramatic, w3: honest, w4: nervous, why: Contrast with speaking at length.}
+- {text: "Despite the ___ of evidence against him, the defendant maintained his innocence.", right: preponderance, w1: absence, w2: lack, w3: fragility, w4: irrelevance, why: "'Despite' implies lots of evidence."}
+- {text: "The mayor's plan was criticized as ___: it addressed the symptoms of the housing crisis but not its causes.", right: palliative, w1: radical, w2: comprehensive, w3: permanent, w4: expensive, why: "Treating symptoms, not causes, is palliative."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- "Cover the choices, predict a word from the clues, then match."
+solution:
+- "[[why]]"

@@ -1,0 +1,21 @@
+id: prog.and-or-conditions
+version: 1
+skills: [prog.conditionals]
+rating: 1450
+format: text
+instruction: Trace the Python code
+code: "n = {n}\ncount = 0\nif n % 2 == 0 and n > {t}:\n    count = count + 10\nif n % 3 == 0 or n < {u}:\n    count = count + 1\nprint(count)\n"
+params:
+  n: {int: [1, 30]}
+  t: {int: [5, 20]}
+  u: {int: [1, 4]}
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{(n % 2 == 0) * (n > t) * 10 + max(n % 3 == 0, n < u)}"
+hints:
+- and needs both parts true; or needs at least one.
+solution:
+- "First test: even? {(n % 2 == 0)}; greater than {t}? {(n > t)} (1 = true)."
+- "Second test: multiple of 3 or below {u}? {max(n % 3 == 0, n < u)}."
+- "count = {(n % 2 == 0) * (n > t) * 10 + max(n % 3 == 0, n < u)}."

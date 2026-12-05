@@ -1,0 +1,22 @@
+id: gre.cr-strengthen
+version: 1
+skills: [gre.critical-reasoning]
+rating: 1800
+format: text
+instruction: "Read the argument, then answer the question"
+passage: "[[argument]]"
+prompt: "[[question]]"
+variants:
+- {argument: A clinic found that patients who received text-message reminders missed fewer appointments than those who did not. The clinic concludes that reminders reduce missed appointments., question: "Which of the following, if true, most strengthens the conclusion?", right: Patients were randomly assigned to receive or not receive reminders., w1: Most patients own mobile phones., w2: The reminders were sent one day in advance., w3: Missed appointments cost the clinic money., w4: Some patients found the reminders annoying., why: Random assignment rules out self-selection.}
+- {argument: Researchers argue that a decline in frog populations in a region is caused by a fungal disease., question: "Which of the following, if true, most strengthens the researchers' argument?", right: Frog populations in nearby regions free of the fungus have remained stable., w1: Frogs are sensitive to environmental changes., w2: The fungus was first identified decades ago., w3: Some frog species are larger than others., w4: Frogs eat insects., why: The comparison isolates the fungus as the difference.}
+- {argument: A company claims that its new keyboard design reduces wrist strain., question: "Which of the following, if true, most strengthens the claim?", right: "In a controlled study, typists using the new keyboard reported less wrist pain than typists using standard keyboards for the same hours.", w1: The new keyboard is more expensive., w2: Many people suffer from wrist strain., w3: The keyboard comes in several colors., w4: The company has sold many keyboards., why: Controlled comparison supports the causal claim.}
+- {argument: "A historian argues that a medieval manuscript was written in the 1200s, not the 1400s as previously thought.", question: "Which of the following, if true, most strengthens the historian's argument?", right: The ink contains a compound that was no longer used after 1300., w1: The manuscript is written in Latin., w2: The manuscript is stored in a museum., w3: Many manuscripts survive from the 1400s., w4: The manuscript discusses religious topics., why: Physical evidence ties it to the earlier period.}
+- {argument: A city official claims that a new traffic light at an intersection caused the drop in accidents there., question: "Which of the following, if true, most strengthens the official's claim?", right: Traffic volume at the intersection was unchanged after the light was installed., w1: "The light cost $50,000.", w2: Residents requested the light for years., w3: Accidents rose at other intersections., w4: The light uses LED bulbs., why: It rules out fewer cars as the explanation.}
+- {argument: "A nutritionist claims that eating breakfast improves students' afternoon concentration.", question: "Which of the following, if true, most strengthens the claim?", right: "When the same students skipped breakfast on test days, their afternoon concentration scores dropped.", w1: Many students skip breakfast., w2: Breakfast foods vary widely., w3: Concentration is hard to measure., w4: Students prefer lunch to breakfast., why: Same-student comparison controls for individual differences.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- The best strengthener rules out an alternative explanation or adds direct support.
+solution:
+- "[[why]]"

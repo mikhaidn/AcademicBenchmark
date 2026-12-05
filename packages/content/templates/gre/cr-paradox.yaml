@@ -1,0 +1,22 @@
+id: gre.cr-paradox
+version: 1
+skills: [gre.critical-reasoning]
+rating: 1850
+format: text
+instruction: "Read the argument, then answer the question"
+passage: "[[argument]]"
+prompt: "[[question]]"
+variants:
+- {argument: "After a town added a second bridge across the river, traffic jams on the original bridge got worse.", question: "Which of the following, if true, best explains this result?", right: "The new bridge led to rapid housing growth on the far side, and most new residents commute over the original bridge to the town center.", w1: The new bridge was built of steel., w2: The original bridge is older., w3: Some drivers prefer the new bridge., w4: "The town has a population of 20,000.", why: More total trips can outweigh the new capacity.}
+- {argument: "Hospital A has a higher death rate than Hospital B, yet experts consider Hospital A to provide better care.", question: "Which of the following, if true, best resolves the apparent discrepancy?", right: "Hospital A treats far more critically ill patients, who are often transferred from other hospitals.", w1: Hospital A is larger., w2: Hospital B has newer buildings., w3: Both hospitals employ excellent nurses., w4: Hospital B is in a rural area., why: A sicker patient mix explains higher mortality.}
+- {argument: "A company cut prices on its most popular product, yet its total revenue from that product fell.", question: "Which of the following best explains this?", right: "The number of units sold rose only slightly, not enough to offset the lower price.", w1: The product is very popular., w2: Competitors also cut prices., w3: The company has many products., w4: Revenue rose for other products., why: "Revenue = price × quantity."}
+- {argument: "More people were treated for sunburn in a coastal town last summer, even though the number of sunny days decreased.", question: "Which of the following best explains this?", right: "The town's beaches attracted a record number of visitors, many from regions with little sun exposure.", w1: Sunscreen prices rose., w2: Sunburn is painful., w3: The town has two hospitals., w4: Sunny days are hotter., why: More exposed people can outweigh fewer sunny days.}
+- {argument: "In a city where reported crime increased, residents' surveys showed they felt safer than before.", question: "Which of the following, if true, best reconciles these findings?", right: "A new online system made it much easier to report minor crimes, which had previously gone unreported.", w1: Crime rates vary by season., w2: The survey was long., w3: Police officers live in the city., w4: Residents watch local news., why: "Higher reports may reflect easier reporting, not more crime."}
+- {argument: "A school introduced a demanding new math curriculum, and average test scores fell in the first year, yet the principal considers the change a success.", question: "Which of the following, if true, best explains the principal's view?", right: "The new curriculum covers advanced topics that the old tests did not measure, and students' scores on those topics rose sharply.", w1: Teachers liked the old curriculum., w2: Test scores are reported annually., w3: The curriculum was expensive., w4: Parents were not consulted., why: The old test missed the gains.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- Find a fact that lets both surprising statements be true at once.
+solution:
+- "[[why]]"

@@ -1,0 +1,22 @@
+id: gre.se-support
+version: 1
+skills: [gre.sentence-equivalence, {id: gre.vocabulary, weight: 0.5}]
+rating: 1800
+format: text
+instruction: Select the two words that each complete the sentence and give it the same meaning
+prompt: "[[text]]"
+variants:
+- {text: "The witness's account was so ___ that the jury quickly dismissed it as unreliable.", r1: implausible, r2: far-fetched, w1: credible, w2: cogent, w3: detailed, w4: emotional, why: "Dismissed as unreliable: implausible."}
+- {text: "The new regulations were ___, affecting nearly every industry in the country.", r1: sweeping, r2: comprehensive, w1: narrow, w2: parochial, w3: unpopular, w4: temporary, why: "Affecting nearly everything: broad."}
+- {text: "The author's ___ style, packed with obscure allusions, makes her novels hard going for casual readers.", r1: recondite, r2: abstruse, w1: lucid, w2: pellucid, w3: humorous, w4: brisk, why: "Obscure allusions: hard to understand."}
+- {text: "The speaker's ___ remarks, delivered without notes, charmed the audience.", r1: extemporaneous, r2: impromptu, w1: rehearsed, w2: scripted, w3: lengthy, w4: dull, why: "Without notes: unplanned."}
+- {text: "The detective's ___ eye caught details that others overlooked.", r1: discerning, r2: perceptive, w1: myopic, w2: obtuse, w3: tired, w4: artistic, why: "Catching overlooked details: sharp."}
+- {text: Supplies were so ___ that the explorers had to ration every meal., r1: meager, r2: scanty, w1: copious, w2: ample, w3: fresh, w4: heavy, why: Rationing implies scarcity.}
+answer:
+  kind: multi
+  correct_count: 2
+  choices: ["[[r1]]", "[[r2]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- "Predict a word from the sentence, then find two options that both mean it. A lone word that fits but has no partner is a trap."
+solution:
+- "[[why]]"

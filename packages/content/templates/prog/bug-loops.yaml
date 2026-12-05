@@ -1,0 +1,22 @@
+id: prog.bug-loops
+version: 1
+skills: [prog.debugging]
+rating: 1550
+format: text
+instruction: Find the bug
+code: "[[code]]"
+prompt: "[[goal]] Which change fixes it?"
+variants:
+- {code: "for v in nums:\n    if v < 0:\n        nums.remove(v)", goal: "This should remove all negatives, but skips some when two are adjacent.", right: "nums = [v for v in nums if v >= 0]", w1: Use nums.pop(v), w2: Loop over range(len(nums)), w3: "Use if v <= 0", why: Removing while iterating shifts items past the loop.}
+- {code: "total = 0\nfor v in nums:\n    total = v\nprint(total)", goal: "This should add up nums, but prints only the last number.", right: "total = total + v", w1: "total = v + 1", w2: "total = 0 inside the loop", w3: print(v), why: Accumulate instead of overwriting.}
+- {code: "n = 10\nwhile n != 0:\n    n = n - 3", goal: "This should stop when n runs out, but never ends.", right: "while n > 0:", w1: "n = n - 2", w2: "while n == 0:", w3: "Start with n = 9", why: "10, 7, 4, 1, −2… never equals 0 exactly."}
+- {code: "for i in range(5):\n    total = 0\n    total = total + i\nprint(total)", goal: "This should print 0 + 1 + 2 + 3 + 4 = 10, but prints 4.", right: "Move total = 0 above the loop", w1: "Use range(1, 5)", w2: "Use total = i", w3: print(total + 10), why: The reset inside the loop wipes each step.}
+- {code: "for word in words:\n    if word == target:\n        print('found')\n    break", goal: "This should print 'found' if target is anywhere in words, but only checks the first word.", right: Indent break inside the if, w1: Remove the if, w2: Change break to continue, w3: Move print after the loop, why: The break runs unconditionally after the first word.}
+- {code: "i = 0\nwhile i < len(s):\n    if s[i] == ' ':\n        continue\n    i = i + 1", goal: "This should step through the string, but hangs on the first space.", right: Increment i before continue, w1: Use break instead, w2: "while i <= len(s):", w3: "Start at i = 1", why: "continue skips the increment, so i never advances."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Trace the loop for two or three passes and watch each variable.
+solution:
+- "[[why]]"

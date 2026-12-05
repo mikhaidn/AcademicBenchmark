@@ -1,0 +1,21 @@
+id: gre.vocabulary-4
+version: 1
+skills: [gre.vocabulary]
+rating: 1800
+format: text
+instruction: Choose the word closest in meaning
+prompt: "[[word]]"
+variants:
+- {word: pusillanimous, right: cowardly, w1: tiny, w2: brave, w3: pious, why: Pusillanimous means showing a lack of courage.}
+- {word: sagacious, right: wise, w1: saggy, w2: foolish, w3: talkative, why: Sagacious means having keen judgment.}
+- {word: torpid, right: sluggish, w1: hot, w2: energetic, w3: twisted, why: Torpid means mentally or physically inactive.}
+- {word: vituperative, right: abusive, w1: vital, w2: complimentary, w3: virtuous, why: Vituperative means bitterly harsh in criticism.}
+- {word: venal, right: corruptible, w1: venous, w2: honest, w3: forgivable, why: "Venal means open to bribery. Don't confuse with venial, meaning forgivable."}
+- {word: zealous, right: fervent, w1: jealous, w2: apathetic, w3: lazy, why: Zealous means passionately devoted.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Beware of look-alike words; use roots and a sample sentence.
+solution:
+- "[[why]]"

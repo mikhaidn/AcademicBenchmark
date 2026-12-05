@@ -1,0 +1,20 @@
+id: prog.int-division
+version: 1
+skills: [prog.variables, {id: pre.integer-ops, weight: 0.2}]
+rating: 1400
+format: text
+instruction: Trace the Python code
+code: "a = {a}\nb = {b}\nprint(a // b * 10 + a % b)\n"
+params:
+  a: {int: [15, 99]}
+  b: {int: [2, 9]}
+constraints: ["a % b != 0"]
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{floor(a / b) * 10 + a % b}"
+hints:
+- "// and % come before + in Python's order of operations, like * does."
+solution:
+- "{a} // {b} = {floor(a / b)}, and {a} % {b} = {a % b}."
+- "{floor(a / b)}·10 + {a % b} = {floor(a / b) * 10 + a % b}."

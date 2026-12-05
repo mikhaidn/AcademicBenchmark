@@ -1,0 +1,21 @@
+id: prog.default-args
+version: 1
+skills: [prog.functions]
+rating: 1450
+format: text
+instruction: Trace the Python code
+code: "def g(x, y={d}):\n    return x * y - 1\nprint(g({a}) + g({a}, {b}))\n"
+params:
+  a: {int: [2, 6]}
+  b: {int: [2, 6]}
+  d: {int: [2, 5]}
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{a * d - 1 + a * b - 1}"
+hints:
+- "When y isn't passed, it takes its default value."
+solution:
+- "g({a}) uses y = {d}: {a}·{d} − 1 = {a * d - 1}."
+- "g({a}, {b}) = {a}·{b} − 1 = {a * b - 1}."
+- "Sum: {a * d - 1 + a * b - 1}."

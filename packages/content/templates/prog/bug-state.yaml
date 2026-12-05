@@ -1,0 +1,22 @@
+id: prog.bug-state
+version: 1
+skills: [prog.debugging]
+rating: 1600
+format: text
+instruction: Find the bug
+code: "[[code]]"
+prompt: "[[goal]] Which change fixes it?"
+variants:
+- {code: "def add(item, lst=[]):\n    lst.append(item)\n    return lst\nprint(add(1))\nprint(add(2))", goal: "This should print [1] then [2], but prints [1] then [1, 2].", right: "Use lst=None and create a new list inside", w1: "Use lst=() instead", w2: Return lst.copy(), w3: "Call add(2, [])", why: A mutable default is shared across calls.}
+- {code: "def double(x):\n    x * 2\nprint(double(4))", goal: "This should print 8, but prints None.", right: "return x * 2", w1: "print(x * 2)", w2: "x = x * 2", w3: "double = x * 2", why: "Without return, a function returns None."}
+- {code: "b = a\nb.append(4)\nprint(a)", goal: "a = [1, 2, 3]. The code should leave a unchanged, but a now ends with 4.", right: "b = a.copy()", w1: "b = a + 0", w2: "b == a", w3: "b = list", why: "b = a makes both names refer to the same list."}
+- {code: "count = 0\ndef bump():\n    count = count + 1\nbump()", goal: "This should increase count, but raises UnboundLocalError.", right: Add global count inside bump, w1: Rename count to Count, w2: Call bump(count), w3: "Move count = 0 below bump", why: "Assigning inside a function makes count local unless declared global (better: return the new value)."}
+- {code: "name = input()\nif name == 'Ana ':\n    print('hi Ana')", goal: "This should greet Ana, but never does.", right: "Compare with 'Ana'", w1: "Use = instead of ==", w2: Use input(name), w3: Put print before if, why: The literal has a stray trailing space.}
+- {code: "total = '0'\nfor v in [1, 2, 3]:\n    total = total + str(v)\nprint(total)", goal: "This should print 6, but prints 0123.", right: "total = 0 and total + v", w1: "total = '6'", w2: str(total + v), w3: print(int(total)), why: Adding strings concatenates them.}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]"]
+hints:
+- Ask what each name refers to and what each function returns.
+solution:
+- "[[why]]"

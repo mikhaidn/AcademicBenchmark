@@ -1,0 +1,23 @@
+id: prog.list-comprehension
+version: 1
+skills: [prog.lists]
+rating: 1500
+format: text
+instruction: Trace the Python code
+code: "nums = [{a}, {b}, {c}, {d}, {e}]\nbig = [x for x in nums if x > {t}]\nprint(len(big) * 100 + sum(big))\n"
+params:
+  a: {int: [1, 9]}
+  b: {int: [1, 9]}
+  c: {int: [1, 9]}
+  d: {int: [1, 9]}
+  e: {int: [1, 9]}
+  t: {int: [3, 6]}
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{((a > t) + (b > t) + (c > t) + (d > t) + (e > t)) * 100 + a * (a > t) + b * (b > t) + c * (c > t) + d * (d > t) + e * (e > t)}"
+hints:
+- Keep only the values greater than the threshold.
+solution:
+- "Values greater than {t}: {(a > t) + (b > t) + (c > t) + (d > t) + (e > t)} of them, summing to {a * (a > t) + b * (b > t) + c * (c > t) + d * (d > t) + e * (e > t)}."
+- "Prints {((a > t) + (b > t) + (c > t) + (d > t) + (e > t)) * 100 + a * (a > t) + b * (b > t) + c * (c > t) + d * (d > t) + e * (e > t)}."

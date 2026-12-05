@@ -1,0 +1,22 @@
+id: gre.cr-weaken
+version: 1
+skills: [gre.critical-reasoning]
+rating: 1800
+format: text
+instruction: "Read the argument, then answer the question"
+passage: "[[argument]]"
+prompt: "[[question]]"
+variants:
+- {argument: Employees at Firm X who attended the optional leadership workshop were promoted at twice the rate of those who did not. Therefore the workshop makes employees better leaders., question: "Which of the following, if true, most seriously weakens the argument?", right: Employees already being considered for promotion were most likely to sign up for the workshop., w1: The workshop lasted two days., w2: Some employees found the workshop boring., w3: The firm plans to offer the workshop again., w4: Promotions at the firm are rare., why: Self-selection could explain the difference.}
+- {argument: "Sales of the new energy drink rose sharply after it was featured in a popular film. The film's producers conclude that product placement drives sales.", question: "Which of the following, if true, most seriously weakens the conclusion?", right: "The drink's price was cut in half during the same month the film was released.", w1: The film was popular with teenagers., w2: Other drinks have appeared in films., w3: The drink is sold in many countries., w4: The producers were paid for the placement., why: "An alternative cause, the price cut, could explain the rise."}
+- {argument: Cities that installed bike lanes have seen fewer traffic deaths. So installing bike lanes reduces traffic deaths., question: "Which of the following, if true, most weakens the argument?", right: The cities that installed bike lanes also lowered speed limits at the same time., w1: Bike lanes are popular with residents., w2: Some bike lanes are painted green., w3: Traffic deaths are tracked by the police., w4: Bike lanes cost money to install., why: A simultaneous change offers another explanation.}
+- {argument: A survey of gym members found that those who used the sauna regularly reported fewer colds. The gym advertises that its sauna prevents colds., question: "Which of the following, if true, most seriously weakens the advertisement's claim?", right: Members who used the sauna regularly also exercised more often than other members., w1: The sauna is heated to 80°C., w2: Some members never use the sauna., w3: Colds are more common in winter., w4: The survey was conducted online., why: "A confounding factor, more exercise, could explain fewer colds."}
+- {argument: "Since the town banned plastic bags, litter collected on the beach has decreased by 40 percent. The ban is therefore responsible for the cleaner beach.", question: "Which of the following, if true, most weakens the argument?", right: "Shifting ocean currents that year carried far less debris onto the town's beach from elsewhere.", w1: Plastic bags take years to decompose., w2: Most residents supported the ban., w3: Paper bags cost more than plastic bags., w4: The beach is popular in summer., why: Less debris washing in from elsewhere could explain the drop without the ban.}
+- {argument: Students who take Latin score higher on verbal tests. The school board concludes that Latin improves verbal skills and plans to require it., question: "Which of the following, if true, most weakens the board's conclusion?", right: Students with strong verbal skills are more likely to choose Latin., w1: Latin is a difficult language., w2: Few teachers are qualified to teach Latin., w3: Verbal tests include vocabulary questions., w4: Latin is no longer spoken., why: "Reverse causation: strong students pick Latin."}
+answer:
+  kind: choice
+  choices: ["[[right]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- "Find the gap, usually an overlooked alternative cause, and pick the answer that exploits it."
+solution:
+- "[[why]]"

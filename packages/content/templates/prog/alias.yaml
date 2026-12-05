@@ -1,0 +1,20 @@
+id: prog.reassign
+version: 1
+skills: [prog.variables]
+rating: 1350
+format: text
+instruction: Trace the Python code
+code: "x = {a}\ny = x\nx = x + {b}\nprint(y * x)\n"
+params:
+  a: {int: [2, 9]}
+  b: {int: [2, 9]}
+prompt: "What does it print?"
+answer:
+  kind: number
+  latex: "{a * (a + b)}"
+hints:
+- "Assigning y = x copies the current value; changing x later doesn't change y."
+solution:
+- "y keeps the value {a}."
+- "x becomes {a + b}."
+- "y·x = {a}·{a + b} = {a * (a + b)}."

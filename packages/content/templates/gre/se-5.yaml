@@ -1,0 +1,22 @@
+id: gre.se-cause
+version: 1
+skills: [gre.sentence-equivalence, {id: gre.vocabulary, weight: 0.5}]
+rating: 1850
+format: text
+instruction: Select the two words that each complete the sentence and give it the same meaning
+prompt: "[[text]]"
+variants:
+- {text: "Because the evidence was ___, the researchers were careful not to draw firm conclusions.", r1: tenuous, r2: flimsy, w1: compelling, w2: incontrovertible, w3: recent, w4: costly, why: Caution follows weak evidence.}
+- {text: "The film's ___ pacing caused many viewers to leave before the end.", r1: sluggish, r2: plodding, w1: brisk, w2: frenetic, w3: unusual, w4: colorful, why: Leaving early follows slow pacing.}
+- {text: Her ___ in the face of criticism won the admiration of even her opponents., r1: equanimity, r2: composure, w1: petulance, w2: irascibility, w3: silence, w4: success, why: Admiration follows calm.}
+- {text: "The treaty was ___ by both nations, so its terms were never enforced.", r1: flouted, r2: disregarded, w1: honored, w2: upheld, w3: signed, w4: drafted, why: Never enforced follows ignoring it.}
+- {text: "Since the instructions were ___, the assembly took only a few minutes.", r1: straightforward, r2: simple, w1: convoluted, w2: byzantine, w3: printed, w4: translated, why: Quick assembly follows clear instructions.}
+- {text: "The senator's ___ support for the bill surprised those who expected her to oppose it.", r1: staunch, r2: steadfast, w1: tepid, w2: lukewarm, w3: late, w4: private, why: Surprise at strong support from an expected opponent.}
+answer:
+  kind: multi
+  correct_count: 2
+  choices: ["[[r1]]", "[[r2]]", "[[w1]]", "[[w2]]", "[[w3]]", "[[w4]]"]
+hints:
+- "Predict a word from the sentence, then find two options that both mean it. A lone word that fits but has no partner is a trap."
+solution:
+- "[[why]]"
