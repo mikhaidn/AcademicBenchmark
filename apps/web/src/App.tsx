@@ -8,6 +8,7 @@ import { Credits } from "./Credits.tsx";
 import { LABS } from "@academic-benchmark/labs";
 import { Labs } from "./labs/Labs.tsx";
 import { Playground } from "./playground/Playground.tsx";
+import { hasSharedHash } from "./playground/python/share.ts";
 import { Practice } from "./Practice.tsx";
 import { Skills } from "./Skills.tsx";
 import { fmt, useProgress } from "./store.ts";
@@ -16,13 +17,14 @@ export type View = "practice" | "labs" | "playground" | "skills" | "courses" | "
 
 export function App() {
   const { progress, setProgress, reset } = useProgress();
-  const [view, setView] = useState<View>("practice");
+  // A shared Python link (#py=…) opens straight into the Python playground.
+  const [view, setView] = useState<View>(() => (hasSharedHash() ? "playground" : "practice"));
   const [subject, setSubject] = useState<Subject>(SUBJECTS[0]?.id ?? "math");
   const [mode, setMode] = useState<PracticeMode>("adaptive");
   const [focusSkill, setFocusSkill] = useState<string>();
   const [courseId, setCourseId] = useState<string>();
   const [labId, setLabId] = useState<string>();
-  const [playgroundId, setPlaygroundId] = useState<string>();
+  const [playgroundId, setPlaygroundId] = useState<string | undefined>(() => (hasSharedHash() ? "python" : undefined));
 
   const practice = (skillId: string) => {
     // Courses mix subjects, so jump to the skill's own subject.

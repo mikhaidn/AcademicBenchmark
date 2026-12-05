@@ -1,8 +1,26 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { shareLink, takeShared } from "./share.ts";
 import { STARTERS } from "./starters.ts";
 import type { FromWorker, ToWorker } from "./worker.ts";
 
 const KEY = "ab.playground.python.v1";
+const SAVED_KEY = "ab.playground.python.saved.v1";
+
+interface SavedProgram {
+  name: string;
+  code: string;
+  stdin: string;
+  at: number;
+}
+
+function loadSaved(): SavedProgram[] {
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVED_KEY) ?? "[]");
+    return Array.isArray(s) ? s.filter((x) => typeof x?.name === "string" && typeof x?.code === "string") : [];
+  } catch {
+    return [];
+  }
+}
 
 interface Line {
   text: string;
@@ -27,6 +45,19 @@ export default function PythonPlayground() {
   const [status, setStatus] = useState("Starting Python…");
   const [ready, setReady] = useState(false);
   const [running, setRunning] = useState(false);
+  const [saved, setSavedList] = useState<SavedProgram[]>(loadSaved);
+  const [name, setName] = useState("");
+  const [link, setLink] = useState<string>();
+  const [note, setNote] = useState<string>();
+  const storeSaved = (list: SavedProgram[]) => {
+    setSavedList(list);
+    localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+  };
+  const saveAs = (n: string, c = code, i = stdin) => {
+    const clean = n.trim() || `Program ${saved.length + 1}`;
+    storeSaved([{ name: clean, code: c, stdin: i, at: Date.now() }, ...saved.filter((p) => p.name !== clean)].slice(0, 50));
+    return clean;
+  };
   const worker = useRef<Worker>(undefined);
   const runId = useRef(0);
   const outRef = useRef<HTMLDivElement>(null);
@@ -83,8 +114,34 @@ export default function PythonPlayground() {
 
   useEffect(() => {
     spawn();
+    // Opened from a share link: load it, keeping what was in the editor as an autosave.
+    void takeShared().then((sh) => {
+      if (!sh) return;
+      setBuf((cur) => {
+        if (cur.code.trim() && cur.code !== sh.code) {
+          const list = loadSaved();
+          const entry = { name: "Autosave before shared link", code: cur.code, stdin: cur.stdin, at: Date.now() };
+          storeSaved([entry, ...list.filter((p) => p.name !== entry.name)].slice(0, 50));
+          setNote("Loaded a shared program. Your previous code is under My programs as “Autosave before shared link”.");
+        } else setNote("Loaded a shared program.");
+        return sh;
+      });
+    });
     return () => worker.current?.terminate();
   }, []);
+
+  const share = async () => {
+    try {
+      const url = await shareLink({ code, stdin });
+      setLink(url);
+      await navigator.clipboard?.writeText(url).then(
+        () => setNote("Share link copied. Anyone who opens it gets this program; nothing is uploaded."),
+        () => setNote("Copy the link below to share this program."),
+      );
+    } catch {
+      setNote("This browser can't make share links.");
+    }
+  };
 
   useEffect(() => {
     localStorage.setItem(KEY, JSON.stringify({ code, stdin }));
@@ -180,6 +237,13 @@ export default function PythonPlayground() {
             />
           </div>
           <div className="muted tiny">Ctrl+Enter (⌘+Enter on Mac) runs. Tab indents. Your code is saved in this browser.</div>
+          <div className="row">
+            <button className="secondary" onClick={share}>
+              Share link
+            </button>
+            {note && <span className="muted small">{note}</span>}
+          </div>
+          {link && <input className="text-input py-link" readOnly aria-label="Share link" value={link} onFocus={(e) => e.currentTarget.select()} />}
         </div>
         <div className="card">
           <div className="card-title">Output</div>
@@ -204,6 +268,37 @@ export default function PythonPlayground() {
           </label>
           <div className="muted small">Each line is one answer to input().</div>
           <textarea id="py-stdin" className="py-stdin" rows={4} spellCheck={false} value={stdin} onChange={(e) => setBuf((s) => ({ ...s, stdin: e.target.value }))} />
+        </div>
+        <div className="card">
+          <div className="card-title">My programs</div>
+          <div className="row py-save">
+            <input className="text-input" aria-label="Program name" placeholder="Name this program" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (setNote(`Saved “${saveAs(name)}”.`), setName(""))} />
+            <button
+              className="secondary"
+              onClick={() => {
+                setNote(`Saved “${saveAs(name)}”.`);
+                setName("");
+              }}
+            >
+              Save
+            </button>
+          </div>
+          {saved.length === 0 ? (
+            <div className="muted small">Saved programs stay in this browser.</div>
+          ) : (
+            <div className="py-saved">
+              {saved.map((p) => (
+                <div key={p.name} className="between small">
+                  <button className="link left" onClick={() => (setBuf({ code: p.code, stdin: p.stdin }), setNote(`Opened “${p.name}”.`))}>
+                    {p.name}
+                  </button>
+                  <button className="cb-x" aria-label={`Delete ${p.name}`} onClick={() => storeSaved(saved.filter((x) => x.name !== p.name))}>
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
         <div className="card">
           <div className="card-title">Starter programs</div>
