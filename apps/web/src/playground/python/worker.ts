@@ -5,13 +5,14 @@
  */
 import type { PyodideInterface } from "pyodide";
 
-export type ToWorker = { type: "run"; id: number; code: string; stdin: string };
+export type ToWorker = { type: "run"; id: number; code: string; stdin: string } | { type: "preload"; packages: string[] };
 export type FromWorker =
   | { type: "status"; text: string }
   | { type: "ready"; version: string }
   | { type: "out"; text: string; err?: boolean }
   | { type: "image"; png: string }
-  | { type: "done"; id: number; ms: number; error?: string };
+  | { type: "done"; id: number; ms: number; error?: string }
+  | { type: "preloaded"; error?: string };
 
 declare const self: DedicatedWorkerGlobalScope;
 const post = (m: FromWorker) => self.postMessage(m);
@@ -27,6 +28,7 @@ function boot(): Promise<PyodideInterface> {
     const p = await mod.loadPyodide({
       indexURL: base,
       // Extra packages (numpy, matplotlib…) aren't self-hosted; fetch them from the Pyodide CDN when imported.
+      // The service worker keeps each one after its first download, so it works offline from then on.
       packageBaseUrl: `https://cdn.jsdelivr.net/pyodide/v${VERSION}/full/`,
       env: { MPLBACKEND: "AGG" },
     });
@@ -52,7 +54,17 @@ _figs
 
 self.onmessage = async (e: MessageEvent<ToWorker>) => {
   const msg = e.data;
-  if (msg.type !== "run") return;
+  if (msg.type === "preload") {
+    // Download packages (and what they depend on) now, so the service worker caches them for offline use.
+    try {
+      const p = await boot();
+      await p.loadPackage(msg.packages, { messageCallback: (m) => post({ type: "status", text: m }), errorCallback: () => {} });
+      post({ type: "preloaded" });
+    } catch (err) {
+      post({ type: "preloaded", error: err instanceof Error ? err.message : String(err) });
+    }
+    return;
+  }
   const p = await boot();
   const t0 = performance.now();
   const lines = msg.stdin.split("\n");

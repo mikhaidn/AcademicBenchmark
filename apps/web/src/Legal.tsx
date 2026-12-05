@@ -44,7 +44,8 @@ export function Privacy() {
         </li>
         <li>
           <strong>Python playground packages.</strong> The Python playground runs in your browser. Only if a program imports an extra package (such as numpy),
-          that package is downloaded from cdn.jsdelivr.net, which receives your IP address.
+          or you press "Save numpy and matplotlib for offline", that package is downloaded from cdn.jsdelivr.net, which receives your IP address. After that it
+          is kept in your browser, so it isn't downloaded again.
         </li>
         <li>
           <strong>Links to other sites.</strong> Readings and credits link to other websites, such as OpenStax. The site asks before you leave, and those sites have
@@ -52,6 +53,13 @@ export function Privacy() {
         </li>
       </ul>
       <p>Fonts, math rendering and all labs are bundled with the site, so they make no outside requests.</p>
+
+      <h2>Working offline</h2>
+      <p>
+        So the site works without internet, your browser keeps a copy of the site's own files (and Python, once you've used it) in its storage for this site.
+        That copy holds only the site's code and content, no personal information. It is checked for a newer version when you're online, and clearing this
+        site's data in your browser removes it.
+      </p>
 
       <h2>Children</h2>
       <p>
