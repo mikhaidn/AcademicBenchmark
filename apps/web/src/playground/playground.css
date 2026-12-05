@@ -8,11 +8,13 @@
 .pg-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pg-links { gap: 4px 12px; }
 .pg-tabs { flex-wrap: wrap; }
-.pg-slider { grid-template-columns: 92px 1fr auto; }
-.pg-slider .slider-value { white-space: nowrap; min-width: 72px; }
+.slider.pg-slider { grid-template-columns: 84px minmax(0, 1fr) auto; }
+.pg-slider input { min-width: 0; }
+.pg-slider .slider-value { white-space: nowrap; min-width: 64px; }
 .pg-slider-name { font-size: 14px; font-weight: 500; }
 .pg-select { min-height: 40px; padding: 4px 10px; border: 1px solid #c9c9c4; border-radius: 10px; background: #fff; font: inherit; max-width: 100%; }
 .pg-readouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 16px; margin: 0; }
+.row > .pg-readouts { flex: 1 1 240px; }
 .pg-readouts dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .link.left { text-align: left; min-height: 32px; }
 

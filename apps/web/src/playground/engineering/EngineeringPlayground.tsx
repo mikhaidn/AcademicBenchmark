@@ -595,7 +595,7 @@ function Blocks() {
               ))}
             </div>
           )}
-          <div className="muted small">Each square is a column of cubes, seen from above with the front at the bottom. Views are drawn as an engineer would, with hidden edges dashed. Stack blocks, then predict each view before you look.</div>
+          <div className="muted small">Each square is a column of cubes, seen from above with the front at the bottom. Stack blocks, then predict each view before you look.</div>
         </>
       }
       side={
