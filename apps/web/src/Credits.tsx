@@ -26,7 +26,8 @@ export function Credits() {
     <div className="card credits">
       <h1>Credits</h1>
       <p className="muted">
-        Questions, labs and graphics on this site are original unless listed here. These open-source projects and open data make it work. Thank you to their authors.
+        Questions, labs and graphics on this site are original unless listed here. The site's code is MIT-licensed, and its questions, courses and primers are
+        shared under CC BY-SA 4.0: reuse them with credit to "AcademicBenchmark contributors" and share adaptations alike. These open-source projects and open data make it work. Thank you to their authors.
       </p>
       <table className="runs credits-table">
         <thead>
@@ -74,6 +75,15 @@ export function Credits() {
           ))}
         </tbody>
       </table>
+      <h2>Trademarks</h2>
+      <ul className="muted">
+        {content.courses
+          .filter((c) => c.notice)
+          .map((c) => (
+            <li key={c.id}>{c.notice}</li>
+          ))}
+        <li>Other product and test names are trademarks of their owners and are used only to describe what a course prepares for.</li>
+      </ul>
     </div>
   );
 }

@@ -3,6 +3,7 @@ name: GRE Verbal
 stage: test-prep
 equivalent: GRE General Test, Verbal Reasoning
 summary: Vocabulary in context, text completion and critical reasoning.
+notice: GRE is a registered trademark of ETS. This course is not endorsed by or affiliated with ETS, and its questions are original practice items, not real GRE questions.
 order: 1
 prereqs: [ela]
 units:
