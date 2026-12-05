@@ -1,5 +1,5 @@
 import type { graphing } from "@academic-benchmark/labs";
-import { useId, useRef, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 
 type Viewport = graphing.Viewport;
 
@@ -17,8 +17,26 @@ interface Props {
   /** Axis captions, e.g. "Force (N)". */
   axes?: { x: string; y: string };
   /** A draggable point; onMove gets the raw coordinates, the caller snaps them. */
-  handle?: { x: number; y: number; label: string; onMove: (x: number, y: number) => void; stepX: number; stepY: number };
+  handle?: Handle;
+  /** Several draggable points; a drag moves the one nearest the pointer. */
+  handles?: Handle[];
+  /** Click anywhere to report a point (raw world coordinates). */
+  onPick?: (x: number, y: number) => void;
+  /** Extra SVG drawn in world coordinates via the given scale functions. */
+  overlay?: (sx: (x: number) => number, sy: (y: number) => number) => ReactNode;
+  /** Format axis labels (default: the number). */
+  xLabel?: (x: number) => string;
+  yLabel?: (y: number) => string;
   label: string;
+}
+
+export interface Handle {
+  x: number;
+  y: number;
+  label: string;
+  onMove: (x: number, y: number) => void;
+  stepX: number;
+  stepY: number;
 }
 
 const W = 640;
@@ -31,13 +49,17 @@ const STYLE: Record<Curve["kind"], { stroke: string; width: number; dash?: strin
 };
 
 /** SVG function plot with a unit grid, axes, marked points and an optional drag handle. */
-export function Plot({ view, curves, points = [], dots = [], axes, handle, label }: Props) {
+export function Plot({ view, curves, points = [], dots = [], axes, handle, handles: many, onPick, overlay, xLabel = String, yLabel = String, label }: Props) {
+  const handles = many ?? (handle ? [handle] : []);
+  const active = useRef(0);
   const svg = useRef<SVGSVGElement>(null);
   const clip = useId();
   const sx = (x: number) => ((x - view.xMin) / (view.xMax - view.xMin)) * W;
   const sy = (y: number) => H - ((y - view.yMin) / (view.yMax - view.yMin)) * H;
   const step = view.step ?? 1;
+  const stepY = view.stepY ?? step;
   const labelStep = step === 1 && view.xMax - view.xMin > 15 ? 2 : step;
+  const labelStepY = view.stepY ?? labelStep;
 
   const path = (fn: (x: number) => number) => {
     const n = 480;
@@ -64,12 +86,12 @@ export function Plot({ view, curves, points = [], dots = [], axes, handle, label
     return [view.xMin + (p.x / W) * (view.xMax - view.xMin), view.yMin + ((H - p.y) / H) * (view.yMax - view.yMin)] as const;
   };
   const drag = (e: PointerEvent<SVGSVGElement>) => {
-    if (!handle || !(e.buttons & 1)) return;
+    const h = handles[active.current];
+    if (!h || !(e.buttons & 1)) return;
     const w = toWorld(e);
-    if (w) handle.onMove(w[0], w[1]);
+    if (w) h.onMove(w[0], w[1]);
   };
-  const key = (e: KeyboardEvent) => {
-    if (!handle) return;
+  const key = (handle: Handle) => (e: KeyboardEvent) => {
     const moves: Record<string, [number, number]> = { ArrowLeft: [-handle.stepX, 0], ArrowRight: [handle.stepX, 0], ArrowUp: [0, handle.stepY], ArrowDown: [0, -handle.stepY] };
     const mv = moves[e.key];
     if (!mv) return;
@@ -80,18 +102,29 @@ export function Plot({ view, curves, points = [], dots = [], axes, handle, label
   const xs = [];
   for (let x = Math.ceil(view.xMin / step) * step; x <= view.xMax; x += step) xs.push(x);
   const ys = [];
-  for (let y = Math.ceil(view.yMin / step) * step; y <= view.yMax; y += step) ys.push(y);
+  for (let y = Math.ceil(view.yMin / stepY - 1e-9) * stepY; y <= view.yMax + 1e-9; y += stepY) ys.push(Math.round(y * 1e6) / 1e6);
   const major = (v: number) => (v / step) % 5 === 0;
+  const majorY = (v: number) => Math.abs(v / stepY) % 5 < 1e-6;
 
   return (
     <svg
       ref={svg}
-      className={handle ? "plot draggable" : "plot"}
+      className={handles.length || onPick ? "plot draggable" : "plot"}
       viewBox={`0 0 ${W} ${H}`}
       role="img"
       aria-label={label}
       onPointerDown={(e) => {
-        if (!handle) return;
+        const w = toWorld(e);
+        if (onPick && w) onPick(w[0], w[1]);
+        if (!handles.length || !w) return;
+        // Grab the nearest handle (in screen distance).
+        let best = 0;
+        let bestD = Infinity;
+        handles.forEach((h, i) => {
+          const d = (sx(h.x) - sx(w[0])) ** 2 + (sy(h.y) - sy(w[1])) ** 2;
+          if (d < bestD) [best, bestD] = [i, d];
+        });
+        active.current = best;
         e.currentTarget.setPointerCapture(e.pointerId);
         drag(e);
       }}
@@ -107,7 +140,7 @@ export function Plot({ view, curves, points = [], dots = [], axes, handle, label
         <line key={`gx${x}`} x1={sx(x)} x2={sx(x)} y1={0} y2={H} stroke={major(x) ? "#E2E2DE" : "#F0F0ED"} />
       ))}
       {ys.map((y) => (
-        <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={0} x2={W} stroke={major(y) ? "#E2E2DE" : "#F0F0ED"} />
+        <line key={`gy${y}`} y1={sy(y)} y2={sy(y)} x1={0} x2={W} stroke={majorY(y) ? "#E2E2DE" : "#F0F0ED"} />
       ))}
       <line x1={sx(0)} x2={sx(0)} y1={0} y2={H} stroke="#8A8C91" strokeWidth="1.5" />
       <line y1={sy(0)} y2={sy(0)} x1={0} x2={W} stroke="#8A8C91" strokeWidth="1.5" />
@@ -115,14 +148,14 @@ export function Plot({ view, curves, points = [], dots = [], axes, handle, label
         .filter((x) => x !== 0 && Math.round(x / labelStep) * labelStep === x && x > view.xMin && x < view.xMax)
         .map((x) => (
           <text key={`lx${x}`} x={sx(x)} y={sy(0) + 16} className="tick" textAnchor="middle">
-            {x}
+            {xLabel(x)}
           </text>
         ))}
       {ys
-        .filter((y) => y !== 0 && Math.round(y / labelStep) * labelStep === y && y > view.yMin && y < view.yMax)
+        .filter((y) => y !== 0 && Math.abs(Math.round(y / labelStepY) * labelStepY - y) < 1e-6 && y > view.yMin && y < view.yMax)
         .map((y) => (
           <text key={`ly${y}`} x={sx(0) - 6} y={sy(y) + 4} className="tick" textAnchor="end">
-            {y}
+            {yLabel(y)}
           </text>
         ))}
       {axes && (
@@ -146,19 +179,21 @@ export function Plot({ view, curves, points = [], dots = [], axes, handle, label
         {points.map(([x, y], i) => (
           <circle key={i} cx={sx(x)} cy={sy(y)} r={7} fill="#fff" stroke="#C77A1A" strokeWidth="3" />
         ))}
-        {handle && (
+        {overlay?.(sx, sy)}
+        {handles.map((h, i) => (
           <circle
-            cx={sx(handle.x)}
-            cy={sy(handle.y)}
+            key={i}
+            cx={sx(h.x)}
+            cy={sy(h.y)}
             r={10}
             className="handle"
             tabIndex={0}
             role="slider"
-            aria-label={handle.label}
-            aria-valuetext={`(${handle.x}, ${handle.y})`}
-            onKeyDown={key}
+            aria-label={h.label}
+            aria-valuetext={`(${h.x}, ${h.y})`}
+            onKeyDown={key(h)}
           />
-        )}
+        ))}
       </g>
     </svg>
   );

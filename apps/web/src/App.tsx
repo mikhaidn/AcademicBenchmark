@@ -2,12 +2,13 @@ import { overall } from "@academic-benchmark/engine";
 import type { PracticeMode } from "./Practice.tsx";
 import { useState } from "react";
 import { skillIdsFor, SUBJECTS, type Subject } from "./content.ts";
+import { Credits } from "./Credits.tsx";
 import { Labs } from "./labs/Labs.tsx";
 import { Practice } from "./Practice.tsx";
 import { Skills } from "./Skills.tsx";
 import { fmt, useProgress } from "./store.ts";
 
-export type View = "practice" | "labs" | "skills";
+export type View = "practice" | "labs" | "skills" | "credits";
 
 export function App() {
   const { progress, setProgress, reset } = useProgress();
@@ -70,6 +71,8 @@ export function App() {
             progress={progress}
             setProgress={setProgress}
           />
+        ) : view === "credits" ? (
+          <Credits />
         ) : view === "labs" ? (
           <Labs key={subject} subject={subject} progress={progress} setProgress={setProgress} />
         ) : (
@@ -86,6 +89,11 @@ export function App() {
           />
         )}
       </main>
+      <footer className="site-footer small muted">
+        <button className="link" onClick={() => setView("credits")}>
+          Credits and open-source licenses
+        </button>
+      </footer>
     </div>
   );
 }

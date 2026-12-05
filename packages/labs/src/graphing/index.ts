@@ -14,6 +14,8 @@ export interface Viewport {
   yMax: number;
   /** Grid and label spacing in world units (default 1). */
   step?: number;
+  /** Vertical grid spacing when it differs from `step`. */
+  stepY?: number;
 }
 
 /**
