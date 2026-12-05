@@ -7,18 +7,34 @@ skills:
   - id: chem.atomic-structure
     name: Atomic structure
     prereqs: [pre.integer-ops]
+    objective: "Describe atomic structure and isotopes."
+    success: ["Counts protons, neutrons and electrons", "Explains isotopes and average atomic mass"]
+    standards: [NGSS.HS-PS1-1]
   - id: chem.periodic-table
     name: Periodic table & trends
     prereqs: [chem.atomic-structure]
+    objective: "Use the periodic table to predict properties and trends."
+    success: ["Predicts trends in radius, ionization energy and electronegativity", "Relates group to valence electrons"]
+    standards: [NGSS.HS-PS1-1, NGSS.HS-PS1-2]
   - id: chem.reactions
     name: Balancing equations
     prereqs: [chem.periodic-table]
+    objective: "Balance chemical equations and classify reactions."
+    success: ["Balances equations by conserving atoms", "Identifies common reaction types"]
+    standards: [NGSS.HS-PS1-2, NGSS.HS-PS1-7]
   - id: chem.moles
     name: Moles & molar mass
     prereqs: [chem.reactions, quant.ratios-rates]
+    objective: "Convert between mass, moles and particles."
+    success: ["Uses molar mass and Avogadro's number", "Applies mole ratios in stoichiometry"]
+    standards: [NGSS.HS-PS1-7]
   - id: chem.gas-laws
     name: Gas laws
     prereqs: [chem.moles, alg.linear-equations]
+    objective: "Apply the gas laws."
+    success: ["Uses Boyle's, Charles's and the ideal gas law", "Converts temperatures to kelvin"]
   - id: chem.acids-bases
     name: Acids, bases & pH
     prereqs: [chem.reactions, alg.exponents-logs]
+    objective: "Describe acids, bases and pH."
+    success: ["Relates pH to hydrogen-ion concentration", "Predicts products of neutralization"]

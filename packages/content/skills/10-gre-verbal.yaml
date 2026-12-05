@@ -7,15 +7,30 @@ skills:
   - id: gre.vocabulary
     name: GRE vocabulary
     prereqs: [vocab.synonyms, vocab.antonyms]
+    objective: "Know advanced vocabulary at the level of the GRE."
+    success: ["Distinguishes look-alike words", "Matches words by precise meaning"]
+    standards: [CCSS.ELA-LITERACY.L.11-12.4, CCSS.ELA-LITERACY.L.11-12.6]
   - id: gre.text-completion
     name: Text completion
     prereqs: [verbal.sentence-completion, gre.vocabulary]
+    objective: "Complete complex texts with one or two blanks."
+    success: ["Uses the text's logic to predict each blank", "Checks the completed text is coherent"]
+    standards: [CCSS.ELA-LITERACY.L.11-12.4.A]
   - id: gre.sentence-equivalence
     name: Sentence equivalence
     prereqs: [gre.vocabulary]
+    objective: "Choose two words that give a sentence the same meaning."
+    success: ["Predicts the needed meaning first", "Selects a matching synonym pair, not a lone fit"]
+    standards: [CCSS.ELA-LITERACY.L.11-12.5.B]
   - id: gre.reading-comprehension
     name: Reading comprehension
     prereqs: [verbal.reading-inference]
+    objective: "Analyze purpose, structure and inference in academic passages."
+    success: ["Identifies the primary purpose", "Tells supported inferences from overreach"]
+    standards: [CCSS.ELA-LITERACY.RI.11-12.1, CCSS.ELA-LITERACY.RI.11-12.5]
   - id: gre.critical-reasoning
     name: Argument analysis
     prereqs: [verbal.logical-reasoning]
+    objective: "Analyze arguments: assumptions, strengtheners and weakeners."
+    success: ["Identifies the conclusion and evidence", "Finds the gap an answer exploits or fills"]
+    standards: [CCSS.ELA-LITERACY.RI.11-12.8]

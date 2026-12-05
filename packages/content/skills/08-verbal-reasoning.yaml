@@ -7,13 +7,24 @@ skills:
   - id: verbal.analogies
     name: Analogies
     prereqs: [vocab.synonyms, vocab.antonyms]
+    objective: "Identify the relationship in a word pair and find a matching pair."
+    success: ["States the relationship in a sentence", "Rejects pairs with a different or reversed relationship"]
+    standards: [CCSS.ELA-LITERACY.L.9-10.5]
   - id: verbal.sentence-completion
     name: Sentence completion
     prereqs: [vocab.context-clues]
+    objective: "Complete sentences using context and logic."
+    success: ["Uses signal words for contrast and cause", "Predicts a word before checking choices"]
+    standards: [CCSS.ELA-LITERACY.L.9-10.4.A]
   - id: verbal.reading-inference
     name: Reading inference
     prereqs: [vocab.context-clues]
-    standards: [CCSS.ELA-LITERACY.RI.9-10.1]
+    objective: "Draw inferences supported by a passage."
+    success: ["Cites details that support the inference", "Identifies main idea and author's purpose"]
+    standards: [CCSS.ELA-LITERACY.RI.9-10.1, CCSS.ELA-LITERACY.RI.9-10.2]
   - id: verbal.logical-reasoning
     name: Logical reasoning
     prereqs: [verbal.reading-inference]
+    objective: "Reason from premises to valid conclusions."
+    success: ["Distinguishes valid conclusions from plausible ones", "Spots common fallacies"]
+    standards: [CCSS.ELA-LITERACY.RI.9-10.8]

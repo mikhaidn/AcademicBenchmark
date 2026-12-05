@@ -7,16 +7,31 @@ skills:
   - id: mech.gears
     name: Gear trains, speed & torque
     prereqs: [quant.ratios-rates]
+    objective: "Calculate speed and torque through gear trains."
+    success: ["Uses tooth ratios for speed and torque", "Multiplies stage ratios in compound trains"]
+    standards: [ABET.SO-1]
   - id: mech.statics-trusses
     name: "Trusses: tension & compression"
     prereqs: [phys.forces]
+    objective: "Find forces in truss members."
+    success: ["Applies equilibrium at joints", "Identifies tension, compression and zero-force members"]
+    standards: [ABET.SO-1]
   - id: mech.beams
     name: Beam bending & stiffness
     description: How length, depth, width and load change how much a beam sags.
     prereqs: [mech.statics-trusses]
+    objective: "Predict how beam dimensions and loads affect bending."
+    success: ["Uses deflection scaling with length, width and depth", "Finds the maximum bending moment for simple cases"]
+    standards: [ABET.SO-1]
   - id: mech.moments
     name: Moments and rigid-body equilibrium
     prereqs: [phys.rotation, trig.vectors-2d]
+    objective: "Compute moments and apply rigid-body equilibrium."
+    success: ["Computes moments with the perpendicular distance", "Solves for unknown reactions"]
+    standards: [ABET.SO-1]
   - id: mech.centroids
     name: Centroids
     prereqs: [mech.moments, geom.area]
+    objective: "Locate centroids of composite shapes."
+    success: ["Uses symmetry", "Applies Σ(Ax)/ΣA, including holes as negative area"]
+    standards: [ABET.SO-1]

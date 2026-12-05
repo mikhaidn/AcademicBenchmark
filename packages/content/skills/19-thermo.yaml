@@ -7,18 +7,36 @@ skills:
   - id: thermo.heat-capacity
     name: Heat capacity & mixing
     prereqs: [phys.energy]
+    objective: "Calculate heat with specific heat and latent heat."
+    success: ["Uses Q = mcΔT", "Finds final temperatures when mixing"]
+    standards: [NGSS.HS-PS3-4, ABET.SO-1]
   - id: thermo.heat-transfer
     name: Cooling & heat flow rates
     prereqs: [thermo.heat-capacity]
+    objective: "Explain and estimate conduction, convection and radiation."
+    success: ["Identifies the dominant mode", "Applies Newton's law of cooling qualitatively"]
+    standards: [NGSS.HS-PS3-4, NGSS.MS-PS3-3, ABET.SO-1]
   - id: thermo.conduction
     name: Conduction & diffusion time
     prereqs: [thermo.heat-transfer]
+    objective: "Calculate conductive heat flow and diffusion times."
+    success: ["Uses P = kAΔT/d", "Scales soak-in time with thickness squared"]
+    standards: [NGSS.HS-PS3-4, ABET.SO-1]
   - id: thermo.cycles
     name: Heat engine cycles (P–V diagrams)
     prereqs: [thermo.heat-capacity, chem.gas-laws]
+    objective: "Analyze heat-engine cycles on P–V diagrams."
+    success: ["Finds work as area under or inside a path", "Applies the first law to processes"]
+    standards: [NGSS.HS-PS3-3, ABET.SO-1]
   - id: thermo.efficiency
     name: Efficiency limits (Carnot)
     prereqs: [thermo.cycles]
+    objective: "Apply efficiency limits to heat engines."
+    success: ["Computes Carnot efficiency in kelvin", "Relates work, heat in and heat out"]
+    standards: [NGSS.HS-PS3-3, ABET.SO-1]
   - id: thermo.entropy
     name: Entropy & the second law
     prereqs: [thermo.efficiency]
+    objective: "Apply entropy and the second law."
+    success: ["Computes ΔS = Q/T for reservoirs", "Predicts the direction of spontaneous processes"]
+    standards: [NGSS.HS-PS3-4, ABET.SO-1]

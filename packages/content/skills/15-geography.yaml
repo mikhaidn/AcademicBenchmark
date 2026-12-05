@@ -6,14 +6,29 @@ order: 15
 skills:
   - id: geo.continents-oceans
     name: Continents & oceans
+    objective: "Locate continents and oceans."
+    success: ["Names and places all continents and oceans", "Uses hemispheres to describe locations"]
+    standards: [C3.D2.Geo.2.6-8]
   - id: geo.map-skills
     name: Map skills
     prereqs: [geo.continents-oceans]
+    objective: "Read maps using scale, coordinates and time zones."
+    success: ["Uses latitude and longitude to locate places", "Converts map distances with a scale"]
+    standards: [C3.D2.Geo.1.6-8, C3.D2.Geo.3.6-8]
   - id: geo.physical
     name: Physical geography
     prereqs: [geo.continents-oceans]
+    objective: "Describe Earth's major physical features and processes."
+    success: ["Identifies landforms, rivers and biomes", "Relates hazards to plate boundaries"]
+    standards: [C3.D2.Geo.2.6-8, NGSS.MS-ESS2-2]
   - id: geo.us-states
     name: US states & capitals
+    objective: "Know US states, capitals and regions."
+    success: ["Names state capitals", "Places states by region and border"]
+    standards: [C3.D2.Geo.3.6-8]
   - id: geo.world-capitals
     name: World capitals
     prereqs: [geo.continents-oceans]
+    objective: "Know major world capitals."
+    success: ["Names capitals of major countries", "Places capitals on the right continent"]
+    standards: [C3.D2.Geo.3.6-8]

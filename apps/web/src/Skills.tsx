@@ -14,11 +14,12 @@ interface Props {
   onReview: () => void;
   onPlacement: () => void;
   onReset: () => void;
+  onStandards: () => void;
 }
 
 const hasPuzzles = (id: string) => content.templates.some((t) => templateSkills(t).some((s) => s.id === id));
 
-export function Skills({ subject, progress, setProgress, onPractice, onReview, onPlacement, onReset }: Props) {
+export function Skills({ subject, progress, setProgress, onPractice, onReview, onPlacement, onReset, onStandards }: Props) {
   const groups = groupsFor(subject);
   const started = groups.flatMap((g) => g.skills).filter((s) => progress.skills[s.id]?.attempted);
   const sorted = [...started].sort((a, b) => progress.skills[a.id]!.rating - progress.skills[b.id]!.rating);
@@ -72,8 +73,15 @@ export function Skills({ subject, progress, setProgress, onPractice, onReview, o
                 const pct = r ? Math.max(4, Math.min(100, (r - 1000) / 10)) : 0;
                 const playable = hasPuzzles(s.id);
                 return (
-                  <button key={s.id} className="skill-card" disabled={!playable} onClick={() => onPractice(s.id)} title={playable ? "Practice this topic" : "No puzzles yet"}>
+                  <button
+                    key={s.id}
+                    className="skill-card"
+                    disabled={!playable}
+                    onClick={() => onPractice(s.id)}
+                    title={[s.objective, ...s.success.map((c) => `• ${c}`), playable ? "" : "No puzzles yet"].filter(Boolean).join("\n")}
+                  >
                     <div className="skill-name">{s.name}</div>
+                    {s.objective && <div className="skill-obj">{s.objective}</div>}
                     <div className="between baseline">
                       <span className="rating">{fmt(r)}</span>
                       <span className="muted tiny">{st?.attempted ? `${st.solved} solved` : st?.placed ? "Placed (estimate)" : playable ? "Not started" : "Coming soon"}</span>
@@ -138,6 +146,10 @@ export function Skills({ subject, progress, setProgress, onPractice, onReview, o
       <DataPanel subject={subject} progress={progress} setProgress={setProgress} />
 
       <div className="footer muted small">
+        <button className="link" onClick={onStandards}>
+          What each skill means, and the standards it maps to
+        </button>
+        {" · "}
         Progress is saved in this browser only.{" "}
         <button
           className="link"

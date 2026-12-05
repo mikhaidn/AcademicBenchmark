@@ -7,18 +7,30 @@ skills:
   - id: calc2.integration-techniques
     name: Integration techniques
     prereqs: [calc1.chain-rule, calc1.product-rule]
+    objective: "Evaluate integrals with substitution and integration by parts."
+    success: ["Chooses a suitable method", "Evaluates definite integrals with correct limits"]
   - id: calc2.series
     name: Series
     prereqs: [calc1.limits-at-infinity]
+    objective: "Decide whether series converge and find sums of geometric series."
+    success: ["Applies standard convergence tests", "Sums a convergent geometric series"]
   - id: calc2.polar-parametric
     name: Polar & parametric
     prereqs: [calc1.chain-rule, trig.vectors-2d]
+    objective: "Work with polar and parametric curves."
+    success: ["Converts between polar and Cartesian forms", "Finds slopes and areas for parametric and polar curves"]
   - id: calc2.area-volume
     name: Area and volume by integration
     prereqs: [calc2.integration-techniques, geom.volume]
+    objective: "Find areas and volumes using integrals."
+    success: ["Sets up area between curves", "Sets up volumes with discs, washers or shells"]
   - id: calc2.taylor
     name: Taylor series
     prereqs: [calc2.series, calc1.trig-derivatives]
+    objective: "Build and use Taylor polynomials and series."
+    success: ["Writes Taylor coefficients from derivatives", "Uses a known series to approximate values"]
   - id: calc2.separable-odes
     name: Separable differential equations
     prereqs: [calc2.integration-techniques, alg.exponents-logs]
+    objective: "Solve separable differential equations."
+    success: ["Separates variables and integrates both sides", "Uses an initial condition to find the constant"]

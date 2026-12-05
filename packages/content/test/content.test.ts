@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkLock, ContentError, courseSkills, fill, generate, loadContent, readLock, updateLock } from "../src/index.ts";
+import { checkLock, ContentError, courseSkills, crosswalkReport, curriculumProblems, fill, generate, loadContent, readLock, updateLock } from "../src/index.ts";
 
 describe("repo content", () => {
   const pack = loadContent();
@@ -10,6 +10,21 @@ describe("repo content", () => {
   it("is valid and matches the lockfile", () => {
     expect(pack.templates.length).toBeGreaterThan(0);
     expect(checkLock(pack, readLock())).toEqual([]);
+  });
+
+  it("gives every skill an objective, success criteria and known standards frameworks", () => {
+    expect(curriculumProblems(pack.groups)).toEqual([]);
+    expect(curriculumProblems([{ skills: [{ id: "x", success: [], standards: ["FOO.1"] }] }])).toEqual([
+      "skill x: needs an objective",
+      "skill x: needs at least 2 success criteria",
+      "skill x: unknown standards framework in FOO.1",
+    ]);
+  });
+
+  it("builds a crosswalk that lists tagged codes and every objective", () => {
+    const md = crosswalkReport(pack.groups);
+    expect(md).toContain("| HSF.TF.A.2 | Unit circle |");
+    expect(md).toContain("**Chain rule:**");
   });
 
   it("generates deterministically from template@version + seed", () => {

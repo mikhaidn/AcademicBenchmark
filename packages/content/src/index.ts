@@ -6,3 +6,5 @@ export { readLock, checkLock, updateLock, writeLock, lockKey, type Lock } from "
 export { validateContent, type ValidationInput } from "./validate.ts";
 export { importPack, makePack, PACK_FORMAT, Calibration, type Pack, type PackEntry, type ImportResult } from "./pack.ts";
 export { bankDepth, depthReport, distinctInstances, MIN_TEMPLATES, MIN_INSTANCES, type SkillDepth } from "./depth.ts";
+export { FRAMEWORKS, frameworkOf, shortCode, curriculumProblems, type Framework } from "./standards.ts";
+export { crosswalkReport } from "./crosswalk.ts";

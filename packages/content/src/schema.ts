@@ -14,7 +14,11 @@ export const Skill = z.object({
   description: z.string().optional(),
   /** Skills that should be solid before this one. Forms a DAG across all files. */
   prereqs: z.array(Id).default([]),
-  /** Optional external standards codes (e.g. Common Core), for later mapping. */
+  /** Learning objective, one sentence: what a student who has this skill can do. */
+  objective: z.string().min(1).optional(),
+  /** Observable success criteria (2-4) that show the objective is met. */
+  success: z.array(z.string().min(1)).default([]),
+  /** External standards codes, prefixed by framework (see standards.ts): `CCSS.MATH.CONTENT.HSF.TF.A.2`, `NGSS.HS-PS2-1`. */
   standards: z.array(z.string()).default([]),
 });
 

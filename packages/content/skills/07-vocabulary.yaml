@@ -6,13 +6,21 @@ order: 7
 skills:
   - id: vocab.synonyms
     name: Synonyms
-    standards: [CCSS.ELA-LITERACY.L.7.5.B]
+    objective: "Choose words with the closest meaning."
+    success: ["Matches meaning and tone", "Uses roots and affixes to decode unfamiliar words"]
+    standards: [CCSS.ELA-LITERACY.L.7.5.B, CCSS.ELA-LITERACY.L.7.4.B]
   - id: vocab.antonyms
     name: Antonyms
+    objective: "Choose words with the opposite meaning."
+    success: ["Defines the word before looking for its opposite", "Avoids synonym traps"]
     standards: [CCSS.ELA-LITERACY.L.7.5.B]
   - id: vocab.context-clues
     name: Words in context
+    objective: "Work out word meanings from context."
+    success: ["Uses definition, example and contrast clues", "Chooses the meaning that fits the sentence"]
     standards: [CCSS.ELA-LITERACY.L.7.4.A]
   - id: vocab.grammar-usage
     name: Grammar & usage
-    standards: [CCSS.ELA-LITERACY.L.7.1]
+    objective: "Apply standard grammar and usage."
+    success: ["Makes subjects and verbs agree", "Chooses correct pronouns and commonly confused words"]
+    standards: [CCSS.ELA-LITERACY.L.7.1, CCSS.ELA-LITERACY.L.8.1]
