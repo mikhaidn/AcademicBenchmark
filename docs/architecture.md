@@ -27,6 +27,17 @@
    `planned` topics the site doesn't cover yet. Skills can sit in several
    courses and ratings stay per skill, so progress comes for free and the
    `planned` lists are the content backlog. Course prereqs form their own DAG.
+8. **"Mastered" is only claimed for what was tested.** A test-out check
+   certifies a unit or course only when the skills it actually asked cover at
+   least 80% of the blueprint (skills plus `planned` topics) and touch every
+   unit (`packages/engine/src/coverage.ts`). Anything less is a "partial
+   check": it updates ratings and skips Section 0 but awards no badge. A pass
+   stores the skills it tested, and certification is re-judged against the
+   course as it is now, so a course that grows can't keep an old, narrower
+   pass. A pass lifts a skill to the bar only after 2+ correct answers with no
+   misses. Records can be rebuilt from exam-tagged attempts, so they travel
+   with exported progress. The same coverage measure is the "x% built" figure
+   on every course.
 
 ## Deliberately deferred (noise for now)
 

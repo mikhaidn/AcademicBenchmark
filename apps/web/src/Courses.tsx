@@ -1,13 +1,12 @@
-import { courseSkills, templateSkills, type Course, type CourseStage, type Primer } from "@academic-benchmark/content/browser";
-import { FINAL_LAB_ITEMS, FINAL_MAX_ITEMS, LAB_ONLY_UNIT_ITEMS, masteryPlan, retakeAt, UNIT_ITEMS_PER_SKILL, UNIT_LAB_ITEMS, UNIT_MAX_ITEMS } from "@academic-benchmark/engine";
-import { challengeTags } from "@academic-benchmark/labs";
+import { courseSkills, type Course, type CourseStage, type Primer } from "@academic-benchmark/content/browser";
+import { CERTIFY_COVERAGE, pct, retakeAt } from "@academic-benchmark/engine";
 import { LABS } from "@academic-benchmark/labs";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { content, skillById } from "./content.ts";
+import { courseBuilt, courseMastered, finalCheck, passed, playable, unitCheck, unitMastered, unitPassed, type CheckSpec } from "./mastery.ts";
 import { inTime } from "./review.ts";
 import { fmt, type Progress } from "./store.ts";
-import { benchFor } from "./labs/workbench.ts";
-import { TestOut, type LabChoice, type LabSpec } from "./TestOut.tsx";
+import { TestOut, type LabSpec } from "./TestOut.tsx";
 
 const STAGES: { id: CourseStage; name: string; note: string }[] = [
   { id: "elementary", name: "Elementary", note: "Grades 3-5" },
@@ -20,7 +19,6 @@ const STAGES: { id: CourseStage; name: string; note: string }[] = [
 const courses = content.courses;
 const courseById = new Map(courses.map((c) => [c.id, c]));
 const labById = new Map(LABS.map((l) => [l.id, l]));
-const playable = new Set(content.templates.flatMap((t) => templateSkills(t).map((s) => s.id)));
 /** Courses that list this one as a prereq. */
 const leadsTo = (id: string) => courses.filter((c) => c.prereqs.includes(id));
 
@@ -29,36 +27,6 @@ const known = (progress: Progress, id: string) => {
   const st = progress.skills[id];
   return st?.attempted || st?.placed ? st.rating : undefined;
 };
-
-/** Puzzle-playable skills, in order, that a test-out check can ask about. */
-const testable = (ids: string[]) => [...new Set(ids.filter((id) => playable.has(id)))];
-/** Lab challenges from these labs whose primary skill is one of these skills. */
-const labChoices = (labIds: string[], skills: string[]): LabChoice[] =>
-  [...new Set(labIds)].flatMap((id) => {
-    const lab = labById.get(id);
-    if (!lab || !benchFor(lab)) return [];
-    return lab.challenges.filter((ch) => skills.includes(challengeTags(ch)[0]!.id)).map((challenge) => ({ lab, challenge }));
-  });
-type CourseUnitT = Course["units"][number];
-/** The lab part of a unit check: one challenge next to puzzles, a few when the unit is labs-only. */
-function unitLabs(u: CourseUnitT): LabSpec {
-  const choices = labChoices(u.labs, u.skills);
-  const puzzles = testable(u.skills).length > 0;
-  return { choices, count: Math.min(choices.length, puzzles ? UNIT_LAB_ITEMS : LAB_ONLY_UNIT_ITEMS), prefer: u.skills.filter((id) => !playable.has(id)) };
-}
-/** A unit has a check if it has puzzles or lab challenges to ask. */
-const unitCheckable = (u: CourseUnitT) => testable(u.skills).length > 0 || unitLabs(u).count > 0;
-const unitKey = (c: Course, i: number) => `${c.id}/u${i}`;
-const finalKey = (c: Course) => `${c.id}/final`;
-const passed = (progress: Progress, key: string) => !!progress.mastery?.[key]?.passedAt;
-/** A unit is mastered by passing its own check or the course final. */
-export const unitMastered = (c: Course, i: number, progress: Progress) => passed(progress, unitKey(c, i)) || passed(progress, finalKey(c));
-/** A course is mastered by its final, or by passing every unit that has a check. */
-export function courseMastered(c: Course, progress: Progress) {
-  if (passed(progress, finalKey(c))) return true;
-  const units = c.units.map((u, i) => i).filter((i) => unitCheckable(c.units[i]!));
-  return units.length > 0 && units.every((i) => unitMastered(c, i, progress));
-}
 
 export function courseStatus(c: Course, progress: Progress) {
   const skills = courseSkills(c);
@@ -117,7 +85,9 @@ function CourseCard({ c, progress, onOpen }: { c: Course; progress: Progress; on
           <span className="chip tiny done-chip">Done</span>
         ) : null}
       </div>
-      <div className="muted tiny">{c.equivalent}</div>
+      <div className="muted tiny">
+        {c.equivalent} · <BuiltNote ratio={courseBuilt(c).ratio} />
+      </div>
       {s.total > 0 && (
         <>
           <Progressbar met={s.met} total={s.total} />
@@ -139,7 +109,8 @@ function Catalog({ progress, setCourseId, onPlacement }: Props) {
         <h1>Courses</h1>
         <div className="muted">
           Course equivalents from middle school through a first year of engineering school. Each course is a set of topics from the skill tree, so
-          puzzles and labs anywhere on the site count toward it.
+          puzzles and labs anywhere on the site count toward it. "Built" is the share of a course's topics that have puzzles or labs so far; a
+          course can only be marked Mastered by a check that covers at least {pct(CERTIFY_COVERAGE)}% of it.
         </div>
       </div>
 
@@ -223,15 +194,13 @@ function CourseLinks({ label, ids, progress, setCourseId }: { label: string; ids
 
 function CoursePage(props: Props & { course: Course }) {
   const { course: c, progress, setProgress, setCourseId, onPractice, onLab } = props;
-  const [exam, setExam] = useState<{ key: string; title: string; plan: string[]; labs: LabSpec }>();
+  const [exam, setExam] = useState<{ key: string; title: string; plan: string[]; labs: LabSpec; certifies: boolean }>();
+  const built = courseBuilt(c);
   const s = courseStatus(c, progress);
   const mastered = courseMastered(c, progress);
   const primerLocked = !!c.primer && !progress.primers?.[c.id];
-  const finalSkills = testable(courseSkills(c));
-  const finalPlan = masteryPlan(finalSkills, 1, FINAL_MAX_ITEMS);
-  const finalChoices = labChoices(c.units.flatMap((u) => u.labs), courseSkills(c));
-  const finalLabs: LabSpec = { choices: finalChoices, count: Math.min(finalChoices.length, FINAL_LAB_ITEMS), prefer: courseSkills(c).filter((id) => !playable.has(id)) };
-  const finalCount = (finalSkills.length ? finalPlan.length : 0) + finalLabs.count;
+  const final = finalCheck(c);
+  const start = (k: CheckSpec) => setExam({ key: k.key, title: k.title, plan: k.plan, labs: k.labs, certifies: k.offered.certifies });
   if (exam)
     return (
       <TestOut
@@ -241,6 +210,7 @@ function CoursePage(props: Props & { course: Course }) {
         plan={exam.plan}
         labs={exam.labs}
         bar={c.threshold}
+        certifies={exam.certifies}
         progress={progress}
         setProgress={setProgress}
         onClose={() => {
@@ -259,7 +229,9 @@ function CoursePage(props: Props & { course: Course }) {
         <h1>
           {c.name} {mastered && <span className="chip mastered-chip">Mastered</span>}
         </h1>
-        <div className="muted">{c.equivalent}</div>
+        <div className="muted">
+          {c.equivalent} · <BuiltNote ratio={built.ratio} />
+        </div>
       </div>
       <section className="card">
         <div>{c.summary}</div>
@@ -276,13 +248,14 @@ function CoursePage(props: Props & { course: Course }) {
         ) : (
           <div className="muted small">This course is planned: the topics below aren't on the site yet.</div>
         )}
-        {c.units.filter(unitCheckable).length > 1 && finalCount > 0 && (
+        {c.units.filter((_, i) => unitCheck(c, i).count > 0).length > 1 && final.count > 0 && (
           <TestOutButton
-            label={`Test out of the course (${finalCount} questions${finalLabs.count ? `, ${finalLabs.count} in labs` : ""})`}
-            examKey={finalKey(c)}
+            label={`${final.offered.certifies ? "Test out of the course" : "Take a partial course check"} (${final.count} questions${final.labs.count ? `, ${final.labs.count} in labs` : ""})`}
+            check={final}
+            scope="course"
             progress={progress}
-            done={passed(progress, finalKey(c))}
-            onStart={() => setExam({ key: finalKey(c), title: c.name, plan: finalSkills.length ? finalPlan : [], labs: finalLabs })}
+            done={mastered}
+            onStart={() => start(final)}
           />
         )}
         <CourseLinks label="Builds on" ids={c.prereqs} progress={progress} setCourseId={setCourseId} />
@@ -293,9 +266,8 @@ function CoursePage(props: Props & { course: Course }) {
 
       {c.units.map((u, i) => {
         const unitDone = unitMastered(c, i, progress);
-        const locked = primerLocked && !unitDone && !mastered;
-        const unitSkills = testable(u.skills);
-        const labSpec = unitLabs(u);
+        const locked = primerLocked && !unitPassed(c, i, progress) && !mastered;
+        const check = unitCheck(c, i);
         return (
         <section key={u.name} className="card checkpoint">
           <div className="between wrap baseline">
@@ -352,13 +324,14 @@ function CoursePage(props: Props & { course: Course }) {
               <strong>Not on the site yet:</strong> {u.planned.join(", ")}.
             </div>
           )}
-          {(unitSkills.length > 0 || labSpec.count > 0) && (
+          {check.count > 0 && (
             <TestOutButton
-              label="Already know this? Test out"
-              examKey={unitKey(c, i)}
+              label={check.offered.certifies ? "Already know this? Test out" : "Take a partial unit check"}
+              check={check}
+              scope="unit"
               progress={progress}
               done={unitDone}
-              onStart={() => setExam({ key: unitKey(c, i), title: u.name, plan: unitSkills.length ? masteryPlan(unitSkills, UNIT_ITEMS_PER_SKILL, UNIT_MAX_ITEMS) : [], labs: labSpec })}
+              onStart={() => start(check)}
             />
           )}
         </section>
@@ -368,10 +341,34 @@ function CoursePage(props: Props & { course: Course }) {
   );
 }
 
+/** "62% built": the share of a course's topics that have anything to practice or assess. */
+function BuiltNote({ ratio }: { ratio: number }) {
+  return (
+    <span title="Share of this course's topics, including ones not on the site yet, that have puzzles or lab challenges">
+      {pct(ratio)}% built
+    </span>
+  );
+}
+
+/** What a check would cover, and why a partial check can't award "Mastered". */
+function coverageNote(check: CheckSpec, scope: "unit" | "course"): string {
+  const o = check.offered;
+  const covers = `Covers ${o.covered} of ${o.topics} topic${o.topics === 1 ? "" : "s"}${o.planned ? ` (${o.planned} not on the site yet)` : ""}.`;
+  if (o.certifies) return covers;
+  return `${covers} A ${scope} check must cover ${pct(CERTIFY_COVERAGE)}%${scope === "course" ? " and every unit" : ""} to award Mastered, so passing this one updates your ratings and skips Section 0, but won't mark the ${scope} mastered.`;
+}
+
 /** Start a check, or say when a failed one can be retaken. */
-function TestOutButton({ label, examKey, progress, done, onStart }: { label: string; examKey: string; progress: Progress; done: boolean; onStart: () => void }) {
+function TestOutButton({ label, check, scope, progress, done, onStart }: { label: string; check: CheckSpec; scope: "unit" | "course"; progress: Progress; done: boolean; onStart: () => void }) {
   if (done) return null;
-  const rec = progress.mastery?.[examKey];
+  const rec = progress.mastery?.[check.key];
+  if (rec?.passedAt && !check.offered.certifies)
+    return (
+      <div className="testout">
+        <span className="chip tiny">Partial check passed</span>
+        <span className="muted small">{coverageNote(check, scope)}</span>
+      </div>
+    );
   const wait = retakeAt(rec) - Date.now();
   return (
     <div className="testout">
@@ -384,7 +381,9 @@ function TestOutButton({ label, examKey, progress, done, onStart }: { label: str
           <button className="secondary" onClick={onStart}>
             {label}
           </button>
-          <span className="muted small">Mixed questions, no hints, pass at 80%. {rec ? `Best so far ${Math.round(rec.best * 100)}%.` : "Skips Section 0 for this part."}</span>
+          <span className="muted small">
+            Mixed questions, no hints, pass at 80%. {coverageNote(check, scope)} {rec ? `Best so far ${Math.round(rec.best * 100)}%.` : ""}
+          </span>
         </>
       )}
     </div>

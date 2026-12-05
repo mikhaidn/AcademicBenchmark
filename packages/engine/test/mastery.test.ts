@@ -1,6 +1,6 @@
 import { courseSkills, loadContent, templateSkills } from "@academic-benchmark/content";
 import { describe, expect, it } from "vitest";
-import { labPicks, MASTERY_COOLDOWN, masteryBoost, masteryItems, masteryPassed, masteryPlan, MIN_ITEMS, recordMastery, retakeAt, templatesOf } from "../src/index.ts";
+import { coverage, labPicks, MASTERY_COOLDOWN, masteryBoost, masteryFromAttempts, masteryItems, masteryPassed, masteryPlan, mergeMastery, MIN_ITEMS, recordMastery, retakeAt, templatesOf } from "../src/index.ts";
 
 const pack = loadContent();
 const templates = templatesOf(pack);
@@ -42,10 +42,50 @@ describe("mastery checks", () => {
     expect(after.best).toBe(1);
   });
 
-  it("lifts solved skills to the bar but leaves missed and already-strong skills alone", () => {
+  it("lifts a skill only after two or more correct answers and no misses", () => {
     const skills = { a: { rating: 1100, attempted: 3, solved: 1 }, b: { rating: 1500, attempted: 9, solved: 8 }, c: { rating: 1000, attempted: 2, solved: 0 } };
-    const boost = masteryBoost(skills, ["a", "b", "d"], 1300);
-    expect(boost).toEqual({ a: { rating: 1300, attempted: 3, solved: 1 }, d: { rating: 1300, attempted: 0, solved: 0 } });
+    const r = (skill: string, correct: boolean) => ({ skill, correct });
+    const boost = masteryBoost(skills, [r("a", true), r("a", true), r("b", true), r("b", true), r("c", true), r("c", false), r("d", true), r("e", true), r("e", true)], 1300);
+    // a: 2/2 lifted; b: already above; c: one miss; d: only one item; e: new skill, 2/2.
+    expect(boost).toEqual({ a: { rating: 1300, attempted: 3, solved: 1 }, e: { rating: 1300, attempted: 0, solved: 0 } });
+  });
+
+  it("keeps the skills tested in passing attempts, and merges records", () => {
+    const fail = recordMastery(undefined, 1, 4, 1000, ["a", "b"]);
+    expect(fail.covered).toBeUndefined();
+    const pass = recordMastery(fail, 4, 4, 2000, ["a", "c"]);
+    expect(pass.covered).toEqual(["a", "c"]);
+    const again = recordMastery(pass, 5, 5, 3000, ["d"]);
+    expect(again.covered).toEqual(["a", "c", "d"]);
+    expect(mergeMastery({ lastAt: 5, best: 0.5 }, { lastAt: 3, best: 0.9, passedAt: 3, covered: ["x"] })).toEqual({ lastAt: 5, best: 0.9, passedAt: 3, covered: ["x"] });
+  });
+
+  it("rebuilds check records from exam-tagged attempts", () => {
+    const at = (exam: string | undefined, t: number, skill: string, correct: boolean) => ({ exam, at: t, skill, correct });
+    const recs = masteryFromAttempts([
+      at("c/final", 10, "a", true),
+      at("c/final", 10, "b", false),
+      at(undefined, 11, "a", true),
+      at("c/final", 20, "a", true),
+      at("c/final", 20, "b", true),
+      at("c/u0", 30, "a", true),
+    ]);
+    expect(recs["c/final"]).toEqual({ lastAt: 20, best: 1, passedAt: 20, covered: ["a", "b"] });
+    expect(recs["c/u0"]!.passedAt).toBe(30);
+  });
+
+  it("certifies only checks that cover 80% of topics and every unit", () => {
+    const units = [
+      { skills: ["a", "b"], planned: [] },
+      { skills: ["c", "d"], planned: ["later"] },
+    ];
+    expect(coverage(units, ["a", "b", "c", "d"]).certifies).toBe(true); // 4 of 5
+    expect(coverage(units, ["a", "b", "c"]).certifies).toBe(false); // 3 of 5
+    const noUnit2 = coverage([{ skills: ["a", "b", "c", "d"], planned: [] }, { skills: [], planned: ["x"] }], ["a", "b", "c", "d"]);
+    expect(noUnit2.ratio).toBe(0.8);
+    expect(noUnit2.certifies).toBe(false);
+    expect(noUnit2.uncoveredUnits).toEqual([1]);
+    expect(coverage([], []).certifies).toBe(false);
   });
 
   it("picks distinct lab challenges, covering lab-only skills first", () => {

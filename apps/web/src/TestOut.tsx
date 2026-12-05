@@ -1,5 +1,5 @@
 import { generate, hashOf, templateSkills, type Instance, type Template } from "@academic-benchmark/content/browser";
-import { checkAnswer, labPicks, masteryBoost, masteryItems, masteryPassed, MASTERY_PASS, rate, rateTags, recordMastery, retakeAt, START_RATING } from "@academic-benchmark/engine";
+import { BOOST_MIN_CORRECT, checkAnswer, labPicks, masteryBoost, masteryItems, masteryPassed, MASTERY_PASS, rate, rateTags, recordMastery, retakeAt, START_RATING } from "@academic-benchmark/engine";
 import { challengeKey, challengeTags, type Challenge, type Feedback, type Lab } from "@academic-benchmark/labs";
 import { Suspense, useState, type Dispatch, type SetStateAction } from "react";
 import { benchFor } from "./labs/workbench.ts";
@@ -69,13 +69,15 @@ interface Props {
   plan: string[];
   labs?: LabSpec;
   bar: number;
+  /** Whether a pass of this check certifies "Mastered" (it covers enough of its blueprint). */
+  certifies: boolean;
   progress: Progress;
   setProgress: Dispatch<SetStateAction<Progress>>;
   onClose: () => void;
 }
 
 /** A test-out check: fresh items, no hints, no feedback until the end. */
-export function TestOut({ examKey, title, plan, labs, bar, progress, setProgress, onClose }: Props) {
+export function TestOut({ examKey, title, plan, labs, bar, certifies, progress, setProgress, onClose }: Props) {
   const [items, setItems] = useState<Item[]>(() => build(plan, labs, bar, progress.puzzleRatings));
   const [warn, setWarn] = useState<string>();
   const [at, setAt] = useState(0);
@@ -119,13 +121,14 @@ export function TestOut({ examKey, title, plan, labs, bar, progress, setProgress
           exam: examKey,
         });
       }
-      if (passed) Object.assign(skills, masteryBoost(skills, all.filter((i) => i.correct).map(skillOf), bar));
+      const results = all.map((i) => ({ skill: skillOf(i), correct: !!i.correct }));
+      if (passed) Object.assign(skills, masteryBoost(skills, results, bar));
       return {
         ...p,
         skills,
         puzzleRatings,
         attempts: [...p.attempts, ...records].slice(-2000),
-        mastery: { ...p.mastery, [examKey]: recordMastery(p.mastery?.[examKey], correct, all.length, now) },
+        mastery: { ...p.mastery, [examKey]: recordMastery(p.mastery?.[examKey], correct, all.length, now, results.map((r) => r.skill)) },
       };
     });
     setDone(true);
@@ -183,11 +186,11 @@ export function TestOut({ examKey, title, plan, labs, bar, progress, setProgress
         <div className={passed ? "banner ok" : "banner bad"} role="status">
           <div className="grow">
             <div className="banner-title">
-              {passed ? "Passed: mastered." : "Not this time."} {correct} of {items.length} right ({Math.round((100 * correct) / items.length)}%).
+              {passed ? (certifies ? "Passed: mastered." : "Passed the partial check.") : "Not this time."} {correct} of {items.length} right ({Math.round((100 * correct) / items.length)}%).
             </div>
             <div className="small">
               {passed
-                ? `Topics you got right are now at least ${fmt(bar)}. They'll still come back in the review queue as they go stale.`
+                ? `${certifies ? "" : "This check doesn't cover enough of the material to mark it mastered. "}Topics you answered right at least ${BOOST_MIN_CORRECT} times, with no misses, are now at least ${fmt(bar)}; the rest keep the ratings you earned. They'll still come back in the review queue as they go stale.`
                 : `You need ${Math.round(MASTERY_PASS * 100)}% to pass. Your answers still counted toward your ratings. You can retake ${reopen > Date.now() ? inTime(reopen - Date.now()) : "now"}.`}
             </div>
           </div>
