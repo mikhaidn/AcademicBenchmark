@@ -1,0 +1,37 @@
+id: sd.peak-qps
+version: 1
+skills:
+- sd.estimation
+rating: 1450
+format: text
+instruction: Estimate the peak QPS
+params:
+  d:
+    choice:
+    - 1
+    - 2
+    - 5
+    - 10
+    - 20
+    - 50
+    - 100
+  r:
+    int:
+    - 2
+    - 30
+  k:
+    choice:
+    - 2
+    - 3
+    - 5
+    - 10
+prompt: '{d} million daily active users each make {r} requests a day, and the busiest minute runs at {k}× the daily average. Using 1 day ≈ 100,000 seconds, what peak QPS should you design for?'
+answer:
+  kind: number
+  latex: '{d * r * 10 * k}'
+  tolerance: 0.01
+hints:
+- Find the average first, then multiply by the peak factor. Capacity is planned for the peak, not the average.
+solution:
+- Average = {d} × 10⁶ × {r} ÷ 10⁵ = {d * r * 10} QPS.
+- Peak = {k} × {d * r * 10} = {d * r * 10 * k} QPS.

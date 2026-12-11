@@ -1,0 +1,35 @@
+id: sd.quorum-tolerance
+version: 1
+skills:
+- sd.replication
+rating: 1550
+format: text
+instruction: Count the failures the quorum survives
+params:
+  n:
+    choice:
+    - 3
+    - 5
+    - 7
+    - 9
+  w:
+    int:
+    - 1
+    - 9
+  r:
+    int:
+    - 1
+    - 9
+constraints:
+- w <= n
+- r <= n
+- r + w > n
+prompt: With N = {n} replicas, W = {w} and R = {r}, how many replicas can be down at once while both reads and writes still succeed?
+answer:
+  kind: number
+  latex: '{n - max(r, w)}'
+hints:
+- Writes need W live replicas and reads need R. The larger of the two is the binding one.
+solution:
+- Writes tolerate {n - w} failures and reads tolerate {n - r}.
+- Both succeed with up to {n - max(r, w)} down.

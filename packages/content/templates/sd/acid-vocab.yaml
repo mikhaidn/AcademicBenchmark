@@ -1,0 +1,26 @@
+id: sd.acid-vocab
+version: 1
+skills:
+- sd.transactions
+rating: 1350
+format: text
+instruction: Match the guarantee
+prompt: '[[q]]'
+variants:
+- {q: 'Which ACID property means a transaction either fully happens or not at all?', right: Atomicity, w1: Consistency, w2: Isolation, w3: Durability, why: Atomicity is all-or-nothing on failure.}
+- {q: 'Which ACID property means committed data survives a crash?', right: Durability, w1: Atomicity, w2: Isolation, w3: Consistency, why: Durability comes from the WAL and replication.}
+- {q: 'Which ACID property is about concurrent transactions not interfering?', right: Isolation, w1: Atomicity, w2: Durability, w3: Consistency, why: Isolation levels define how much interference is allowed.}
+- {q: 'Which ACID property is really the application''s invariants, like “debits equal credits”?', right: Consistency, w1: Atomicity, w2: Isolation, w3: Durability, why: The C is mostly the application's job; the database helps with constraints.}
+- {q: 'What does “serializable” isolation promise?', right: The result equals some one-at-a-time order of the transactions, w1: Transactions run on one thread, w2: Reads always see the latest write globally, w3: No locks are ever taken, why: 'Serializability is about equivalence to a serial order, not actual serial execution.'}
+- {q: 'What is a snapshot in snapshot isolation?', right: A consistent view of the database as of the transaction's start, w1: A backup file, w2: A copy of the WAL, w3: A cache entry, why: MVCC keeps old versions so readers see a stable point in time.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'A: all or nothing. C: invariants. I: concurrency. D: survives crashes.'
+solution:
+- '[[why]]'

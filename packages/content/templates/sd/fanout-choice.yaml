@@ -1,0 +1,28 @@
+id: sd.fanout-choice
+version: 1
+skills:
+- sd.tradeoffs
+- id: sd.caching
+  weight: 0.3
+rating: 1700
+format: text
+instruction: Choose the feed strategy
+prompt: '[[q]]'
+variants:
+- {q: A social feed where the median user follows 200 accounts and most accounts have a few hundred followers., right: 'Fan-out on write: push each post into followers'' precomputed timelines', w1: Fan-out on read for everyone, w2: Query all followed accounts on every scroll with no cache, w3: Email each post to followers, why: 'Writes are cheap to fan out when follower counts are modest, and reads become a single lookup.'}
+- {q: A celebrity with 50 million followers posts., right: Don't fan out their posts; merge them in at read time (hybrid), w1: Write the post into 50 million timelines synchronously, w2: Rate limit the celebrity, w3: Drop the post for most followers, why: Fanning out huge accounts creates massive write spikes; pull them at read time instead.}
+- {q: 'Most users open the app rarely, and timelines are big.', right: 'Lean toward fan-out on read, or only precompute for active users', w1: Precompute timelines for everyone on every post, w2: Store timelines in the browser only, w3: Disable the feed for inactive users, why: Precomputing timelines nobody reads wastes writes and storage.}
+- {q: 'Feed reads must be under 50 ms p99 and the read:write ratio is 1000:1.', right: Precompute timelines (fan-out on write) and cache them, w1: Compute the feed with joins at read time, w2: Fan out on read with no caching, w3: Read from a data warehouse, why: Heavy reads plus tight latency favor doing the work at write time.}
+- {q: A notification system must send one alert to 10 million users., right: Enqueue the fan-out and process it asynchronously in batches, w1: Loop over 10 million users inside the API request, w2: Send one huge request to the push provider, w3: Fan out on read when users open the app, why: 'Large fan-outs belong in a queue with workers, retries and rate limits.'}
+- {q: A group chat with 10 members vs a broadcast channel with 2 million subscribers., right: Fan out on write for small groups; fan out on read for huge channels, w1: Fan out on write for both, w2: Fan out on read for both, w3: Disable large channels, why: 'The right answer depends on the fan-out factor, so many systems use both.'}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Compare follower counts, read:write ratio and latency targets. Hybrids are common.
+solution:
+- '[[why]]'

@@ -1,0 +1,28 @@
+id: sd.breaks-first
+version: 1
+skills:
+- sd.design-review
+- id: sd.estimation
+  weight: 0.3
+rating: 1850
+format: text
+instruction: Predict what breaks first at 10x
+passage: '[[pas]]'
+prompt: '[[q]]'
+variants:
+- {pas: 'URL shortener: one Postgres primary (5k writes/s max), 3 read replicas (20k reads/s each), Redis cache with 95% hit rate. Today: 500 writes/s, 50k reads/s.', q: 'Traffic grows 10x. What breaks first?', right: 'The primary''s write capacity (5,000 writes/s at 10x is exactly its max)', w1: Read replicas, w2: The Redis cache, w3: Network bandwidth, why: 'At 10x: 5,000 writes/s hits the primary''s limit; reads reaching replicas are 25k/s across 60k of capacity.'}
+- {pas: 'Chat gateway: 4 servers, each holding up to 250k WebSocket connections. Today: 100k concurrent users.', q: 'Traffic grows 10x. What breaks first?', right: 'Gateway connections: 1M users at 10x fills all 4 servers exactly, with no headroom for failure', w1: Message storage, w2: The DNS, w3: CPU on the database, why: '10x = 1M connections = 4 × 250k, zero spare capacity.'}
+- {pas: 'Feed: fan-out on write into Redis timelines; the largest account has 200k followers. Today: 50 posts/s average.', q: 'Traffic grows 10x. What breaks first?', right: 'Fan-out write volume, especially from the largest accounts (10x posts × 200k follower writes)', w1: Feed read latency, w2: The posts table size, w3: TLS handshakes, why: Fan-out on write multiplies each post by follower count; big accounts dominate.}
+- {pas: 'Kafka pipeline: topic with 12 partitions, consumers process 2k msgs/s each. Today: 4k msgs/s with 12 consumers.', q: 'Traffic grows 10x. What breaks first?', right: 'Consumer parallelism: 40k msgs/s needs 20 consumers but 12 partitions cap the group at 12 (24k/s)', w1: Broker disk, w2: Producer CPU, w3: Network, why: Partition count caps parallelism; plan it with growth in mind.}
+- {pas: 'Search: Elasticsearch cluster at 30% CPU, fed by CDC; Postgres primary at 50% CPU handling all writes.', q: 'Traffic grows 10x. What breaks first?', right: 'The Postgres primary: 50% CPU at 1x is far past capacity at 10x', w1: Elasticsearch, w2: The CDC connector, w3: The CDN, why: The resource with the least headroom relative to growth breaks first.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Multiply today's load by 10 and compare against each component's capacity; the smallest headroom wins.
+solution:
+- '[[why]]'

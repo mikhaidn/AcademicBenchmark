@@ -1,0 +1,26 @@
+id: sd.time-budget
+version: 1
+skills:
+- sd.pacing
+rating: 1450
+format: text
+instruction: Budget the round
+prompt: '[[q]]'
+variants:
+- {q: 'In a 45-minute round, roughly how long should requirements take?', right: 5-8 minutes, w1: 15-20 minutes, w2: 1 minute, w3: Half the round, why: 'Long enough to pin down scale and what failure is unacceptable, short enough to leave room for deep dives.'}
+- {q: 'Roughly how long should back-of-envelope estimates take?', right: About 3 minutes, w1: 15 minutes, w2: 'None, ever', w3: Until every number is exact, why: Only the math that changes a decision.}
+- {q: 'Which part of the round should get the most time?', right: Deep dives into 2-3 hard parts, w1: Estimates, w2: Listing technologies, w3: Drawing every box in the high-level design, why: Deep dives are most of the score.}
+- {q: 'What should the first high-level design look like?', right: 'The simplest version that works end to end, with its bottleneck named', w1: Every component you'd ever need, w2: Only the database schema, w3: A list of microservices with no data flow, why: 'Start simple, then evolve it where the numbers say it breaks.'}
+- {q: 'What belongs in the last 2-3 minutes?', right: Restate your trade-offs and what you'd revisit with more time or data, w1: Start a new deep dive, w2: Apologize for gaps, w3: Ask about the team's tech stack only, why: Ending with trade-offs shows judgment.}
+- {q: 'When should failure modes and operations come up?', right: 'After the deep dives: what breaks at 10x, retries, degradation, observability, rollout', w1: Never; interviewers don't care, w2: Before requirements, w3: Only if asked directly, why: Seniors volunteer the failure story.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Requirements 5-8 min, estimates ~3, then design; most time goes to deep dives.
+solution:
+- '[[why]]'

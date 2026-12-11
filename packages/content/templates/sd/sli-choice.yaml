@@ -1,0 +1,26 @@
+id: sd.sli-choice
+version: 1
+skills:
+- sd.reliability
+rating: 1500
+format: text
+instruction: Choose the best SLI
+prompt: '[[q]]'
+variants:
+- {q: A checkout API., right: Fraction of checkout requests that succeed within 500 ms, w1: Average CPU on the API servers, w2: Number of deploys per day, w3: Total lines of code, why: 'SLIs measure what users experience: success and latency.'}
+- {q: A data pipeline that feeds dashboards., right: 'Freshness: fraction of minutes where data is less than 10 minutes old', w1: Disk usage of the brokers, w2: Number of Kafka topics, w3: Average message size, why: 'For pipelines, users feel staleness.'}
+- {q: A storage service for user files., right: 'Durability and availability: fraction of reads that return the correct bytes', w1: Number of files stored, w2: Memory per node, w3: Average upload size, why: Users care that their file is there and correct.}
+- {q: A search service., right: Fraction of queries answered within 300 ms with a non-error response, w1: Index size in GB, w2: Number of shards, w3: Average query length, why: Latency and success are the user-visible signals.}
+- {q: 'Why alert on SLO burn rate rather than on single errors?', right: It pages only when the error budget is being spent fast enough to matter, w1: It's easier to compute, w2: Single errors never matter, w3: It avoids storing metrics, why: Burn-rate alerts balance sensitivity and noise.}
+- {q: 'Why measure p99 and not just the average?', right: Averages hide the tail that many users (and fan-out requests) actually hit, w1: The average is always higher, w2: p99 is cheaper to store, w3: Averages can't be computed, why: 'At fan-out, almost every request touches some tail.'}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'A good SLI measures what users experience: success, latency, freshness or correctness.'
+solution:
+- '[[why]]'

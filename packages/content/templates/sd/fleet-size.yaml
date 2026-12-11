@@ -1,0 +1,39 @@
+id: sd.fleet-size
+version: 1
+skills:
+- sd.estimation
+- id: sd.reliability
+  weight: 0.3
+rating: 1550
+format: text
+instruction: Estimate the number of servers
+params:
+  p:
+    choice:
+    - 10
+    - 20
+    - 50
+    - 100
+    - 200
+  c:
+    choice:
+    - 500
+    - 1000
+    - 2000
+    - 5000
+  u:
+    choice:
+    - 50
+    - 60
+    - 70
+derived:
+  n: ceil(p * 1000 * 100 / (c * u))
+prompt: Peak load is {p},000 QPS. One server handles {c} QPS at full saturation, and you want to run at no more than {u}% utilization at peak for headroom. How many servers do you need?
+answer:
+  kind: number
+  latex: '{n}'
+hints:
+- Usable capacity per server = full capacity × target utilization. Round up.
+solution:
+- Each server can take {c} × {u}% = {c * u / 100} QPS.
+- '{p * 1000} ÷ {c * u / 100} rounds up to {n} servers (before adding spares for failures and deploys).'

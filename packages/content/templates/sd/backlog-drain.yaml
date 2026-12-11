@@ -1,0 +1,40 @@
+id: sd.backlog-drain
+version: 1
+skills:
+- sd.streams
+- id: sd.estimation
+  weight: 0.3
+rating: 1550
+format: text
+instruction: Calculate the drain time in minutes
+params:
+  b:
+    choice:
+    - 6
+    - 12
+    - 18
+    - 36
+    - 60
+    - 120
+  pr:
+    choice:
+    - 5
+    - 10
+    - 20
+  extra:
+    choice:
+    - 5
+    - 10
+    - 20
+derived:
+  cr: pr + extra
+prompt: After an outage a consumer group has a backlog of {b} million messages. Producers keep writing {pr},000 messages per second, and the recovered group consumes {cr},000 per second. How many minutes until the backlog is gone?
+answer:
+  kind: number
+  latex: '{b * 1000 / (extra * 60)}'
+  tolerance: 0.02
+hints:
+- The backlog only shrinks at consume rate minus produce rate.
+solution:
+- Net drain = {cr} − {pr} = {extra} thousand messages per second.
+- '{b} × 10⁶ ÷ ({extra} × 10³) = {b * 1000 / extra} s ≈ {b * 1000 / (extra * 60)} minutes.'

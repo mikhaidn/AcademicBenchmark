@@ -1,0 +1,30 @@
+id: sd.pick-datastore
+version: 1
+skills:
+- sd.api-data-model
+rating: 1500
+format: text
+instruction: Choose the data store that fits the access pattern
+prompt: '[[q]]'
+variants:
+- {q: 'Orders, customers and inventory with joins and multi-row transactions; a few thousand writes per second.', right: 'Postgres (relational, ACID)', w1: Elasticsearch, w2: Redis as the only store, w3: S3, why: Relational data with transactions at moderate scale is Postgres's home turf.}
+- {q: 'Billions of user sessions, looked up by session id only, single-digit-ms reads, very high write rate.', right: DynamoDB or Cassandra (key-value / wide-column), w1: Postgres with many joins, w2: Elasticsearch, w3: A data warehouse, why: Single-key access at massive scale fits a partitioned key-value store.}
+- {q: Full-text search over product titles and descriptions with typo tolerance and facets., right: 'Elasticsearch (inverted index), fed from the primary DB', w1: Redis, w2: S3, w3: Kafka, why: An inverted index is built for text search; keep it derived from the source of truth.}
+- {q: Video files of 50 MB to 5 GB uploaded by users and streamed back., right: S3 (object storage) behind a CDN, w1: Postgres BYTEA columns, w2: Redis, w3: Cassandra rows, why: Blobs go in object storage; the database keeps only metadata and keys.}
+- {q: 'A real-time leaderboard: increment scores and read the top 100 thousands of times a second.', right: Redis sorted sets, w1: S3, w2: A data warehouse, w3: Elasticsearch, why: Sorted sets give O(log n) updates and fast range reads in memory.}
+- {q: 'An ordered, replayable stream of click events consumed by several independent teams.', right: Kafka (partitioned log), w1: Redis lists, w2: Postgres table polled every second, w3: S3 only, why: A durable log lets many consumers read at their own offsets and replay.}
+- {q: Per-user rate limiting checked on every API request., right: Redis (in-memory counters with TTL), w1: S3, w2: Elasticsearch, w3: A data warehouse, why: Rate limits need sub-millisecond atomic increments with expiry.}
+- {q: 'Ad-hoc analytics over two years of events: sums and group-bys across billions of rows.', right: 'A columnar warehouse (BigQuery, Redshift, ClickHouse)', w1: Redis, w2: DynamoDB scans, w3: Postgres OLTP primary, why: Column storage reads only the columns a query touches and compresses well.}
+- {q: 'Time-series metrics written every 10 seconds from 100k hosts, queried by host and time range.', right: A time-series or wide-column store partitioned by host and time, w1: Elasticsearch as the source of truth, w2: S3 with no index, w3: A single Postgres table with no partitioning, why: Writes are append-only and queries are by key and time range.}
+- {q: A social graph where you need friends-of-friends queries several hops deep., right: 'A graph database, or adjacency lists in a KV store with bounded hops', w1: S3, w2: Redis sorted sets, w3: A columnar warehouse, why: Multi-hop traversals are what graph stores optimize.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Start from how the data is read and written, then pick the store. Name the source of truth and what's derived.
+solution:
+- '[[why]]'

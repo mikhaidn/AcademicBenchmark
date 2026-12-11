@@ -1,0 +1,26 @@
+id: sd.stream-pattern
+version: 1
+skills:
+- sd.streams
+rating: 1650
+format: text
+instruction: Choose the streaming pattern
+prompt: '[[q]]'
+variants:
+- {q: Store every state change as an immutable event and derive current state by replay., right: Event sourcing, w1: Change data capture, w2: Cache-aside, w3: Two-phase commit, why: The event log is the source of truth; state is a projection.}
+- {q: Stream every committed row change from Postgres to a data warehouse., right: Change data capture (CDC), w1: Event sourcing, w2: Dual writes in the app, w3: Nightly CSV export only, why: 'CDC reads the database''s log, so nothing committed is missed.'}
+- {q: Consumers are slower than producers and memory keeps growing., right: 'Backpressure: bounded buffers, slow or pause producers', w1: Unbounded in-memory queues, w2: Drop the slowest consumer, w3: Add more producers, why: Bounded buffers push pressure upstream.}
+- {q: Join a stream of clicks with a table of user profiles to enrich each click., right: 'Stream-table join using a local, CDC-updated copy of the table', w1: A remote DB call per click with no cache, w2: Batch join once a month, w3: Ignore the profiles, why: A local changelog-backed table avoids a network call per event.}
+- {q: 'Count clicks per 1-minute window, with events arriving up to 30 seconds late.', right: Event-time windows with watermarks and allowed lateness, w1: Processing-time windows only, w2: Count when the batch finishes, w3: Drop late events always, why: Event-time windowing handles out-of-order arrivals.}
+- {q: Compact a topic so it keeps only the latest value per key., right: Log compaction, w1: Retention by time only, w2: Partition splitting, w3: A dead-letter queue, why: Compacted topics act like a durable changelog of the latest state.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'Know the building blocks: event sourcing, CDC, backpressure, windows, compaction.'
+solution:
+- '[[why]]'

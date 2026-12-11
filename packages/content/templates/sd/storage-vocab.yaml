@@ -1,0 +1,29 @@
+id: sd.storage-vocab
+version: 1
+skills:
+- sd.storage-engines
+rating: 1400
+format: text
+instruction: Match the term to its job
+prompt: '[[q]]'
+variants:
+- {q: 'What is a write-ahead log (WAL) for?', right: 'Making writes durable before the data pages or memtable are updated, so a crash can replay them', w1: Speeding up range scans, w2: Compressing columns, w3: Caching hot keys in memory, why: 'Append the change to the log first; after a crash, replay it.'}
+- {q: 'What is a memtable in an LSM tree?', right: 'An in-memory sorted buffer of recent writes, flushed to disk as an SSTable', w1: A table of memory addresses, w2: A cache of query results, w3: A lock table for transactions, why: Writes land in the memtable; when it fills it's written out sorted.}
+- {q: 'What is an SSTable?', right: An immutable on-disk file of key-value pairs sorted by key, w1: A mutable B-tree page, w2: A SQL statement table, w3: A secondary index on a replica, why: 'Sorted, immutable files make merges and range reads efficient.'}
+- {q: 'What does compaction do in an LSM tree?', right: 'Merges SSTables, dropping overwritten and deleted values', w1: Compresses network packets, w2: Splits B-tree pages, w3: Moves data to a cache, why: Compaction trades background I/O for fewer files and less space.}
+- {q: 'What does a bloom filter in front of an SSTable do?', right: 'Tells you a key is definitely absent, so you can skip reading that file', w1: Guarantees a key is present, w2: Sorts keys, w3: Encrypts the file, why: 'No false negatives, a small rate of false positives.'}
+- {q: 'What is write amplification?', right: 'Bytes written to disk per byte the application writes, because of logs, flushes and compaction', w1: Writing to more replicas than needed, w2: Amplifying network signals, w3: Duplicate client retries, why: LSM compaction and B-tree page rewrites both multiply writes.}
+- {q: 'What does a B-tree page split do?', right: Divides a full page into two and updates the parent to point at both, w1: Deletes half the keys, w2: Sends half the page to a replica, w3: Compacts SSTables, why: Splits keep the tree balanced as keys are inserted.}
+- {q: 'What is a covering index?', right: 'An index that contains every column the query needs, so the table isn''t touched', w1: An index on every column, w2: An index that covers all replicas, w3: A full-table lock, why: The query is answered from the index alone.}
+- {q: 'What is a tombstone?', right: 'A marker that records a delete, removed later by compaction', w1: A crashed node, w2: An expired cache entry, w3: A deleted backup, why: 'In append-only stores, deletes are writes of a special marker.'}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Think about where a write goes first and what happens to it later.
+solution:
+- '[[why]]'

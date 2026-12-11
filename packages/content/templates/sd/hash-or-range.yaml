@@ -1,0 +1,26 @@
+id: sd.hash-or-range
+version: 1
+skills:
+- sd.partitioning
+rating: 1550
+format: text
+instruction: Choose hash or range partitioning
+prompt: '[[q]]'
+variants:
+- {q: User profiles looked up by user id; no range queries., right: Hash partitioning on user id, w1: Range partitioning on signup date, w2: Range partitioning on last name, w3: No partitioning, why: Hashing spreads keys evenly when you only do point lookups.}
+- {q: Time-series data queried by “last 24 hours for this sensor”., right: 'Range on (sensor_id, time)', w1: Hash on timestamp, w2: Range on timestamp alone, w3: Hash on reading value, why: Prefixing with sensor id spreads writes; time within a sensor keeps ranges contiguous.}
+- {q: A phone directory queried by name prefix (“all names starting with Sm”)., right: Range partitioning on name, w1: Hash partitioning on name, w2: Hash on phone number, w3: Random placement, why: 'Range keeps neighboring keys together, so prefix scans hit few partitions.'}
+- {q: Writes keyed by current timestamp at 100k/s., right: Hash (or prefix the time with a hashed source id), w1: Range on timestamp, w2: One partition per day, w3: Range on insert order, why: Pure time ranges send all current writes to one partition.}
+- {q: An order table queried mostly by order id and sometimes by date range for reports., right: Hash on order id; serve date-range reports from a separate analytical copy, w1: Range on order id only, w2: Range on date for everything, w3: No partitioning, why: Optimize the primary store for the main access path; derive others.}
+- {q: Geospatial lookups of nearby drivers., right: Range on a geohash or S2 cell id, w1: Hash on driver id, w2: Hash on latitude, w3: Random sharding, why: Space-filling-curve ids keep nearby points in nearby ranges.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Hash spreads load but loses ordering. Range keeps order but risks hot spots.
+solution:
+- '[[why]]'

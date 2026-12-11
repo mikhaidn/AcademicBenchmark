@@ -1,0 +1,34 @@
+id: sd.fanout-tail
+version: 1
+skills:
+- sd.reliability
+- id: quant.percents
+  weight: 0.3
+rating: 1650
+format: text
+instruction: Calculate the percent of requests that are slow, to one decimal
+params:
+  n:
+    choice:
+    - 5
+    - 10
+    - 20
+    - 50
+    - 100
+  p:
+    choice:
+    - 1
+    - 2
+    - 5
+derived:
+  slow: round(1000 * (1 - (1 - p / 100) ^ n)) / 10
+prompt: A front-end request fans out to {n} backend shards in parallel and waits for all of them. Each shard independently answers slowly (past its p{100 - p}) {p}% of the time. What percent of front-end requests are slow?
+answer:
+  kind: number
+  latex: '{slow}'
+  tolerance: 0.02
+hints:
+- 'The request is fast only if every shard is fast: (1 − p)ⁿ. Slow is the complement.'
+solution:
+- P(all fast) = (1 − {p / 100})^{n}.
+- P(slow) = 1 − that ≈ {slow}%. Tail latency compounds under fan-out, which is why hedged requests and fewer hops matter.

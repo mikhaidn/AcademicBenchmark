@@ -1,0 +1,28 @@
+id: sd.resilience-pattern
+version: 1
+skills:
+- sd.reliability
+rating: 1550
+format: text
+instruction: Choose the pattern that fixes the failure
+prompt: '[[q]]'
+variants:
+- {q: 'A dependency blips; every client retries immediately and in lockstep, and the retry wave keeps it down.', right: Exponential backoff with jitter, w1: 'Retry immediately, more times', w2: A longer TCP keepalive, w3: Vertical scaling of the clients, why: Backoff spaces retries out; jitter de-synchronizes them so they don't arrive as a wave.}
+- {q: A downstream service is hard down; callers keep waiting on 30-second timeouts and exhaust their threads., right: A circuit breaker that fails fast and probes for recovery, w1: Raise the timeout to 60 seconds, w2: Add more threads, w3: Retry every request 5 times, why: An open breaker sheds calls to a known-bad dependency and protects the caller's resources.}
+- {q: One slow tenant's reports consume the shared thread pool and stall everyone else., right: 'Bulkheads: separate pools or quotas per tenant or workload', w1: A bigger shared pool, w2: Retries with backoff, w3: A CDN, why: Bulkheads contain a failure to its own compartment.}
+- {q: Traffic hits 3× capacity during a launch and every request gets slow., right: 'Load shedding: reject excess early with 503s and prioritize critical paths', w1: Accept everything and queue it unboundedly, w2: Turn off monitoring, w3: Retry rejected requests server-side, why: It's better to serve most users well than all users badly; unbounded queues just add latency.}
+- {q: The recommendations service fails and takes down the whole product page., right: 'Graceful degradation: render the page without recommendations or with a cached default', w1: Fail the page until recommendations recover, w2: Retry until it works, w3: Move recommendations into the page server, why: Non-critical features should fail soft.}
+- {q: A popular cache key expires and the database is flooded with identical queries., right: Request coalescing (single-flight) plus early refresh, w1: Shorter TTLs, w2: Bigger database, w3: Disable caching, why: Only one request rebuilds the key; others wait for it or get the slightly stale value.}
+- {q: 'A producer writes faster than consumers can process, and memory on the broker climbs.', right: 'Backpressure: bound the queue and slow or reject producers', w1: An unbounded in-memory queue, w2: Drop the consumers, w3: Increase the TTL, why: Bounded buffers push the pressure back to where it can be handled.}
+- {q: A deploy with a bad config takes down all regions at once., right: 'Staged rollout: canary, then region by region with automatic rollback', w1: Deploy to all regions faster, w2: Skip config changes, w3: Add more replicas, why: Small blast radius first; SLO-based gates stop the rollout before it spreads.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'Match the failure to the pattern that contains it: spacing retries, failing fast, isolating, shedding or degrading.'
+solution:
+- '[[why]]'

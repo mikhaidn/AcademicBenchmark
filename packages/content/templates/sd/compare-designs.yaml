@@ -1,0 +1,49 @@
+id: sd.compare-designs
+version: 1
+skills:
+- sd.design-review
+rating: 1750
+format: text
+instruction: Compare the two designs
+passage: '[[pas]]'
+prompt: '[[q]]'
+variants:
+- {pas: 'Design A: Clients post likes to an API that increments a row in Postgres inside a transaction.
+
+
+    Design B: Clients post likes to an API that appends to Kafka; a consumer batches increments into the counter store every second.', q: 'Scenario: likes on a social app with viral spikes. Which design fits better?', right: 'B, because the like rate (200k/s on viral posts) needs batched writes, and a second of lag is fine', w1: 'A, because counts must be exact at every instant', w2: 'A, because Kafka can''t count', w3: 'B, because Postgres can''t store integers', why: Async batching absorbs write spikes; likes tolerate seconds of staleness.}
+- {pas: 'Design A: Each payment request calls the card network synchronously and writes the result to the DB.
+
+
+    Design B: Each payment request writes a pending row with an idempotency key, calls the card network, then updates the row; retries reuse the key.', q: 'Scenario: payments with flaky networks. Which design fits better?', right: 'B, because retries after timeouts can''t double-charge', w1: 'A, because it has fewer steps', w2: 'A, because pending rows waste space', w3: They're equivalent, why: 'Without an idempotency key, a timeout plus retry can charge twice.'}
+- {pas: 'Design A: The feed is computed at read time by querying the posts of everyone you follow and merging them.
+
+
+    Design B: Each new post is pushed into followers'' precomputed timelines in Redis; celebrity posts are merged at read time.', q: 'Scenario: feed reads dominate and must be fast. Which design fits better?', right: 'B, because p99 read latency must be under 100 ms at a 1000:1 read:write ratio', w1: 'A, because it stores less data and latency doesn''t matter', w2: 'A, because Redis can''t hold lists', w3: 'B, because it never needs the posts table', why: Precomputing moves work to the rare write path; the hybrid handles celebrities.}
+- {pas: 'Design A: A single Postgres primary with two read replicas holds all user sessions.
+
+
+    Design B: Sessions live in a partitioned key-value store (DynamoDB) keyed by session id.', q: 'Scenario: sessions at very high write rate. Which design fits better?', right: 'B, because 2 million session writes per second exceed one primary''s write capacity', w1: 'A, because replicas scale writes', w2: 'A, because sessions need joins', w3: 'B, because Postgres can''t store sessions', why: Read replicas scale reads only; writes still go to one primary.}
+- {pas: 'Design A: Product search queries the Postgres products table with LIKE ''%term%''.
+
+
+    Design B: A CDC pipeline feeds Elasticsearch; search hits the index, and product pages read Postgres.', q: 'Scenario: full-text search at scale. Which design fits better?', right: 'B, because typo-tolerant full-text search over 50M products needs an inverted index', w1: 'A, because LIKE is indexed', w2: 'A, because two stores can never be kept in sync', w3: 'B, because Postgres should be removed', why: A leading-wildcard LIKE scans the table; an inverted index is built for this. Postgres stays the source of truth.}
+- {pas: 'Design A: A cron job every 5 minutes scans the orders table for new rows and sends them to the warehouse.
+
+
+    Design B: CDC streams committed changes from the DB''s log to the warehouse.', q: 'Scenario: warehouse must reflect order updates within a minute. Which design fits better?', right: 'B, because it catches updates and deletes in order, with seconds of lag and no table scans', w1: 'A, because polling is always more reliable', w2: 'A, because CDC loses data', w3: They're identical, why: Polling for new rows misses updates and deletes and loads the DB.}
+- {pas: 'Design A: A global, linearizable counter of remaining tickets, decremented with a consensus write for every purchase attempt.
+
+
+    Design B: Tickets are pre-split into per-region allocations; each region decrements its local stock and rebalances leftovers.', q: 'Scenario: a global flash sale. Which design fits better?', right: B when cross-region latency matters and selling out a region slightly early is acceptable; A when zero oversell globally with one pool is required, w1: 'A always, because consistency is free', w2: 'B always, because consensus never works', w3: Neither can prevent overselling, why: 'Partitioning the inventory trades perfect global allocation for local, fast, still-safe decrements.'}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Read the prompt's constraint first, then ask which design satisfies it and what the other gives up.
+solution:
+- '[[why]]'

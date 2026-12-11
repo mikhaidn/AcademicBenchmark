@@ -1,0 +1,32 @@
+id: sd.serial-availability
+version: 1
+skills:
+- sd.requirements
+- id: sd.reliability
+  weight: 0.5
+rating: 1550
+format: text
+instruction: Calculate the overall availability, in percent to two decimals
+params:
+  a:
+    choice:
+    - 99
+    - 99.5
+    - 99.9
+    - 99.95
+  n:
+    int:
+    - 2
+    - 6
+derived:
+  overall: round(10000 * (a / 100) ^ n) / 100
+prompt: A request must pass through {n} services in series. Each is independently available {a}% of the time. What is the availability of the whole request path?
+answer:
+  kind: number
+  latex: '{overall}'
+  tolerance: 6.0e-05
+hints:
+- Every service in the chain has to be up, so multiply the availabilities as fractions.
+solution:
+- Overall = ({a}/100)^{n}.
+- That is about {overall}%. Each dependency you add in series lowers the ceiling, which is why critical paths stay short.

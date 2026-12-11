@@ -1,0 +1,28 @@
+id: sd.wrap-up
+version: 1
+skills:
+- sd.pacing
+- id: sd.tradeoffs
+  weight: 0.3
+rating: 1600
+format: text
+instruction: Choose the strongest closing statement
+prompt: '[[q]]'
+variants:
+- {q: You designed a URL shortener with a cache and hash-partitioned KV store., right: '“I chose a KV store for single-key lookups and a cache for the 100:1 read ratio; I''d revisit hot-link handling and analytics with real traffic data.”', w1: “That's everything; it should scale.”, w2: “I'd use Kubernetes.”, w3: “I'm not sure any of this would work.”, why: 'Restate the choices, the numbers behind them, and what you''d revisit.'}
+- {q: You designed a chat system with per-conversation partitions and WebSocket gateways., right: '“Per-conversation partitions give ordering where users notice it; the gateway tier is the first 10x bottleneck, and I''d revisit large-group fan-out.”', w1: “I covered all the boxes.”, w2: “Chat is basically solved.”, w3: “I would add more microservices.”, why: 'Name the trade-off, the first bottleneck, and the open question.'}
+- {q: You designed a payments ledger with an outbox and idempotency keys., right: '“Correctness beats latency here: idempotency keys stop double charges, the outbox keeps events consistent, and I''d revisit cross-region failover next.”', w1: “Payments are easy with a database.”, w2: “It's exactly-once end to end.”, w3: “We can fix bugs later.”, why: State why the trade-off fits the cost of being wrong.}
+- {q: You designed a news feed with hybrid fan-out., right: '“Fan-out on write keeps reads fast for most users, celebrities are pulled at read time, and with more data I''d tune the follower threshold.”', w1: “It's like Twitter.”, w2: “Everything is cached so it's fine.”, w3: “I'd rewrite it in Rust.”, why: Ground the closing in your numbers and say what data would change your mind.}
+- {q: You designed a metrics system on an LSM store with downsampling., right: '“LSM fits the write-heavy ingest; downsampling bounds storage; the open risk is high-cardinality labels, which I''d cap and monitor.”', w1: “It stores metrics.”, w2: “I'd buy a vendor.”, w3: “There are no risks.”, why: 'Close with fit, bounds, and the known risk.'}
+- {q: You designed a rate limiter with a central Redis token bucket., right: '“A central bucket gives accurate per-client limits; Redis is the single dependency, so on failure we fail open with local limits, and I''d revisit multi-region sync.”', w1: “Rate limiting is simple.”, w2: “We'll just block abusers manually.”, w3: “Redis never fails.”, why: 'Name the dependency, the failure behavior, and the next question.'}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Restate choices with the numbers behind them, the first bottleneck, and what you'd revisit.
+solution:
+- '[[why]]'

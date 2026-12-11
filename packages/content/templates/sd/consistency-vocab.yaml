@@ -1,0 +1,26 @@
+id: sd.consistency-vocab
+version: 1
+skills:
+- sd.consistency
+rating: 1400
+format: text
+instruction: Match the term
+prompt: '[[q]]'
+variants:
+- {q: 'Every read sees the most recent completed write, as if there were one copy of the data.', right: Linearizability, w1: Eventual consistency, w2: Serializability, w3: Causal consistency, why: Linearizability is a recency guarantee on single objects.}
+- {q: 'If writes stop, all replicas eventually converge.', right: Eventual consistency, w1: Linearizability, w2: Strict serializability, w3: Read-your-writes, why: 'No bound on how long, only that they converge.'}
+- {q: Operations that are causally related are seen in the same order by everyone., right: Causal consistency, w1: Eventual consistency, w2: Linearizability, w3: Snapshot isolation, why: Concurrent operations can be seen in any order.}
+- {q: 'Transactions behave as if run one at a time, in an order consistent with real time.', right: Strict serializability, w1: Eventual consistency, w2: Read committed, w3: Monotonic reads, why: Serializability plus linearizability.}
+- {q: Nodes agree on a single value even if some fail., right: Consensus, w1: Gossip, w2: Sharding, w3: Caching, why: Raft and Paxos solve consensus with a majority.}
+- {q: 'A logical clock that counts events to order them, without detecting concurrency.', right: Lamport timestamp, w1: Vector clock, w2: Wall clock, w3: Bloom filter, why: Lamport clocks give a total order; vector clocks also detect concurrency.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Linearizable is about recency; serializable is about transactions; causal is about order of related events.
+solution:
+- '[[why]]'

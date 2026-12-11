@@ -1,0 +1,26 @@
+id: sd.cap-pacelc
+version: 1
+skills:
+- sd.consistency
+rating: 1650
+format: text
+instruction: Classify the trade-off
+prompt: '[[q]]'
+variants:
+- {q: 'During a network partition, a store keeps accepting writes on both sides and reconciles later.', right: 'AP: it chooses availability over consistency', w1: 'CP: it chooses consistency', w2: 'CA: no trade-off', w3: It's linearizable, why: Accepting writes on both sides means they can conflict.}
+- {q: 'During a partition, the minority side of a Raft cluster refuses writes.', right: 'CP: it chooses consistency over availability', w1: AP, w2: CA, w3: Eventually consistent, why: 'Only the majority can commit, so the minority is unavailable.'}
+- {q: 'PACELC: with no partition, a system replicates synchronously to 3 regions before acknowledging.', right: 'EC: it trades latency for consistency', w1: 'EL: it trades consistency for latency', w2: PA, w3: No trade-off, why: Synchronous cross-region writes add latency.}
+- {q: 'PACELC: with no partition, a store acknowledges after one local replica and replicates asynchronously.', right: 'EL: it trades consistency for latency', w1: EC, w2: PC, w3: Linearizable, why: Fast acks mean replicas can be briefly stale.}
+- {q: 'Why isn''t “CA” a real choice for a distributed system?', right: Partitions happen; you only choose what to give up when they do, w1: CA systems are too expensive, w2: CA means no replication, w3: CAP doesn't apply to databases, why: 'CAP is about behavior during a partition, which you can''t opt out of.'}
+- {q: 'A Dynamo-style store with R + W > N, during a partition that isolates some replicas.', right: It may reject requests lacking a quorum (C) or use sloppy quorums to stay available (A), w1: It's always both C and A, w2: It loses all data, w3: It becomes single-leader, why: Strict quorums pick consistency; sloppy quorums and hinted handoff pick availability.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'CAP: during a partition, C or A. PACELC adds: else, latency or consistency.'
+solution:
+- '[[why]]'

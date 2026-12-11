@@ -1,0 +1,35 @@
+id: sd.avg-qps
+version: 1
+skills:
+- sd.estimation
+- id: quant.ratios-rates
+  weight: 0.3
+rating: 1350
+format: text
+instruction: Estimate the average QPS
+params:
+  d:
+    choice:
+    - 1
+    - 2
+    - 5
+    - 10
+    - 20
+    - 50
+    - 100
+    - 200
+    - 500
+  r:
+    int:
+    - 2
+    - 40
+prompt: '{d} million daily active users each make {r} requests a day. Using 1 day ≈ 100,000 seconds, what is the average requests per second?'
+answer:
+  kind: number
+  latex: '{d * r * 10}'
+  tolerance: 0.01
+hints:
+- Total requests per day ÷ seconds per day. Rounding 86,400 up to 10⁵ keeps the math in your head.
+solution:
+- '{d} million × {r} = {d * r} million requests a day.'
+- '{d * r} × 10⁶ ÷ 10⁵ = {d * r * 10} requests per second on average.'

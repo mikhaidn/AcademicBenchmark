@@ -1,0 +1,26 @@
+id: sd.replication-topology
+version: 1
+skills:
+- sd.replication
+rating: 1600
+format: text
+instruction: Choose the replication topology
+prompt: '[[q]]'
+variants:
+- {q: A typical web app in one region with a read-heavy workload., right: Single leader with read replicas, w1: Leaderless with sloppy quorums, w2: Multi-leader across every server, w3: No replication, why: One leader keeps writes simple; replicas scale reads.}
+- {q: Users in three continents must be able to write with low latency even if inter-region links fail., right: Multi-leader (a leader per region) with conflict resolution, w1: Single leader in one region, w2: Synchronous replication to all regions on every write, w3: No replication, why: Each region accepts writes locally; conflicts are resolved asynchronously.}
+- {q: A shopping-cart store that must accept writes even when some nodes are unreachable., right: Leaderless (Dynamo-style) with quorums and conflict merging, w1: Single leader with synchronous followers, w2: Two-phase commit across all nodes, w3: A single node, why: Any replica can take writes; merges handle divergence.}
+- {q: A collaborative editor that works offline on each device and syncs later., right: 'Multi-leader in the extreme: each device is a leader, merged with CRDTs', w1: Single leader in the cloud only, w2: Synchronous replication, w3: Lock the document while offline, why: Offline edits are concurrent writes; CRDTs merge them deterministically.}
+- {q: A financial ledger that can't lose an acknowledged write if the leader dies., right: Single leader with at least one synchronous follower (semi-sync), w1: Fully asynchronous replication, w2: Leaderless with W = 1, w3: No replication but nightly backups, why: A synchronous follower guarantees a second copy before the write is acknowledged.}
+- {q: A cache tier that can be rebuilt from the database., right: Asynchronous replication or none; losing a node just costs misses, w1: Synchronous replication to 3 regions, w2: Consensus on every write, w3: Two-phase commit, why: Rebuildable data doesn't justify expensive replication.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Single leader is simplest; multi-leader and leaderless buy write availability at the cost of conflicts.
+solution:
+- '[[why]]'

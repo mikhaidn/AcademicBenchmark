@@ -1,0 +1,28 @@
+id: sd.find-the-flaw
+version: 1
+skills:
+- sd.design-review
+rating: 1800
+format: text
+instruction: Find the biggest flaw
+passage: '[[pas]]'
+prompt: '[[q]]'
+variants:
+- {pas: 'Orders service: write the order to Postgres, then publish OrderCreated to Kafka in the same request handler. Inventory and email consume the event.', q: 'What is the biggest flaw in this design?', right: A crash between the DB commit and the publish loses the event (or the reverse order creates phantom events); use an outbox, w1: Kafka can't handle orders, w2: Postgres can't store orders, w3: Email should be synchronous, why: Dual writes aren't atomic. The outbox writes the event in the same transaction.}
+- {pas: 'Rate limiter: each of 20 API servers keeps an in-memory counter per user and allows 100 requests per minute.', q: 'What is the biggest flaw in this design?', right: A user can get up to 20 × 100 requests per minute because limits aren't shared; use a central store like Redis (or split the limit per server knowingly), w1: In-memory counters are too slow, w2: Rate limits should be per hour, w3: The servers need more RAM, why: Per-server counters multiply the effective limit by the number of servers.}
+- {pas: 'Chat: messages are partitioned by message_id hash; loading a conversation queries all partitions and sorts by timestamp.', q: 'What is the biggest flaw in this design?', right: The main query scatters to every partition; partition by conversation_id so a conversation lives together, w1: Message ids should be sequential, w2: Timestamps are unnecessary, w3: Chat should use a CDN, why: Choose the partition key from the main access pattern.}
+- {pas: 'Cache: product prices are cached with a 24-hour TTL and never invalidated on update.', q: 'What is the biggest flaw in this design?', right: Price changes can be stale for up to a day; invalidate on write (or via CDC) and keep a shorter TTL as a backstop, w1: The TTL is too short, w2: Prices shouldn't be cached at all ever, w3: Redis can't store numbers, why: 'Staleness must match the requirement; for prices, minutes at most.'}
+- {pas: 'Payments consumer: reads from the queue, acks the message, then charges the card.', q: 'What is the biggest flaw in this design?', right: 'Acking before processing loses payments on a crash; process idempotently, then ack', w1: It should charge twice to be safe, w2: Queues can't carry payments, w3: It needs a bigger queue, why: 'Ack after the side effect, and use an idempotency key so redelivery is safe.'}
+- {pas: 'Leader election: each node pings the leader; if no reply in 500 ms, it declares itself leader.', q: 'What is the biggest flaw in this design?', right: 'No majority agreement, so a network blip or GC pause produces several leaders (split brain); use consensus with terms and fencing', w1: 500 ms is too long, w2: Pings should be HTTP, w3: There should be no leader, why: Leadership needs a majority vote and fencing tokens.}
+- {pas: 'Analytics: the dashboard runs GROUP BY queries over 2 billion rows directly on the OLTP primary every minute.', q: 'What is the biggest flaw in this design?', right: Analytical scans compete with transactions on the primary; move them to a replica or columnar warehouse fed by CDC, w1: The dashboard should refresh every second, w2: GROUP BY is deprecated, w3: It needs more indexes on the primary only, why: Separate OLTP and OLAP workloads.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'Check each design against its requirements: atomicity, partitioning, staleness, delivery and leadership.'
+solution:
+- '[[why]]'

@@ -1,0 +1,28 @@
+id: sd.migration-plan
+version: 1
+skills:
+- sd.reliability
+- id: sd.tradeoffs
+  weight: 0.3
+rating: 1700
+format: text
+instruction: Choose the safest migration step
+prompt: '[[q]]'
+variants:
+- {q: 'You''re moving the users table from MySQL to a new Postgres cluster with zero downtime. What comes first?', right: Dual-write (or CDC) to the new store while backfilling history, w1: 'Stop writes, copy, and switch over', w2: Point reads at the empty new store, w3: Delete the old table, why: 'Keep both stores in sync while history catches up, then shift reads.'}
+- {q: 'The new store is in sync. How do you gain confidence before moving reads?', right: 'Shadow reads: read both, serve the old result, and log mismatches', w1: Flip all reads at once, w2: Trust the backfill script, w3: Ask users to report bugs, why: Shadow comparison finds divergence with zero user impact.}
+- {q: You need to rename a heavily used column., right: 'Expand and contract: add the new column, write both, migrate readers, then drop the old one', w1: ALTER the column name in place during peak, w2: Drop and recreate the table, w3: 'Rename it in code first, then the database', why: 'Each step is backward compatible, so old and new code can run side by side.'}
+- {q: A risky new ranking algorithm is ready., right: Ship behind a feature flag and ramp from 1% while watching SLIs, w1: Release to 100% on Friday, w2: Replace the old code path entirely, w3: Run it only in staging forever, why: Flags let you ramp and roll back without a deploy.}
+- {q: You're splitting a monolith's orders module into a service., right: 'Strangler fig: route a slice of traffic to the new service behind a facade', w1: Rewrite everything and switch in one weekend, w2: Copy the monolith and delete half, w3: Freeze features for a year, why: Incremental routing keeps the old path as a fallback.}
+- {q: Reads are on the new store and mismatches are zero for two weeks., right: 'Stop dual-writing, keep the old store read-only for a rollback window, then retire it', w1: Delete the old store the same day, w2: Keep dual-writing forever, w3: Move reads back to the old store, why: 'Keep a rollback path until you''re sure, then remove the complexity.'}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Every step should be reversible, and old and new should run side by side.
+solution:
+- '[[why]]'

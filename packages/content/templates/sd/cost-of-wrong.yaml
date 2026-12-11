@@ -1,0 +1,28 @@
+id: sd.cost-of-wrong
+version: 1
+skills:
+- sd.tradeoffs
+rating: 1600
+format: text
+instruction: Name the cost of being wrong
+prompt: '[[q]]'
+variants:
+- {q: A like counter on posts., right: Slightly stale or approximate counts are fine; favor availability and cheap writes, w1: Every like must be linearizable across regions, w2: Lost likes are a compliance incident, w3: Use 2PC on every like, why: Nobody is harmed if a count lags by a few seconds.}
+- {q: Charging a customer's card., right: Double-processing is unacceptable; use idempotency keys and a durable ledger, w1: Stale reads are the main risk; add a cache, w2: Occasional loss is fine if retried, w3: Eventual consistency with no dedup is fine, why: 'A double charge is the expensive failure, so make retries safe.'}
+- {q: Showing a user their own just-posted comment., right: Staleness for the author is the visible failure; give read-your-writes, w1: Lost comments are fine, w2: Global linearizability for all readers is required, w3: Double posts don't matter, why: Other readers can lag; the author must see their own write.}
+- {q: Selling the last unit of a limited sneaker drop., right: Overselling is unacceptable; use a strongly consistent decrement or reservation, w1: Stale inventory is fine; reconcile next week, w2: Let the CDN serve stock counts, w3: Accept all orders and cancel later as the default, why: Inventory at zero needs an atomic check-and-decrement on the source of truth.}
+- {q: Analytics page-view events for a dashboard., right: Losing a tiny fraction is tolerable; favor throughput and batching, w1: Each event needs exactly-once with 2PC, w2: Every event must be synchronously replicated across 3 regions, w3: Block the page until the event is stored, why: Approximate analytics trade a little loss for a lot of throughput.}
+- {q: Medical prescription records., right: Lost data is unacceptable; synchronous replication and durable writes before acknowledging, w1: Approximate data is fine, w2: Cache-only storage is fine, w3: Asynchronous best-effort writes are fine, why: Durability wins over latency here.}
+- {q: A shipping notification email., right: 'Duplicates are mildly annoying, loss is worse; at-least-once with dedup by order id', w1: Exactly-once via distributed transactions, w2: At-most-once is best, w3: No retries at all, why: At-least-once plus idempotency is the usual sweet spot.}
+- {q: A feature-flag config read on every request., right: Brief staleness is fine; cache locally with a short TTL or push updates, w1: Read the primary DB on every request, w2: Use consensus on every read, w3: Never cache config, why: Seconds of staleness are cheap; a database round trip per request is not.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'Ask: is the worst outcome stale data, lost data, or double-processing? That picks the design.'
+solution:
+- '[[why]]'

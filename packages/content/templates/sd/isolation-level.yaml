@@ -1,0 +1,26 @@
+id: sd.isolation-level
+version: 1
+skills:
+- sd.transactions
+rating: 1600
+format: text
+instruction: Pick the weakest isolation level that prevents the anomaly
+prompt: '[[q]]'
+variants:
+- {q: 'Dirty read: a transaction sees another''s uncommitted write.', right: Read committed, w1: Read uncommitted, w2: Serializable is the only option, w3: No isolation level prevents it, why: Read committed only shows committed data.}
+- {q: 'Dirty write: two transactions overwrite each other''s uncommitted writes.', right: Read committed, w1: Read uncommitted, w2: Snapshot isolation is required, w3: Serializable is required, why: Read committed holds row write locks until commit.}
+- {q: 'Read skew: a backup or report sees some rows before and some after a transfer, so totals don''t add up.', right: Snapshot isolation (repeatable read), w1: Read committed, w2: Read uncommitted, w3: Only serializable, why: A snapshot gives one consistent point in time for the whole transaction.}
+- {q: 'Write skew: two doctors each check “at least one other is on call” and both go off call.', right: Serializable, w1: Snapshot isolation, w2: Read committed, w3: Read uncommitted, why: Each transaction reads a premise the other invalidates; only serializability catches that.}
+- {q: 'Phantom: a transaction checks that no booking overlaps, another inserts one, and both commit.', right: Serializable (or materialize the conflict as lockable rows), w1: Read committed, w2: Snapshot isolation always suffices, w3: Read uncommitted, why: 'The conflicting row didn''t exist yet, so row locks can''t catch it.'}
+- {q: 'Lost update: two read-modify-write cycles on one counter, and one increment vanishes.', right: 'Snapshot isolation with lost-update detection, or an atomic increment / SELECT FOR UPDATE', w1: Read uncommitted, w2: Read committed alone, w3: No fix exists, why: Atomic operations or explicit locks serialize the read-modify-write.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Read committed stops dirty data. Snapshots stop read skew. Only serializable stops write skew and phantoms.
+solution:
+- '[[why]]'

@@ -1,0 +1,28 @@
+id: sd.source-of-truth
+version: 1
+skills:
+- sd.api-data-model
+- id: sd.tradeoffs
+  weight: 0.3
+rating: 1500
+format: text
+instruction: Identify the source of truth
+prompt: '[[q]]'
+variants:
+- {q: 'An e-commerce site has Postgres orders, an Elasticsearch order index, and a Redis cache of order summaries.', right: Postgres; the index and cache are derived, w1: Elasticsearch, w2: Redis, w3: All three equally, why: Derived stores can be rebuilt from the source of truth; that's what makes them safe to lose.}
+- {q: A bank keeps an append-only ledger of transactions and an account_balance table., right: The ledger; balances are derived from it, w1: The balance table, w2: The nightly report, w3: The mobile app's local state, why: 'Balances can be recomputed from the ledger, never the other way around.'}
+- {q: An event-sourced system has a Kafka log of events and materialized views in several databases., right: The event log; views are projections, w1: Whichever view is newest, w2: The view used most often, w3: The API gateway logs, why: In event sourcing the log is the truth and views are replayable projections.}
+- {q: A social app stores posts in Cassandra and precomputed home timelines in Redis., right: The posts in Cassandra; timelines are derived, w1: The Redis timelines, w2: The CDN, w3: The client cache, why: Timelines can be regenerated from posts and follows.}
+- {q: A metrics pipeline writes raw events to S3 and rolls them up into hourly aggregates in a warehouse., right: The raw events in S3; aggregates are derived, w1: The hourly aggregates, w2: The dashboard, w3: The alerting rules, why: Keeping raw events lets you recompute aggregates when the logic changes.}
+- {q: A product catalog lives in a Postgres primary with read replicas and a CDN in front of product pages., right: The Postgres primary, w1: The CDN, w2: Any read replica, w3: The browser cache, why: Replicas and caches lag the primary; writes go to the primary.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Ask which store you'd rebuild everything else from.
+solution:
+- '[[why]]'

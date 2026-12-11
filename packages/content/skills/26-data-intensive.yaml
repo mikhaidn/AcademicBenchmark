@@ -1,0 +1,48 @@
+group: data-intensive
+name: Data-intensive primitives
+subject: software
+grade_band: college
+order: 25
+skills:
+  - id: sd.storage-engines
+    name: Storage engines and indexes
+    description: Write-ahead logs, LSM trees vs B-trees, compaction, bloom filters, row vs column storage.
+    prereqs: [prog.lists]
+    objective: "Pick a storage engine and index from the read/write mix."
+    success: ["Explains why LSM trees favor writes and B-trees favor reads", "Says what a WAL, memtable, SSTable, compaction and bloom filter are for", "Chooses row or column storage for OLTP vs analytics"]
+  - id: sd.replication
+    name: Replication
+    description: Leader/follower, multi-leader and leaderless replication, quorums, replication lag and failover.
+    prereqs: [sd.storage-engines]
+    objective: "Choose a replication topology and reason about its lag and quorums."
+    success: ["Applies R + W > N to quorum reads and writes", "Names the lag anomaly and the guarantee that fixes it (read-your-writes, monotonic reads)", "Explains failover risks: lost async writes, split brain"]
+  - id: sd.partitioning
+    name: Partitioning and sharding
+    description: Hash vs range partitioning, consistent hashing, hot keys, secondary indexes and rebalancing.
+    prereqs: [sd.replication]
+    objective: "Shard data so load spreads evenly and the main queries stay local."
+    success: ["Chooses hash or range partitioning for an access pattern", "Estimates key movement under mod-N vs consistent hashing", "Mitigates hot keys and knows the cost of global secondary indexes"]
+  - id: sd.transactions
+    name: Transactions and isolation
+    description: ACID, isolation levels and the anomalies they allow, 2PC, sagas and the outbox.
+    prereqs: [sd.storage-engines]
+    objective: "Name the anomaly a workload risks and the weakest isolation level that prevents it."
+    success: ["Matches dirty reads, read skew, lost updates and write skew to isolation levels", "Recognizes write skew in a business rule", "Chooses 2PC, a saga or an outbox for work across services"]
+  - id: sd.consistency
+    name: Consistency and consensus
+    description: Linearizability vs eventual consistency, CAP and PACELC, consensus quorums, vector clocks and CRDTs.
+    prereqs: [sd.replication, sd.transactions]
+    objective: "Choose the consistency a feature needs and what it costs in latency and availability."
+    success: ["Distinguishes linearizable, causal, read-your-writes and eventual consistency", "Classifies a system with CAP/PACELC and sizes a consensus cluster (2f + 1)", "Picks a conflict-resolution strategy: last-write-wins, vector clocks or CRDTs"]
+  - id: sd.streams
+    name: Logs, streams and messaging
+    description: Kafka-style logs vs queues, partitions and ordering, CDC, idempotency, exactly-once and backpressure.
+    prereqs: [sd.replication]
+    objective: "Design asynchronous pipelines that keep order where it matters and survive redelivery."
+    success: ["Builds effectively-once from at-least-once delivery plus idempotency", "Chooses a log or a queue and a key that preserves the ordering that matters", "Sizes partitions, consumers and backlog drain time"]
+  - id: sd.caching
+    name: Caching
+    description: Cache-aside, write-through and write-behind, invalidation, TTLs, stampedes and CDNs.
+    prereqs: [sd.replication]
+    objective: "Decide whether a cache earns its keep and how it stays correct."
+    success: ["Chooses a caching strategy and its invalidation story", "Computes hit-rate effects on latency and database load", "Prevents stampedes, thundering herds and cache penetration"]

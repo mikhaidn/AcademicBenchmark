@@ -1,0 +1,20 @@
+id: sd.consensus-size
+version: 1
+skills:
+- sd.consistency
+rating: 1450
+format: text
+instruction: Size the consensus cluster
+params:
+  f:
+    int:
+    - 1
+    - 4
+prompt: A Raft cluster must keep making progress while tolerating f = {f} simultaneous node failures. What is the minimum number of nodes?
+answer:
+  kind: number
+  latex: '{2 * f + 1}'
+hints:
+- Raft needs a majority alive. With 2f + 1 nodes, f can fail and f + 1 still form a majority.
+solution:
+- Majority of 2·{f} + 1 = {2 * f + 1} is {f + 1}, which survives {f} failures.

@@ -1,0 +1,27 @@
+id: sd.seniority-question
+version: 1
+skills:
+- sd.tradeoffs
+rating: 1650
+format: text
+instruction: Pick the question a senior engineer would ask here
+prompt: '[[q]]'
+variants:
+- {q: You've proposed adding Redis in front of the product catalog., right: 'Is this read-heavy enough to justify a cache, and what''s the invalidation story?', w1: 'Which Redis client library is fastest?', w2: 'Should keys be camelCase?', w3: 'Can we add another cache too?', why: A cache earns its place only if the hit rate is high and staleness is handled.}
+- {q: The design writes to the orders DB and then publishes an event to Kafka., right: 'What happens if we crash between the DB write and the publish? Do we need an outbox?', w1: 'Which Kafka version?', w2: 'Should topics be plural?', w3: 'How many brokers look good on the diagram?', why: Dual writes without an outbox can drop or duplicate events.}
+- {q: The team wants to replace a legacy billing system., right: 'How do we migrate to this from what exists today, without downtime or double billing?', w1: 'What should the new service be named?', w2: 'Can we rewrite it in a new language?', w3: 'How many microservices should it have?', why: Migration is where real systems break; seniors plan it up front.}
+- {q: A synchronous call chain spans 5 services., right: 'Can any of this be async, and what does the user see in the meantime?', w1: 'Can we add a sixth service?', w2: 'Which RPC framework has the best logo?', w3: 'Should every service use the same database?', why: Long synchronous chains multiply latency and failure probability.}
+- {q: Search results and the inventory DB sometimes disagree., right: 'Where''s the source of truth, and what''s derived and allowed to lag?', w1: 'Can we delete the search index?', w2: 'Which search engine is trendiest?', w3: 'Should we stop selling?', why: Naming the truth tells you which side to fix and how much lag is acceptable.}
+- {q: You chose eventual consistency for the shopping cart., right: 'What''s the cost of being wrong here: stale data, lost data, or double-processing?', w1: 'How do we make it linearizable everywhere?', w2: 'Can we use more replicas?', w3: 'Which data center is newest?', why: The failure cost justifies (or rejects) the consistency choice.}
+- {q: Traffic is projected to grow 10x next year., right: 'What breaks first at 10x, and how will we know before users do?', w1: 'How many more servers should we buy today?', w2: 'Should we rewrite everything now?', w3: 'Can we block new users?', why: Find the first bottleneck and the signal that warns of it.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Senior questions name costs, failure modes, ownership of truth and migration paths.
+solution:
+- '[[why]]'

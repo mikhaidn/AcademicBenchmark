@@ -1,0 +1,5 @@
+id: system-design-ready
+name: Ready for a senior system design round?
+description: Hold the bar on the framework and every data-intensive primitive, and the deep dives will have something to stand on.
+threshold: 1650
+skills: [sd.requirements, sd.estimation, sd.api-data-model, sd.reliability, sd.tradeoffs, sd.pacing, sd.storage-engines, sd.replication, sd.partitioning, sd.transactions, sd.consistency, sd.streams, sd.caching]

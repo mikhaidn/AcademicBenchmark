@@ -1,0 +1,25 @@
+id: sd.secondary-index
+version: 1
+skills:
+- sd.partitioning
+rating: 1750
+format: text
+instruction: Choose the secondary-index approach
+prompt: '[[q]]'
+variants:
+- {q: Products are sharded by product id; you need to query by color occasionally., right: 'Local (document-partitioned) index, accepting scatter-gather reads', w1: A global index updated synchronously on every write, w2: Reshard by color, w3: No index; scan everything always, why: Rare queries can afford fanning out to every shard.}
+- {q: Users are sharded by user id; login looks up by email on every request., right: 'Global (term-partitioned) index on email, updated asynchronously or transactionally', w1: Local index and scatter-gather on every login, w2: Reshard by email and lose user-id lookups, w3: Full table scan, why: Frequent lookups by another key need a global index to hit one partition.}
+- {q: 'What is the main cost of a global secondary index?', right: 'Writes touch multiple partitions, so the index is often updated asynchronously and can lag', w1: Reads must hit every partition, w2: It can't be queried by range, w3: It doubles read latency always, why: 'A global index is partitioned by the indexed term, not the primary key.'}
+- {q: 'What is the main cost of a local secondary index?', right: Queries by the indexed field must scatter to all partitions and gather results, w1: Writes become cross-partition, w2: It lags the primary data, w3: It can't be updated, why: Each partition only indexes its own rows.}
+- {q: Orders sharded by order id; customer support searches by customer id all day., right: A global index on customer id (or a second table keyed by customer id), w1: A local index with scatter-gather, w2: A cache of the last 10 orders, w3: Reshard orders by date, why: Heavy secondary access justifies a global index or a duplicated table.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'Local index: cheap writes, scatter reads. Global index: cheap reads, cross-partition writes.'
+solution:
+- '[[why]]'

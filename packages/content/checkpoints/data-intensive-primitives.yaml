@@ -1,0 +1,5 @@
+id: data-intensive-primitives
+name: Data-intensive primitives drill deck
+description: Storage, replication, partitioning, transactions, consistency, streams and caching. The building blocks every deep dive leans on.
+threshold: 1600
+skills: [sd.storage-engines, sd.replication, sd.partitioning, sd.transactions, sd.consistency, sd.streams, sd.caching]

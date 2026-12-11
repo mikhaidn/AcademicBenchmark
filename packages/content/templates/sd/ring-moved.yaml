@@ -1,0 +1,22 @@
+id: sd.ring-moved
+version: 1
+skills:
+- sd.partitioning
+rating: 1550
+format: text
+instruction: Calculate the percent of keys that move, to one decimal
+params:
+  n:
+    int:
+    - 3
+    - 19
+prompt: Keys are placed with consistent hashing (many virtual nodes per server) across {n} servers. You add one server. About what percent of keys move?
+answer:
+  kind: number
+  latex: '{round(1000 / (n + 1)) / 10}'
+  tolerance: 0.01
+hints:
+- The new server takes an even share of the ring, 1/(N + 1), and only those keys move.
+solution:
+- The new server ends up owning 1/{n + 1} of the ring.
+- So about {round(1000 / (n + 1)) / 10}% of keys move, compared with {round(1000 * n / (n + 1)) / 10}% under mod-N.

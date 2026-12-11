@@ -1,0 +1,26 @@
+id: sd.cache-strategy
+version: 1
+skills:
+- sd.caching
+rating: 1550
+format: text
+instruction: Choose the caching strategy
+prompt: '[[q]]'
+variants:
+- {q: 'Read-heavy product pages; the app checks the cache, falls back to the DB on a miss, and fills the cache.', right: Cache-aside (lazy loading), w1: Write-behind, w2: Write-through, w3: No cache, why: The app manages the cache; only requested data gets cached.}
+- {q: Every write must update the cache and the DB together so reads are never stale., right: Write-through, w1: Cache-aside with long TTL, w2: Write-behind, w3: Refresh-ahead only, why: Writes go through the cache to the DB synchronously.}
+- {q: Very high write rate to counters; losing a few seconds of updates on a crash is acceptable., right: 'Write-behind (write-back), flushing batches to the DB', w1: Write-through, w2: No cache, w3: Read-through only, why: Batching writes cuts DB load at the risk of losing unflushed data.}
+- {q: Static images and JS bundles served worldwide., right: A CDN with long TTLs and versioned file names, w1: Cache-aside in app servers, w2: Write-behind, w3: No caching, why: Versioned URLs make long TTLs safe; edges serve close to users.}
+- {q: 'A hot key''s TTL is about to expire, and recomputing takes 2 seconds.', right: 'Refresh-ahead: refresh before expiry (or serve stale while revalidating)', w1: Let it expire and recompute on demand, w2: Shorten the TTL, w3: Disable caching, why: Proactive refresh avoids a miss storm.}
+- {q: Personalized pages that differ per user and change on every request., right: Don't cache the page; cache the shared fragments or data underneath, w1: CDN-cache the whole page, w2: Write-through the page, w3: Cache with a one-year TTL, why: Caches pay off when the same answer is reused.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Cache-aside is the default; write-through for freshness; write-behind for write load; CDN for static.
+solution:
+- '[[why]]'

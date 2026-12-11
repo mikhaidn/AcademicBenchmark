@@ -1,0 +1,41 @@
+id: sd.shard-count
+version: 1
+skills:
+- sd.partitioning
+- id: sd.estimation
+  weight: 0.4
+rating: 1500
+format: text
+instruction: Estimate the number of shards
+params:
+  d:
+    choice:
+    - 2
+    - 5
+    - 10
+    - 20
+    - 50
+    - 100
+  g:
+    choice:
+    - 2
+    - 3
+    - 4
+  s:
+    choice:
+    - 250
+    - 500
+    - 1000
+    - 2000
+derived:
+  total: d * g
+  shards: ceil(d * g * 1000 / s)
+prompt: The dataset is {d} TB today and is expected to grow to {g}× its size within three years. Each shard should hold at most {s} GB. How many shards should you plan for at the three-year mark?
+answer:
+  kind: number
+  latex: '{shards}'
+hints:
+- Size for the future data volume, then divide by per-shard capacity and round up.
+solution:
+- 'Future size: {d} × {g} = {total} TB = {total * 1000} GB.'
+- '{total * 1000} ÷ {s} rounds up to {shards} shards. Many systems start with more logical partitions than nodes so they can rebalance by moving whole partitions.'

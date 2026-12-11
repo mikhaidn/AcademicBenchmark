@@ -1,0 +1,28 @@
+id: sd.ordering-tradeoff
+version: 1
+skills:
+- sd.tradeoffs
+- id: sd.streams
+  weight: 0.3
+rating: 1700
+format: text
+instruction: Choose the ordering guarantee
+prompt: '[[q]]'
+variants:
+- {q: 'Bank account events: deposits and withdrawals.', right: Order per account (partition by account id); no global order needed, w1: Global total order across all accounts, w2: No ordering at all, w3: Order by wall-clock timestamp from clients, why: Only events on the same account affect each other.}
+- {q: Chat messages., right: Order per conversation, w1: Global order across all chats, w2: No ordering, w3: Order per user across all chats, why: 'Users notice order within a conversation, not across them.'}
+- {q: Page-view analytics., right: No strict order; event-time windows handle stragglers, w1: Global total order, w2: Order per page with locks, w3: Synchronous ordering via consensus, why: Aggregates don't depend on arrival order.}
+- {q: A stock exchange's order book for one symbol., right: Strict total order per symbol (single sequencer per symbol), w1: Eventual order, w2: Order per trader, w3: No ordering, why: Matching fairness requires a single sequence per book.}
+- {q: Inventory updates from many warehouses for one SKU., right: 'Order per SKU, or commutative updates (deltas) that don''t need order', w1: Global order across SKUs, w2: Last-write-wins of absolute counts from each warehouse, w3: No ordering and absolute overwrites, why: Commutative deltas remove the need for ordering; absolute overwrites need it.}
+- {q: User profile updates replicated to a search index., right: 'Order per user, with versions so the index ignores stale updates', w1: Global order, w2: No ordering at all, w3: Order by index arrival time, why: Version numbers let the consumer drop out-of-order older updates.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Order only within the scope where events affect each other; global order is expensive.
+solution:
+- '[[why]]'

@@ -1,0 +1,26 @@
+id: sd.denormalize
+version: 1
+skills:
+- sd.api-data-model
+rating: 1650
+format: text
+instruction: Choose the data-model move
+prompt: '[[q]]'
+variants:
+- {q: 'The post page joins posts, users and like counts across three shards on every view.', right: 'Denormalize author name and like count into the post record, updated asynchronously', w1: Add more joins, w2: Store everything in one row forever with no updates, w3: Move to a single unsharded database, why: 'Read-heavy pages benefit from precomputed, slightly stale fields.'}
+- {q: An order needs the product's price as it was at purchase time., right: 'Copy the price into the order line (snapshot), don''t reference the live price', w1: Join to the current product price, w2: Cache the product price, w3: Store only the product id, why: 'Historical facts should be copied, because the live value changes.'}
+- {q: A user's display name appears in millions of old comments and changes rarely., right: Store the user id in comments and resolve names at read time (with a cache), w1: Copy the name into every comment and rewrite all on change, w2: Store the name only in the client, w3: Never allow name changes, why: 'Rarely changing, widely referenced data is best referenced and cached.'}
+- {q: A dashboard needs per-customer totals that are expensive to compute on each load., right: Maintain a materialized summary table updated by events or CDC, w1: Compute from raw rows every time, w2: Ask users to wait, w3: Store totals only in the browser, why: Materialized views move work to write time.}
+- {q: A document with a variable set of nested attributes that's always read and written as a whole., right: Store it as a document (JSON column or document store), w1: Split into 15 normalized tables, w2: Store each attribute in a separate service, w3: Use a column store, why: Document models fit whole-object access with flexible schema.}
+- {q: 'Many-to-many: students and courses, queried both ways.', right: A join table (enrollments) indexed on both foreign keys, w1: A list of course ids inside each student only, w2: Duplicate full course records in each student, w3: One table with a column per course, why: A join table with two indexes serves both directions.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Copy what's historical or read-hot; reference what changes and is shared.
+solution:
+- '[[why]]'
