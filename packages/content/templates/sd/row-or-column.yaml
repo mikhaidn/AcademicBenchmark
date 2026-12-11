@@ -1,0 +1,28 @@
+id: sd.row-or-column
+version: 1
+skills:
+- sd.storage-engines
+- id: sd.api-data-model
+  weight: 0.3
+rating: 1450
+format: text
+instruction: Choose row or column storage
+prompt: '[[q]]'
+variants:
+- {q: 'Fetch one customer''s full profile by id, thousands of times a second.', right: Row storage, w1: Column storage, w2: Either; no difference, w3: Neither; use a log, why: 'All fields of one row sit together, so a point lookup reads one place.'}
+- {q: Average order value by month over five years of orders., right: Column storage, w1: Row storage, w2: A key-value cache, w3: An inverted index, why: Only two columns are needed across many rows; columns compress and scan fast.}
+- {q: Insert and update individual orders in transactions., right: Row storage, w1: Column storage, w2: A data lake of CSVs, w3: A bloom filter, why: OLTP writes touch whole rows.}
+- {q: A dashboard summing revenue by region across 2 billion rows., right: Column storage, w1: Row storage, w2: Redis, w3: A B-tree on order id, why: Analytical scans over few columns are the column store's job.}
+- {q: Counting distinct users per day over a year of event logs., right: Column storage, w1: Row storage, w2: A write-ahead log, w3: A document cache, why: Scans and aggregates over a couple of columns favor columnar formats.}
+- {q: Updating the status of a single shipment., right: Row storage, w1: Column storage, w2: Parquet files on S3, w3: A search index, why: Point updates on one record fit row stores.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- OLTP point reads and writes → rows. Analytical scans over a few columns → columns.
+solution:
+- '[[why]]'

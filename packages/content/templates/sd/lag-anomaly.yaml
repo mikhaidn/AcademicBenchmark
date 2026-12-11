@@ -1,0 +1,28 @@
+id: sd.lag-anomaly
+version: 1
+skills:
+- sd.replication
+- id: sd.consistency
+  weight: 0.3
+rating: 1600
+format: text
+instruction: Name the guarantee that fixes the anomaly
+prompt: '[[q]]'
+variants:
+- {q: 'A user updates their bio, refreshes, and sees the old bio because the read hit a lagging replica.', right: Read-your-writes consistency, w1: Monotonic reads, w2: Consistent prefix reads, w3: Linearizability across all users, why: Route a user's reads to the leader (or a caught-up replica) for a while after they write.}
+- {q: 'A user refreshes twice: a comment appears, then disappears, then appears again.', right: Monotonic reads, w1: Read-your-writes, w2: Write skew prevention, w3: Two-phase commit, why: Pin each user to one replica so they never go backwards in time.}
+- {q: An observer sees an answer before the question it replies to., right: Consistent prefix reads, w1: Monotonic reads, w2: Read-your-writes, w3: Snapshot isolation, why: Causally related writes must be seen in order.}
+- {q: 'After a user posts, their friends on other replicas don''t see it for 30 seconds.', right: That's normal eventual consistency; bound the lag or accept it, w1: Read-your-writes is violated, w2: It's a lost update, w3: It's a dirty read, why: 'Read-your-writes is about the author, not other readers.'}
+- {q: 'A user changes their password, then logs in from another device and the old password still works.', right: Read-your-writes across devices (route auth reads to the leader), w1: Monotonic reads on one device, w2: Consistent prefix, w3: Cache stampede protection, why: Cross-device read-your-writes needs a central or leader read path.}
+- {q: A dashboard alternates between two replicas and graphs bounce up and down., right: Monotonic reads (sticky replica per session), w1: Linearizable writes, w2: Two-phase commit, w3: Write-ahead logging, why: Stickiness stops reads from moving backwards.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'Ask who is surprised: the writer (read-your-writes), the same reader over time (monotonic), or anyone seeing effects before causes (consistent prefix).'
+solution:
+- '[[why]]'

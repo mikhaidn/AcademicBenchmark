@@ -1,0 +1,76 @@
+id: system-design
+name: System design for senior engineers
+stage: career
+equivalent: Senior software engineer system design interview (45-60 minute round)
+summary: A Bloom-style ladder. Drill the data-intensive primitives until they're solid, apply them to estimates and data models, compare and critique competing designs, then run a full round. Seniors are graded on how they reason about trade-offs, not on the boxes they draw.
+order: 1
+prereqs: [programming]
+threshold: 1600
+units:
+- name: 'Understand: storage, replication and partitioning'
+  skills: [sd.storage-engines, sd.replication, sd.partitioning]
+- name: 'Understand: transactions, consistency, streams and caching'
+  skills: [sd.transactions, sd.consistency, sd.streams, sd.caching]
+- name: 'Apply: requirements, estimates and data models'
+  skills: [sd.requirements, sd.estimation, sd.api-data-model]
+- name: 'Analyze and evaluate: trade-offs and design review'
+  skills: [sd.tradeoffs, sd.reliability, sd.design-review]
+- name: 'Create: run the round'
+  skills: [sd.pacing]
+  planned: [Design from scratch and self-assess against a rubric, Mock rounds with an interviewer who pushes back]
+primer:
+  ideas:
+  - 'The course climbs a ladder: understand the primitives (storage, replication, partitioning, transactions, consistency, streams, caching), apply them to requirements and estimates, compare and critique competing designs, then run a full round.'
+  - 'Run the round in seven steps: requirements (5-8 min), estimates (3 min), API and data model, the simplest high-level design that works end to end, two or three deep dives, failure and operations, then a wrap-up that restates your trade-offs.'
+  - Deep dives are most of the score. Hot partitions, fan-out, ordering, idempotency and consistency across services are where seniority shows.
+  - Choose the database from the access pattern, not from habit. Name the partition key, the source of truth, and what is derived from it.
+  - Only do the math that changes a decision. Average and peak QPS, storage per year and bandwidth usually decide whether you need a cache, shards or a queue.
+  - Every primitive trades something. Replication buys availability and read scale at the cost of lag; partitioning buys write scale at the cost of cross-shard queries; caching buys latency at the cost of invalidation.
+  - Exactly-once is really at-least-once delivery plus idempotent processing. Plan for retries, duplicates and partial failure from the start.
+  terms:
+  - term: SLO
+    meaning: A target for a measured indicator (SLI), such as 99.9% of requests under 200 ms over 30 days.
+  - term: PACELC
+    meaning: During a partition choose availability or consistency; else choose latency or consistency.
+  - term: Quorum
+    meaning: With N replicas, writes to W and reads from R overlap when R + W > N.
+  - term: LSM tree vs B-tree
+    meaning: LSM appends and compacts later (fast writes); a B-tree updates pages in place (predictable reads).
+  - term: Outbox pattern
+    meaning: Write the event into the same database transaction as the state change, then relay it to the log.
+  - term: Cache stampede
+    meaning: Many requests miss the same expired key at once and all hit the database.
+  - term: Consistent hashing
+    meaning: Keys and nodes share a hash ring, so adding a node moves about 1/N of the keys instead of nearly all.
+  intuition: 'Before drawing anything, ask what the cost of being wrong is: stale data, lost data, or double-processing. That one answer picks your consistency model, your delivery semantics and whether a cache is safe. Then design the simplest thing that works, name its bottleneck at 10x, and fix only that. When you defend a choice, say what it costs and what would make you revisit it. For depth, Designing Data-Intensive Applications (Kleppmann) is the standard reference for the primitives; Alex Xu''s System Design Interview volumes and the Hello Interview breakdowns are good for practice reps and pacing.'
+  reading:
+  - title: The System Design Primer
+    source: Donne Martin (GitHub)
+    url: https://github.com/donnemartin/system-design-primer
+    license: CC BY 4.0
+    sections: 'Performance vs scalability, latency vs throughput, CAP, consistency and availability patterns, databases, caching, asynchronism'
+  - title: Site Reliability Engineering
+    source: Google (Beyer, Jones, Petoff and Murphy, eds.)
+    url: https://sre.google/sre-book/table-of-contents/
+    license: CC BY-NC-ND 4.0
+    sections: 'Chapter 4 (Service Level Objectives), Chapter 22 (Addressing Cascading Failures)'
+  check:
+  - q: 'Where does most of the score in a senior system design round come from?'
+    choices: ['The deep dives and the trade-offs you defend', 'Drawing every component in the high-level design', 'Getting the estimates exactly right', 'Naming as many technologies as possible']
+    why: Interviewers use the deep dives to see how you reason about hot spots, failure and consistency. Boxes alone don't show that.
+  - q: 'With N = 3 replicas, which quorum guarantees a read sees the latest acknowledged write?'
+    choices: ['W = 2, R = 2', 'W = 1, R = 1', 'W = 1, R = 2', 'W = 2, R = 1']
+    why: Reads and writes overlap when R + W > N, and 2 + 2 = 4 > 3.
+  - q: 'A payment consumer reads from a queue with at-least-once delivery. How do you avoid charging twice?'
+    choices: ['Make processing idempotent, keyed by a payment id', 'Switch the queue to at-most-once delivery', 'Add more consumers', 'Retry faster with no backoff']
+    why: Redelivery is guaranteed to happen eventually; an idempotency key turns duplicates into no-ops without dropping messages.
+  - q: 'You need a store for append-heavy event data written far more than it is read. Which engine fits best?'
+    choices: ['An LSM-tree store such as Cassandra', 'A B-tree store tuned for in-place updates', 'An in-memory cache only', 'A full-text search index']
+    why: LSM trees turn random writes into sequential appends and compact later, which suits write-heavy workloads.
+  - q: 'What is the first thing to pin down in the first five minutes?'
+    choices: ['Functional and non-functional requirements, including what failure is unacceptable', 'The database vendor', 'The number of microservices', 'The cache eviction policy']
+    why: Requirements decide every later trade-off; the rest follows from them.
+  - q: 'Popular keys expire and thousands of requests hit the database at once. What is this called?'
+    choices: ['A cache stampede', 'Write skew', 'Split brain', 'Head-of-line blocking']
+    why: A stampede (or dogpile) is many concurrent misses on one key; request coalescing or early refresh prevents it.
+  serve: 3

@@ -1,0 +1,29 @@
+id: sd.classify-requirement
+version: 1
+skills:
+- sd.requirements
+rating: 1300
+format: text
+instruction: Classify the requirement
+prompt: '[[q]]'
+variants:
+- {q: “Users can follow other users and see their posts in a feed.”, right: Functional, w1: Availability, w2: Latency, w3: Durability, why: 'It says what the system does, not how well it does it.'}
+- {q: “The feed loads in under 200 ms at p99.”, right: Latency, w1: Functional, w2: Durability, w3: Cost, why: A p99 target is a latency requirement on the tail.}
+- {q: “Checkout stays up during a single availability-zone outage.”, right: Availability, w1: Functional, w2: Consistency, w3: Latency, why: 'It is about staying up under failure: availability.'}
+- {q: '“Once a payment is acknowledged, it is never lost, even if a data center burns down.”', right: Durability, w1: Availability, w2: Latency, w3: Functional, why: 'Not losing acknowledged data is durability, which drives replication across regions.'}
+- {q: “A user who edits their profile sees the change immediately on refresh.”, right: Consistency, w1: Functional, w2: Availability, w3: Durability, why: That is read-your-writes consistency.}
+- {q: “Storage spend must stay under $20k a month at 10x today's traffic.”, right: Cost, w1: Latency, w2: Functional, w3: Durability, why: 'A budget constraint is a cost requirement, and it often rules out designs.'}
+- {q: “Admins can export a CSV of all orders from last month.”, right: Functional, w1: Durability, w2: Consistency, w3: Availability, why: It is a capability the system offers.}
+- {q: “Two users booking the last seat must never both succeed.”, right: Consistency, w1: Availability, w2: Latency, w3: Functional, why: Preventing double-booking needs a strong consistency guarantee on that seat.}
+- {q: “Search results reflect new listings within 5 minutes.”, right: Consistency, w1: Durability, w2: Functional, w3: Cost, why: 'A bounded staleness window is a freshness, or consistency, target.'}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'Functional says what the system does. Non-functional says how well: latency, availability, consistency, durability, cost.'
+solution:
+- '[[why]]'

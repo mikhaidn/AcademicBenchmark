@@ -17,6 +17,7 @@ const STAGES: { id: CourseStage; name: string; note: string }[] = [
   { id: "high", name: "High school", note: "Grades 9-12 and AP" },
   { id: "college-y1", name: "First year of engineering", note: "Math, science and engineering core" },
   { id: "test-prep", name: "Test prep", note: "Graduate admissions" },
+  { id: "career", name: "Career prep", note: "Professional interviews" },
 ];
 
 const courses = content.courses;
@@ -45,7 +46,7 @@ function nextUp(progress: Progress): Course[] {
     const s = courseStatus(courseById.get(id)!, progress);
     return s.total === 0 || s.met / s.total >= 0.75;
   };
-  const open = courses.filter((c) => c.stage !== "test-prep" && !courseStatus(c, progress).done && courseStatus(c, progress).total > 0 && c.prereqs.every(ready));
+  const open = courses.filter((c) => c.stage !== "test-prep" && c.stage !== "career" && !courseStatus(c, progress).done && courseStatus(c, progress).total > 0 && c.prereqs.every(ready));
   const started = open.filter((c) => courseStatus(c, progress).started);
   return [...started, ...open.filter((c) => !started.includes(c))].slice(0, 3);
 }

@@ -1,0 +1,26 @@
+id: sd.framework-order
+version: 1
+skills:
+- sd.pacing
+rating: 1300
+format: text
+instruction: Recall the framework
+prompt: '[[q]]'
+variants:
+- {q: 'In a 45-60 minute design round you''ve just finished: Requirements. What comes next?', right: Estimates, w1: API and data model, w2: Deep dives, w3: Wrap-up, why: 'The order is requirements, estimates, API and data model, high-level design, deep dives, failure and operations, wrap-up.'}
+- {q: 'In a 45-60 minute design round you''ve just finished: Estimates. What comes next?', right: API and data model, w1: High-level design, w2: Failure and operations, w3: Requirements, why: 'The order is requirements, estimates, API and data model, high-level design, deep dives, failure and operations, wrap-up.'}
+- {q: 'In a 45-60 minute design round you''ve just finished: API and data model. What comes next?', right: High-level design, w1: Deep dives, w2: Wrap-up, w3: Estimates, why: 'The order is requirements, estimates, API and data model, high-level design, deep dives, failure and operations, wrap-up.'}
+- {q: 'In a 45-60 minute design round you''ve just finished: High-level design. What comes next?', right: Deep dives, w1: Failure and operations, w2: Requirements, w3: API and data model, why: 'The order is requirements, estimates, API and data model, high-level design, deep dives, failure and operations, wrap-up.'}
+- {q: 'In a 45-60 minute design round you''ve just finished: Deep dives. What comes next?', right: Failure and operations, w1: Wrap-up, w2: Estimates, w3: High-level design, why: 'The order is requirements, estimates, API and data model, high-level design, deep dives, failure and operations, wrap-up.'}
+- {q: 'In a 45-60 minute design round you''ve just finished: Failure and operations. What comes next?', right: Wrap-up, w1: Requirements, w2: API and data model, w3: Deep dives, why: 'The order is requirements, estimates, API and data model, high-level design, deep dives, failure and operations, wrap-up.'}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Requirements → estimates → API/data → high level → deep dives → failure/ops → wrap-up.
+solution:
+- '[[why]]'

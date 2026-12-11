@@ -60,7 +60,7 @@ h2 { margin: 0; font-size: 17px; }
 .prompt { font-size: 26px; overflow-x: auto; }
 .prompt .katex-display { margin: 0; text-align: left; }
 .prompt.text { font-size: 20px; line-height: 1.5; }
-.passage { margin: 0; padding: 14px 16px; background: #fafaf8; border-left: 0; border: 1px solid var(--line-soft); border-radius: 10px; line-height: 1.6; }
+.passage { white-space: pre-line; margin: 0; padding: 14px 16px; background: #fafaf8; border-left: 0; border: 1px solid var(--line-soft); border-radius: 10px; line-height: 1.6; }
 .answer { display: flex; flex-direction: column; gap: 10px; }
 .label { font-size: 14px; font-weight: 500; }
 .text-input { height: 48px; padding: 0 14px; border: 1px solid #c9c9c4; border-radius: 10px; font-size: 17px; color: var(--ink); background: #fff; }

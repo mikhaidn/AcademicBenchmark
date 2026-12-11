@@ -1,0 +1,27 @@
+id: sd.engine-choice
+version: 1
+skills:
+- sd.storage-engines
+rating: 1550
+format: text
+instruction: Choose the storage engine
+prompt: '[[q]]'
+variants:
+- {q: 'Write-heavy ingest of sensor readings, mostly appended, read occasionally by key.', right: 'LSM tree (RocksDB, Cassandra)', w1: B-tree with in-place updates, w2: A column store for OLTP, w3: An inverted index, why: 'LSM trees buffer writes in memory and flush sequentially, so writes are cheap.'}
+- {q: An OLTP table with many point reads and updates and predictable read latency., right: 'B-tree (Postgres, InnoDB)', w1: LSM tree with heavy compaction, w2: Append-only log with no index, w3: A column store, why: B-trees give one-path reads without checking multiple levels or SSTables.}
+- {q: Scanning a few columns over billions of rows for aggregates., right: Column-oriented storage, w1: Row-oriented B-tree, w2: An in-memory hash map, w3: A key-value LSM store keyed by row id, why: Column stores read only the needed columns and compress them well.}
+- {q: Counting and searching words in millions of documents., right: An inverted index (term → document list), w1: A B-tree on document id, w2: A column store on raw text, w3: A hash index on document title, why: Inverted indexes map each term to the documents that contain it.}
+- {q: A small hot dataset that must be read in microseconds and can be rebuilt on restart., right: In-memory store (Redis), w1: Cold object storage, w2: A columnar warehouse, w3: An LSM tree on spinning disks, why: Memory is fastest; durability matters less if the data is rebuildable.}
+- {q: 'Workload with frequent range scans by time on recently written data, plus high write throughput.', right: 'LSM tree keyed by (entity, time)', w1: Hash index, w2: Inverted index, w3: Unsorted heap file, why: Sorted SSTables support range scans and LSM keeps writes fast.}
+- {q: 'Lots of overwrites of the same keys, where space usage and read amplification must stay low.', right: 'B-tree, or an LSM with aggressive leveled compaction', w1: An LSM with no compaction, w2: Append-only log forever, w3: A write-ahead log alone, why: Overwrites leave stale versions in an LSM until compaction cleans them.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- LSM trees favor writes; B-trees favor predictable reads; column stores favor scans.
+solution:
+- '[[why]]'

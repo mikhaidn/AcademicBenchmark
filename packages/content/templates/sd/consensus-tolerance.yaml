@@ -1,0 +1,21 @@
+id: sd.consensus-tolerance
+version: 1
+skills:
+- sd.consistency
+rating: 1500
+format: text
+instruction: Count the failures the cluster survives
+params:
+  n:
+    int:
+    - 3
+    - 9
+prompt: A consensus cluster has {n} nodes. How many can fail while the cluster still commits writes?
+answer:
+  kind: number
+  latex: '{floor((n - 1) / 2)}'
+hints:
+- A majority, floor(n/2) + 1, must stay up.
+solution:
+- Majority = {floor(n / 2) + 1}.
+- So {n} − {floor(n / 2) + 1} = {floor((n - 1) / 2)} can fail. An even-sized cluster tolerates no more failures than one node fewer.

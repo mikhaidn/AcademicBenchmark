@@ -1,0 +1,28 @@
+id: sd.hot-key
+version: 1
+skills:
+- sd.partitioning
+- id: sd.tradeoffs
+  weight: 0.3
+rating: 1700
+format: text
+instruction: Fix the hot partition
+prompt: '[[q]]'
+variants:
+- {q: 'One celebrity''s profile key gets 200k reads a second, more than its shard can serve.', right: Cache it in front (and replicate the hot key to many cache nodes), w1: Rehash all keys, w2: Add a secondary index, w3: Move it to a slower disk, why: 'Hot reads are fixed by replication and caching, not by resharding everything.'}
+- {q: A single counter key (a viral post's like count) gets 50k writes a second., right: Split it into N sub-counters (key#0..key#N-1) and sum on read, w1: Put a cache in front of the writes, w2: Use a bigger single node only, w3: Lock the key, why: Spreading writes across sub-keys removes the single-writer bottleneck.}
+- {q: Partitioning by date sends all of today's writes to one shard., right: 'Change the key to lead with a well-spread field (e.g. hash of user id), then date', w1: Add more replicas of the hot shard, w2: Increase the shard's disk size, w3: Use a bigger instance only for today, why: The key choice causes the skew; replicas don't spread writes.}
+- {q: A multi-tenant table has one tenant producing 40% of traffic., right: Give the big tenant its own partitions (tenant_id#bucket), w1: Rate limit everyone equally, w2: Delete old data, w3: Ignore it; averages are fine, why: Sub-sharding the whale spreads its load.}
+- {q: Hot keys shift every few minutes as content goes viral., right: Detect hot keys dynamically and apply local caching or key splitting automatically, w1: Hand-tune shard maps weekly, w2: Hash with a stronger hash function, w3: Add more partitions once, why: Skew that moves needs automatic detection.}
+- {q: Consistent hashing with one point per server leaves some servers with 3× the keys of others., right: Use many virtual nodes per server, w1: Switch to mod-N hashing, w2: Use fewer servers, w3: Sort keys alphabetically, why: Virtual nodes average out the ring's uneven segments.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Hot reads → cache and replicate. Hot writes → split the key. Skewed keys → change the key.
+solution:
+- '[[why]]'

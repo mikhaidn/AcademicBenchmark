@@ -1,0 +1,37 @@
+id: sd.downtime-budget
+version: 1
+skills:
+- sd.requirements
+- id: quant.percents
+  weight: 0.3
+rating: 1400
+format: text
+instruction: Calculate the downtime budget in minutes
+params:
+  p:
+    choice:
+    - 99
+    - 99.5
+    - 99.9
+    - 99.95
+    - 99.99
+  days:
+    choice:
+    - 7
+    - 30
+    - 90
+    - 365
+derived:
+  total: days * 1440
+  budget: round((100 - p) * days * 1440) / 100
+prompt: A service promises {p}% availability, measured over {days} days. How many minutes of downtime does that allow?
+answer:
+  kind: number
+  latex: '{budget}'
+  tolerance: 0.01
+hints:
+- Downtime budget = (1 − availability) × the length of the window. A day has 1,440 minutes.
+solution:
+- '{days} days = {total} minutes.'
+- The allowed failure fraction is {round((100 - p) * 100) / 100}% of that.
+- '{total} × {round((100 - p) * 100) / 100} / 100 ≈ {budget} minutes.'

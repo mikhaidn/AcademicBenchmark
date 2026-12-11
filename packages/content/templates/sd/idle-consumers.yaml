@@ -1,0 +1,30 @@
+id: sd.idle-consumers
+version: 1
+skills:
+- sd.streams
+rating: 1400
+format: text
+instruction: Count the idle consumers
+params:
+  p:
+    choice:
+    - 4
+    - 6
+    - 8
+    - 12
+    - 16
+    - 24
+    - 32
+  c:
+    int:
+    - 2
+    - 40
+prompt: A topic has {p} partitions, and a consumer group runs {c} consumers. How many consumers sit idle?
+answer:
+  kind: number
+  latex: '{max(0, c - p)}'
+hints:
+- Within a group, each partition is consumed by at most one consumer.
+solution:
+- Active consumers = min({p}, {c}) = {min(p, c)}.
+- Idle = {max(0, c - p)}. Partition count caps a group's parallelism, so pick it with growth in mind.

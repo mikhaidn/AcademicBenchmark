@@ -45,7 +45,7 @@ export const Checkpoint = z.object({
  * Where a course sits on the path from middle school to the end of a first year
  * of engineering school. Display order follows this list.
  */
-export const CourseStage = z.enum(["elementary", "middle", "high", "college-y1", "test-prep"]);
+export const CourseStage = z.enum(["elementary", "middle", "high", "college-y1", "test-prep", "career"]);
 
 /** One unit of a course: a handful of skill-tree nodes, plus labs that exercise them. */
 export const CourseUnit = z

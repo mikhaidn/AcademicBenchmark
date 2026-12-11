@@ -1,0 +1,28 @@
+id: sd.sync-or-async
+version: 1
+skills:
+- sd.tradeoffs
+- id: sd.streams
+  weight: 0.3
+rating: 1550
+format: text
+instruction: Choose sync or async
+prompt: '[[q]]'
+variants:
+- {q: 'After checkout, send a confirmation email and update the recommendations model.', right: 'Async: commit the order, then publish an event for email and recommendations', w1: 'Sync: wait for both before returning', w2: Skip the email, w3: Do them in the browser, why: 'Neither affects whether the order succeeded, so they shouldn''t add latency or failure modes.'}
+- {q: Check that a username is not taken during signup., right: 'Sync: the user needs the answer before continuing', w1: Async with an email later, w2: A nightly batch job, w3: Fan out on read, why: The user's next step depends on the answer.}
+- {q: Transcode an uploaded video into 6 resolutions., right: 'Async: queue the job and show “processing” until it finishes', w1: Sync inside the upload request, w2: Transcode on every play, w3: Transcode in the client, why: Minutes-long work goes to workers; the UI shows progress.}
+- {q: Authorize a card payment at checkout., right: 'Sync (with a timeout and idempotency key): the order depends on it', w1: 'Async, and ship the order anyway', w2: Nightly batch, w3: Skip authorization for small orders always, why: 'The outcome gates the order, so it''s on the critical path.'}
+- {q: Update a search index when a product changes., right: 'Async via CDC or events, accepting a few seconds of lag', w1: Sync in the product-save transaction, w2: Rebuild the index nightly only, w3: Update it from the browser, why: Search is derived and can lag slightly; coupling saves to it hurts availability.}
+- {q: Generate a monthly invoice PDF for 2 million customers., right: Async batch workers with retries and progress tracking, w1: Sync when each customer logs in, w2: In one request from an admin page, w3: Inside the database as a trigger, why: 'Big batch work needs a queue, workers and checkpoints.'}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- If the user's next step depends on it, keep it sync. If not, make it async and say what they see meanwhile.
+solution:
+- '[[why]]'

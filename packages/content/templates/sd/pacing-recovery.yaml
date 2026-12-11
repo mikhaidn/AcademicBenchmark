@@ -1,0 +1,29 @@
+id: sd.pacing-recovery
+version: 1
+skills:
+- sd.pacing
+- id: sd.tradeoffs
+  weight: 0.3
+rating: 1650
+format: text
+instruction: Choose your next move
+prompt: '[[q]]'
+variants:
+- {q: You're 20 minutes into a 45-minute round and still refining requirements., right: 'Summarize the requirements in one breath, state assumptions, and move to a high-level design', w1: Keep clarifying until everything is certain, w2: Skip straight to wrap-up, w3: Ask for more time, why: State assumptions and move; the score is in the design and deep dives.}
+- {q: You've spent 10 minutes computing storage to three significant figures., right: 'Stop, round, and say which decision the estimate supports', w1: Finish the precise calculation, w2: Start over with different units, w3: Skip estimates for the rest of the round, why: 'Estimates exist to inform decisions, not to be exact.'}
+- {q: The interviewer pushes back on your choice of Cassandra., right: 'Restate the access pattern that drove it, name its cost, and say what would change your mind', w1: Switch to Postgres immediately, w2: Insist Cassandra is always better, w3: Change the subject, why: Defend with reasoning and show you'd revisit it with new information.}
+- {q: Your high-level design is done with 25 minutes left., right: 'Pick the 2-3 hardest parts (hot keys, fan-out, consistency) and go deep', w1: Add more boxes to the diagram, w2: Re-draw it neatly, w3: Wrap up early, why: Use the time where the score is.}
+- {q: 'The interviewer asks, “What happens when this database goes down?”', right: 'Walk through detection, failover, data-loss window and user-visible behavior', w1: Say it won't go down, w2: Add another database without explaining, w3: Defer to the SRE team, why: Concrete failure handling is a senior signal.}
+- {q: You realize halfway through that your partition key creates a hot spot., right: 'Call it out, explain why, and fix it (e.g. add a suffix or change the key)', w1: Hope the interviewer doesn't notice, w2: Start the whole design over silently, w3: Add a cache and move on without explaining, why: Catching and fixing your own flaw openly is a strong signal.}
+- {q: Five minutes remain and you haven't discussed monitoring., right: 'Name the key SLIs and alerts in a sentence, then restate trade-offs', w1: Start a deep dive on monitoring dashboards, w2: Ignore it, w3: Ask the interviewer to cover it, why: Cover it briefly and land the wrap-up.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Protect deep-dive time, state assumptions, and defend choices with costs.
+solution:
+- '[[why]]'

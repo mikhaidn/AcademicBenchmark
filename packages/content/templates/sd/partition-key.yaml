@@ -1,0 +1,30 @@
+id: sd.partition-key
+version: 1
+skills:
+- sd.api-data-model
+- id: sd.partitioning
+  weight: 0.5
+rating: 1600
+format: text
+instruction: Pick the partition key
+prompt: '[[q]]'
+variants:
+- {q: Chat messages; the main query is “the last 50 messages in this conversation”., right: conversation_id (with message time as the sort key), w1: message_id, w2: sender's country, w3: timestamp alone, why: Keeping a conversation on one partition makes the main query a single-partition range read.}
+- {q: 'Orders; the main query is “this customer''s orders”, and there are millions of customers.', right: customer_id, w1: order_date, w2: order status, w3: warehouse_id, why: Partitioning by customer keeps each customer's orders together and spreads load across many keys.}
+- {q: IoT readings from 1 million devices; queries ask for one device over a time window., right: device_id plus a time bucket (e.g. device_id#day), w1: timestamp alone, w2: reading value, w3: device type, why: Device id spreads load; the time bucket stops any one partition from growing forever.}
+- {q: A URL shortener; lookups are by short code., right: short_code (hashed), w1: creation date, w2: creator's user id, w3: destination domain, why: 'Lookups are by code, and hashing spreads writes evenly.'}
+- {q: Event logs where everything written “now” would go to the newest partition., right: 'A hash of the source id, not the timestamp', w1: timestamp, w2: log level, w3: date, why: Time as the key funnels all current writes into one hot partition.}
+- {q: 'A multi-tenant SaaS app; most queries stay within one tenant, but a few tenants are huge.', right: 'tenant_id, with big tenants split further (tenant_id#shard)', w1: user's email domain, w2: row creation time, w3: a random UUID with no tenant, why: Tenant keeps queries local; sub-sharding big tenants avoids hot partitions.}
+- {q: Likes on posts; a viral post gets 100k likes a second., right: 'post_id plus a random suffix for counters, summed on read', w1: post_id alone, w2: like timestamp, w3: liker's country, why: Write sharding a hot counter spreads its writes; reads add up the pieces.}
+- {q: Hotel bookings; the critical query checks availability for one hotel and date range., right: hotel_id, w1: guest_id, w2: booking date, w3: payment method, why: Availability checks and their transactions stay within one hotel's partition.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- A good key spreads load evenly and keeps the main query on one partition.
+solution:
+- '[[why]]'

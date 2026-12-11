@@ -1,0 +1,30 @@
+id: sd.write-amp
+version: 1
+skills:
+- sd.storage-engines
+rating: 1500
+format: text
+instruction: Calculate disk write throughput in MB/s
+params:
+  w:
+    choice:
+    - 5
+    - 10
+    - 20
+    - 40
+    - 50
+  a:
+    choice:
+    - 3
+    - 5
+    - 10
+    - 20
+    - 30
+prompt: An application writes {w} MB/s to an LSM store with a write amplification of {a}. How many MB/s does the disk actually absorb?
+answer:
+  kind: number
+  latex: '{w * a}'
+hints:
+- Write amplification = disk bytes written ÷ application bytes written.
+solution:
+- '{w} × {a} = {w * a} MB/s. That background write load, not the app''s, sets SSD wear and compaction headroom.'

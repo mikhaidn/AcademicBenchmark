@@ -1,0 +1,28 @@
+id: sd.api-shape
+version: 1
+skills:
+- sd.api-data-model
+rating: 1550
+format: text
+instruction: Choose the API design
+prompt: '[[q]]'
+variants:
+- {q: Clients retry POST /payments after timeouts and sometimes charge twice., right: Require an Idempotency-Key header and store the result per key, w1: Tell clients not to retry, w2: Use GET instead of POST, w3: Add a longer timeout, why: An idempotency key turns a retried request into a lookup of the first result.}
+- {q: 'A feed endpoint uses ?page=500&size=20 and gets slow and shows duplicates as new items arrive.', right: 'Cursor-based pagination (?after=<last id>)', w1: Bigger page sizes, w2: Offset pagination with caching, w3: Return the whole feed at once, why: Cursors seek directly to a position and are stable while new rows are inserted.}
+- {q: Generating a report takes 2 minutes; clients time out waiting., right: Return 202 Accepted with a job id; client polls or gets a webhook, w1: Raise the HTTP timeout to 5 minutes, w2: Make the report smaller, w3: Use a WebSocket for every request, why: Long work goes async; the API acknowledges and exposes status.}
+- {q: 'Clients upload 2 GB videos through the API servers, which run out of memory.', right: Issue a presigned URL so clients upload directly to object storage, w1: Give API servers more RAM, w2: Base64-encode the video in JSON, w3: Split the video into JSON chunks over REST, why: Presigned URLs take bulk bytes off your app servers entirely.}
+- {q: A mobile client makes 40 calls to render one screen on a slow network., right: Add a screen-level aggregate endpoint (or a BFF), w1: Add more API servers, w2: Compress each of the 40 responses, w3: Move to HTTP/1.0, why: Round trips dominate on mobile; aggregate on the server side.}
+- {q: Partners poll your API every second to see if an order shipped., right: 'Offer webhooks for state changes, with signed payloads and retries', w1: Rate limit them to once an hour, w2: Cache the poll responses for a day, w3: Ask them to poll less politely, why: Push the event once instead of serving millions of empty polls.}
+- {q: A public API gets abusive bursts from a few clients that degrade everyone., right: Per-client rate limits (token bucket) with 429 and Retry-After, w1: Block all traffic during bursts, w2: Add a CAPTCHA to the API, w3: Scale up forever, why: A token bucket allows short bursts while capping sustained rate per client.}
+- {q: Two clients edit the same document record and overwrite each other's changes., right: 'Optimistic concurrency: send a version (ETag / If-Match) and reject stale writes', w1: Last write wins silently, w2: Lock the record for an hour, w3: Disable editing, why: Version checks turn silent lost updates into a retryable conflict.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Think about retries, long-running work, payload size and concurrent writers.
+solution:
+- '[[why]]'

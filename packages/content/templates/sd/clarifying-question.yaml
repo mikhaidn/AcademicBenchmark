@@ -1,0 +1,28 @@
+id: sd.clarifying-question
+version: 1
+skills:
+- sd.requirements
+rating: 1550
+format: text
+instruction: Pick the clarifying question that most changes the design
+prompt: '[[q]]'
+variants:
+- {q: You're asked to design a URL shortener., right: 'What''s the read-to-write ratio, and do links ever expire?', w1: 'Which programming language should I use?', w2: 'Should the logo be blue?', w3: 'Do we use REST or gRPC?', why: Read-heavy traffic points to caching and a CDN; expiry changes storage and key reuse.}
+- {q: You're asked to design a chat app., right: 'Do we need ordering and delivery guarantees per conversation, and how large do group chats get?', w1: 'Should messages support emoji?', w2: 'What font do we use?', w3: 'Which cloud provider?', why: Ordering scope and group size decide partitioning and fan-out.}
+- {q: You're asked to design a payments ledger., right: 'What failure is unacceptable: a lost payment, a double charge, or a delayed one?', w1: 'How many engineers are on the team?', w2: 'Is there a dark mode?', w3: 'Should we use microservices?', why: Cost of being wrong picks consistency and idempotency requirements.}
+- {q: You're asked to design a news feed., right: 'How many follows does a heavy user or celebrity have, and how fresh must the feed be?', w1: 'What color are the like buttons?', w2: 'Should we use Kubernetes?', w3: 'What''s the company''s mission?', why: Follower skew decides fan-out on write vs read; freshness bounds the caching.}
+- {q: You're asked to design a ride-hailing dispatch system., right: 'How often do drivers send locations, and how quickly must a match happen?', w1: 'Which map vendor''s logo appears?', w2: 'Do riders have profile photos?', w3: 'Is the backend in Java?', why: Location update rate sets write QPS; match latency sets the indexing approach.}
+- {q: You're asked to design a metrics and monitoring system., right: 'What''s the write rate per second, the retention period, and the query granularity?', w1: 'Should dashboards be dark-themed?', w2: 'Which IDE does the team use?', w3: 'Is there a mobile app?', why: Write rate and retention size the storage engine and downsampling.}
+- {q: You're asked to design a file-sharing service., right: 'What''s the typical and maximum file size, and do we need versioning or sync conflicts handled?', w1: 'What should the upload button say?', w2: 'Should we use tabs or spaces?', w3: 'Do users have avatars?', why: Large files mean chunked uploads to object storage; sync conflicts need a resolution strategy.}
+- {q: You're asked to design a ticketing system for concerts., right: 'What''s the peak burst when sales open, and can we oversell at all?', w1: 'Which payment brand logos show?', w2: 'Is there a loyalty program?', w3: 'What''s the venue''s capacity in square feet?', why: A flash-sale burst needs a queue or admission control; zero oversell needs strong consistency on inventory.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Ask the question whose answer would change a box or an arrow in your diagram.
+solution:
+- '[[why]]'

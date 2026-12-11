@@ -1,0 +1,27 @@
+id: sd.failover-risk
+version: 1
+skills:
+- sd.replication
+- id: sd.reliability
+  weight: 0.3
+rating: 1700
+format: text
+instruction: Name the failover risk
+prompt: '[[q]]'
+variants:
+- {q: The leader dies and an asynchronous follower is promoted. Some writes the old leader acknowledged are gone., right: Lost writes from asynchronous replication lag, w1: Split brain, w2: Write skew, w3: Cache penetration, why: Anything not yet replicated when the leader died is lost on promotion.}
+- {q: 'After a network partition, two nodes both believe they''re the leader and accept writes.', right: Split brain; fence the old leader with epochs or tokens, w1: Replication lag, w2: A dirty read, w3: Hot partition, why: Fencing tokens let storage reject writes from a deposed leader.}
+- {q: 'A follower is promoted, and auto-increment ids it hands out collide with ids the old leader used.', right: 'Conflicting ids after failover, corrupting references elsewhere', w1: Monotonic read violation, w2: Bloom filter false positive, w3: Thundering herd, why: Ids reused across failover can point to the wrong rows in other systems.}
+- {q: A slow GC pause makes the leader look dead; a new leader is elected and then the old one wakes up., right: A zombie leader; require fencing tokens checked by storage, w1: Stale cache, w2: Write amplification, w3: Phantom read, why: 'Timeouts can''t tell slow from dead, so storage must reject stale epochs.'}
+- {q: The failover timeout is set to 2 seconds in a network with frequent short blips., right: Unnecessary failovers that add load and risk during brief glitches, w1: Lost durability guarantees on every write, w2: Higher read-your-writes latency only, w3: Nothing; shorter is always better, why: Too short a timeout causes flapping; too long delays recovery.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Failover can lose async writes, create two leaders, or misfire on slow nodes.
+solution:
+- '[[why]]'

@@ -1,0 +1,28 @@
+id: sd.conflict-resolution
+version: 1
+skills:
+- sd.consistency
+- id: sd.replication
+  weight: 0.3
+rating: 1750
+format: text
+instruction: Choose the conflict-resolution strategy
+prompt: '[[q]]'
+variants:
+- {q: Two replicas accept concurrent edits to a user's display name. Losing one is acceptable., right: Last-write-wins by timestamp, w1: CRDT counter, w2: Manual merge UI, w3: Reject both writes, why: LWW is simple and acceptable when one write may be silently dropped.}
+- {q: Concurrent increments to a like counter across regions; none may be lost., right: A CRDT counter (e.g. PN-counter), w1: Last-write-wins, w2: Pick the higher value, w3: Reject concurrent writes, why: CRDT counters merge increments without losing any.}
+- {q: A shopping cart edited on two devices offline; adds should never be lost., right: 'A set CRDT, or merge sets of items (removals tracked separately)', w1: Last-write-wins on the whole cart, w2: Keep only the first device's cart, w3: Lock the cart, why: Merging sets keeps all adds; tracking removals avoids resurrecting deleted items.}
+- {q: You need to tell whether two versions are concurrent or one happened after the other., right: Version vectors / vector clocks, w1: Wall-clock timestamps, w2: Random ids, w3: Row counts, why: Vector clocks capture causality; wall clocks can skew.}
+- {q: 'Why is last-write-wins with wall-clock timestamps dangerous?', right: Clock skew can make an older write win and silently drop newer ones, w1: It is too slow, w2: It needs consensus, w3: It can't handle deletes at all, why: Timestamps from different machines aren't reliably ordered.}
+- {q: A collaborative text editor with many simultaneous typists., right: Sequence CRDTs or operational transformation, w1: Last-write-wins on the whole document, w2: Locking the document, w3: Version vectors alone, why: Character-level merges need specialized algorithms.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- If loss is OK, LWW. If not, track causality (vector clocks) and merge (CRDTs).
+solution:
+- '[[why]]'

@@ -1,0 +1,28 @@
+id: sd.decision-math
+version: 1
+skills:
+- sd.pacing
+- id: sd.estimation
+  weight: 0.5
+rating: 1550
+format: text
+instruction: Pick the estimate that changes a decision
+prompt: '[[q]]'
+variants:
+- {q: Designing a URL shortener with 100M new links a month., right: 'Read QPS at peak, to decide on caching', w1: The exact number of bytes in a URL, w2: The number of engineers needed, w3: Network packets per link, why: Peak reads drive whether you need a cache and how many replicas.}
+- {q: Designing a photo-sharing app., right: 'Storage per year and egress bandwidth, to decide on object storage and a CDN', w1: The number of photo filters, w2: CPU cycles per login, w3: The number of API endpoints, why: Bytes stored and served dominate the design and cost.}
+- {q: Designing a chat app with 50M daily users., right: 'Concurrent connections, to size the WebSocket gateway tier', w1: Average message length in characters to the byte, w2: The number of emoji, w3: Total messages since launch, why: Persistent connections are the scaling constraint for gateways.}
+- {q: Designing a metrics system with 100k hosts., right: 'Write points per second, to choose the storage engine and partitioning', w1: The number of dashboards, w2: Average query string length, w3: The cost of one host, why: 'Write rate decides LSM vs B-tree, batching and sharding.'}
+- {q: Designing a rate limiter for 1M API keys., right: 'Memory per key × keys, to see if counters fit in one Redis node', w1: Requests per key per year, w2: Network latency in microseconds, w3: The number of HTTP methods, why: If it fits in one node the design stays simple.}
+- {q: Designing a leaderboard for a game with 10M players., right: 'Score updates per second at peak, to check one sorted set can keep up', w1: Total player names' lengths, w2: Number of game levels, w3: Bytes per avatar, why: Update rate tells you whether to shard the leaderboard.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Ask which number would flip a design choice, then compute only that.
+solution:
+- '[[why]]'

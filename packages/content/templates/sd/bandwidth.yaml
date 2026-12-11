@@ -1,0 +1,34 @@
+id: sd.bandwidth
+version: 1
+skills:
+- sd.estimation
+rating: 1500
+format: text
+instruction: Estimate egress bandwidth in gigabits per second
+params:
+  q:
+    choice:
+    - 1
+    - 2
+    - 5
+    - 10
+    - 20
+    - 50
+  s:
+    choice:
+    - 10
+    - 20
+    - 50
+    - 100
+    - 200
+    - 500
+prompt: At peak the service serves {q},000 requests per second with an average response of {s} KB. What egress bandwidth is that, in Gbps? (1 KB = 1,000 bytes, 1 byte = 8 bits.)
+answer:
+  kind: number
+  latex: '{q * s * 8 / 1000}'
+  tolerance: 0.05
+hints:
+- Bytes per second = requests per second × bytes per response. Then convert bytes to bits.
+solution:
+- '{q} × 10³ × {s} × 10³ = {q * s} MB/s.'
+- × 8 = {q * s * 8} Mb/s = {q * s * 8 / 1000} Gbps. Numbers like this decide whether a CDN is needed.

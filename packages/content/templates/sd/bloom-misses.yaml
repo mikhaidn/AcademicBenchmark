@@ -1,0 +1,35 @@
+id: sd.bloom-misses
+version: 1
+skills:
+- sd.storage-engines
+- id: quant.percents
+  weight: 0.3
+rating: 1600
+format: text
+instruction: Calculate the expected wasted disk reads
+params:
+  l:
+    int:
+    - 3
+    - 12
+  p:
+    choice:
+    - 1
+    - 2
+    - 5
+    - 10
+  m:
+    choice:
+    - 1000
+    - 10000
+    - 100000
+prompt: An LSM-tree lookup for a missing key checks {l} SSTables, each guarded by a bloom filter with a {p}% false-positive rate. Across {m} lookups for missing keys, how many disk reads are wasted on false positives, on average?
+answer:
+  kind: number
+  latex: '{m * l * p / 100}'
+  tolerance: 0.01
+hints:
+- Each SSTable check reads the disk only on a false positive. Expected wasted reads per lookup = tables × false-positive rate.
+solution:
+- 'Per lookup: {l} × {p}% = {l * p / 100} wasted reads.'
+- 'Over {m} lookups: {m * l * p / 100}. Without the filters it would be {m * l}.'

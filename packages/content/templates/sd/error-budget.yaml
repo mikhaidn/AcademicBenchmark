@@ -1,0 +1,37 @@
+id: sd.error-budget
+version: 1
+skills:
+- sd.reliability
+- id: sd.requirements
+  weight: 0.3
+rating: 1450
+format: text
+instruction: Calculate the error budget
+params:
+  slo:
+    choice:
+    - 99
+    - 99.5
+    - 99.9
+    - 99.95
+    - 99.99
+  m:
+    choice:
+    - 1
+    - 5
+    - 10
+    - 50
+    - 100
+    - 500
+derived:
+  budget: round(m * 10000 * (100 - slo))
+prompt: Your SLO is {slo}% of requests succeed over 30 days. You expect {m} million requests this month. How many failed requests can you afford before the error budget is spent?
+answer:
+  kind: number
+  latex: '{budget}'
+  tolerance: 0.01
+hints:
+- Error budget = (1 − SLO) × total requests.
+solution:
+- Budget fraction = {round((100 - slo) * 100) / 100}%.
+- '{m} × 10⁶ × that = {budget} failed requests. When it''s spent, slow down risky deploys.'

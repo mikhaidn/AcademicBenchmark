@@ -1,0 +1,36 @@
+id: sd.effective-latency
+version: 1
+skills:
+- sd.caching
+- id: sd.estimation
+  weight: 0.3
+rating: 1450
+format: text
+instruction: Calculate the average read latency in ms
+params:
+  h:
+    choice:
+    - 50
+    - 80
+    - 90
+    - 95
+    - 99
+  tc:
+    choice:
+    - 1
+    - 2
+  td:
+    choice:
+    - 20
+    - 50
+    - 100
+prompt: A cache answers in {tc} ms and the database in {td} ms. With a hit rate of {h}% (misses go to the database), what is the average read latency?
+answer:
+  kind: number
+  latex: '{(h * tc + (100 - h) * td) / 100}'
+  tolerance: 0.01
+hints:
+- 'Weighted average: hit rate × cache time + miss rate × database time (ignoring the cache check on a miss).'
+solution:
+- '{h}% × {tc} + {100 - h}% × {td} = {(h * tc + (100 - h) * td) / 100} ms.'
+- 'Misses dominate: raising the hit rate matters more than a faster cache.'

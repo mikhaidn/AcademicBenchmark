@@ -1,0 +1,26 @@
+id: sd.locking-choice
+version: 1
+skills:
+- sd.transactions
+rating: 1650
+format: text
+instruction: Choose the concurrency control
+prompt: '[[q]]'
+variants:
+- {q: 'Users rarely edit the same document at the same time, and conflicts can be retried.', right: Optimistic concurrency (version check on write), w1: Pessimistic row locks held while the user edits, w2: No concurrency control, w3: A global table lock, why: 'Low contention favors optimistic checks: no locks, and a rare retry.'}
+- {q: Hundreds of requests per second decrement the same inventory row during a flash sale., right: An atomic conditional update (UPDATE ... SET n = n - 1 WHERE n > 0), w1: Optimistic retries in the app, w2: 'Read, compute in the app, then write', w3: Eventual consistency with LWW, why: Under heavy contention optimistic retries thrash; let the database do one atomic step.}
+- {q: A transfer must read two balances and update both without interference., right: 'SELECT ... FOR UPDATE on both rows, in a consistent order to avoid deadlock', w1: Two separate autocommit updates, w2: Read uncommitted, w3: A cache lock with no TTL, why: Locking both rows serializes the transfer; a fixed lock order prevents deadlocks.}
+- {q: A long-running batch job and live traffic both update the same table., right: 'Small batches with short transactions, so locks are held briefly', w1: One giant transaction for the whole batch, w2: Disable isolation for the batch, w3: Lock the table for the whole run, why: Long transactions hold locks and bloat MVCC history.}
+- {q: 'Readers must never block writers, and writers must never block readers.', right: MVCC (snapshot reads), w1: Two-phase locking for reads, w2: A global mutex, w3: Serial execution on one thread, why: MVCC lets reads use old versions while writes create new ones.}
+- {q: Two services must never run the same scheduled job at once across a cluster., right: A lease from a consensus store with a fencing token, w1: A local in-process mutex, w2: A row with no expiry, w3: Hoping the cron schedules don't overlap, why: Leases expire if the holder dies; fencing tokens stop stale holders.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Low contention → optimistic. High contention on one row → atomic update or lock. Across machines → leases.
+solution:
+- '[[why]]'

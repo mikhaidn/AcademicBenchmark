@@ -1,0 +1,30 @@
+id: sd.hit-rate-drop
+version: 1
+skills:
+- sd.caching
+rating: 1650
+format: text
+instruction: Calculate the factor by which database load grows
+params:
+  h1:
+    choice:
+    - 95
+    - 98
+    - 99
+  h2:
+    choice:
+    - 80
+    - 90
+    - 95
+constraints:
+- h2 < h1
+prompt: The cache hit rate falls from {h1}% to {h2}%. Traffic is unchanged. By what factor does the load on the database grow?
+answer:
+  kind: number
+  latex: '{(100 - h2) / (100 - h1)}'
+  tolerance: 0.01
+hints:
+- Database load is proportional to the miss rate.
+solution:
+- Miss rate goes from {100 - h1}% to {100 - h2}%.
+- '{100 - h2} ÷ {100 - h1} = {(100 - h2) / (100 - h1)}×. A small hit-rate drop can multiply DB load, which is why cache health is an SLI.'

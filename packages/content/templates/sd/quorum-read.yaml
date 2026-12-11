@@ -1,0 +1,29 @@
+id: sd.quorum-read
+version: 1
+skills:
+- sd.replication
+- id: sd.consistency
+  weight: 0.3
+rating: 1450
+format: text
+instruction: Find the minimum read quorum
+params:
+  n:
+    choice:
+    - 3
+    - 5
+    - 7
+  w:
+    int:
+    - 1
+    - 7
+constraints:
+- w <= n
+prompt: A leaderless store keeps N = {n} replicas of each key and acknowledges a write after W = {w} replicas confirm. What is the smallest R that guarantees every read overlaps the latest acknowledged write?
+answer:
+  kind: number
+  latex: '{n - w + 1}'
+hints:
+- Reads and writes overlap when R + W > N.
+solution:
+- Need R + {w} > {n}, so R ≥ {n - w + 1}.

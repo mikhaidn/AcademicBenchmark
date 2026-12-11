@@ -1,0 +1,26 @@
+id: sd.which-anomaly
+version: 1
+skills:
+- sd.transactions
+rating: 1700
+format: text
+instruction: Name the anomaly
+prompt: '[[q]]'
+variants:
+- {q: 'Two users claim the same username: each checks it''s free, then inserts it.', right: Phantom / write skew (fix with a unique constraint), w1: Dirty read, w2: Read skew, w3: Monotonic read violation, why: The check-then-insert reads a premise another transaction invalidates; a unique index serializes it.}
+- {q: Two admins edit a wiki page; the later save silently wipes the earlier edit., right: Lost update, w1: Dirty read, w2: Phantom, w3: Split brain, why: Both read the same version and wrote back; compare-and-set or versioning prevents it.}
+- {q: An analytics query sums account balances during a transfer and is off by the transfer amount., right: Read skew, w1: Write skew, w2: Dirty write, w3: Lost update, why: It saw one account before and one after the transfer.}
+- {q: A meeting-room booking system double-books because two requests check for overlaps concurrently., right: Phantom (write skew on a range), w1: Dirty read, w2: Lost update on one row, w3: Monotonic reads, why: The conflicting booking doesn't exist when each checks.}
+- {q: A user sees an order in “paid” state that is then rolled back., right: Dirty read, w1: Read skew, w2: Phantom, w3: Write skew, why: They read uncommitted data.}
+- {q: Two withdrawals each check the balance covers them; together they overdraw the account., right: Write skew (or lost update if both write the balance row), w1: Dirty read, w2: Consistent prefix violation, w3: Thundering herd, why: Both read the same premise and act on it. Lock the row or use a conditional update.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Look for read-then-write on a premise another transaction can change.
+solution:
+- '[[why]]'

@@ -1,0 +1,26 @@
+id: sd.nfr-to-design
+version: 1
+skills:
+- sd.requirements
+rating: 1550
+format: text
+instruction: Pick the design implication of the requirement
+prompt: '[[q]]'
+variants:
+- {q: 99.99% availability., right: 'No single points of failure: multi-AZ replicas, automated failover, and staged deploys', w1: One big server with a UPS, w2: Nightly backups only, w3: A faster CPU, why: Four nines is about 4 minutes a month; only redundancy and automation get there.}
+- {q: p99 latency under 50 ms for reads worldwide., right: Serve from edge caches or regional replicas close to users, w1: A single region with a bigger instance, w2: Synchronous cross-region reads, w3: Larger page sizes, why: Light across an ocean alone takes most of 50 ms.}
+- {q: 'Zero loss of acknowledged writes, even in a region failure.', right: Synchronous or quorum replication across regions before acknowledging, w1: Async replication with hourly snapshots, w2: A cache in front of the DB, w3: Write-behind caching, why: Durability across regions must be in place at ack time.}
+- {q: Writes must be readable everywhere within 1 second., right: Bounded-staleness replication with lag monitoring and alerts, w1: Nightly batch replication, w2: No replication, w3: Manual syncs, why: A freshness bound needs replication fast enough and a way to see lag.}
+- {q: Cost must scale sublinearly with traffic., right: 'Caching, batching and tiered storage so marginal requests are cheap', w1: One database row per request forever on SSD, w2: Synchronous replication to 5 regions, w3: Unbounded logging at debug level, why: Cost requirements push toward reuse and cold tiers.}
+- {q: Handle 10x bursts for 5 minutes without errors., right: A queue to absorb bursts plus autoscaling workers, w1: Fixed capacity sized for the average, w2: Reject all traffic above average, w3: Bigger timeouts only, why: Buffers smooth bursts while capacity catches up.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Translate each non-functional requirement into the mechanism that delivers it.
+solution:
+- '[[why]]'

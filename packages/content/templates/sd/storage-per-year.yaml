@@ -1,0 +1,42 @@
+id: sd.storage-per-year
+version: 1
+skills:
+- sd.estimation
+rating: 1500
+format: text
+instruction: Estimate storage in terabytes
+params:
+  w:
+    choice:
+    - 1
+    - 2
+    - 5
+    - 10
+    - 50
+    - 100
+    - 500
+  s:
+    choice:
+    - 1
+    - 2
+    - 5
+    - 10
+    - 50
+    - 100
+  rf:
+    choice:
+    - 1
+    - 3
+derived:
+  tb: w * s * 365 * rf / 1000
+prompt: The service stores {w} million new records a day, about {s} KB each, kept with a replication factor of {rf}. How many terabytes does one year add? (1 KB = 1,000 bytes.)
+answer:
+  kind: number
+  latex: '{tb}'
+  tolerance: 0.05
+hints:
+- Records per day × size gives bytes per day. Multiply by 365 and by the number of copies.
+solution:
+- '{w} × 10⁶ × {s} × 10³ bytes = {w * s} GB a day.'
+- × 365 days = {w * s * 365} GB, and × {rf} copies = {w * s * 365 * rf} GB.
+- That is about {tb} TB a year.

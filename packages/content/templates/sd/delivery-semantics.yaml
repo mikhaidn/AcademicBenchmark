@@ -1,0 +1,26 @@
+id: sd.delivery-semantics
+version: 1
+skills:
+- sd.streams
+rating: 1600
+format: text
+instruction: Choose the delivery approach
+prompt: '[[q]]'
+variants:
+- {q: 'A consumer charges cards from a queue. How do you get effectively-once charging?', right: At-least-once delivery plus an idempotency key per payment, w1: At-most-once delivery, w2: Exactly-once from the network, w3: Ack before processing, why: Exactly-once is really at-least-once plus idempotent effects.}
+- {q: A metrics pipeline can tolerate losing a few data points but not slowing down., right: At-most-once (fire and forget) is acceptable, w1: Exactly-once transactions, w2: Synchronous replication per point, w3: 2PC per batch, why: Cheap and fast when loss is acceptable.}
+- {q: 'When should a consumer commit its offset to avoid losing messages?', right: After processing (and storing) the message, w1: Before processing, w2: Every 10 minutes regardless, w3: Never, why: Committing first loses the message if the consumer crashes mid-processing.}
+- {q: 'A consumer crashes after processing but before committing its offset. What happens?', right: The message is redelivered; processing must be idempotent, w1: The message is lost, w2: Kafka detects and skips it, w3: The broker rolls back the side effect, why: That's why at-least-once needs idempotency.}
+- {q: 'How do you make “increment balance by $10” safe under redelivery?', right: Record the message id in the same transaction and skip if already seen, w1: Retry faster, w2: Use a bigger partition, w3: Ack before applying, why: A dedup table turns a non-idempotent operation idempotent.}
+- {q: A message fails processing 5 times due to a bad payload., right: 'Move it to a dead-letter queue and alert, so the partition isn''t blocked', w1: Retry forever, w2: Drop it silently, w3: Restart the broker, why: Poison messages shouldn't block everything behind them.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- At-least-once plus idempotency is the workhorse.
+solution:
+- '[[why]]'

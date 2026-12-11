@@ -1,0 +1,28 @@
+id: sd.cache-failure
+version: 1
+skills:
+- sd.caching
+- id: sd.reliability
+  weight: 0.3
+rating: 1700
+format: text
+instruction: Fix the cache failure
+prompt: '[[q]]'
+variants:
+- {q: 'A hot key expires and 10,000 requests miss at once and hammer the DB.', right: 'Cache stampede: single-flight locking or stale-while-revalidate', w1: 'Cache penetration: bloom filter', w2: 'Hot partition: reshard', w3: 'Split brain: fencing', why: Let one request rebuild while others wait or get stale data.}
+- {q: 'Attackers request random ids that don''t exist, so every request misses and hits the DB.', right: 'Cache penetration: cache negative results or use a bloom filter of valid ids', w1: 'Cache stampede: request coalescing', w2: Write-behind, w3: Longer TTLs on real keys, why: Misses on nonexistent keys bypass the cache entirely.}
+- {q: All keys were set with the same TTL at deploy time and expire together an hour later., right: 'Synchronized expiry: add random jitter to TTLs', w1: Increase memory, w2: Use write-through, w3: Shard by key, why: Jitter spreads expirations out.}
+- {q: The whole cache cluster restarts and the DB falls over from cold-start load., right: 'Warm the cache before taking traffic, and rate-limit DB fallthrough', w1: Serve nothing until warm, w2: Disable the DB, w3: Shorten TTLs, why: A cold cache turns full read load onto the database.}
+- {q: Users see stale prices for hours after a price change., right: 'Invalidate (delete) the key on write, or update via CDC, with a modest TTL as a safety net', w1: Increase the TTL, w2: Add more cache nodes, w3: Use write-behind, why: Event-driven invalidation plus a TTL bound limits staleness.}
+- {q: 'A race: a reader fetches an old value from the DB, a writer updates the DB and deletes the key, then the reader writes the old value into the cache.', right: 'Stale set after invalidation: use versioned values or delayed double-delete, and a TTL', w1: It can't happen with cache-aside, w2: Make TTLs longer, w3: Use more replicas, why: Cache-aside has a known race; versions or leases close it.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Stampede, penetration, synchronized expiry, cold start and stale invalidation are the classic five.
+solution:
+- '[[why]]'

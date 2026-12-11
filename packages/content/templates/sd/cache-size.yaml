@@ -1,0 +1,38 @@
+id: sd.cache-size
+version: 1
+skills:
+- sd.estimation
+- id: sd.caching
+  weight: 0.4
+rating: 1450
+format: text
+instruction: Estimate the cache memory in gigabytes
+params:
+  n:
+    choice:
+    - 10
+    - 20
+    - 50
+    - 100
+    - 200
+    - 500
+  h:
+    choice:
+    - 10
+    - 20
+  s:
+    choice:
+    - 1
+    - 2
+    - 5
+    - 10
+prompt: There are {n} million items of about {s} KB each, and the hottest {h}% of them get most of the reads. How many GB of cache hold the hot set? (1 KB = 1,000 bytes.)
+answer:
+  kind: number
+  latex: '{n * h * s / 100}'
+  tolerance: 0.05
+hints:
+- Hot items × item size. Caching only the hot set is the usual 80/20 move.
+solution:
+- 'Hot items: {n} million × {h}% = {n * h / 100} million.'
+- × {s} KB = {n * h * s / 100} GB, which fits in a small cache cluster or even one large node.

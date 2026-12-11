@@ -1,0 +1,27 @@
+id: sd.consistency-model
+version: 1
+skills:
+- sd.consistency
+rating: 1650
+format: text
+instruction: Choose the consistency the feature needs
+prompt: '[[q]]'
+variants:
+- {q: A distributed lock that ensures only one worker processes a job., right: 'Linearizable (via consensus, e.g. etcd or ZooKeeper)', w1: Eventual consistency, w2: Read-your-writes only, w3: Monotonic reads only, why: Two workers must never both see the lock as free.}
+- {q: A social feed's like counts., right: Eventual consistency, w1: Linearizability, w2: Serializable transactions, w3: Consensus on every like, why: Brief disagreement is harmless and eventual is cheapest.}
+- {q: Showing a user their own profile edits., right: Read-your-writes, w1: Linearizability for everyone, w2: Eventual with no bound, w3: Consistent prefix only, why: Only the author needs to see their write immediately.}
+- {q: Comment threads where replies must never appear before what they reply to., right: Causal consistency, w1: Eventual consistency, w2: Linearizability, w3: No guarantee, why: Causal order keeps causes before effects without global ordering.}
+- {q: Enforcing that an account balance never goes negative across regions., right: Linearizable or serializable writes on the balance, w1: Eventual consistency with LWW, w2: Monotonic reads, w3: Read-your-writes, why: Invariant checks need a single up-to-date view at write time.}
+- {q: A DNS-like configuration that can propagate over minutes., right: Eventual consistency, w1: Linearizability, w2: 2PC, w3: Serializable, why: Slow propagation is acceptable and keeps it highly available.}
+- {q: Leader election for a database cluster., right: 'Consensus (Raft or Paxos), giving linearizable decisions', w1: Last write wins, w2: Eventual consistency, w3: Gossip only, why: Exactly one leader per term requires agreement.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Pick the weakest model that keeps the feature correct; stronger costs latency and availability.
+solution:
+- '[[why]]'

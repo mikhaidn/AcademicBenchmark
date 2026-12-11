@@ -1,0 +1,28 @@
+id: sd.cross-service-tx
+version: 1
+skills:
+- sd.transactions
+- id: sd.streams
+  weight: 0.4
+rating: 1750
+format: text
+instruction: Choose how to keep services consistent
+prompt: '[[q]]'
+variants:
+- {q: 'Save an order and reliably publish an OrderCreated event, with no lost or phantom events.', right: 'Transactional outbox: insert the event in the same DB transaction, relay it to the log', w1: 'Write the DB, then publish to Kafka in the request', w2: 'Publish first, then write the DB', w3: 2PC between Postgres and every consumer, why: The outbox makes state change and event atomic; the relay is at-least-once.}
+- {q: 'Book a flight, hotel and car across three services; if one fails, undo the others.', right: Saga with compensating actions, w1: 2PC across three external partners, w2: One giant database for all three, w3: Retry forever until all succeed, why: Sagas sequence local transactions and compensate on failure.}
+- {q: Two shards of the same database must commit a transfer atomically., right: Two-phase commit (or a database with distributed transactions), w1: A saga with eventual compensation, w2: Fire-and-forget events, w3: Last write wins, why: 'Within one database system, 2PC/consensus-backed transactions are practical.'}
+- {q: Keep a search index in sync with the primary DB without dual writes in app code., right: Change data capture (CDC) from the DB's log, w1: Write to both in every request, w2: Nightly full reindex only, w3: 2PC between DB and search, why: 'CDC derives the index from the committed log, in order.'}
+- {q: A saga step fails after the payment was captured., right: Run the compensating action (refund) and record the saga state, w1: Roll back the payment provider's database, w2: Ignore it, w3: Retry the failed step forever with no state, why: 'Sagas undo with business-level compensations, not rollbacks.'}
+- {q: 'Why avoid 2PC across microservices owned by different teams?', right: 'It couples availability: a stuck coordinator or participant blocks everyone holding locks', w1: It's not durable, w2: It doesn't support SQL, w3: It only works with Kafka, why: 2PC is blocking under coordinator failure.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'Within one database: transactions. Across services: outbox, CDC and sagas.'
+solution:
+- '[[why]]'

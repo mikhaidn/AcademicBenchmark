@@ -1,0 +1,26 @@
+id: sd.log-or-queue
+version: 1
+skills:
+- sd.streams
+rating: 1550
+format: text
+instruction: Choose a log or a queue
+prompt: '[[q]]'
+variants:
+- {q: Several independent teams need to consume the same event stream and replay history., right: 'A log (Kafka, Kinesis)', w1: A work queue (SQS), w2: A Redis list, w3: Direct HTTP calls, why: Logs keep messages after consumption; each consumer has its own offset.}
+- {q: 'Background jobs (resize images) where any worker can take any job, and order doesn''t matter.', right: 'A work queue (SQS, RabbitMQ)', w1: A single-partition log, w2: A database table scanned every second, w3: Synchronous HTTP, why: Queues distribute jobs and delete them on completion.}
+- {q: Events for one account must be processed strictly in order., right: A log partitioned by account id, w1: A standard queue with many workers, w2: Random HTTP calls, w3: A cache, why: 'Order is guaranteed within a partition, so key by account.'}
+- {q: Building a new derived view by reprocessing six months of events., right: A log with long retention (or compacted topic), w1: A queue that deletes on ack, w2: An in-memory buffer, w3: Email, why: Replay requires retained history.}
+- {q: Per-message delays and retries with visibility timeouts for an email sender., right: A work queue, w1: A log with one partition, w2: A materialized view, w3: A CDN, why: Queues handle per-message retry and delay naturally.}
+- {q: 'Head-of-line blocking: one slow message stalls everything behind it in a partition.', right: It's a cost of ordered logs; split hot keys or move slow work off the partition, w1: It never happens in logs, w2: It's a queue-only problem, w3: Add replicas to fix it, why: Strict order means one slow message blocks its partition.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- 'Log: retained, ordered per partition, many consumers. Queue: competing workers, delete on ack.'
+solution:
+- '[[why]]'

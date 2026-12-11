@@ -1,0 +1,48 @@
+group: system-design
+name: System design interview
+subject: software
+grade_band: college
+order: 26
+skills:
+  - id: sd.requirements
+    name: Requirements and SLOs
+    description: Functional vs non-functional needs, the nines, latency targets and the failure that is unacceptable.
+    prereqs: [prog.functions, sd.storage-engines]
+    objective: "Turn a vague prompt into functional requirements and measurable non-functional targets."
+    success: ["Separates functional needs from latency, availability, consistency, durability and cost", "Converts an availability target into a downtime budget", "Asks the clarifying question that changes the design"]
+  - id: sd.estimation
+    name: Back-of-envelope estimation
+    description: QPS (average and peak), storage per year, bandwidth, cache size and fleet size.
+    prereqs: [sd.requirements, quant.ratios-rates]
+    objective: "Estimate load, storage and bandwidth fast enough to inform a design decision."
+    success: ["Converts daily active users into average and peak QPS", "Sizes storage per year and bandwidth with correct units", "Does only the math that changes a decision"]
+  - id: sd.api-data-model
+    name: APIs and data models
+    description: Endpoints, entities, access patterns, partition keys, and choosing a database from the access pattern.
+    prereqs: [sd.requirements, sd.storage-engines]
+    objective: "Choose an API shape, a data store and a partition key from the access pattern."
+    success: ["Picks a store (Postgres, DynamoDB/Cassandra, Redis, Elasticsearch, S3, Kafka) from the access pattern", "Chooses a partition key that spreads load and serves the main query", "Separates the source of truth from derived data"]
+  - id: sd.reliability
+    name: Failure and operations
+    description: Retries with backoff and jitter, circuit breakers, rate limits, graceful degradation, SLIs and SLOs, rollouts and migrations.
+    prereqs: [sd.requirements, sd.replication]
+    objective: "Say what breaks first at 10x and how the system degrades, recovers and is rolled out."
+    success: ["Matches a failure to the right pattern (backoff with jitter, circuit breaker, load shedding, bulkhead)", "Reasons about tail latency under fan-out and error budgets", "Plans a zero-downtime migration or rollout"]
+  - id: sd.tradeoffs
+    name: Deep dives and trade-offs
+    description: Hot partitions, fan-out, ordering, idempotency and consistency across services, argued as trade-offs.
+    prereqs: [sd.api-data-model, sd.partitioning, sd.caching, sd.streams, sd.consistency]
+    objective: "Defend a design choice by naming what it costs and when you'd revisit it."
+    success: ["Names the cost of being wrong (stale, lost or double-processed data)", "Chooses fan-out on write vs read, sync vs async, from the numbers", "Asks the question that signals seniority for a given design"]
+  - id: sd.pacing
+    name: Interview pacing
+    description: The seven-step framework for a 45-60 minute round, and where the score comes from.
+    prereqs: [sd.design-review, sd.estimation]
+    objective: "Run a 45-60 minute design round in order and on time."
+    success: ["Recalls the seven steps and their time budgets", "Recovers when a step runs long", "Spends most of the time on deep dives and restates trade-offs at the end"]
+  - id: sd.design-review
+    name: Comparing and critiquing designs
+    description: Two designs for the same prompt. Pick the one that fits the constraints, find the flaw, and say what breaks first.
+    prereqs: [sd.tradeoffs, sd.reliability]
+    objective: "Evaluate competing designs against stated requirements and defend the choice."
+    success: ["Picks the design that fits a stated constraint and names what it gives up", "Finds the flaw that violates a requirement", "Predicts the first bottleneck at 10x"]

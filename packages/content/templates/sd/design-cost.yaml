@@ -1,0 +1,45 @@
+id: sd.design-cost
+version: 1
+skills:
+- sd.design-review
+rating: 1800
+format: text
+instruction: Name what Design B gives up
+passage: '[[pas]]'
+prompt: '[[q]]'
+variants:
+- {pas: 'Design A: Writes are acknowledged after synchronous replication to a second region.
+
+
+    Design B: Writes are acknowledged after the local region commits; replication to the second region is asynchronous.', q: 'What does Design B give up compared with A?', right: Durability of the last few seconds of writes if the local region is lost, w1: Read throughput, w2: Partition tolerance, w3: Nothing; it's strictly better, why: B wins latency by risking a small window of acknowledged-but-unreplicated writes.}
+- {pas: 'Design A: Every read goes to the primary database.
+
+
+    Design B: Reads go to a Redis cache with a 60-second TTL.', q: 'What does Design B give up compared with A?', right: 'Freshness: reads can be up to 60 seconds stale', w1: Durability of writes, w2: Write throughput, w3: Availability of the primary, why: Caching trades staleness for latency and DB load.}
+- {pas: 'Design A: One Postgres database for orders and inventory, updated in a single transaction.
+
+
+    Design B: Separate orders and inventory services, coordinated with a saga.', q: 'What does Design B give up compared with A?', right: 'Atomicity: there are windows where an order exists but inventory isn''t yet reserved, plus compensation logic', w1: Read latency, w2: Disk space, w3: The ability to use SQL, why: Splitting services trades a simple transaction for eventual consistency and compensations.}
+- {pas: 'Design A: Feed timelines are computed when the user opens the app.
+
+
+    Design B: Timelines are precomputed on every post (fan-out on write).', q: 'What does Design B give up compared with A?', right: 'Write cost and storage, especially for accounts with huge followings', w1: Read latency, w2: Freshness for small accounts, w3: Nothing, why: Precomputing makes reads cheap by making writes expensive.}
+- {pas: 'Design A: Users are sharded by user id with a local index on email.
+
+
+    Design B: Users are sharded by user id with a global index on email.', q: 'What does Design B give up compared with A?', right: 'Write simplicity: each write updates two partitions, and the index may lag', w1: Login lookup speed, w2: Partition balance, w3: Point lookups by id, why: Global indexes make reads by email single-partition at the cost of cross-partition writes.}
+- {pas: 'Design A: A 3-node Raft cluster stores configuration.
+
+
+    Design B: A 5-node Raft cluster stores configuration.', q: 'What does Design B give up compared with A?', right: 'Write latency and cost: each commit needs 3 acks instead of 2', w1: Fault tolerance, w2: Consistency, w3: Read-your-writes, why: Larger quorums survive more failures but every write waits on more nodes.}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Every improvement costs something. Name the cost in the requirement's terms.
+solution:
+- '[[why]]'

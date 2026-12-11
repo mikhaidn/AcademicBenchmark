@@ -1,0 +1,47 @@
+id: sd.requirement-fit
+version: 1
+skills:
+- sd.design-review
+- id: sd.requirements
+  weight: 0.3
+rating: 1750
+format: text
+instruction: Check the design against the requirements
+passage: '[[pas]]'
+prompt: '[[q]]'
+variants:
+- {pas: 'Requirements: p99 booking under 300 ms; no double-booking of seats; 99.9% availability.
+
+
+    Design: seat availability is cached in Redis, and bookings write to a multi-region store with last-write-wins.', q: 'Which requirement does the design break?', right: 'No double-booking: last-write-wins lets two concurrent bookings of one seat both succeed', w1: 'p99 latency: Redis is too slow for 300 ms', w2: 'Availability: multi-region stores can''t reach 99.9%', w3: None; the cache prevents conflicts, why: Seat claims need a conditional write on a single source of truth; a cache doesn't serialize writers.}
+- {pas: 'Requirements: p99 page load under 200 ms; data fresh within 1 minute; cost under budget.
+
+
+    Design: the page calls 8 services one after another, each with a p99 of 60 ms; no caching.', q: 'Which requirement does the design break?', right: 'p99 latency: sequential calls stack well past 200 ms', w1: 'Freshness: no caching makes data stale', w2: 'Cost: 8 services is always over budget', w3: None; each call is under 200 ms, why: 'Parallelize, cut hops, or cache; sequential tails add up.'}
+- {pas: 'Requirements: survive a full region outage with no lost acknowledged orders; p99 write under 500 ms.
+
+
+    Design: a single-region primary acknowledges writes, then replicates asynchronously to a standby region.', q: 'Which requirement does the design break?', right: 'Zero loss: async replication can lose the last acknowledged writes when the region fails', w1: 'p99 write latency: async replication is too slow', w2: Both; standbys can't take over at all, w3: None; the standby has every write, why: 'Zero loss needs synchronous or quorum cross-region writes before acknowledging, which fits within 500 ms.'}
+- {pas: 'Requirements: users see their own edits immediately; reads scale to 100k/s.
+
+
+    Design: all reads go to randomly chosen read replicas with up to 5 s of lag.', q: 'Which requirement does the design break?', right: 'Read-your-writes: an author can hit a lagging replica and see the old value', w1: 'Read scale: replicas can''t serve 100k/s', w2: Both; replicas break consistency and scale, w3: None; 5 s counts as immediate, why: Route the author's reads to the leader or a caught-up replica for a short window after a write.}
+- {pas: 'Requirements: keep logs searchable for 1 year; storage under $5k a month for 2 PB; recent logs queryable in seconds.
+
+
+    Design: all logs are kept in a replicated SSD database.', q: 'Which requirement does the design break?', right: 'Cost: 2 PB on replicated SSDs is far over budget; tier older logs to object storage', w1: 'Retention: databases can''t hold a year', w2: 'Query speed: SSDs are too slow', w3: None; SSD prices make this fine, why: Hot/cold tiering matches cost to how often data is read.}
+- {pas: 'Requirements: process each account''s events in order; handle 50k events/s.
+
+
+    Design: events go to a standard queue consumed by 50 parallel workers.', q: 'Which requirement does the design break?', right: 'Per-account ordering: parallel workers on a standard queue can process an account''s events out of order', w1: 'Throughput: 50 workers can''t reach 50k/s', w2: Both ordering and throughput, w3: None; queues are FIFO across all workers, why: 'Partition by account id so one consumer handles each account''s events in order, and scale with partitions.'}
+answer:
+  kind: choice
+  choices:
+  - '[[right]]'
+  - '[[w1]]'
+  - '[[w2]]'
+  - '[[w3]]'
+hints:
+- Check the design against each stated requirement in turn, then ask why it fails.
+solution:
+- '[[why]]'
